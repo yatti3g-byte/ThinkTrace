@@ -66,6 +66,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .habits{margin-top:12px;border:1px solid #f3dfb6;background:#fffaf0;border-radius:13px;padding:12px 14px}.habits small,.sum-traps h4{color:var(--amber);font-weight:800;font-size:10.5px;letter-spacing:.04em;margin:0}
 .habit{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;margin-top:8px}.habit b{color:var(--amber)}.habit-tip{margin:2px 0 0;font-size:11px;color:var(--muted)}
 .sum-traps{border:1px solid #f3dfb6;background:#fffaf0;border-radius:13px;padding:12px 14px;margin:0 0 14px}
+@media(max-width:600px){.method{flex-wrap:wrap}.method .badge{order:3;flex-basis:auto;margin-left:38px;align-self:flex-start}.method .mtext{flex:1 1 calc(100% - 40px)}}
+.stat-note{font-size:10.5px;color:var(--muted);margin:10px 0 0;line-height:1.7}.stat-note b{color:#45536b}.map-note{flex-basis:100%;margin:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -76,8 +78,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
   <div class="header-right"><div class="grades" id="grades" role="group" aria-label="級を選ぶ"></div></div>
 </header>
 <section class="hero">
-  <div><div class="eyebrow">DON'T JUST CHOOSE THE ANSWER.</div><h1>答えではなく、<br>考え方を身につける。</h1><p>英文を読み、選択肢を見比べ、正解への道筋を選ぼう。</p></div>
-  <div class="hero-stat"><b id="heroPercent">0%</b><span>解き方の習得状況</span></div>
+  <div><div class="eyebrow">DON'T JUST CHOOSE THE ANSWER.</div><h1>答えではなく、<br>考え方を身につける。</h1><p>英文を読んで、答えにたどり着くための考え方を選ぼう。</p></div>
+  <div class="hero-stat"><b id="heroPercent">0%</b><span>定着した考え方の割合</span></div>
 </section>
 <nav class="tabs">
   <button class="tab active" data-tab="home">学習ホーム</button>
@@ -87,10 +89,10 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 
 <main>
 <section class="view active" id="home">
-  <div class="section-head"><div><h2 id="homeTitle">学習の全体像</h2><p id="homeLead">正解数だけでなく、問題を解くための考え方を確認します。</p></div><button class="btn" id="startBtn">学習を始める →</button></div>
+  <div class="section-head"><div><h2 id="homeTitle">英検3級で学ぶこと</h2><p id="homeLead">正解の数だけでなく、答えにたどり着くための考え方が身についたかを確かめます。</p></div><button class="btn" id="startBtn">学習を始める →</button></div>
   <div class="grid">
     <div class="card">
-      <h3>解き方の習得状況</h3>
+      <h3>考え方の身につき具合</h3>
       <div class="progress-top"><strong id="masteredCount">0 / 29</strong><span class="subtle">項目が定着</span></div>
       <div class="bar"><span id="overallBar" style="width:0%"></span></div>
       <div class="stat-row">
@@ -100,24 +102,25 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
         <div class="mini-stat"><b id="reviewStat">0</b><span>要復習</span></div>
         <div class="mini-stat"><b id="newStat">29</b><span>未着手</span></div>
       </div>
-      <div class="focus"><small>NEXT FOCUS</small><strong id="focusTitle">主語と動詞を見つける</strong><p id="focusDesc">まずは文の骨格をつかむ考え方から始めましょう。</p></div>
+      <p class="stat-note"><b>未着手</b>：まだ解いていない　<b>学習中</b>：1問できた　<b>定着候補</b>：ちがう2問でできた（別の日の確認待ち）　<b>定着</b>：別の日の確認問題でもできた　<b>要復習</b>：まちがえたので、もう一度</p>
+      <div class="focus"><small>次のおすすめ</small><strong id="focusTitle">主語と動詞を見つける</strong><p id="focusDesc">まずは、文の中心（主語と動詞）を見つける考え方から始めましょう。</p></div>
       <div class="habits" id="habits" hidden></div>
     </div>
     <div class="card">
       <h3>学習の進め方</h3>
-      <div style="font-size:12px;font-weight:750;margin:15px 0 4px">01　英文と選択肢を見る</div><div class="subtle">実際の問題と同じように、英文と答えの候補を確認。</div>
-      <div style="font-size:12px;font-weight:750;margin:15px 0 4px">02　解き方を選ぶ</div><div class="subtle">どこに注目すれば答えを導けるかを選択。</div>
-      <div style="font-size:12px;font-weight:750;margin:15px 0 4px">03　考え方を振り返る</div><div class="subtle">優先すべき手がかりと、他の考え方との違いを理解。</div>
-      <div class="side-note">違う2問で最適な解き方を選べると<b>「定着候補」</b>、<b>別の日</b>にまだ正解していない問題でも選べると<b>「定着」</b>になります。学習データはこのブラウザに保存され、サーバーには送信されません。</div>
-      <button class="btn ghost" id="resetBtn" style="width:100%;margin-top:12px">学習データをリセット</button>
+      <div style="font-size:12px;font-weight:750;margin:15px 0 4px">01　英文と答えの候補を読む</div><div class="subtle">本番の試験と同じように、英文と答えの候補を読みます。</div>
+      <div style="font-size:12px;font-weight:750;margin:15px 0 4px">02　考え方を選ぶ</div><div class="subtle">どこに注目すれば答えが分かるかを選びます。</div>
+      <div style="font-size:12px;font-weight:750;margin:15px 0 4px">03　ふり返る</div><div class="subtle">いちばんの近道になる考え方と、自分が選んだ考え方とのちがいを確かめます。</div>
+      <div class="side-note">同じ考え方を、ちがう2つの問題で選べたら<b>「定着候補」</b>。<b>次の日以降</b>に、まだ正解していない問題でも選べたら<b>「定着」</b>です。学習の記録はこのブラウザの中だけに保存され、外には送られません。</div>
+      <button class="btn ghost" id="resetBtn" style="width:100%;margin-top:12px">学習の記録を消す</button>
     </div>
   </div>
-  <div class="section-head"><div><h2>5つの力をバランスよく</h2><p>項目を押すと、その考え方の問題に挑戦できます。</p></div><span class="tag" id="qTotalTag">問題</span></div>
+  <div class="section-head"><div><h2>5つの力をバランスよく</h2><p>項目を押すと、その考え方の問題に挑戦できます。</p></div><span class="tag" id="qTotalTag">全0問</span></div>
   <div class="category-list" id="categorySummary"></div>
 </section>
 
 <section class="view" id="lesson">
-  <div class="section-head"><div><h2>学習チャレンジ</h2><p>答えを選ぶのではなく、答えを導く考え方を選びます。</p></div><span class="tag" id="qCounter">QUESTION 01 / 10</span></div>
+  <div class="section-head"><div><h2>学習チャレンジ</h2><p>答えそのものではなく、答えを見つけるための考え方を選びます。</p></div><span class="tag" id="qCounter">第1問 / 10問</span></div>
   <div class="modes" id="modes"></div>
   <div class="lesson-layout">
     <div class="card question-card" id="qCard">
@@ -126,12 +129,12 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
       <div class="sentence" id="qText"></div>
       <div class="tr-row" id="trRow"></div>
       <div class="answers">
-        <div class="opt-label">答えの候補<span>（ここでは選びません）</span></div>
+        <div class="opt-label">答えの候補<span>（ここでは答えを選びません）</span></div>
         <div class="options" id="qOptions"></div>
       </div>
       <div class="think" id="think">
         <div class="think-head"><span class="q-step on"><b>2</b>考え方を選ぶ</span></div>
-        <div class="method-title">どの手がかりに注目して、答えを導きますか？</div>
+        <div class="method-title">どこに注目すれば、答えが分かりますか？</div>
         <div class="methods" id="methodChoices" role="radiogroup" aria-label="考え方の選択肢"></div>
         <button class="btn big" id="submitMethod" disabled>考え方を1つ選んでください</button>
       </div>
@@ -141,24 +144,24 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
     <div class="card question-card summary" id="sumCard" hidden></div>
     <div class="card question-card empty" id="emptyCard" hidden></div>
     <aside class="card side-card">
-      <div class="skill-label"><span id="sessTitle">セッション</span><span id="sessCount"></span></div><div class="dots" id="dots"></div>
+      <div class="skill-label"><span id="sessTitle">今回の問題</span><span id="sessCount"></span></div><div class="dots" id="dots"></div>
       <div class="point" id="pointBox" hidden>
         <small>今回のポイント</small>
         <strong id="sideSkill"></strong>
         <div class="skill-label"><span id="sideGroup"></span><span id="sideStatus"></span></div>
         <div class="bar"><span style="width:0%" id="lessonSkillBar"></span></div>
       </div>
-      <p class="side-hidden" id="sideHidden">この問題で確かめる考え方は、回答後に表示されます。</p>
-      <details class="side-more"><summary>考え方の選び方について</summary><p>どの選択肢も、英文を読む手がかりにはなりえます。その中から、この問題の答えを<b>いちばん直接</b>決める手がかりを選びましょう。</p></details>
+      <p class="side-hidden" id="sideHidden">この問題で練習する考え方は、答えたあとに表示されます。</p>
+      <details class="side-more"><summary>考え方の選び方について</summary><p>どの考え方も、英文を読むヒントにはなります。その中から、この問題の答えを<b>いちばん早く確実に</b>決められるものを選びましょう。</p></details>
       <button class="btn secondary" style="width:100%;margin-top:14px" data-go="map">学習マップを見る</button>
     </aside>
   </div>
 </section>
 
 <section class="view" id="map">
-  <div class="section-head"><div><h2>THINKING MAP</h2><p id="mapLead">英検3級に向けて、どの考え方を理解し、何が不足しているか。</p></div><span class="tag" id="skillTag">29 SKILLS</span></div>
+  <div class="section-head"><div><h2>学習マップ</h2><p id="mapLead">英検3級に必要な考え方のうち、どれが身について、どれがまだかを確かめられます。</p></div><span class="tag" id="skillTag">29項目</span></div>
   <div class="gtheme" id="mapTheme"></div>
-  <div class="map-intro"><div class="legend"><span><i class="dot green"></i>定着</span><span><i class="dot teal"></i>定着候補</span><span><i class="dot blue"></i>学習中</span><span><i class="dot amber"></i>要復習</span><span><i class="dot gray"></i>未着手</span></div><span class="subtle" id="mapHint">項目を押すと、その考え方の問題に挑戦できます</span></div>
+  <div class="map-intro"><div class="legend"><span><i class="dot green"></i>定着</span><span><i class="dot teal"></i>定着候補</span><span><i class="dot blue"></i>学習中</span><span><i class="dot amber"></i>要復習</span><span><i class="dot gray"></i>未着手</span></div><p class="stat-note map-note">定着候補：ちがう2問でできた（次の日以降の確認待ち）　定着：確認の問題でもできた</p><span class="subtle" id="mapHint">項目を押すと、その考え方の問題に挑戦できます</span></div>
   <div class="map-grid" id="fullMap"></div>
 </section>
 </main>
@@ -529,23 +532,23 @@ const RAW=[
 
 {
 const GRADES={
- "5":{label:"5級",theme:"英語の語順と基本のルールを定着させる",level:"中学1年",groups:[
+ "5":{label:"5級",theme:"英語の語順と基本のルールを身につける",level:"中学1年",groups:[
   {name:"文法を見抜く力",desc:"be動詞・一般動詞・代名詞の基本ルールから判断する",items:["主語に合うbe動詞を選ぶ","be動詞と一般動詞を見分ける","三人称単数の -s をつけるか判断する","疑問文・否定文の作り方を判断する","複数形と代名詞の形を見分ける","can・進行形・命令文の形を判断する"]},
-  {name:"単語・熟語を推測する力",desc:"身近な語のまとまりと組み合わせから候補を絞る",items:["単語の仲間（曜日・月・数など）から絞る","動詞と目的語の組み合わせを知る","基本熟語（get up / listen to など）を見抜く","頻度・時を表す語を手がかりにする"]},
+  {name:"単語・熟語を推測する力",desc:"身近な語のグループや組み合わせから、答えの候補をしぼる",items:["単語の仲間（曜日・月・数など）から絞る","動詞と目的語の組み合わせを知る","基本熟語（get up / listen to など）を見抜く","頻度・時を表す語を手がかりにする"]},
   {name:"英文を読み解く力",desc:"短い文の骨組みと、指しているものをつかむ",items:["文の主語と動詞を見つける","this・that・these・those の指すものを判断する","疑問詞が尋ねている情報を見抜く"]},
-  {name:"会話を理解する力",desc:"あいさつ・お礼・誘いへの自然な受け答えを考える",items:["あいさつ・お礼への返答を選ぶ","依頼・誘いへの返答を選ぶ","疑問詞の質問に合う答えを選ぶ"]},
+  {name:"会話を理解する力",desc:"あいさつ・お礼・さそいへの自然な返事を考える",items:["あいさつ・お礼への返答を選ぶ","依頼・誘いへの返答を選ぶ","疑問詞の質問に合う答えを選ぶ"]},
   {name:"英語で表現する力",desc:"日本語の意味に合わせて、英語の語順に並べる",items:["主語→動詞→目的語の語順に並べる","場所・時の語句を正しい位置に置く","否定文・疑問文の語順に並べかえる"]}]},
  "4":{label:"4級",theme:"時間の流れ（過去・未来）と、文をつなぐ力を身につける",level:"中学2年",groups:[
   {name:"文法を見抜く力",desc:"時制・助動詞・不定詞・比較のルールから判断する",items:["過去を表す語から時制を判断する","不規則動詞の過去形を見分ける","will・be going to で未来を判断する","過去進行形を判断する","must・should・have to を使い分ける","不定詞と動名詞を見分ける","比較の形（-er・the -est・as 〜 as）を判断する","may の意味（推量・許可）を判断する","不定詞の3つの使い方を見分ける"]},
-  {name:"単語・熟語を推測する力",desc:"文脈・語の働き・決まった組み合わせから候補を絞る",items:["前後の文脈から意味を推測する","動詞の意味を文脈から区別する","重要熟語（be interested in など）を見抜く","already・yet・still の使い分けを判断する"]},
+  {name:"単語・熟語を推測する力",desc:"前後の文・語の働き・決まった組み合わせから、答えの候補をしぼる",items:["前後の文脈から意味を推測する","動詞の意味を文脈から区別する","重要熟語（be interested in など）を見抜く","already・yet・still の使い分けを判断する"]},
   {name:"英文を読み解く力",desc:"掲示・Eメール・物語から必要な情報と流れをつかむ",items:["接続詞（when・if・because）で文のつながりをつかむ","掲示・案内の条件（日時・料金・対象）を照合する","Eメールの用件をつかむ","出来事の順番を整理する","理由を本文から特定する"]},
-  {name:"会話を理解する力",desc:"日常の場面と会話の流れから返答を考える",items:["買い物・道案内の決まった表現を選ぶ","電話・体調の場面の表現を選ぶ","提案・依頼への返答を判断する","会話の流れから次の発言を予測する"]},
+  {name:"会話を理解する力",desc:"日常の場面と会話の流れから返事を考える",items:["買い物・道案内の決まった表現を選ぶ","電話・体調の場面の表現を選ぶ","提案・依頼への返答を判断する","会話の流れから次の発言を予測する"]},
   {name:"英語で表現する力",desc:"少し複雑な語順を正確に組み立てる",items:["不定詞・比較を含む文を組み立てる","接続詞でつないだ文を組み立てる","「人＋物」の順（give・show・teach）で並べる","There is / are の文を組み立てる"]}]},
- "3":{label:"3級",theme:"複雑な文の構造を理解し、自分の意見を伝える",level:"中学3年",groups:[
+ "3":{label:"3級",theme:"長く複雑な文のしくみを理解し、自分の意見を英語で伝える",level:"中学3年",groups:[
   {name:"文法を見抜く力",desc:"文の形・動詞・文法ルールから判断する",items:["主語と動詞を見つける","動詞の形を判断する","時制を判断する","助動詞の後ろを判断する","不定詞・動名詞を見分ける","比較表現を見分ける","接続詞・関係代名詞を理解する","受動態・現在完了を判断する","間接疑問文の語順を判断する","疑問詞＋to不定詞（how to など）を見抜く","It is … for 人 to 〜 の形を見抜く","付加疑問文の形を判断する","現在完了進行形を判断する","名詞を説明する分詞（-ing・過去分詞）を見分ける"]},
-  {name:"単語・熟語を推測する力",desc:"意味・品詞・語の組み合わせから候補を絞る",items:["前後の文脈から意味を推測する","品詞から選択肢を絞る","似た意味の単語を区別する","動詞と前置詞の組み合わせを知る","熟語・定型表現を見抜く"]},
-  {name:"英文を読み解く力",desc:"文と文章のつながり、必要な情報をつかむ",items:["英文の主語・動詞を特定する","代名詞の指す内容を探す","前後の文のつながりを考える","文章の要点をつかむ","質問と本文の該当箇所を対応させる","必要な情報を探し出す"]},
-  {name:"会話を理解する力",desc:"場面・意図・会話の流れから返答を考える",items:["質問の意図を理解する","状況に合う返答を選ぶ","依頼・提案への返答を判断する","会話の流れから次の発言を予測する","場面に適した表現を選ぶ"]},
+  {name:"単語・熟語を推測する力",desc:"意味・品詞・語の組み合わせから、答えの候補をしぼる",items:["前後の文脈から意味を推測する","品詞から選択肢を絞る","似た意味の単語を区別する","動詞と前置詞の組み合わせを知る","熟語・定型表現を見抜く"]},
+  {name:"英文を読み解く力",desc:"文と文のつながりや、必要な情報をつかむ",items:["英文の主語・動詞を特定する","代名詞の指す内容を探す","前後の文のつながりを考える","文章の要点をつかむ","質問と本文の該当箇所を対応させる","必要な情報を探し出す"]},
+  {name:"会話を理解する力",desc:"場面・相手の気持ち・会話の流れから返事を考える",items:["質問の意図を理解する","状況に合う返答を選ぶ","依頼・提案への返答を判断する","会話の流れから次の発言を予測する","場面に適した表現を選ぶ"]},
   {name:"英語で表現する力",desc:"伝えたい内容を基本的な英文に組み立てる",items:["日本語の内容を簡単な英文にする","基本的な語順で英文を組み立てる","理由を表現する","意見と理由をつなげる","質問に対して適切に答える"]}]}
 };
 const mk=(arr,g,pre)=>arr.map((r,i)=>({id:pre+String(i+1).padStart(3,"0"),g,s:r[0],p:r[1],q:r[2],t:r[3],o:r[4],a:r[5],m:r[6],e:r[7]}));
@@ -579,17 +582,17 @@ const TRAPS=[
  ["scene",/あいさつ|別れ|ていねい|お礼|自己紹介|明るい|場面だと考え|会話の(最後|終わり|始まり)|話題/],
 ];
 const TRAP={
- keyword:{name:"目立つ語に反応する",why:c=>`${c?`「${c}」`:"その手がかり"}も英文を読むヒントの1つですが、この問題の答えを決めるのは別の部分です。目立つ語にすぐ反応すると、決め手を見落とします。`,tip:"空欄や設問と直接つながっている語はどれかを、先に確かめましょう。"},
- near:{name:"近く・最初の語につられる",why:()=>"空欄のすぐそばの語や、最初・最後に出てくる語に引っぱられています。近くにある語が、答えを決める語とは限りません。",tip:"文の骨組み（主語と動詞）や、設問が指している部分がどこかを先に確かめましょう。"},
- jp:{name:"日本語に置きかえて考える",why:()=>"日本語の意味や言い方から判断しています。日本語と英語では、時制・語の形・前置詞の決まりが一致しないことがよくあります。",tip:"本番の試験には和訳がありません。英文の中にある形の手がかりを先に探しましょう。"},
- jporder:{name:"日本語の語順に合わせる",why:()=>"日本語の順番のまま英語を並べています。英語は「主語→動詞→目的語→場所→時」が基本の順番です。",tip:"まず「誰が・どうする」を決めて、残りを英語の順番で後ろにつなげましょう。"},
- meaning:{name:"意味や知識から想像する",why:()=>"英文の内容や自分の知識から答えを想像しています。意味が通じそうでも、文法の形や本文の情報と合うとは限りません。",tip:"想像する前に、英文の中に書かれている手がかりを探しましょう。"},
- surface:{name:"見た目・同じ単語で選ぶ",why:()=>"同じ単語や見た目の特徴で選んでいます。本文と同じ語を含む選択肢は、ひっかけになっていることがよくあります。",tip:"単語が同じかどうかではなく、内容や形が合っているかで比べましょう。"},
- partial:{name:"条件を1つしか確かめない",why:()=>"確かめている点は間違いではありませんが、それだけでは4つの候補を1つに絞れません。",tip:"「これで答えが1つに決まるか？」を自分に問いかけてから選びましょう。"},
- anything:{name:"決め手がないまま選ぶ",why:()=>"最低限の条件を満たせば「どれでもよい」と考えています。答えを1つに決める手がかりが、まだ見つかっていません。",tip:"候補どうしの違いがどこにあるかを見て、その違いを決める手がかりを探しましょう。"},
- form:{name:"質問の形だけを見る",why:()=>"Yes / No で答えるか、疑問文の形かといった「質問の形」に反応しています。答えを決めるのは、質問が何を尋ねているか（意図）です。",tip:"疑問詞や、質問の中心の語が何を聞いているかを先に確かめましょう。"},
- overrule:{name:"ルールの当てはめ違い",why:()=>"知っているルールを、この問題に合わない場面で当てはめています。ルールには、使える条件や例外があります。",tip:"そのルールがこの文の形で本当に使えるかを確かめましょう。"},
- scene:{name:"場面を取り違える",why:()=>"会話の場面や、相手が何をしたか（お礼・謝罪・誘いなど）を取り違えています。決まり文句は、使う場面とセットで選びます。",tip:"直前の相手の発言が「何をしている発言か」を先につかみましょう。"},
+ keyword:{name:"目立つ語に反応する",why:c=>`${c?`「${c}」`:"その手がかり"}も英文を読むヒントの1つです。でも、この問題の答えを決めるのは別の部分です。目立つ語にすぐ飛びつくと、大事な手がかりを見落としやすくなります。`,tip:"（　）や質問と直接つながっている語はどれかを、先に確かめましょう。"},
+ near:{name:"近く・最初の語につられる",why:()=>"（　）のすぐ近くの語や、最初・最後に出てくる語に引っぱられやすい考え方です。近くにある語が、答えを決めるとは限りません。",tip:"文の中心（主語と動詞）や、質問が指している部分がどこかを先に確かめましょう。"},
+ jp:{name:"日本語に置きかえて考える",why:()=>"日本語の意味や言い方で決める考え方です。日本語と英語では、時制・語の形・前置詞のルールがちがうことがよくあります。",tip:"本番の試験には和訳がありません。英文の中にある形の手がかりを先に探しましょう。"},
+ jporder:{name:"日本語の語順に合わせる",why:()=>"日本語の順番のまま英語を並べる考え方です。英語は「主語→動詞→目的語→場所→時」の順番が基本です。",tip:"まず「だれが・どうする」を決めて、残りを英語の順番で後ろにつなげましょう。"},
+ meaning:{name:"意味や知識から想像する",why:()=>"英文の内容や自分の知識から、答えを想像する考え方です。意味が通じそうでも、文法の形や本文の内容と合うとは限りません。",tip:"想像する前に、英文の中に書かれている手がかりを探しましょう。"},
+ surface:{name:"見た目・同じ単語で選ぶ",why:()=>"同じ単語や見た目で選ぶ考え方です。本文と同じ語が入った選択肢は、ひっかけになっていることがよくあります。",tip:"同じ単語かどうかではなく、内容や形が合っているかで比べましょう。"},
+ partial:{name:"条件を1つしか確かめない",why:()=>"確かめている点はまちがっていません。でも、それだけでは4つの答えの候補を1つにしぼれません。",tip:"「これで答えが1つに決まるか？」を自分に問いかけてから選びましょう。"},
+ anything:{name:"決め手がないまま選ぶ",why:()=>"最低限の条件を満たしていれば「どれでもよい」とする考え方です。答えを1つに決める手がかりが、まだ見つかっていません。",tip:"答えの候補どうしのちがいを見て、そのちがいを決める手がかりを探しましょう。"},
+ form:{name:"質問の形だけを見る",why:()=>"Yes / No で答えるか、疑問文かといった「質問の形」で選ぶ考え方です。答えを決めるのは、質問が何をたずねているかです。",tip:"疑問詞や、質問の中心の語が何をたずねているかを先に確かめましょう。"},
+ overrule:{name:"ルールの当てはめちがい",why:()=>"知っているルールを、この問題には合わない場面で使う考え方です。ルールには、使える条件や例外があります。",tip:"そのルールがこの文で本当に使えるかを確かめましょう。"},
+ scene:{name:"場面を取りちがえる",why:()=>"会話の場面や、相手が何をしたか（お礼・あやまる・さそうなど）を取りちがえやすい考え方です。決まった言い方は、使う場面とセットで覚えましょう。",tip:"直前の相手のことばが、お礼なのか、質問なのか、さそいなのかを先につかみましょう。"},
 };
 const trapOf=m=>(TRAPS.find(([k,re])=>re.test(m))||["keyword"])[0];
 const cueOf=m=>{const x=m.match(/^(?:主語 |前の |後ろの |文頭の |直前の |質問の |本文の )?([A-Za-z][A-Za-z0-9' .,!?:〜\/-]*?)\s*(?:（|が|の|から|に|を|と|は|で|なので)/);return x?x[1].trim():""};
@@ -698,9 +701,9 @@ function showQ(){
  const q=sess.list[sess.i];
  selected=null;answered=false;trOpen=false;
  $("qCard").classList.remove("done");
- $("qCounter").textContent=`QUESTION ${String(sess.i+1).padStart(2,"0")} / ${String(sess.list.length).padStart(2,"0")}`;
+ $("qCounter").textContent=`第${sess.i+1}問 / ${sess.list.length}問`;
  $("qId").textContent=q.id;
- $("qPrompt").textContent=q.p||"空欄に入る語句を考えましょう。";
+ $("qPrompt").textContent=q.p||"（　）に入るものを考えましょう。";
  const lines=q.q.split("\n");
  $("qText").className="sentence"+(lines.length>1||q.q.length>90?" convo":"")+(q.q.length>160?" passage":"");
  $("qText").innerHTML=lines.map(l=>`<span class="line">${esc(l).replace("___",'<span class="blank">(　　　)</span>')}</span>`).join("");
@@ -725,11 +728,11 @@ function pickMethods(q){
 function selectMethod(t){
  selected=+t.dataset.pos;
  document.querySelectorAll(".method").forEach(x=>{const on=x===t;x.classList.toggle("selected",on);x.setAttribute("aria-checked",on)});
- $("submitMethod").disabled=false;$("submitMethod").textContent=`考え方 ${selected+1} で確認する`;
+ $("submitMethod").disabled=false;$("submitMethod").textContent=`考え方 ${selected+1} で確かめる`;
 }
 function renderTr(q){
  if(!q.t){$("trRow").innerHTML="";return}
- $("trRow").innerHTML=trOpen?`<div class="translation">${esc(q.t)}</div>`:`<button class="tr-btn" id="trBtn">和訳を表示（本番の試験にはありません）</button>`;
+ $("trRow").innerHTML=trOpen?`<div class="translation">${esc(q.t)}</div>`:`<button class="tr-btn" id="trBtn">日本語訳を見る（本番の試験にはありません）</button>`;
 }
 function renderSide(q,reveal){
  $("sessTitle").textContent=sess.title;$("sessCount").textContent=`${sess.res.filter(Boolean).length} / ${sess.list.length}`;
@@ -747,26 +750,26 @@ function submit(){
  if(!good){const tk=trapOf(q.m[perm[selected]]);st.traps[tk]=(st.traps[tk]||0)+1;sess.traps.push(tk);save()}
  $("qCard").classList.add("done");
  document.querySelectorAll(".method").forEach(b=>{const p=+b.dataset.pos;b.disabled=true;b.classList.remove("selected");
-  if(p===bestPos){b.classList.add("best");b.querySelector(".badge").textContent=good?"あなたの選択・最優先":"最優先の考え方"}
+  if(p===bestPos){b.classList.add("best");b.querySelector(".badge").textContent=good?"あなたの選択・いちばんの近道":"いちばんの近道"}
   else if(p===selected){b.classList.add("mine");b.querySelector(".badge").textContent="あなたの選択"}
   else b.classList.add("dim")});
  $("qOptions").querySelector(`[data-i="${q.a}"]`).classList.add("correct");
  $("submitMethod").hidden=true;
  trOpen=true;renderTr(q);
  const nm=`「${esc(q.s)}」`;
- const note={mastered:`${nm}が<b>定着</b>になりました。別の日に、初めての問題でも考え方を使えました。`,
-  candidate:`${nm}が<b>定着候補</b>になりました。明日以降、まだ正解していない問題で確認できたら定着です。`,
-  wait:`${nm}は<b>定着候補</b>です。確認問題は明日以降、まだ正解していない問題で出題されます。`,
-  learning:`${nm}は<b>学習中</b>です。別の問題でもう1問選べると定着候補になります。`,
-  keep:`${nm}は<b>定着</b>しています。`,
-  review:`${nm}を<b>要復習</b>として記録しました。別の問題で再確認しましょう。`}[ev];
+ const note={mastered:`${nm}が<b>「定着」</b>しました！ 別の日に、まだ正解していない問題でもこの考え方を使えました。`,
+  candidate:`${nm}が<b>「定着候補」</b>になりました。明日以降、まだ正解していない問題でもう一度選べたら「定着」です。`,
+  wait:`${nm}は<b>「定着候補」</b>です。確認の問題は明日以降に出ます。`,
+  learning:`${nm}は<b>「学習中」</b>です。別の問題でもう1問選べたら「定着候補」になります。`,
+  keep:`${nm}は<b>「定着」</b>しています。`,
+  review:`${nm}を<b>「要復習」</b>にしました。別の問題で、もう一度ためしてみましょう。`}[ev];
  const box=$("feedback");box.className="feedback show "+(good?"good":"neutral");
- box.innerHTML=`<div class="fb-head"><span class="fb-mark">${good?"✓":"!"}</span><div><strong>${good?"最優先の考え方を選べました":"もっと直接の手がかりがありました"}</strong><span class="fb-point">今回のポイント：${esc(q.s)}</span></div></div>
-  <div class="fb-step"><h4>① 正しい考え方</h4><p class="fb-method best">${bestPos+1}．${esc(q.m[0])}</p></div>
-  <div class="fb-step"><h4>② あなたの考え方との違い</h4>${good
-   ?`<p>あなたが選んだ考え方が、この問題の答えをいちばん直接決める手がかりでした。</p>`
+ box.innerHTML=`<div class="fb-head"><span class="fb-mark">${good?"✓":"!"}</span><div><strong>${good?"いちばんの近道を選べました！":"もっと近道になる考え方がありました"}</strong><span class="fb-point">今回のポイント：${esc(q.s)}</span></div></div>
+  <div class="fb-step"><h4>① いちばんの近道になる考え方</h4><p class="fb-method best">${bestPos+1}．${esc(q.m[0])}</p></div>
+  <div class="fb-step"><h4>② あなたが選んだ考え方とのちがい</h4>${good
+   ?`<p>あなたが選んだ考え方で、この問題の答えをいちばん早く確実に決められます。</p>`
    :trapHtml(q)}</div>
-  <div class="fb-step"><h4>③ 英文の正解</h4><p class="fb-answer">${L[q.a]}　${esc(q.o[q.a])}</p><p>${rich(q.e)}</p></div>
+  <div class="fb-step"><h4>③ 答えと解説</h4><p class="fb-answer">${L[q.a]}　${esc(q.o[q.a])}</p><p>${rich(q.e)}</p></div>
   <div class="fb-foot">${note}</div>`;
  $("nextRow").className="next-row show";
  render();renderSide(q,true);
@@ -777,7 +780,7 @@ function trapHtml(q){
  return `<p class="fb-method mine">${selected+1}．${esc(m)}</p>
   <p><span class="trap-tag">考え方のクセ：${T.name}</span></p>
   <p>${esc(T.why(cueOf(m)))}</p>
-  <p>この問題では、①の考え方（<b>${bestPos+1}</b>）で確かめる部分が、答えを直接決めます。</p>
+  <p>この問題では、①の考え方（<b>${bestPos+1}</b>）で見る部分が、答えを決める手がかりです。</p>
   <p class="fb-tip">次へのヒント：${esc(T.tip)}</p>`;
 }
 function next(){
@@ -787,11 +790,11 @@ function next(){
 function showSummary(){
  $("qCard").hidden=true;$("emptyCard").hidden=true;const c=$("sumCard");c.hidden=false;
  const n=sess.res.filter(Boolean).length,skills=[...new Set(sess.list.map(q=>q.s))];
- $("qCounter").textContent="SESSION COMPLETE";
- c.innerHTML=`<h3>${esc(sess.title)} の結果</h3><p class="subtle">最優先の考え方を選べた問題の数です。</p><div class="big">${n} / ${sess.list.length}</div>
+ $("qCounter").textContent="おつかれさま！";
+ c.innerHTML=`<h3>${esc(sess.title)}の結果</h3><p class="subtle">いちばんの近道になる考え方を選べた問題の数です。</p><div class="big">${n} / ${sess.list.length}</div>
  <div class="sum-list">${skills.map(s=>`<div class="sum-item"><span>${esc(s)}</span><span class="status ${statusOf(s)}">${LABEL[statusOf(s)]}</span></div>`).join("")}</div>
- ${sess.traps.length?`<div class="sum-traps"><h4>この回で選んだ考え方のクセ</h4>${habitList(sess.traps.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{}))}</div>`:""}
- <div class="sum-actions"><button class="btn" data-mode="rec">おすすめで続ける</button><button class="btn secondary" data-mode="${esc(sess.mode)}">同じ範囲をもう一度</button><button class="btn ghost" data-go="map">学習マップを見る</button></div>`;
+ ${sess.traps.length?`<div class="sum-traps"><h4>今回よく出た考え方のクセ</h4>${habitList(sess.traps.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{}))}</div>`:""}
+ <div class="sum-actions"><button class="btn" data-mode="rec">おすすめ問題を続ける</button><button class="btn secondary" data-mode="${esc(sess.mode)}">同じ範囲をもう一度</button><button class="btn ghost" data-go="map">学習マップを見る</button></div>`;
  renderSide(sess.list[sess.list.length-1],false);$("sideHidden").hidden=true;$("dots").innerHTML=sess.res.map(g=>`<i class="${g?"good":"neutral"}"></i>`).join("");
 }
 
@@ -803,20 +806,20 @@ function render(){
  document.title=`ThinkTrace | 英検${G.label}の「考え方」を学ぶ`;
  $("grades").innerHTML=["5","4","3"].map(k=>`<button class="grade ${k===grade?"active":""}" data-grade="${k}" aria-pressed="${k===grade}">${GRADES[k].label}</button>`).join("");
  $("brandSub").textContent=`英検${G.label}の「考え方」を学ぶ`;
- $("homeTitle").textContent=`英検${G.label}の全体像`;
- $("homeLead").textContent=`${G.theme}（${G.level}レベル）。正解数だけでなく、問題を解くための考え方を確認します。`;
- $("mapLead").textContent=`英検${G.label}に向けて、どの考え方を理解し、何が不足しているか。`;
- $("skillTag").textContent=SK.length+" SKILLS";
+ $("homeTitle").textContent=`英検${G.label}で学ぶこと`;
+ $("homeLead").textContent=`${G.theme}（${G.level}レベル）。正解の数だけでなく、答えにたどり着くための考え方が身についたかを確かめます。`;
+ $("mapLead").textContent=`英検${G.label}に必要な考え方のうち、どれが身について、どれがまだかを確かめられます。`;
+ $("skillTag").textContent=SK.length+"項目";
  $("mapHint").textContent=QS.length?"項目を押すと、その考え方の問題に挑戦できます":"この級の問題は準備中です。マップで学ぶ考え方を確認できます";
  $("mapTheme").innerHTML=`<b>${G.label}のテーマ：</b>${esc(G.theme)}（${G.level}レベル）`;
  $("heroPercent").textContent=pct+"%";$("masteredCount").textContent=c.mastered+" / "+SK.length;$("overallBar").style.width=pct+"%";
  $("masteredStat").textContent=c.mastered;$("candStat").textContent=c.candidate;$("learningStat").textContent=c.learning;$("reviewStat").textContent=c.review;$("newStat").textContent=c.new;
- $("qTotalTag").textContent=QS.length?QS.length+" QUESTIONS":"問題は準備中";
+ $("qTotalTag").textContent=QS.length?"全"+QS.length+"問":"問題は準備中";
  $("startBtn").textContent=QS.length?"学習を始める →":"学習マップを見る →";
  const nextS=SK.slice().sort((x,y)=>pri(x)-pri(y)||SK.indexOf(x)-SK.indexOf(y))[0];
  $("focusTitle").textContent=nextS;
- $("focusDesc").textContent=!QS.length?`${G.label}の問題は準備中です。まずは学習マップで、身につける考え方を確認しましょう。`:(isDue(nextS)?"今日は確認問題の日です。まだ正解していない問題で選べると「定着」になります。":{review:"前回つまずいた考え方です。別の問題でもう一度確認しましょう。",learning:"別の問題でもう1問選べると「定着候補」になります。",new:"この考え方を使う問題に挑戦してみましょう。",candidate:"定着候補です。明日以降に確認問題が出ます。",mastered:"すべて定着しています。おすすめで復習を続けましょう。"}[statusOf(nextS)]);
- const hb=st.traps||{};$("habits").hidden=!Object.keys(hb).length;$("habits").innerHTML=`<small>あなたの考え方のクセ（全級）</small>${habitList(hb)}`;
+ $("focusDesc").textContent=!QS.length?`${G.label}の問題は準備中です。まずは学習マップで、身につける考え方を確認しましょう。`:(isDue(nextS)?"今日は確認の日です。まだ正解していない問題で、この考え方を選べたら「定着」です。":{review:"前に正解できなかった考え方です。別の問題でもう一度ためしてみましょう。",learning:"あと1問、別の問題で選べたら「定着候補」になります。",new:"この考え方を使う問題に挑戦してみましょう。",candidate:"「定着候補」です。明日以降に、確認の問題が出ます。",mastered:"すべての考え方が定着しています。おすすめ問題で、ときどき復習しましょう。"}[statusOf(nextS)]);
+ const hb=st.traps||{};$("habits").hidden=!Object.keys(hb).length;$("habits").innerHTML=`<small>あなたによく出る考え方のクセ（すべての級）</small>${habitList(hb)}`;
  $("categorySummary").innerHTML=groups.map(g=>{const n=g.items.filter(s=>statusOf(s)==="mastered").length,p=Math.round(n/g.items.length*100);
   return `<div class="category"><div class="cat-head"><span class="cat-title">${g.name}</span><span class="cat-count">${n} / ${g.items.length} 定着</span></div><div class="cat-bar"><span style="width:${p}%"></span></div><div class="skill-chips">${g.items.map(s=>`<button class="chip ${statusOf(s)}" data-skill="${esc(s)}" ${qCount(s)?"":"disabled"}>${esc(s)}</button>`).join("")}</div></div>`}).join("");
  $("fullMap").innerHTML=groups.map((g,gi)=>{const has=g.items.some(qCount);return `<div class="map-card"><h3><span>${g.name}</span>${has?`<button class="cat-start" data-mode="g:${gi}">この分野に挑戦</button>`:""}</h3><p>${g.desc}</p>${g.items.map(s=>{const st2=statusOf(s),n=qCount(s);return `<button class="map-item" data-skill="${esc(s)}" ${n?"":"disabled"}><span>${esc(s)}${n?`<small>${n}問</small>`:""}</span>${n?`<span class="status ${st2}">${LABEL[st2]}</span>`:`<span class="soon">問題準備中</span>`}</button>`}).join("")}</div>`}).join("");
@@ -837,8 +840,8 @@ document.addEventListener("click",e=>{
  if(t.id==="nextBtn")return next();
  if(t.id==="startBtn")return QS.length?startSession("rec"):switchTab("map");
  if(t.id==="resetBtn"){
-  if(t.dataset.confirm){st={skills:{},qs:{},traps:{}};save();sess=null;delete t.dataset.confirm;t.textContent="学習データをリセット";t.className="btn ghost";render()}
-  else{t.dataset.confirm="1";t.textContent="もう一度押すとリセットします（全級）";t.className="btn danger"}
+  if(t.dataset.confirm){st={skills:{},qs:{},traps:{}};save();sess=null;delete t.dataset.confirm;t.textContent="学習の記録を消す";t.className="btn ghost";render()}
+  else{t.dataset.confirm="1";t.textContent="もう一度押すと、すべての級の記録が消えます";t.className="btn danger"}
  }
 });
 render();

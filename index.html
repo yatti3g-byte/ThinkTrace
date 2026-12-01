@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101a2c">
-<title>ThinkTrace | 英検3級の「考え方」を学ぶ</title>
+<title>ThinkTrace | 英検5〜3級の「考え方」を学ぶ</title>
 <style>
 :root{--bg:#f4f6fa;--paper:#fff;--ink:#172238;--muted:#68758a;--line:#e4e9f1;--navy:#101a2c;--blue:#315fce;--blue2:#eaf0ff;--green:#16835d;--greenbg:#e8f6ef;--amber:#a86a13;--amberbg:#fff4df;--red:#b54d4d;--shadow:0 12px 34px rgba(23,34,56,.07)}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.6;overflow-x:clip}
@@ -13,9 +13,9 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .hero{background:var(--navy);color:white;border-radius:22px;padding:27px 30px;display:flex;justify-content:space-between;gap:20px;align-items:center;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff15;border-radius:50%;right:4%;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}.eyebrow{font-size:10px;letter-spacing:.18em;color:#a9bee9;font-weight:800}.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:8px 0 9px;letter-spacing:-.04em}.hero p{color:#c5cede;margin:0;font-size:13px}.hero-stat{position:relative;z-index:1;min-width:120px;text-align:center}.hero-stat b{font-size:34px;display:block;line-height:1.1}.hero-stat span{font-size:11px;color:#bdc8da}
 .tabs{display:flex;gap:7px;margin:20px 0 18px;border-bottom:1px solid var(--line);padding-bottom:10px}.tab{border:0;background:transparent;padding:9px 15px;color:var(--muted);font-weight:700;border-radius:9px;font-size:13px}.tab.active{background:var(--blue2);color:var(--blue)}
 .view{display:none}.view.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;margin:24px 0 13px;gap:15px}.section-head h2{margin:0;font-size:19px;letter-spacing:-.02em}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.subtle{font-size:11px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}.card h3{font-size:14px;margin:0 0 14px}.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.progress-top strong{font-size:25px}.bar{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue);border-radius:20px;transition:width .25s}.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:16px}.mini-stat{background:#f7f8fb;border-radius:11px;padding:11px}.mini-stat b{display:block;font-size:19px}.mini-stat span{font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}.card h3{font-size:14px;margin:0 0 14px}.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.progress-top strong{font-size:25px}.bar{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue);border-radius:20px;transition:width .25s}.stat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:16px}.mini-stat{background:#f7f8fb;border-radius:11px;padding:11px}.mini-stat b{display:block;font-size:19px}.mini-stat span{font-size:10px;color:var(--muted)}
 .focus{background:#f7f9ff;border:1px solid #e4eaff;border-radius:13px;padding:14px;margin-top:14px}.focus small{color:var(--blue);font-weight:800;letter-spacing:.06em}.focus strong{display:block;margin:4px 0;font-size:13px}.focus p{margin:0;color:var(--muted);font-size:11px}
-.category-list{display:grid;gap:11px}.category{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:white}.cat-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.cat-title{font-size:13px;font-weight:750}.cat-count{font-size:10px;color:var(--muted)}.cat-bar{height:6px;background:#edf0f5;border-radius:20px;margin:9px 0 10px;overflow:hidden}.cat-bar span{display:block;height:100%;background:#4d78d9;border-radius:20px}.skill-chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);background:#fafbfc;border-radius:99px;padding:5px 9px;font-size:10px;color:#647187}.chip:hover{border-color:#9db4ef}.chip.mastered{background:var(--greenbg);border-color:#ccebd9;color:var(--green)}.chip.review{background:var(--amberbg);border-color:#f3dfb6;color:var(--amber)}.chip.learning{background:var(--blue2);border-color:#d3defb;color:var(--blue)}.chip.new{color:#7d8797}
+.category-list{display:grid;gap:11px}.category{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:white}.cat-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.cat-title{font-size:13px;font-weight:750}.cat-count{font-size:10px;color:var(--muted)}.cat-bar{height:6px;background:#edf0f5;border-radius:20px;margin:9px 0 10px;overflow:hidden}.cat-bar span{display:block;height:100%;background:#4d78d9;border-radius:20px}.skill-chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);background:#fafbfc;border-radius:99px;padding:5px 9px;font-size:10px;color:#647187}.chip:hover{border-color:#9db4ef}.chip.mastered{background:var(--greenbg);border-color:#ccebd9;color:var(--green)}.chip.review{background:var(--amberbg);border-color:#f3dfb6;color:var(--amber)}.chip.candidate{background:#fff;border-color:#8fd0b0;color:var(--green);border-style:dashed}.chip.learning{background:var(--blue2);border-color:#d3defb;color:var(--blue)}.chip.new{color:#7d8797}
 .btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font-weight:750;font-size:12px;box-shadow:0 5px 12px #315fce22;min-height:40px}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#eef2fa;color:#34435e;box-shadow:none}.btn.ghost{background:transparent;color:var(--muted);box-shadow:none;border:1px solid var(--line)}.btn.danger{background:#fbeaea;color:var(--red);box-shadow:none}.btn:disabled{opacity:.55;cursor:not-allowed}
 .modes{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}.mode{border:1px solid var(--line);background:white;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:700;color:#4a566c;min-height:34px}.mode.active{background:var(--navy);border-color:var(--navy);color:white}
 .lesson-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}.question-card{padding:24px}.q-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px;flex-wrap:wrap}.tag{font-size:10px;color:var(--blue);background:var(--blue2);border-radius:99px;padding:5px 9px;font-weight:800;white-space:nowrap}.q-num{font-size:11px;color:var(--muted)}
@@ -26,14 +26,46 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .method-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}.feedback{display:none;border-radius:12px;padding:15px;margin-top:15px;font-size:12.5px}.feedback.show{display:block}.feedback.good{background:var(--greenbg);border:1px solid #ccebd9}.feedback.neutral{background:var(--amberbg);border:1px solid #f3dfb6}.feedback strong{display:block;margin-bottom:5px}.feedback p{margin:5px 0}.feedback .answer{font-size:14px;font-weight:800;margin-top:9px}.next-row{display:none;justify-content:flex-end;margin-top:14px}.next-row.show{display:flex}
 .side-card{height:max-content}.side-card h3{margin-bottom:7px}.side-card p{font-size:11px;color:var(--muted);margin:0 0 13px}.skill-label{display:flex;justify-content:space-between;gap:8px;font-size:11px;margin:12px 0 6px}.skill-label span:last-child{color:var(--muted);white-space:nowrap}.side-note{margin-top:14px;padding:12px;background:#f7f8fb;border-radius:11px;color:var(--muted);font-size:10.5px}.dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.dots i{width:14px;height:6px;border-radius:3px;background:#e3e8f0}.dots i.good{background:var(--green)}.dots i.neutral{background:#d69a35}.dots i.now{background:var(--blue)}
 .summary h3{font-size:18px;margin:0 0 6px}.summary .big{font-size:40px;font-weight:800;line-height:1.1;margin:10px 0}.sum-list{margin:14px 0;display:grid;gap:6px}.sum-item{display:flex;justify-content:space-between;gap:10px;font-size:12px;border-top:1px solid #f0f2f6;padding-top:7px}.sum-actions{display:flex;gap:8px;flex-wrap:wrap}
-.map-intro{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0;flex-wrap:wrap}.legend{display:flex;gap:12px;flex-wrap:wrap}.legend span{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.dot.green{background:var(--green)}.dot.blue{background:var(--blue)}.dot.amber{background:#d69a35}.dot.gray{background:#b6bfcc}.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.map-card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.map-card h3{margin:0 0 4px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}.map-card>p{margin:0 0 12px;font-size:10px;color:var(--muted)}.map-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;border-top:1px solid #f0f2f6;padding:10px 4px;font-size:11.5px;width:100%;background:none;text-align:left;color:var(--ink);min-height:40px}.map-item:hover{background:#f8faff}.map-item small{color:var(--muted);margin-left:6px}.status{white-space:nowrap;font-size:9.5px;border-radius:99px;padding:4px 7px;background:#f0f2f5;color:#7a8595}.status.mastered{background:var(--greenbg);color:var(--green)}.status.review{background:var(--amberbg);color:var(--amber)}.status.learning{background:var(--blue2);color:var(--blue)}.cat-start{border:0;background:var(--blue2);color:var(--blue);font-size:10px;font-weight:800;border-radius:99px;padding:5px 10px}
+.map-intro{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0;flex-wrap:wrap}.legend{display:flex;gap:12px;flex-wrap:wrap}.legend span{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.dot.green{background:var(--green)}.dot.blue{background:var(--blue)}.dot.teal{background:#5bb38c;box-shadow:inset 0 0 0 2px #fff;outline:1.5px solid var(--green)}.dot.amber{background:#d69a35}.dot.gray{background:#b6bfcc}.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.map-card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.map-card h3{margin:0 0 4px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}.map-card>p{margin:0 0 12px;font-size:10px;color:var(--muted)}.map-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;border-top:1px solid #f0f2f6;padding:10px 4px;font-size:11.5px;width:100%;background:none;text-align:left;color:var(--ink);min-height:40px}.map-item:hover{background:#f8faff}.map-item small{color:var(--muted);margin-left:6px}.status{white-space:nowrap;font-size:9.5px;border-radius:99px;padding:4px 7px;background:#f0f2f5;color:#7a8595}.status.mastered{background:var(--greenbg);color:var(--green)}.status.review{background:var(--amberbg);color:var(--amber)}.status.candidate{background:#fff;color:var(--green);box-shadow:inset 0 0 0 1px #8fd0b0}.status.learning{background:var(--blue2);color:var(--blue)}.cat-start{border:0;background:var(--blue2);color:var(--blue);font-size:10px;font-weight:800;border-radius:99px;padding:5px 10px}
 .grades{display:flex;background:#e9edf5;border-radius:99px;padding:3px;gap:2px}.grade{border:0;background:none;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:32px}.grade.active{background:var(--navy);color:#fff}
 .gtheme{background:white;border:1px solid var(--line);border-radius:15px;padding:14px 16px;margin:0 0 14px;font-size:12px;color:#45536b}.gtheme b{color:var(--ink)}
 .soon{font-size:9.5px;color:#9aa3b2;white-space:nowrap}.map-item:disabled,.chip:disabled{cursor:default;opacity:.75}.map-item:disabled:hover{background:none}
 .empty h3{font-size:17px;margin:0 0 8px}.empty p{font-size:12.5px;color:var(--muted);margin:0 0 14px}
 .footer{text-align:center;color:#8b95a5;font-size:10px;margin-top:25px}
-@media(max-width:760px){.app{padding:15px 14px 40px}.hero{padding:22px 20px}.hero-stat{min-width:80px}.grid,.lesson-layout{grid-template-columns:1fr}.map-grid{grid-template-columns:1fr}.side-card{order:2}.question-card{padding:18px}.header-right .date{display:none}.section-head{align-items:start;flex-direction:column}.tabs{overflow:auto}.tab{white-space:nowrap}.hero-stat b{font-size:27px}.stat-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{padding:15px 14px 40px}.hero{padding:22px 20px}.hero-stat{min-width:80px}.grid,.lesson-layout{grid-template-columns:1fr}.map-grid{grid-template-columns:1fr}.side-card{order:2}.question-card{padding:18px}.header-right .date{display:none}.section-head{align-items:start;flex-direction:column}.tabs{overflow:auto}.tab{white-space:nowrap}.hero-stat b{font-size:27px}.stat-row{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:420px){.options{grid-template-columns:1fr}}
+/* ---- lesson v2: 問題（情報）と考え方（操作）を分ける ---- */
+.q-meta{margin-bottom:12px}.q-step{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em}.q-step b{width:20px;height:20px;border-radius:50%;background:#e9edf5;color:#5b6880;display:grid;place-items:center;font-size:11px}.q-step.on{color:var(--blue)}.q-step.on b{background:var(--blue);color:#fff}
+.answers{background:#f6f8fb;border-radius:12px;padding:12px 14px}.opt-label{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:6px}.opt-label span{font-weight:500;margin-left:4px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}.options.wide{grid-template-columns:1fr}
+.option{border:0;background:none;border-radius:0;padding:4px 0;font-size:14px;color:#3d4a60;cursor:default}.option b{color:#8a94a6;font-weight:700;margin-right:9px;font-size:12px}.option.correct{color:var(--green);font-weight:800;background:none;border:0}.option.correct b{color:var(--green)}.option.correct:after{content:" ✓"}
+.think{margin-top:20px;background:var(--blue2);border:1.5px solid #c8d6fb;border-radius:16px;padding:16px}.think-head{margin-bottom:6px}
+.think .method-title{font-size:16px;font-weight:800;margin:0 0 12px;color:var(--ink)}
+.methods{gap:9px}.method{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #b8c9f3;border-radius:13px;padding:13px 14px;font-size:14px;font-weight:600;line-height:1.55;color:var(--ink);box-shadow:0 2px 0 #c8d6fb;min-height:56px;transition:transform .12s,border-color .12s,background .12s}
+.method:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}
+.method .num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--blue2);color:var(--blue);font-weight:800;display:grid;place-items:center;font-size:13px;margin-top:-1px}.method .mtext{flex:1}.method .badge{flex:none;font-size:10px;font-weight:800;border-radius:99px;padding:3px 8px;white-space:nowrap;align-self:center}.method .badge:empty{display:none}
+.method.selected,.method.selected:hover:not(:disabled){background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px #315fce40}.method.selected .num{background:#fff;color:var(--blue)}
+.method.best{background:var(--greenbg);border-color:var(--green);box-shadow:none;color:var(--ink)}.method.best .num{background:var(--green);color:#fff}.method.best .badge{background:var(--green);color:#fff}
+.method.mine{background:var(--amberbg);border-color:#d69a35;box-shadow:none;color:var(--ink)}.method.mine .num{background:#d69a35;color:#fff}.method.mine .badge{background:#d69a35;color:#fff}
+.method.dim{opacity:.45;box-shadow:none}.method:disabled{cursor:default}
+.btn.big{width:100%;padding:14px;font-size:14px;margin-top:14px;min-height:48px}.next-row .btn.big{margin-top:0}
+.done .think{background:#f7f8fb;border-color:var(--line)}
+.feedback{border:1px solid var(--line);background:#fff;border-radius:14px;padding:0;overflow:hidden;margin-top:18px;font-size:13px}.feedback.good,.feedback.neutral{background:#fff}
+.fb-head{display:flex;gap:12px;align-items:center;padding:14px 16px}.feedback.good .fb-head{background:var(--greenbg)}.feedback.neutral .fb-head{background:var(--amberbg)}
+.fb-mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}.good .fb-mark{background:var(--green)}.neutral .fb-mark{background:#d69a35}
+.fb-head strong{display:block;font-size:15px;margin:0}.fb-point{font-size:11.5px;color:#45536b;font-weight:700}
+.fb-step{padding:12px 16px;border-top:1px solid var(--line)}.fb-step h4{margin:0 0 6px;font-size:11.5px;color:var(--muted)}.fb-step p{margin:4px 0}
+.fb-method{border-radius:9px;padding:8px 10px;font-weight:600}.fb-method.best{background:var(--greenbg)}.fb-method.mine{background:var(--amberbg)}
+.fb-answer{font-size:16px;font-weight:800}.fb-foot{padding:11px 16px;background:#f7f8fb;border-top:1px solid var(--line);font-size:12px;color:#45536b}
+.point{background:#f7f9ff;border:1px solid #e4eaff;border-radius:12px;padding:12px;margin-top:14px}.point small{color:var(--blue);font-weight:800;font-size:10px}.point strong{display:block;font-size:13px;margin:3px 0 2px}
+.side-hidden{font-size:11px;color:var(--muted);margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}.side-more{margin-top:12px;font-size:11px;color:var(--muted)}.side-more summary{cursor:pointer;font-weight:700;color:#45536b}.side-more p{margin:6px 0 0}
+@media(max-width:760px){.side-card{order:2}}
+@media(max-width:420px){.options{grid-template-columns:1fr}}
+.trap-tag{display:inline-block;background:#fff4df;color:var(--amber);border:1px solid #f3dfb6;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:800}
+.fb-tip{background:#f7f9ff;border-radius:9px;padding:8px 10px;color:#34435e;font-size:12.5px}
+.habits{margin-top:12px;border:1px solid #f3dfb6;background:#fffaf0;border-radius:13px;padding:12px 14px}.habits small,.sum-traps h4{color:var(--amber);font-weight:800;font-size:10.5px;letter-spacing:.04em;margin:0}
+.habit{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;margin-top:8px}.habit b{color:var(--amber)}.habit-tip{margin:2px 0 0;font-size:11px;color:var(--muted)}
+.sum-traps{border:1px solid #f3dfb6;background:#fffaf0;border-radius:13px;padding:12px 14px;margin:0 0 14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -41,7 +73,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 <div class="app">
 <header>
   <div class="brand"><div class="logo">T</div><div><strong>THINKTRACE</strong><small id="brandSub">英検3級の「考え方」を学ぶ</small></div></div>
-  <div class="header-right"><span class="date">LEARNING PREVIEW</span><div class="grades" id="grades" role="group" aria-label="級を選ぶ"></div></div>
+  <div class="header-right"><div class="grades" id="grades" role="group" aria-label="級を選ぶ"></div></div>
 </header>
 <section class="hero">
   <div><div class="eyebrow">DON'T JUST CHOOSE THE ANSWER.</div><h1>答えではなく、<br>考え方を身につける。</h1><p>英文を読み、選択肢を見比べ、正解への道筋を選ぼう。</p></div>
@@ -49,7 +81,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 </section>
 <nav class="tabs">
   <button class="tab active" data-tab="home">学習ホーム</button>
-  <button class="tab" data-tab="lesson">今日のチャレンジ</button>
+  <button class="tab" data-tab="lesson">学習チャレンジ</button>
   <button class="tab" data-tab="map">学習マップ</button>
 </nav>
 
@@ -63,18 +95,20 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
       <div class="bar"><span id="overallBar" style="width:0%"></span></div>
       <div class="stat-row">
         <div class="mini-stat"><b id="masteredStat">0</b><span>定着</span></div>
+        <div class="mini-stat"><b id="candStat">0</b><span>定着候補</span></div>
         <div class="mini-stat"><b id="learningStat">0</b><span>学習中</span></div>
         <div class="mini-stat"><b id="reviewStat">0</b><span>要復習</span></div>
         <div class="mini-stat"><b id="newStat">29</b><span>未着手</span></div>
       </div>
       <div class="focus"><small>NEXT FOCUS</small><strong id="focusTitle">主語と動詞を見つける</strong><p id="focusDesc">まずは文の骨格をつかむ考え方から始めましょう。</p></div>
+      <div class="habits" id="habits" hidden></div>
     </div>
     <div class="card">
       <h3>学習の進め方</h3>
       <div style="font-size:12px;font-weight:750;margin:15px 0 4px">01　英文と選択肢を見る</div><div class="subtle">実際の問題と同じように、英文と答えの候補を確認。</div>
       <div style="font-size:12px;font-weight:750;margin:15px 0 4px">02　解き方を選ぶ</div><div class="subtle">どこに注目すれば答えを導けるかを選択。</div>
       <div style="font-size:12px;font-weight:750;margin:15px 0 4px">03　考え方を振り返る</div><div class="subtle">優先すべき手がかりと、他の考え方との違いを理解。</div>
-      <div class="side-note">同じ考え方で<b>2問続けて</b>最適な解き方を選べると「定着」になります。学習データはこのブラウザに保存され、サーバーには送信されません。</div>
+      <div class="side-note">違う2問で最適な解き方を選べると<b>「定着候補」</b>、<b>別の日</b>にまだ正解していない問題でも選べると<b>「定着」</b>になります。学習データはこのブラウザに保存され、サーバーには送信されません。</div>
       <button class="btn ghost" id="resetBtn" style="width:100%;margin-top:12px">学習データをリセット</button>
     </div>
   </div>
@@ -83,30 +117,39 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 </section>
 
 <section class="view" id="lesson">
-  <div class="section-head"><div><h2>今日のチャレンジ</h2><p>答えを選ぶのではなく、答えを導く方法を選んでください。</p></div><span class="tag" id="qCounter">QUESTION 01 / 10</span></div>
+  <div class="section-head"><div><h2>学習チャレンジ</h2><p>答えを選ぶのではなく、答えを導く考え方を選びます。</p></div><span class="tag" id="qCounter">QUESTION 01 / 10</span></div>
   <div class="modes" id="modes"></div>
   <div class="lesson-layout">
     <div class="card question-card" id="qCard">
-      <div class="q-meta"><span class="tag" id="qTag"></span><span class="q-num" id="qId"></span></div>
+      <div class="q-meta"><span class="q-step"><b>1</b>問題を読む</span><span class="q-num" id="qId"></span></div>
       <p class="prompt" id="qPrompt"></p>
       <div class="sentence" id="qText"></div>
       <div class="tr-row" id="trRow"></div>
-      <div class="opt-label" id="optLabel">答えの候補</div>
-      <div class="options" id="qOptions"></div>
-      <div class="method-title">どうやって答えを導きますか？</div>
-      <p class="method-help">正解そのものではなく、正解を見つけるための考え方を1つ選んでください。</p>
-      <div class="methods" id="methodChoices"></div>
-      <div class="method-foot"><span class="subtle" id="selectionHint">考え方を1つ選択してください。</span><button class="btn" id="submitMethod" disabled>この考え方で確認する</button></div>
-      <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="next-row" id="nextRow"><button class="btn" id="nextBtn">次の問題へ →</button></div>
+      <div class="answers">
+        <div class="opt-label">答えの候補<span>（ここでは選びません）</span></div>
+        <div class="options" id="qOptions"></div>
+      </div>
+      <div class="think" id="think">
+        <div class="think-head"><span class="q-step on"><b>2</b>考え方を選ぶ</span></div>
+        <div class="method-title">どの手がかりに注目して、答えを導きますか？</div>
+        <div class="methods" id="methodChoices" role="radiogroup" aria-label="考え方の選択肢"></div>
+        <button class="btn big" id="submitMethod" disabled>考え方を1つ選んでください</button>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite" tabindex="-1"></div>
+      <div class="next-row" id="nextRow"><button class="btn big" id="nextBtn">次の問題へ →</button></div>
     </div>
     <div class="card question-card summary" id="sumCard" hidden></div>
     <div class="card question-card empty" id="emptyCard" hidden></div>
     <aside class="card side-card">
-      <h3>この問題で確認する力</h3><p>結果は、関連する考え方の習得状況に反映されます。</p>
-      <div class="skill-label"><span id="sideSkill"></span><span id="sideStatus"></span></div><div class="bar"><span style="width:0%" id="lessonSkillBar"></span></div>
-      <div class="skill-label" style="margin-top:16px"><span id="sessTitle">セッション</span><span id="sessCount"></span></div><div class="dots" id="dots"></div>
-      <div class="side-note"><b style="color:#344158">考え方の選択肢について</b><br>一見正しそうでも、今回の問題では優先度が低い考え方を含みます。英文のどこが判断の手がかりになるかを見極めましょう。</div>
+      <div class="skill-label"><span id="sessTitle">セッション</span><span id="sessCount"></span></div><div class="dots" id="dots"></div>
+      <div class="point" id="pointBox" hidden>
+        <small>今回のポイント</small>
+        <strong id="sideSkill"></strong>
+        <div class="skill-label"><span id="sideGroup"></span><span id="sideStatus"></span></div>
+        <div class="bar"><span style="width:0%" id="lessonSkillBar"></span></div>
+      </div>
+      <p class="side-hidden" id="sideHidden">この問題で確かめる考え方は、回答後に表示されます。</p>
+      <details class="side-more"><summary>考え方の選び方について</summary><p>どの選択肢も、英文を読む手がかりにはなりえます。その中から、この問題の答えを<b>いちばん直接</b>決める手がかりを選びましょう。</p></details>
       <button class="btn secondary" style="width:100%;margin-top:14px" data-go="map">学習マップを見る</button>
     </aside>
   </div>
@@ -115,11 +158,11 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 <section class="view" id="map">
   <div class="section-head"><div><h2>THINKING MAP</h2><p id="mapLead">英検3級に向けて、どの考え方を理解し、何が不足しているか。</p></div><span class="tag" id="skillTag">29 SKILLS</span></div>
   <div class="gtheme" id="mapTheme"></div>
-  <div class="map-intro"><div class="legend"><span><i class="dot green"></i>定着</span><span><i class="dot blue"></i>学習中</span><span><i class="dot amber"></i>要復習</span><span><i class="dot gray"></i>未着手</span></div><span class="subtle" id="mapHint">項目を押すと、その考え方の問題に挑戦できます</span></div>
+  <div class="map-intro"><div class="legend"><span><i class="dot green"></i>定着</span><span><i class="dot teal"></i>定着候補</span><span><i class="dot blue"></i>学習中</span><span><i class="dot amber"></i>要復習</span><span><i class="dot gray"></i>未着手</span></div><span class="subtle" id="mapHint">項目を押すと、その考え方の問題に挑戦できます</span></div>
   <div class="map-grid" id="fullMap"></div>
 </section>
 </main>
-<div class="footer">THINKTRACE · LEARNING CONCEPT PREVIEW<br>英文はすべて学習用に作成したものです。</div>
+<div class="footer">THINKTRACE · 英検5級・4級・3級の「考え方」を学ぶ<br>英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。</div>
 </div>
 <script>
 const RAW5=[
@@ -131,7 +174,7 @@ const RAW5=[
 ["be動詞と一般動詞を見分ける","","___ you a student?","あなたは学生ですか？",["Are","Do","Does","Is"],0,["後ろに一般動詞がなく、a student（名詞）が続くことに注目し、be動詞の疑問文だと考える","疑問文なので、Do で始める","you に合わせて、Does を使う","相手が1人なので、単数の Is を使う"],"一般動詞のない「〜ですか」の文は be動詞の疑問文です。`you` には `Are` を使います。"],
 ["be動詞と一般動詞を見分ける","","___ you play video games?","あなたはテレビゲームをしますか？",["Are","Do","Is","Am"],1,["後ろに一般動詞 play があることに注目し、一般動詞の疑問文だと考える","you に合わせて、Are を使う","games が複数なので、それに合わせる","「しますか」の日本語から、be動詞を選ぶ"],"一般動詞 `play` の疑問文なので `Do` で始めます。"],
 ["三人称単数の -s をつけるか判断する","","My father ___ a black jacket every day.","父は毎日黒いジャケットを着ています。",["wear","wears","wearing","is wear"],1,["主語 My father が三人称単数であることと、every day が習慣を表すことの両方に注目する","My に注目し、I に合わせた形を選ぶ","「着ています」の日本語から、-ing の形を選ぶ","a black jacket が1着なので、それに合わせる"],"主語が三人称単数の `My father` で、毎日の習慣を表すので `wears` です。"],
-["三人称単数の -s をつけるか判断する","","Ken ___ English and math.","ケンは英語と数学を勉強します。",["study","studies","studys","studying"],1,["主語 Ken が三人称単数であることと、study の s のつけ方（y→ies）の両方を確かめる","主語が1人なので、study にそのまま s をつける","English and math と2つあるので、原形を選ぶ","選択肢の中で、よく見る形を選ぶ"],"三人称単数なので s をつけます。`study` は y を i に変えて `studies` です。"],
+["三人称単数の -s をつけるか判断する","","Ken ___ English and math.","ケンは英語と数学を勉強します。",["study","studies","studys","studying"],1,["主語 Ken が三人称単数であることと、y で終わる動詞の s のつけ方の両方を確かめる","主語が1人なので、study にそのまま s をつける","English and math と2つあるので、原形を選ぶ","選択肢の中で、よく見る形を選ぶ"],"三人称単数なので s をつけます。`study` は y を i に変えて `studies` です。"],
 ["三人称単数の -s をつけるか判断する","","The robot ___ very fast.","そのロボットはとても速く走ります。",["run","runs","running","are run"],1,["主語 The robot が三人称単数（1台）であることに注目する","robot は人ではないので、s はつけないと考える","very fast の意味から、-ing の形を選ぶ","「走ります」の日本語から、原形を選ぶ"],"人でなくても、1つのもの（三人称単数）が主語なら s をつけて `runs` です。"],
 ["疑問文・否定文の作り方を判断する","","My sister ___ like rockets.","姉はロケットが好きではありません。",["don't","doesn't","isn't","not"],1,["主語 My sister が三人称単数で、一般動詞 like の否定文であることに注目する","「ではありません」から、be動詞の否定を選ぶ","like の前に not を置けばよいと考える","My に注目し、I に合う形を選ぶ"],"三人称単数が主語の一般動詞の否定文は `doesn't＋動詞の原形` です。"],
 ["疑問文・否定文の作り方を判断する","","___ your brother like computers?","あなたのお兄さんはコンピュータが好きですか？",["Do","Does","Is","Are"],1,["主語 your brother が三人称単数で、一般動詞 like の疑問文であることに注目する","your に注目し、you に合わせた形を選ぶ","computers が複数なので、それに合わせる","「好きですか」から、be動詞を選ぶ"],"三人称単数が主語の一般動詞の疑問文は `Does` で始めます。"],
@@ -139,7 +182,7 @@ const RAW5=[
 ["複数形と代名詞の形を見分ける","","I have two ___.","私は腕時計を2つ持っています。",["watch","watchs","watches","watching"],2,["two があるので複数形が必要だと考え、ch で終わる語の複数形のつけ方を確かめる","two があるので、s をつければよいと考える","have の後ろなので、-ing の形を選ぶ","「腕時計」の日本語から、原形を選ぶ"],"`ch` で終わる語の複数形は `es` をつけて `watches` です。"],
 ["複数形と代名詞の形を見分ける","","This is my friend. I like ___ very much.","こちらは私の友達です。私は（　）が大好きです。",["he","his","him","he's"],2,["空欄が動詞 like の後ろ（目的語の位置）にあることに注目し、代名詞の形を選ぶ","「彼が」の日本語から、主語の形を選ぶ","my friend に合わせて、「〜の」の形を選ぶ","前の文の my に合わせる"],"動詞の後ろ（目的語）には `him` を使います。"],
 ["複数形と代名詞の形を見分ける","","Look at the rockets. ___ are very big.","ロケットを見て。（　）はとても大きいです。",["It","They","Them","Their"],1,["前の文の the rockets が複数であることと、空欄が主語の位置にあることの両方に注目する","「それ」の日本語から、It を選ぶ","are の前なので、目的語の形を選ぶ","「それらの」と考え、所有の形を選ぶ"],"複数のもの（`the rockets`）を主語で受けるのは `They` です。"],
-["can・進行形・命令文の形を判断する","","Look! My new car ___ very fast.","見て！私の新しい車がとても速く走っています。",["run","runs","is running","running"],2,["文頭の Look! に注目し、今まさにしている動作だと考える","主語 My new car が単数なので、s のつく形を選ぶ","very fast の意味から、走る様子を考える","「走っています」の「て」から、-ing の形だけを選ぶ"],"`Look!` は今この瞬間のことなので、現在進行形 `is running` です。`running` だけでは be動詞が足りません。"],
+["can・進行形・命令文の形を判断する","","Look! My new car ___ very fast.","見て！私の新しい車がとても速く走っています。",["go","goes","is going","going"],2,["文頭の Look! に注目し、今まさにしている動作だと考える","主語 My new car が単数なので、s のつく形を選ぶ","very fast の意味から、走る様子を考える","「走っています」の「て」から、-ing の形だけを選ぶ"],"`Look!` は今この瞬間のことなので、現在進行形 `is going` です。`going` だけでは be動詞が足りません。"],
 ["can・進行形・命令文の形を判断する","","We can ___ to Mars someday.","私たちはいつか火星に行くことができます。",["go","goes","going","went"],0,["助動詞 can の直後に注目し、どんな動詞の形が続くかを考える","主語 We が複数なので、それに合う形を選ぶ","someday（いつか）から、未来の形を考える","Mars が星の名前なので、遠くへ行く意味の語を考える"],"`can` の後ろは動詞の原形なので `go` です。"],
 ["can・進行形・命令文の形を判断する","","___ run in the classroom.","教室で走ってはいけません。",["Don't","Not","Doesn't","No"],0,["主語がなく動詞 run で始まる命令文だと捉え、「〜してはいけない」の形を考える","「いけません」から、not だけを入れる","教室にいる1人に言うので、三人称単数の否定を選ぶ","「ダメ」の意味から、No を選ぶ"],"「〜してはいけない」は `Don't＋動詞の原形` です。"],
 // ===== 単語・熟語を推測する力 =====
@@ -161,7 +204,7 @@ const RAW5=[
 ["文の主語と動詞を見つける","この文の主語はどれ？","Every student in my class likes computers.","私のクラスの生徒はみんなコンピュータが好きです。",["Every student","my class","likes","computers"],0,["動詞 likes を先に見つけ、その前の部分から in my class を外して主語を考える","likes のすぐ前の my class を主語と考える","最後の computers を主語と考える","「好き」の意味から、好きなものを主語と考える"],"`in my class` は説明の部分で、主語は `Every student` です。"],
 ["this・that・these・those の指すものを判断する","（手元にある2つのロケットを指して）空欄に入る語は？","___ are my rockets.","（　）は私のロケットです。",["This","That","These","It"],2,["are と rockets（複数）、そして手元にあることの両方に注目する","「これ」と考えて、This を選ぶ","「あれ」と考えて、That を選ぶ","「それ」と考えて、It を選ぶ"],"近くにある複数のものは `These`（これら）です。"],
 ["this・that・these・those の指すものを判断する","","A: Is ___ your car over there?\nB: Yes, it is.","A：向こうにあるのはあなたの車ですか？　B：はい、そうです。",["this","that","these","those"],1,["over there（向こうに）と、car が1台であることの両方に注目する","「これ」と考えて、this を選ぶ","Is の後ろなので、単数の語ならどれでもよいと考える","車がいくつもあると考え、複数の語を選ぶ"],"離れたところにある1つのものは `that` です。"],
-["this・that・these・those の指すものを判断する","","Look at ___ stars in the sky. They are beautiful.","空の（　）星を見て。とてもきれいです。",["this","that","these","those"],3,["stars が複数で、in the sky（遠くの空）にあることの両方に注目する","They があるので、近くの複数を指す these を選ぶ","Look at の後ろなので、this を選ぶ","sky が1つなので、単数の語を選ぶ"],"遠くにある複数のものは `those` です。"],
+["this・that・these・those の指すものを判断する","","Look at ___ stars over there. They are beautiful.","向こうの（　）星を見て。とてもきれいです。",["this","that","they","those"],3,["stars が複数で、over there（向こうに＝遠く）にあることの両方に注目する","後ろの They に合わせて、they を選ぶ","Look at の後ろなので、this を選ぶ","sky が1つなので、単数の語を選ぶ"],"遠くにある複数のものは `those` です。"],
 ["疑問詞が尋ねている情報を見抜く","","A: ___ is your birthday?\nB: It's May 5.","A：あなたの誕生日は（　）ですか？　B：5月5日です。",["What","When","Where","Who"],1,["答えの May 5（日付）に注目し、「いつ」を尋ねる語を選ぶ","birthday を物の名前と考え、What を選ぶ","「誕生日はどこ」と考え、Where を選ぶ","your から、人を尋ねる語を選ぶ"],"日付で答えているので、「いつ」を尋ねる `When` です。"],
 ["疑問詞が尋ねている情報を見抜く","","A: ___ computers do you have?\nB: I have three.","A：あなたはコンピュータを（　）持っていますか？　B：3台です。",["How many","How old","What time","How much"],0,["答えの three と、後ろの computers（複数）に注目し、数を尋ねる表現を選ぶ","computers は物なので、値段を尋ねる表現を選ぶ","three から、年齢を尋ねる表現を選ぶ","「何時」と考え、時刻を尋ねる表現を選ぶ"],"数を尋ねるのは `How many＋複数形` です。"],
 ["疑問詞が尋ねている情報を見抜く","","A: ___ do you play soccer?\nB: In the park.","A：あなたは（　）サッカーをしますか？　B：公園でです。",["Where","When","What","Who"],0,["答えの In the park（場所）に注目し、「どこで」を尋ねる語を選ぶ","play soccer の動作から、何をするかを尋ねる語を選ぶ","do you の形から、いつするかを尋ねる語を選ぶ","you から、人を尋ねる語を選ぶ"],"場所で答えているので `Where` です。"],
@@ -182,16 +225,16 @@ const RAW5=[
 ["場所・時の語句を正しい位置に置く","「私は毎日公園で走ります。」を表す正しい英文はどれ？","私は毎日公園で走ります。",null,["I run in the park every day.","I every day run in the park.","I run every day in park the.","In the park I every day run."],0,["「主語→動詞」の後ろに「場所→時」を並べる英語の順番で考える","日本語と同じ「毎日→公園で→走ります」の順番で並べる","大事な場所の語句を文の先頭に置く","必要な単語がすべて入っていればよいと考える"],"英語では「主語＋動詞」の後ろに「場所（`in the park`）→時（`every day`）」の順で続けます。"],
 ["場所・時の語句を正しい位置に置く","「父は朝、新聞を読みます。」を表す正しい英文はどれ？","父は朝、新聞を読みます。",null,["My father reads the newspaper in the morning.","My father in the morning the newspaper reads.","My father reads in the morning newspaper the.","In the morning reads my father the newspaper."],0,["「主語→動詞→目的語」の後ろに時の語句を置く順番で考える","日本語と同じ「父は→朝→新聞を→読みます」の順番で並べる","時を表す語句を動詞のすぐ後ろに置く","必要な単語がすべて入っていればよいと考える"],"「主語→動詞→目的語」の後ろに、時（`in the morning`）を置きます。"],
 ["場所・時の語句を正しい位置に置く","「私たちは日曜日に宇宙博物館へ行きます。」を表す正しい英文はどれ？","私たちは日曜日に宇宙博物館へ行きます。",null,["We go to the space museum on Sunday.","We go on Sunday the space museum to.","We to the space museum go on Sunday.","On Sunday we the space museum go."],0,["「主語→動詞」の後ろに「場所→時」を並べる英語の順番で考える","日本語と同じ「日曜日に→博物館へ→行きます」の順番で並べる","go と to を離して置く","必要な単語がすべて入っていればよいと考える"],"「主語＋動詞（`We go`）」→場所（`to the space museum`）→時（`on Sunday`）の順です。"],
-["否定文・疑問文の語順に並べかえる","「あなたはゲームが好きですか？」を表す正しい英文はどれ？","あなたはゲームが好きですか？",null,["Do you like games?","You do like games?","Do like you games?","Like you games?"],0,["一般動詞の疑問文は「Do＋主語＋動詞の原形」で始まる順番を確かめる","日本語と同じ「あなたは→好き→ですか」の順番で並べる","文の最後に ? があれば疑問文になると考える","動詞 like を先頭に置く"],"一般動詞の疑問文は `Do＋主語＋動詞の原形 〜?` です。"],
+["否定文・疑問文の語順に並べかえる","「あなたはゲームが好きですか？」を表す正しい英文はどれ？","あなたはゲームが好きですか？",null,["Do you like games?","You like do games?","Do like you games?","Like you games?"],0,["一般動詞の疑問文は「Do＋主語＋動詞の原形」で始まる順番を確かめる","日本語と同じ「あなたは→好き→ですか」の順番で並べる","文の最後に ? があれば疑問文になると考える","動詞 like を先頭に置く"],"一般動詞の疑問文は `Do＋主語＋動詞の原形 〜?` です。"],
 ["否定文・疑問文の語順に並べかえる","「私は車を持っていません。」を表す正しい英文はどれ？","私は車を持っていません。",null,["I don't have a car.","I have don't a car.","Don't I have a car.","I not have a car."],0,["一般動詞の否定文は「主語＋don't＋動詞の原形」の順番になることを確かめる","日本語と同じように、否定の語を動詞の後ろに置く","not を入れれば否定文になると考える","否定の語を文の先頭に置く"],"一般動詞の否定文は `主語＋don't＋動詞の原形` です。"],
-["否定文・疑問文の語順に並べかえる","「あなたは泳ぐことができますか？」を表す正しい英文はどれ？","あなたは泳ぐことができますか？",null,["Can you swim?","You can swim?","Can swim you?","Do you can swim?"],0,["can の疑問文は「Can＋主語＋動詞の原形」の順番になることを確かめる","文の最後に ? があれば疑問文になると考える","疑問文なので、Do で始める","動詞 swim を主語より前に置く"],"`can` の疑問文は `Can＋主語＋動詞の原形 〜?` です。"],
+["否定文・疑問文の語順に並べかえる","「あなたは泳ぐことができますか？」を表す正しい英文はどれ？","あなたは泳ぐことができますか？",null,["Can you swim?","You swim can?","Can swim you?","Do you can swim?"],0,["can の疑問文は「Can＋主語＋動詞の原形」の順番になることを確かめる","文の最後に ? があれば疑問文になると考える","疑問文なので、Do で始める","動詞 swim を主語より前に置く"],"`can` の疑問文は `Can＋主語＋動詞の原形 〜?` です。"],
 // ===== 追加（テーマ：つながり・音楽・スポーツ・テクノロジー） =====
 ["主語に合うbe動詞を選ぶ","","Our fans in Japan ___ very kind.","日本のファンのみなさんはとても親切です。",["is","am","are","be"],2,["in Japan を外し、中心の主語 Our fans が複数であることを確かめる","直前の Japan が1つの国なので、単数に合わせる","Our があるので、I や we に合う形を考える","very kind の意味から、文の内容を考える"],"主語は複数の `Our fans` なので `are` です。`in Japan` は説明の部分です。"],
 ["be動詞と一般動詞を見分ける","","My sister ___ a singer. She sings for children.","姉は歌手です。子どもたちのために歌っています。",["is","does","sings","has"],0,["空欄の後ろに名詞 a singer（職業）が続き、「〜です」を表す文であることに注目する","2文目の sings に合わせて、同じ動詞を選ぶ","主語 My sister に合わせて、s のつく一般動詞を選ぶ","「歌手」から、歌に関係する動作の語を選ぶ"],"「姉＝歌手」と、主語が何であるかを表すので be動詞の `is` です。"],
 ["三人称単数の -s をつけるか判断する","","She ___ and sings for children all over the world.","彼女は世界中の子どもたちのために踊ったり歌ったりします。",["dance","dances","dancing","is dance"],1,["主語 She が三人称単数であることと、and の後ろの sings と形をそろえることの両方に注目する","children が複数なので、s のない原形を選ぶ","「踊ったり」の日本語から、-ing の形を選ぶ","主語の後ろなので、be動詞をつけた形を選ぶ"],"主語が `She` なので `dances`。`and` でつながる `sings` とも形がそろいます。"],
 ["疑問文・否定文の作り方を判断する","","A: Does your brother play soccer?\nB: No, he ___.","A：お兄さんはサッカーをするの？　B：ううん、しないよ。",["don't","doesn't","isn't","not"],1,["質問が Does で始まっていることに注目し、答えにも同じ仲間の語を使う","he があるので、be動詞の否定 isn't を選ぶ","No があるので、not だけを入れる","「しない」から、よく見る don't を選ぶ"],"`Does 〜?` の質問には `No, he doesn't.` と、`does` を使って答えます。"],
 ["複数形と代名詞の形を見分ける","","I have many friends. I talk with ___ every day.","私には友達がたくさんいます。毎日（　）と話します。",["they","their","them","theirs"],2,["空欄が前置詞 with の後ろ（目的語の位置）にあることと、many friends が複数であることの両方に注目する","「彼らと」の「彼ら」から、主語の形を選ぶ","friends の持ち物と考え、「〜の」の形を選ぶ","「彼らのもの」と考え、theirs を選ぶ"],"前置詞の後ろは目的格です。複数の `friends` を指すので `them` です。"],
-["can・進行形・命令文の形を判断する","","Let's ___ with friends all over the world.","世界中の友達とつながろう。",["connect","connects","connecting","to connect"],0,["Let's の後ろに注目し、どんな動詞の形が続くかを考える","主語がないので、三人称単数と考えて s をつける","「つながろう」から、-ing の形を選ぶ","「〜すること」と考え、to をつける"],"`Let's＋動詞の原形` で「〜しよう」です。"],
+["can・進行形・命令文の形を判断する","","Let's ___ with friends all over the world.","世界中の友達と話そう。",["talk","talks","talking","to talk"],0,["Let's の後ろに注目し、どんな動詞の形が続くかを考える","主語がないので、三人称単数と考えて s をつける","「話そう」から、-ing の形を選ぶ","「〜すること」と考え、to をつける"],"`Let's＋動詞の原形` で「〜しよう」です。"],
 ["単語の仲間（曜日・月・数など）から絞る","","We have a big concert in ___. It's very hot then.","私たちは（　）に大きなコンサートを開きます。そのころはとても暑いです。",["summer","winter","Monday","morning"],0,["後ろの It's very hot then.（そのころはとても暑い）から、季節の仲間を考える","in の後ろなので、in と一緒に使える語ならどれでもよいと考える","コンサートがよくある曜日を考えて選ぶ","then（そのとき）から、時間帯を表す語を選ぶ"],"とても暑い季節は `summer`（夏）です。"],
 ["動詞と目的語の組み合わせを知る","","I ___ my homework after dinner.","私は夕食のあとに宿題を（　）。",["do","play","go","eat"],0,["目的語 my homework と一緒に使う動詞を思い出す","after dinner から、食べる動作の語を選ぶ","「宿題をする」の「する」をスポーツと同じと考え、play を選ぶ","after から、どこかへ行く語を選ぶ"],"「宿題をする」は `do my homework` です。"],
 ["基本熟語（get up / listen to など）を見抜く","","I go ___ bed at ten every night.","私は毎晩10時に寝ます。",["to","at","in","on"],0,["go と bed の組み合わせで「寝る」を表す熟語を思い出す","at ten の at に合わせて、at を選ぶ","ベッドの中に入るので、in を選ぶ","ベッドの上で寝るので、on を選ぶ"],"「寝る」は `go to bed` です。"],
@@ -199,7 +242,7 @@ const RAW5=[
 ["文の主語と動詞を見つける","この文の動詞はどれ？","The songs on this phone are very popular.","このスマートフォンに入っている歌は、とても人気があります。",["The songs","on","this phone","are"],3,["on this phone を歌の説明として外し、主語に続く動詞を探す","文頭の The songs の次の語を動詞と考える","phone を「電話する」という動詞と考える","popular の意味から、文の内容を想像する"],"骨組みは `The songs are very popular.` で、動詞は `are` です。"],
 ["this・that・these・those の指すものを判断する","","A: Are ___ your shoes over there?\nB: Yes, they are.","A：向こうにあるのはあなたの靴？　B：うん、そうだよ。",["this","that","these","those"],3,["over there（向こうに）と、shoes・Are が複数であることの両方に注目する","「あれ」と考えて、that を選ぶ","shoes が複数なので、近くの these を選ぶ","Are の後ろなので、何でもよいと考える"],"離れたところにある複数のものは `those` です。"],
 ["疑問詞が尋ねている情報を見抜く","","A: ___ is your favorite singer?\nB: Ken Yamada. He sings very well.","A：好きな歌手は（　）？　B：山田ケンだよ。とても歌がうまいんだ。",["Who","Where","When","How"],0,["答えが人の名前（Ken Yamada）であることに注目し、人を尋ねる語を選ぶ","He sings very well. から、様子を尋ねる How を選ぶ","singer が歌う場所を尋ねると考え、Where を選ぶ","favorite から、いつ好きになったかを尋ねる語を選ぶ"],"人の名前で答えているので `Who` です。"],
-["あいさつ・お礼への返答を選ぶ","Bの返答として最も適切なものは？","A: Good night, Mom.\nB: ___","A：おやすみ、お母さん。　B：（　）",["Good night.","Good morning.","You're welcome.","Nice to meet you."],0,["寝る前のあいさつだと捉え、同じ場面で返す決まった表現を選ぶ","Good で始まる返答ならどれでもよいと考える","ていねいに聞こえる返答を選ぶ","家族への返答なので、何でもよいと考える"],"`Good night.` には `Good night.` と返します。"],
+["あいさつ・お礼への返答を選ぶ","Bの返答として最も適切なものは？","A: Good night, Mom.\nB: ___","A：おやすみ、お母さん。　B：（　）",["Good night.","Good morning.","You're welcome.","Nice to meet you."],0,["寝る前のあいさつだと捉え、同じ場面で返す決まった表現を選ぶ","Good で始まるあいさつは、時間帯に関係なく使えると考える","ていねいに聞こえる返答を選ぶ","家族への返答なので、何でもよいと考える"],"`Good night.` には `Good night.` と返します。"],
 ["依頼・誘いへの返答を選ぶ","Bの返答として最も適切なものは？","A: Let's take a picture together.\nB: ___","A：一緒に写真を撮ろうよ。　B：（　）",["Yes, let's.","No, it isn't.","I'm fine.","Here you are."],0,["Let's 〜 が「誘い」だと捉え、それに賛成する返答を選ぶ","No で始まる返答も誘いへの答えになると考える","体調を答える返答を選ぶ","写真を渡す場面だと考える"],"`Let's 〜.` の誘いに賛成するときは `Yes, let's.` です。"],
 ["疑問詞の質問に合う答えを選ぶ","Bの返答として最も適切なものは？","A: Where do you watch soccer games?\nB: ___","A：サッカーの試合はどこで見るの？　B：（　）",["At home.","Every Sunday.","With my father.","For two hours."],0,["Where が「場所」を尋ねていることに注目して返答を選ぶ","watch から、見る日を答える返答を選ぶ","you から、一緒に見る人を答える","games から、試合の長さを答える"],"場所を尋ねているので `At home.` です。"],
 ["主語→動詞→目的語の語順に並べる","「私には世界中に友達がいます。」を表す正しい英文はどれ？","私には世界中に友達がいます。",null,["I have friends all over the world.","I friends have all over the world.","Have I friends all over the world.","Friends I all over the world have."],0,["「主語→動詞→目的語」の順に並べ、場所を表す語句を最後に置く","日本語と同じ「私には→友達が→います」の順番で並べる","動詞 have を先頭に置く","必要な単語がすべて入っていればよいと考える"],"「主語（`I`）→動詞（`have`）→目的語（`friends`）」のあとに場所（`all over the world`）を置きます。"],
@@ -234,10 +277,10 @@ const RAW4=[
 // ===== 単語・熟語を推測する力 =====
 ["前後の文脈から意味を推測する","","It was ___ yesterday, so we couldn't play baseball.","昨日は（　）だったので、野球ができませんでした。",["rainy","sunny","warm","nice"],0,["後半の couldn't play baseball（野球ができなかった）と so のつながりから、天気を推測する","yesterday から、過去の形かどうかだけを確認する","It was の後ろなので、形容詞ならどれでもよいと考える","野球から連想しやすい sunny を選ぶ"],"野球ができなかった理由になる天気は `rainy`（雨の）です。"],
 ["前後の文脈から意味を推測する","","I was very ___, so I drank a lot of water.","私はとても（　）ので、水をたくさん飲みました。",["thirsty","hungry","sleepy","happy"],0,["後半の drank a lot of water（水をたくさん飲んだ）という結果から、どんな状態だったかを推測する","was very の後ろなので、形容詞ならどれでもよいと考える","「お腹」に関係する語から、hungry を選ぶ","自分ならどんなときに水を飲むかを想像する"],"水をたくさん飲んだのは「のどがかわいていた（`thirsty`）」からです。"],
-["前後の文脈から意味を推測する","","The rocket was too ___. We couldn't see it.","ロケットはあまりにも（　）。私たちには見えませんでした。",["far","near","big","bright"],0,["後ろの文 We couldn't see it.（見えなかった）と too（〜すぎる）から、ロケットの様子を推測する","rocket から連想しやすい big を選ぶ","too の後ろなので、形容詞ならどれでもよいと考える","see（見る）から、光に関係する語を選ぶ"],"見えなかったのは「遠すぎた（`too far`）」からです。"],
-["状態・変化を表す動詞を区別する","","Please ___ your umbrella. It will rain later.","傘を（　）ね。あとで雨が降るよ。",["remember","forget","finish","begin"],0,["後ろの It will rain later. から、傘について相手にしてほしいことを考える","forget を「忘れずに」と考えて選ぶ","Please の後ろなので、原形ならどれでもよいと考える","umbrella から、使い始める意味の語を選ぶ"],"あとで雨が降るので「傘を覚えておいて（忘れないで）」の `remember` です。"],
-["状態・変化を表す動詞を区別する","","She wants to ___ a doctor in the future.","彼女は将来、医者に（　）たいと思っています。",["become","make","get","come"],0,["a doctor と in the future から、「〜になる」という変化を表す動詞を区別する","「医者を作る」と考えて、make を選ぶ","「医者を手に入れる」と考えて、get を選ぶ","future から、「来る」の come を選ぶ"],"「〜になる」は `become` です。"],
-["状態・変化を表す動詞を区別する","","The movie will ___ at seven, so let's meet at six thirty.","映画は7時に（　）ので、6時半に会おう。",["begin","finish","wait","worry"],0,["後半の「6時半に会おう」と so のつながりから、映画が7時にどうなるかを考える","will の後ろなので、原形ならどれでもよいと考える","movie から、映画が終わる時間を考える","「待つ」と考えて、wait を選ぶ"],"7時に「始まる（`begin`）」から、その前の6時半に会うという流れです。"],
+["前後の文脈から意味を推測する","","The rocket was too ___ away. We couldn't see it.","ロケットはあまりにも（　）。私たちには見えませんでした。",["far","near","big","bright"],0,["後ろの文 We couldn't see it.（見えなかった）と too（〜すぎる）から、ロケットの様子を推測する","rocket から連想しやすい big を選ぶ","too の後ろなので、形容詞ならどれでもよいと考える","see（見る）から、光に関係する語を選ぶ"],"見えなかったのは「遠く離れすぎていた（`too far away`）」からです。"],
+["動詞の意味を文脈から区別する","","Please ___ your umbrella. It will rain later.","傘を（　）ね。あとで雨が降るよ。",["remember","forget","finish","begin"],0,["後ろの It will rain later. から、傘について相手にしてほしいことを考える","forget を「忘れずに」と考えて選ぶ","Please の後ろなので、原形ならどれでもよいと考える","umbrella から、使い始める意味の語を選ぶ"],"あとで雨が降るので「傘を覚えておいて（忘れないで）」の `remember` です。"],
+["動詞の意味を文脈から区別する","","She wants to ___ a doctor in the future.","彼女は将来、医者に（　）たいと思っています。",["become","make","get","come"],0,["a doctor と in the future から、「〜になる」という変化を表す動詞を区別する","「医者を作る」と考えて、make を選ぶ","「医者を手に入れる」と考えて、get を選ぶ","future から、「来る」の come を選ぶ"],"「〜になる」は `become` です。"],
+["動詞の意味を文脈から区別する","","The movie will ___ at seven, so let's meet at six thirty.","映画は7時に（　）ので、6時半に会おう。",["begin","finish","wait","worry"],0,["後半の「6時半に会おう」と so のつながりから、映画が7時にどうなるかを考える","will の後ろなので、原形ならどれでもよいと考える","movie から、映画が終わる時間を考える","「待つ」と考えて、wait を選ぶ"],"7時に「始まる（`begin`）」から、その前の6時半に会うという流れです。"],
 ["重要熟語（be interested in など）を見抜く","","I am interested ___ space.","私は宇宙に興味があります。",["in","at","on","for"],0,["be interested と組み合わせて使う前置詞を思い出す","「宇宙で」と考えて、at を選ぶ","「宇宙の上」と考えて、on を選ぶ","「宇宙のために」と考えて、for を選ぶ"],"「〜に興味がある」は `be interested in 〜` です。"],
 ["重要熟語（be interested in など）を見抜く","","My brother takes care ___ our dog.","兄は私たちの犬の世話をしています。",["of","for","with","to"],0,["take care と組み合わせて使う前置詞を思い出す","「犬のために」と考えて、for を選ぶ","「犬と一緒に」と考えて、with を選ぶ","「犬に」と考えて、to を選ぶ"],"「〜の世話をする」は `take care of 〜` です。"],
 ["重要熟語（be interested in など）を見抜く","","I would like ___ visit Mars someday.","私はいつか火星を訪れてみたいです。",["to","for","in","of"],0,["would like の後ろに動詞 visit が続く形（would like to 〜）を思い出す","「火星のために」と考えて、for を選ぶ","「火星に」と考えて、in を選ぶ","「火星の」と考えて、of を選ぶ"],"「〜したい（ていねい）」は `would like to＋動詞の原形` です。"],
@@ -252,7 +295,7 @@ const RAW4=[
 ["掲示・案内の条件（日時・料金・対象）を照合する","質問：When can you NOT visit the museum?","Space Museum\nOpen: 9:00 a.m. – 5:00 p.m. (Closed on Mondays)\nTickets: Adults 800 yen / Students 400 yen","宇宙博物館　開館：午前9時〜午後5時（月曜休館）　入場料：大人800円／学生400円",["On Mondays.","On Sundays.","At 10:00 a.m.","At 3:00 p.m."],0,["質問の NOT（〜できない）に注目し、案内の中の Closed の部分を探す","Open の時刻の部分だけを見て答える","土日は混むと考えて、Sundays を選ぶ","案内で最初に出てくる時刻を選ぶ"],"`Closed on Mondays`（月曜休館）なので `On Mondays.` です。"],
 ["掲示・案内の条件（日時・料金・対象）を照合する","質問：What should you do to join the club?","Robot Club\nWe meet every Friday after school in Room 3.\nIf you want to join, talk to Ms. Brown by May 10.","ロボット部　毎週金曜日の放課後、3号室で活動しています。入部したい人は5月10日までにブラウン先生に話してください。",["Talk to Ms. Brown.","Go to Room 3 on Monday.","Buy a robot.","Write a letter by May 1."],0,["質問の join に注目し、案内で If you want to join の後ろを探す","最初の活動の説明（Room 3）から答えを考える","robot という語から、ロボットに関係する行動を選ぶ","日付が書いてある選択肢を選ぶ"],"`If you want to join, talk to Ms. Brown` とあるので、ブラウン先生に話すことです。"],
 ["Eメールの用件をつかむ","Ken がこのメールを書いた一番の目的は？","Hi Mike,\nThank you for the birthday card. Are you free next Saturday? I want to go to the science museum with you.\nYour friend, Ken","マイクへ　誕生日カードをありがとう。次の土曜日はひま？一緒に科学博物館に行きたいんだ。　ケンより",["To invite Mike to the museum.","To send a birthday card.","To ask about homework.","To say goodbye."],0,["お礼のあとに出てくる質問（Are you free 〜?）と願い（I want to 〜）を中心として捉える","最初の文 Thank you for 〜 を用件として捉える","メールの中で一番長い文を用件として捉える","birthday という語に注目して選ぶ"],"お礼はあいさつで、用件は「土曜日に一緒に博物館へ行こう」という誘いです。"],
-["Eメールの用件をつかむ","Aya がこのメールで先生にお願いしていることは？","Dear Ms. Green,\nI'm sorry, but I can't come to school tomorrow. I have a cold. Could you tell me about the homework?\nAya","グリーン先生へ　すみませんが、明日は学校に行けません。風邪をひいています。宿題について教えていただけますか？　アヤ",["She wants to know the homework.","She wants to buy medicine.","She wants to come early.","She wants to meet a friend."],0,["お願いの表現 Could you 〜? に注目し、その後ろの内容を探す","I have a cold. から、体調についての選択肢を選ぶ","最初の文 I'm sorry 〜 を用件として捉える","school という語に注目して選ぶ"],"`Could you tell me about the homework?` がお願いなので、宿題を知りたいということです。"],
+["Eメールの用件をつかむ","Aya がこのメールで先生にお願いしていることは？","Dear Ms. Green,\nI'm sorry, but I can't come to school tomorrow. I have a cold. Could you tell me about the homework?\nAya","グリーン先生へ　すみませんが、明日は学校に行けません。風邪をひいています。宿題について教えていただけますか？　アヤ",["She wants to know about the homework.","She wants to buy medicine.","She wants to come early.","She wants to meet a friend."],0,["お願いの表現 Could you 〜? に注目し、その後ろの内容を探す","I have a cold. から、体調についての選択肢を選ぶ","最初の文 I'm sorry 〜 を用件として捉える","school という語に注目して選ぶ"],"`Could you tell me about the homework?` がお願いなので、宿題を知りたいということです。"],
 ["Eメールの用件をつかむ","質問：What time should Emma come to the park?","Hi Emma,\nOur soccer game will start at 2:00, not 1:00. Please come to the park by 1:30.\nBen","エマへ　サッカーの試合は1時ではなく2時に始まるよ。1時半までに公園に来てね。　ベン",["By 1:30.","By 1:00.","At 2:00.","At 2:30."],0,["Please come 〜 by の部分に注目し、Emma にしてほしい行動の時刻を探す","最初に出てくる時刻 2:00 を選ぶ","not 1:00 の 1:00 を選ぶ","試合の時刻から30分後を計算する"],"`Please come to the park by 1:30.` とあるので `By 1:30.` です。"],
 ["出来事の順番を整理する","質問：What did Taro do after lunch?","Last Sunday, Taro went to the space museum. First, he watched a movie about Mars. After that, he ate lunch. Then he bought a rocket model.","この前の日曜日、タロウは宇宙博物館へ行きました。まず火星の映画を見ました。そのあと昼食を食べました。それからロケットの模型を買いました。",["He bought a rocket model.","He watched a movie.","He went to the museum.","He ate lunch."],0,["After that や Then などの順番を表す語に注目し、lunch の後の出来事を探す","本文で最初に書かれている出来事を選ぶ","質問の lunch と同じ語を含む選択肢を選ぶ","一番楽しそうな出来事を選ぶ"],"昼食（`ate lunch`）の次の `Then` の後ろにある `bought a rocket model` です。"],
 ["出来事の順番を整理する","質問：What did Yuki do before breakfast?","Yuki got up at seven. Before breakfast, she walked her dog. After school, she practiced the piano.","ユキは7時に起きました。朝食の前に犬の散歩をしました。放課後はピアノを練習しました。",["She walked her dog.","She got up at eight.","She practiced the piano.","She went to school."],0,["質問の before breakfast に注目し、本文で同じ語句の後ろを探す","本文で最初に書かれている出来事を選ぶ","After school の後ろの出来事を選ぶ","自分の朝の様子を思い出して選ぶ"],"`Before breakfast, she walked her dog.` とあります。"],
@@ -278,14 +321,14 @@ const RAW4=[
 ["不定詞・比較を含む文を組み立てる","「このロケットはあのロケットより大きいです。」を表す正しい英文はどれ？","このロケットはあのロケットより大きいです。",null,["This rocket is bigger than that one.","This rocket is big than that one.","This rocket bigger is than that one.","This rocket is than bigger that one."],0,["than の前に比較級（-er）を置く形と、「主語→be動詞→比較級→than」の順番を確かめる","than があれば、形容詞は元の形でよいと考える","日本語と同じ「大きい→です」の順番で並べる","than を比較級より前に置く"],"`主語＋is＋比較級（bigger）＋than 〜` の順です。"],
 ["不定詞・比較を含む文を組み立てる","「私は英語を勉強するために図書館へ行きました。」を表す正しい英文はどれ？","私は英語を勉強するために図書館へ行きました。",null,["I went to the library to study English.","I went to study English the library to.","I went to the library study English.","I to study English went to the library."],0,["「図書館へ行った」の後ろに、目的を表す to＋動詞の原形 を続ける順番を確かめる","日本語と同じ「勉強するために→行きました」の順番で並べる","to が1つあれば足りると考える","目的を文の前のほうに置く"],"まず `I went to the library`、その後ろに目的の `to study English` を続けます。"],
 ["接続詞でつないだ文を組み立てる","「私は若いころ、毎日ゲームをしました。」を表す正しい英文はどれ？","私は若いころ、毎日ゲームをしました。",null,["When I was young, I played games every day.","When was I young, I played games every day.","I was young when, I played games every day.","When I young was, I played games every day."],0,["When の後ろにも「主語→動詞」の普通の文の順番が続くことを確かめる","When は疑問詞なので、後ろを疑問文の順番にする","日本語と同じ「若いころ」の「ころ」を文の後ろに置く","必要な単語がすべて入っていればよいと考える"],"`When＋主語＋動詞, 主語＋動詞` の形です。`When` の後ろは疑問文の語順になりません。"],
-["接続詞でつないだ文を組み立てる","「疲れていたので、私は早く寝ました。」を表す正しい英文はどれ？","疲れていたので、私は早く寝ました。",null,["I went to bed early because I was tired.","I went to bed early because tired I was.","Because I went to bed early, I was tired.","I because was tired went to bed early."],0,["because の後ろに「理由」の文が来ることと、どちらが理由かの両方を確かめる","because が入っていれば、どの順番でもよいと考える","日本語と同じように、because を文の前のほうに置く","because の後ろの語順だけを確認する"],"理由は「疲れていた」なので `because I was tired`。C は「早く寝たので疲れた」と意味が逆になります。"],
-["接続詞でつないだ文を組み立てる","「明日晴れたら、海へ行きましょう。」を表す正しい英文はどれ？","明日晴れたら、海へ行きましょう。",null,["If it is sunny tomorrow, let's go to the sea.","If it will sunny tomorrow, let's go to the sea.","It is sunny if tomorrow, let's go to the sea.","Let's if it is sunny go to the sea tomorrow."],0,["If の後ろに「主語→動詞」の文が続く形と、明日のことでも If の中は現在形を使う決まりを確かめる","明日のことなので、If の中に will を入れる","日本語と同じ「晴れたら」の「たら」を後ろに置く","let's を文の真ん中に入れる"],"`If＋主語＋動詞, let's 〜.` の形です。条件を表す `if` の中は、未来のことでも現在形を使います。"],
+["接続詞でつないだ文を組み立てる","「疲れていたので、私は早く寝ました。」を表す正しい英文はどれ？","疲れていたので、私は早く寝ました。",null,["I went to bed early because I was tired.","I went to bed early because tired I was.","Because I went to bed early, I was tired.","I because was tired went to bed early."],0,["because の後ろに「理由」の文が来ることと、どちらが理由かの両方を確かめる","because が入っていれば、どの順番でもよいと考える","日本語と同じように、because を文の前のほうに置く","because の後ろの語順だけを確認する"],"理由は「疲れていた」なので `because I was tired`。`Because I went to bed early, I was tired.` は「早く寝たので疲れた」と意味が逆になります。"],
+["接続詞でつないだ文を組み立てる","「明日晴れたら、海へ行きましょう。」を表す正しい英文はどれ？","明日晴れたら、海へ行きましょう。",null,["If it is sunny tomorrow, let's go to the beach.","If it will sunny tomorrow, let's go to the beach.","It is sunny if tomorrow, let's go to the beach.","Let's if it is sunny go to the beach tomorrow."],0,["If の後ろに「主語→動詞」の文が続く形と、明日のことでも If の中は現在形を使う決まりを確かめる","明日のことなので、If の中に will を入れる","日本語と同じ「晴れたら」の「たら」を後ろに置く","let's を文の真ん中に入れる"],"`If＋主語＋動詞, let's 〜.` の形です。条件を表す `if` の中は、未来のことでも現在形を使います。"],
 ["「人＋物」の順（give・show・teach）で並べる","「私は彼女に本をあげました。」を表す正しい英文はどれ？","私は彼女に本をあげました。",null,["I gave her a book.","I gave a book her.","I her gave a book.","I gave to her a book."],0,["give の後ろは「人（her）→物（a book）」の順番になることを確かめる","日本語と同じ「彼女に→本を」の順番で、to を入れる","日本語と同じように、人を動詞より前に置く","必要な単語がすべて入っていればよいと考える"],"`give＋人＋物` の順で `I gave her a book.` です。"],
 ["「人＋物」の順（give・show・teach）で並べる","「先生は私たちに英語を教えています。」を表す正しい英文はどれ？","先生は私たちに英語を教えています。",null,["Our teacher teaches us English.","Our teacher teaches English us.","Our teacher us teaches English.","Our teacher teaches to us English."],0,["teach の後ろは「人（us）→物（English）」の順番になることを確かめる","日本語と同じ「私たちに」から、to us を入れる","日本語と同じように、人を動詞より前に置く","必要な単語がすべて入っていればよいと考える"],"`teach＋人＋物` の順で `Our teacher teaches us English.` です。"],
 ["「人＋物」の順（give・show・teach）で並べる","「あなたの写真を私に見せてください。」を表す正しい英文はどれ？","あなたの写真を私に見せてください。",null,["Please show me your pictures.","Please show your pictures me.","Please me show your pictures.","Please show to me your pictures."],0,["show の後ろは「人（me）→物（your pictures）」の順番になることを確かめる","日本語と同じ「写真を→私に」の順番で並べる","日本語の「私に」から、to me を入れる","Please の後ろに人を置く"],"`show＋人＋物` の順で `Please show me your pictures.` です。"],
 ["There is / are の文を組み立てる","「机の上にコンピュータが1台あります。」を表す正しい英文はどれ？","机の上にコンピュータが1台あります。",null,["There is a computer on the desk.","There are a computer on the desk.","There is a computer the desk on.","A computer there is on the desk."],0,["「There＋be動詞＋もの＋場所」の順と、a computer（1台）に合う be動詞の両方を確かめる","There の後ろは are と決まっていると考える","日本語と同じ「机の→上に」の順番で並べる","主語の a computer を先頭に置く"],"`There is＋単数のもの＋場所` の順で `There is a computer on the desk.` です。"],
 ["There is / are の文を組み立てる","「この町にはたくさんの公園があります。」を表す正しい英文はどれ？","この町にはたくさんの公園があります。",null,["There are many parks in this town.","There is many parks in this town.","There are many park in this town.","Many parks are there this town in."],0,["many parks（複数）に合う be動詞と、名詞を複数形にすることの両方を確かめる","There の後ろは is と決まっていると考える","many があれば、名詞は単数のままでよいと考える","日本語と同じ「この町には」を後ろに置く"],"複数のものがあるときは `There are＋複数形` です。"],
-["There is / are の文を組み立てる","「あなたの学校にプールはありますか？」を表す正しい英文はどれ？","あなたの学校にプールはありますか？",null,["Is there a pool at your school?","There is a pool at your school?","Are there a pool at your school?","Does there a pool at your school?"],0,["There is の疑問文は be動詞を There の前に出す形と、a pool（1つ）に合う be動詞の両方を確かめる","文の最後に ? があれば疑問文になると考える","「ありますか」から、複数の are を使う","疑問文なので、Does で始める"],"`There is` の疑問文は `Is there 〜?` です。"],
+["There is / are の文を組み立てる","「あなたの学校にプールはありますか？」を表す正しい英文はどれ？","あなたの学校にプールはありますか？",null,["Is there a pool at your school?","There a pool is at your school?","Are there a pool at your school?","Does there a pool at your school?"],0,["There is の疑問文は be動詞を There の前に出す形と、a pool（1つ）に合う be動詞の両方を確かめる","文の最後に ? があれば疑問文になると考える","「ありますか」から、複数の are を使う","疑問文なので、Does で始める"],"`There is` の疑問文は `Is there 〜?` です。"],
 // ===== 追加（テーマ：音楽・スポーツ・テクノロジー・地球） =====
 ["過去を表す語から時制を判断する","","I ___ singing songs when I was a young boy.","私は幼い少年だったころ、歌を歌い始めました。",["start","started","will start","starts"],1,["後半の when I was a young boy（幼いころ）に注目し、いつの出来事かを判断する","主語 I に合わせて、原形を選ぶ","singing が -ing なので、今のことだと考える","songs が複数なので、それに合わせる"],"`when I was a young boy` は過去なので `started` です。"],
 ["不規則動詞の過去形を見分ける","","Ten years ago, we ___ a computer in a small room.","10年前、私たちは小さな部屋でコンピュータを作りました。",["make","made","maked","makes"],1,["Ten years ago で過去だと分かったうえで、make が不規則に変わる動詞かどうかを思い出す","過去は -ed をつけると考え、maked を選ぶ","主語 we に合わせて、原形を選ぶ","a computer が1台なので、s のつく形を選ぶ"],"`make` の過去形は不規則に変化して `made` です。"],
@@ -295,8 +338,8 @@ const RAW4=[
 ["不定詞と動名詞を見分ける","","Thank you for ___ to my concert tonight!","今夜はコンサートに来てくれてありがとう！",["come","to come","coming","came"],2,["前置詞 for の後ろに動詞を置くときの形（-ing）を思い出す","「来てくれて」から、to不定詞を選ぶ","tonight から、今のことなので原形を選ぶ","来たのは過去なので、過去形を選ぶ"],"前置詞（`for`）の後ろに動詞を置くときは動名詞（-ing）です。"],
 ["比較の形（-er・the -est・as 〜 as）を判断する","","This new phone is ___ than the old one.","この新しいスマートフォンは、古いものより薄いです。",["thin","thinner","thinnest","more thin"],1,["空欄の後ろの than に注目し、どの比較の形が必要かを考える","than があっても、形容詞は元の形でよいと考える","new と old を比べるので、最上級を選ぶ","thin を長い語と考え、more を使う"],"`than` があるので比較級です。`thin` は n を重ねて `thinner` です。"],
 ["前後の文脈から意味を推測する","","Protecting our beautiful Earth is very ___. We must take care of it.","美しい地球を守ることはとても（　）です。私たちは地球を大切にしなければなりません。",["important","boring","cheap","quiet"],0,["後ろの文 We must take care of it.（大切にしなければならない）から、意味を推測する","is very の後ろなので、形容詞ならどれでもよいと考える","beautiful と同じような、良い意味の語を感覚で選ぶ","Earth から連想する、自然の様子を表す語を選ぶ"],"「大切にしなければならない」とつながるのは `important`（大切な）です。"],
-["状態・変化を表す動詞を区別する","","I ___ my homework at home, so I couldn't show it to my teacher.","宿題を家に（　）ので、先生に見せられませんでした。",["forgot","remembered","finished","began"],0,["後半の couldn't show it（見せられなかった）と so のつながりから、宿題がどうなったかを考える","homework から、宿題を終わらせる意味の語を選ぶ","at home から、家で始めた意味の語を選ぶ","過去形の -ed がついている語を選ぶ"],"見せられなかった理由は、家に「忘れた（`forgot`）」からです。"],
-["重要熟語（be interested in など）を見抜く","","I am looking ___ to meeting my fans in Japan.","日本のファンに会えるのを楽しみにしています。",["forward","for","after","at"],0,["looking と後ろの to の組み合わせに注目し、「〜を楽しみにする」を表す熟語を思い出す","looking の後ろによく来る for を選ぶ","「ファンの世話をする」と考え、after を選ぶ","「ファンを見る」と考え、at を選ぶ"],"「〜を楽しみにする」は `look forward to 〜` です。"],
+["動詞の意味を文脈から区別する","","I ___ my homework, so I couldn't show it to my teacher.","宿題を（　）ので、先生に見せられませんでした。",["forgot","remembered","finished","began"],0,["後半の couldn't show it（見せられなかった）と so のつながりから、宿題がどうなったかを考える","homework から、宿題を終わらせる意味の語を選ぶ","「宿題を始めた」と考え、began を選ぶ","過去形の -ed がついている語を選ぶ"],"見せられなかった理由は、宿題を「忘れた（`forgot`）」からです。"],
+["重要熟語（be interested in など）を見抜く","","I visited Kyoto ___ the first time last year.","私は去年、初めて京都を訪れました。",["for","at","in","on"],0,["空欄と the first time の組み合わせに注目し、「初めて」を表すまとまりの表現を思い出す","時を表すので、時刻の前に使う at を選ぶ","「去年の中で」と考え、in を選ぶ","「その日に」と考え、on を選ぶ"],"「初めて」は `for the first time` です。"],
 ["already・yet・still の使い分けを判断する","","I'm ___ hungry. Can I have more bread?","まだお腹がすいています。もっとパンをもらえますか？",["still","yet","already","ago"],0,["後ろの Can I have more bread?（もっともらえる？）から、空腹が続いていることを表す語を選ぶ","「まだ」の日本語から、yet を選ぶ","「もう」お腹がすいたと考え、already を選ぶ","時を表す語なので、ago を選ぶ"],"肯定文で「（今も）まだ」は `still` です。"],
 ["接続詞（when・if・because）で文のつながりをつかむ","","___ you have a question, you can search for the answer online.","（　）質問があれば、インターネットで答えを検索できます。",["If","But","So","Or"],0,["前半の you have a question が「〜ならば」という条件になっていることに注目する","質問が理由だと考えて、So を選ぶ","前後が反対の内容だと考えて、But を選ぶ","文の始まりなので、どれでもよいと考える"],"「もし〜なら」という条件は `If` です。"],
 ["掲示・案内の条件（日時・料金・対象）を照合する","質問：What time can people go into the hall?","Summer Concert\nDate: August 10 (Sat.)\nStart: 6:00 p.m. (Doors open at 5:00 p.m.)\nTickets: 3,000 yen (Children under 12: free)","夏のコンサート　日にち：8月10日（土）　開演：午後6時（開場は午後5時）　チケット：3,000円（12歳未満は無料）",["At 5:00 p.m.","At 6:00 p.m.","On August 12.","At 3:00 p.m."],0,["質問の go into the hall（会場に入る）に注目し、案内の Doors open の部分を探す","案内で目立つ Start の時刻を選ぶ","数字の 3,000 から、3時を選ぶ","Date の部分から、日付を答える"],"会場に入れるのは `Doors open at 5:00 p.m.` の午後5時です。開演（Start）の時刻とは違います。"],
@@ -306,11 +349,20 @@ const RAW4=[
 ["買い物・道案内の決まった表現を選ぶ","店員の返答として最も適切なものは？","Customer: Can I try this jacket on?\nClerk: ___","客：このジャケットを試着してもいいですか？　店員：（　）",["Sure. The fitting room is over there.","It's 3,000 yen.","Yes, I'm fine.","No, it isn't."],0,["客が試着の許可を求めている場面だと捉え、店員が許可して案内する返答を選ぶ","jacket から、値段を答える返答を選ぶ","Can I 〜? なので、Yes で始まる返答ならどれでもよいと考える","No で始まる短い返答を選ぶ"],"試着を頼まれたら `Sure.` と許可し、試着室の場所を案内します。"],
 ["電話・体調の場面の表現を選ぶ","Aの返答として最も適切なものは？","A: Sorry, Ken isn't home now.\nB: Can I leave a message?\nA: ___","A：ごめんね、ケンは今家にいないの。　B：伝言をお願いできますか？　A：（　）",["Sure. Go ahead.","I'm sorry to hear that.","Yes, I am.","It's me."],0,["電話で伝言を頼まれた場面だと捉え、それを引き受ける返答を選ぶ","Ken がいないことを残念に思う返答を選ぶ","Can I 〜? の質問なので、Yes で始まる返答を選ぶ","電話なので、自分が誰かを名乗る返答を選ぶ"],"伝言を頼まれたら `Sure. Go ahead.`（どうぞ）と引き受けます。"],
 ["提案・依頼への返答を判断する","Bの返答として最も適切なものは？","A: Do you want to go to Mars with me?\nB: ___","A：私と一緒に火星に行きたい？　B：（　）",["Sounds exciting! Let's go.","Yes, I go.","No, I didn't.","You're welcome."],0,["Do you want to 〜 with me? が「誘い」だと捉え、それに答える返答を選ぶ","Do you 〜? の質問なので、Yes で始まる返答を選ぶ","No で始まる返答なら、断りになると考える","ていねいに聞こえる返答を選ぶ"],"誘いに乗るときは `Sounds exciting! Let's go.` が自然です。"],
-["会話の流れから次の発言を予測する","Bの発言として最も適切なものは？","A: Thank you for coming to our concert tonight!\nB: It was great. ___\nA: Yes, we'll come back next year.","A：今夜はコンサートに来てくれてありがとう！　B：最高でした。（　）　A：うん、来年また来るよ。",["Will you come to Japan again?","Where did you go?","How much is it?","What's wrong?"],0,["直後の A の答え Yes, we'll come back next year. に注目し、それを引き出す質問を考える","直前の It was great. だけを見て返答を考える","concert から、チケットの値段を聞く","最初の Thank you に合わせて、お礼への返答を選ぶ"],"Aが「来年また来る」と答えているので、Bは「また日本に来ますか？」と聞いたと分かります。"],
+["会話の流れから次の発言を予測する","Bの発言として最も適切なものは？","A: Thank you for coming to our concert tonight!\nB: It was great. ___\nA: Yes, we'll come back next year.","A：今夜はコンサートに来てくれてありがとう！　B：最高でした。（　）　A：うん、来年また来るよ。",["Will you come here again?","Where did you go?","How much is it?","What's wrong?"],0,["直後の A の答え Yes, we'll come back next year. に注目し、それを引き出す質問を考える","直前の It was great. だけを見て返答を考える","concert から、チケットの値段を聞く","最初の Thank you に合わせて、お礼への返答を選ぶ"],"Aが「来年また来る」と答えているので、Bは「またここに来ますか？」と聞いたと分かります。"],
 ["不定詞・比較を含む文を組み立てる","「私は世界一の選手になるために、毎日練習します。」を表す正しい英文はどれ？","私は世界一の選手になるために、毎日練習します。",null,["I practice every day to be the best player in the world.","I practice every day to the best player be in the world.","I practice to be every day the best player in the world.","I every day practice the best player to be in the world."],0,["「主語→動詞→時」の後ろに目的を表す to＋動詞の原形 を続け、the best player を一まとまりにする","日本語と同じ「なるために→練習します」の順番で並べる","to be を文の前のほうに置く","必要な単語がすべて入っていればよいと考える"],"`I practice every day`（毎日練習する）の後ろに、目的の `to be the best player in the world` を続けます。"],
 ["接続詞でつないだ文を組み立てる","「ステージにいるとき、私はとても幸せです。」を表す正しい英文はどれ？","ステージにいるとき、私はとても幸せです。",null,["When I am on stage, I am very happy.","When am I on stage, I am very happy.","I am on stage when, I am very happy.","When I on stage am, I am very happy."],0,["When の後ろにも「主語→動詞」の普通の文の順番が続くことを確かめる","When は疑問詞なので、後ろを疑問文の順番にする","日本語と同じ「いるとき」の「とき」を後ろに置く","必要な単語がすべて入っていればよいと考える"],"`When＋主語＋動詞, 主語＋動詞` の形です。"],
 ["「人＋物」の順（give・show・teach）で並べる","「明日、あなたにお気に入りの本を送ります。」を表す正しい英文はどれ？","明日、あなたにお気に入りの本を送ります。",null,["We will send you your favorite books tomorrow.","We will send your favorite books you tomorrow.","We will you send your favorite books tomorrow.","We will send to you your favorite books tomorrow."],0,["send の後ろは「人（you）→物（your favorite books）」の順番になることを確かめる","日本語と同じ「本を→あなたに」の順番で並べる","日本語の「あなたに」から、to you を入れる","人を動詞の前に置く"],"`send＋人＋物` の順で `send you your favorite books` です。"],
-["There is / are の文を組み立てる","「この町には大きなコンサートホールが1つあります。」を表す正しい英文はどれ？","この町には大きなコンサートホールが1つあります。",null,["There is a big concert hall in this town.","There are a big concert hall in this town.","There is a concert hall big in this town.","A big concert hall there is in this town."],0,["「There＋be動詞＋もの＋場所」の順と、a big concert hall（1つ）に合う be動詞の両方を確かめる","There の後ろは are と決まっていると考える","big を hall の後ろに置いて説明する","主語の a big concert hall を先頭に置く"],"`There is＋単数のもの＋場所` の順です。形容詞 `big` は名詞の前に置きます。"]
+["There is / are の文を組み立てる","「この町には大きなコンサートホールが1つあります。」を表す正しい英文はどれ？","この町には大きなコンサートホールが1つあります。",null,["There is a big concert hall in this town.","There are a big concert hall in this town.","There is a concert hall big in this town.","A big concert hall there is in this town."],0,["「There＋be動詞＋もの＋場所」の順と、a big concert hall（1つ）に合う be動詞の両方を確かめる","There の後ろは are と決まっていると考える","big を hall の後ろに置いて説明する","主語の a big concert hall を先頭に置く"],"`There is＋単数のもの＋場所` の順です。形容詞 `big` は名詞の前に置きます。"],
+// ===== 追加項目（may・不定詞の3用法） =====
+["may の意味（推量・許可）を判断する","","Nobody knows, but people ___ live on Mars in the future.","誰にも分かりませんが、人々は将来、火星に住む（　）。",["may","must","may be","are"],0,["前の Nobody knows（誰にも分からない）から、「〜かもしれない」という推量を表す語を選ぶ","in the future から、「〜しなければならない」の must を選ぶ","「かもしれない」から、may be を選ぶ","people が複数なので、be動詞の are を選ぶ"],"確かではないことを表す「〜かもしれない」は `may＋動詞の原形` です。`may be` の後ろに `live` は続きません。"],
+["may の意味（推量・許可）を判断する","","You ___ use a translation app when you travel abroad. It's OK.","海外旅行のときは翻訳アプリを使って（　）。大丈夫ですよ。",["may","must","may be","don't"],0,["後ろの It's OK.（大丈夫ですよ）に注目し、「〜してもよい」という許可を表す語を選ぶ","when you travel から、決まりを表す must を選ぶ","「使ってもいい」から、may be を選ぶ","「使わない」と考えて、don't を選ぶ"],"「〜してもよい」という許可は `may` です。"],
+["may の意味（推量・許可）を判断する","","A: ___ I use your pen?\nB: Sure. Here you are.","A：ペンを使ってもいいですか？　B：どうぞ。",["May","Must","Am","Do"],0,["B の Sure. Here you are.（どうぞ）に注目し、ていねいに許可を求める表現を考える","「使わなければならない？」と考え、Must を選ぶ","I に合わせて、be動詞の Am を選ぶ","use が一般動詞なので、Do を選ぶ"],"`May I 〜?` で「〜してもいいですか？」とていねいに許可を求めます。"],
+["may の意味（推量・許可）を判断する","","Take an umbrella. It ___ rain this afternoon.","傘を持っていきなさい。午後は雨が降る（　）。",["may","may be","is","does"],0,["前の Take an umbrella.（傘を持っていって）から、「雨が降るかもしれない」という推量を考える","「かもしれない」から、may be を選ぶ","rain を名詞と考えて、is を選ぶ","天気の話なので、一般動詞の does を選ぶ"],"「〜かもしれない」は `may＋動詞の原形` なので `may rain` です。"],
+["不定詞の3つの使い方を見分ける","この文の to connect はどの働き？","My dream is to connect everyone in the world.","私の夢は、世界中のすべての人をつなぐことです。",["〜すること（名詞的）","〜するための（形容詞的）","〜するために（副詞的）","〜しなければならない"],0,["to connect が be動詞 is の後ろにあり、My dream の中身（＝何か）を表していることに注目する","後ろに everyone があるので、目的を表すと考える","dream から、未来の予定を表すと考える","to があるので、have to と同じ意味だと考える"],"「私の夢＝世界中の人をつなぐこと」なので、名詞的用法「〜すること」です。"],
+["不定詞の3つの使い方を見分ける","この文の to sing はどの働き？","We have many new songs to sing for our fans.","私たちには、ファンのために歌う新しい曲がたくさんあります。",["〜すること（名詞的）","〜するための（形容詞的）","〜するために（副詞的）","〜しなければならない"],1,["to sing が直前の名詞 songs を後ろから説明していることに注目する","for our fans があるので、目的を表すと考える","have の後ろなので、have to と同じ意味だと考える","have の目的語なので、「〜すること」と考える"],"`songs to sing`（歌うための曲）と、名詞を説明しているので形容詞的用法です。"],
+["不定詞の3つの使い方を見分ける","この文の to see はどの働き？","I came back to Japan to see my fans again.","私はファンにまた会うために、日本に戻ってきました。",["〜すること（名詞的）","〜するための（形容詞的）","〜するために（副詞的）","〜しなければならない"],2,["to see の前で「日本に戻ってきた」と文が完成していて、何のために来たかを表していることに注目する","直前の Japan を説明していると考える","came の目的語なので、「〜すること」と考える","again から、「また〜しなければならない」と考える"],"「会うために戻ってきた」と動作の目的を表すので、副詞的用法です。"],
+["不定詞の3つの使い方を見分ける","この文の to drink はどの働き？","I am thirsty. I want something to drink.","のどがかわきました。何か飲むものがほしいです。",["〜すること（名詞的）","〜するための（形容詞的）","〜するために（副詞的）","〜しなければならない"],1,["to drink が直前の something を後ろから説明していることに注目する","want to 〜 と同じ形だと考え、「〜すること」を選ぶ","thirsty だから飲むので、目的を表すと考える","「飲まなければならない」と考える"],"`something to drink`（飲むためのもの）と名詞を説明しているので、形容詞的用法です。"]
 
 ];
 
@@ -338,7 +390,7 @@ const RAW=[
 ["接続詞・関係代名詞を理解する","","I stayed home ___ it rained yesterday.","昨日は雨が降ったので、私は家にいました。",["because","so","but","or"],0,["空欄の前後の内容を比べ、どちらが理由でどちらが結果かを考える","yesterday があるので、過去の話に合う語を選ぶ","「家にいた」と「雨が降った」が反対の内容かどうかだけを確認する","日本語の「〜ので」を見て、「だから」を表す語を選ぶ"],"空欄の後ろが理由（雨が降った）なので `because` です。`so` は前に理由、後ろに結果が来るときに使います。"],
 ["接続詞・関係代名詞を理解する","","The girl ___ is playing the piano is my sister.","ピアノを弾いている女の子は私の妹です。",["which","who","where","when"],1,["前の名詞 The girl が人であることと、空欄の後ろに動詞が続くことに注目する","piano が物なので、物を表す語を選ぶ","is が2つあるので、どちらが本動詞かだけを先に考える","my sister の意味から、家族を表す語を考える"],"人（`The girl`）を説明し、後ろに動詞が続く関係代名詞は `who` です。"],
 ["接続詞・関係代名詞を理解する","","This is the book ___ my father bought in London.","これは父がロンドンで買った本です。",["who","which","where","what"],1,["前の名詞 the book が物であることと、後ろの文に bought の目的語がないことに注目する","in London があるので、場所を表す語を選ぶ","my father が人なので、人を表す語を選ぶ","「父が買った本」の日本語から、「何」を表す語を選ぶ"],"物（`the book`）を説明する関係代名詞は `which` です。後ろの文で `bought` の目的語が抜けていることも確認できます。"],
-["接続詞・関係代名詞を理解する","","Please tell me ___ the train will arrive.","電車がいつ着くか教えてください。",["when","what","who","why"],0,["後ろの the train will arrive に足りない情報が「時・物・人・理由」のどれかを考える","tell me の後ろなので、人を表す語を選ぶ","will があるので、未来を表す語を選ぶ","the train が物なので、物を表す語を選ぶ"],"「電車がいつ着くか」と時を尋ねる文なので `when` です。"],
+["間接疑問文の語順を判断する","","I want to know the time. Please tell me ___ the train will arrive.","時刻が知りたいです。電車がいつ着くか教えてください。",["when","what","who","whose"],0,["後ろの the train will arrive が欠けた部分のない文であることと、前の文で「時刻」を知りたいと言っていることの両方に注目する","tell me の後ろなので、人を表す語を選ぶ","will があるので、未来を表す語を選ぶ","the train が物なので、物を表す語を選ぶ"],"「電車がいつ着くか」と時を尋ねる文なので `when` です。"],
 ["受動態・現在完了を判断する","","This song ___ by many people around the world.","この歌は世界中の多くの人に歌われています。",["sings","sang","is sung","singing"],2,["主語 This song が「歌う」側か「歌われる」側かと、後ろの by に注目する","主語 This song が単数なので、s のつく形を選ぶ","many people が複数なので、それに動詞を合わせる","around the world から、今も続いていることかを考える"],"歌は「歌われる」側で、`by 〜`（〜によって）があるので受け身 `be動詞＋過去分詞`（`is sung`）です。"],
 ["受動態・現在完了を判断する","","I have ___ my keys. I cannot open the door.","私は鍵をなくしてしまいました。ドアを開けられません。",["lose","lost","losing","loses"],1,["空欄の前の have に注目し、have の後ろにどんな形が来るかを考える","cannot open が現在のことなので、現在形を選ぶ","keys が複数なので、それに合う形を選ぶ","ドアが開かない理由を、文の意味から想像する"],"`have＋過去分詞` は現在完了で、「なくして今もない」状態を表します。`lose` の過去分詞は `lost` です。"],
 ["受動態・現在完了を判断する","","Have you ever ___ sushi?","あなたは今までにすしを食べたことがありますか？",["eat","ate","eaten","eating"],2,["文頭の Have と ever に注目し、どんな文の形かを考える","疑問文なので、動詞は原形にする","sushi が食べ物なので、食べる意味の語の形を比べる","過去の経験を聞いているので、過去形を選ぶ"],"`Have＋主語＋ever＋過去分詞?` で経験を尋ねます。`eat` の過去分詞は `eaten` です。"],
@@ -361,9 +413,9 @@ const RAW=[
 ["動詞と前置詞の組み合わせを知る","","Please take ___ your shoes at the entrance.","玄関で靴を脱いでください。",["off","on","in","up"],0,["take と shoes の組み合わせと、at the entrance（玄関で）という場面から表現を選ぶ","shoes から「靴をはく」を連想し、on を選ぶ","at the entrance から、中に入るので in を選ぶ","Please があるので、命令文であることだけを確認する"],"`take off` は「（服や靴を）脱ぐ」です。身につけるときは `put on` を使います。"],
 ["動詞と前置詞の組み合わせを知る","","She is good ___ playing tennis.","彼女はテニスをするのが上手です。",["in","at","for","on"],1,["be good の後ろにまとまりで使う前置詞を思い出す","「テニスで」という日本語から、in を選ぶ","good for 〜（〜に良い）という表現を思い出して選ぶ","playing が -ing 形であることだけを確認する"],"「〜が得意だ」は `be good at 〜` です。後ろに動詞が来るときは `at＋-ing` になります。"],
 ["動詞と前置詞の組み合わせを知る","","I always listen ___ the radio in the morning.","私はいつも朝にラジオを聴きます。",["at","to","with","of"],1,["動詞 listen と目的語 the radio のつなぎ方に注目し、listen とセットになる前置詞を思い出す","in the morning から、時間を表す at を選ぶ","「ラジオで聴く」という日本語から、with を選ぶ","always があるので、習慣の文であることだけを確認する"],"聴く対象を続けるときは `listen to 〜` の形です。"],
-["熟語・定型表現を見抜く","","There ___ many trees in this park.","この公園にはたくさんの木があります。",["is","are","be","been"],1,["There の後ろの be動詞は後ろの名詞に合わせる、という決まりに注目して many trees を見る","this park が単数なので、単数に合う形を選ぶ","There が主語だと考え、単数として扱う","in this park の場所から、文の時制を考える"],"`There is / are 〜` は、be動詞の後ろの名詞に合わせます。`many trees` は複数なので `are` です。"],
+["主語と動詞を見つける","","There ___ many trees in this park.","この公園にはたくさんの木があります。",["is","are","be","been"],1,["There の後ろの be動詞は後ろの名詞に合わせる、という決まりに注目して many trees を見る","this park が単数なので、単数に合う形を選ぶ","There が主語だと考え、単数として扱う","in this park の場所から、文の時制を考える"],"`There is / are 〜` は、be動詞の後ろの名詞に合わせます。`many trees` は複数なので `are` です。"],
 ["熟語・定型表現を見抜く","","It ___ me thirty minutes to walk to the station.","駅まで歩いて30分かかります。",["spends","takes","makes","uses"],1,["「It ＿ 人＋時間＋to 〜」という決まった形に注目し、時間がかかることを表す表現を思い出す","「時間を使う」という意味から、spend を選ぶ","「30分を使う」の日本語から、use を選ぶ","主語 It が三人称単数なので、s がついていることだけを確認する"],"「（人が）〜するのに（時間が）かかる」は `It takes＋人＋時間＋to＋動詞の原形` です。"],
-["熟語・定型表現を見抜く","","Why ___ we go to the zoo this weekend?","今週末、動物園に行きませんか？",["don't","aren't","didn't","haven't"],0,["「Why ＿ we＋動詞の原形?」という形に注目し、提案を表す決まった表現を思い出す","this weekend があるので、未来の文になる語を考える","Why があるので、理由を聞く質問だと考える","go が一般動詞なので、do の仲間を選ぶことだけを確認する"],"`Why don't we＋動詞の原形 〜?` は「〜しませんか？」という提案の決まった表現です。"],
+["熟語・定型表現を見抜く","","Why ___ we go to the zoo this weekend?","今週末、動物園に行きませんか？",["don't","aren't","doesn't","haven't"],0,["「Why ＿ we＋動詞の原形?」という形に注目し、提案を表す決まった表現を思い出す","this weekend があるので、未来の文になる語を考える","Why があるので、理由を聞く質問だと考える","go が一般動詞なので、do の仲間を選ぶことだけを確認する"],"`Why don't we＋動詞の原形 〜?` は「〜しませんか？」という提案の決まった表現です。"],
 ["熟語・定型表現を見抜く","","Please ___ care of your health.","健康に気をつけてください。",["make","take","do","get"],1,["空欄と care of の組み合わせに注目し、まとまりで使う表現を思い出す","「健康に気をつける」から、注意を払う意味の語を考える","「健康を作る」と考えて、make を選ぶ","Please で始まるので、動詞の原形であることだけを確認する"],"`take care of 〜` で「〜に気をつける・〜の世話をする」という熟語です。"],
 // ===== 英文を読み解く力 =====
 ["英文の主語・動詞を特定する","この文の本動詞（文の中心の動詞）はどれ？","The boy wearing a blue cap is my cousin.","青い帽子をかぶっている男の子は私のいとこです。",["The boy","wearing","is","my cousin"],2,["文の骨組みを「誰が」と「どうである」に分け、The boy を説明する部分を外して考える","-ing の形は動きを表すので、wearing を動詞と考える","文頭の語が主語なので、その次の語を動詞と考える","my cousin の意味から、文の内容を想像する"],"`wearing a blue cap` は `The boy` を説明する飾りです。骨組みは `The boy is my cousin.` で、本動詞は `is` です。"],
@@ -414,8 +466,8 @@ const RAW=[
 ["日本語の内容を簡単な英文にする","「私たちは公園で写真を撮りました。」を表す正しい英文はどれ？","私たちは公園で写真を撮りました。",null,["We took pictures in the park.","We take pictures in the park.","We taking pictures in the park.","We taked pictures in the park."],0,["「撮りました」が過去であることに注目し、take の過去形を思い出す","過去のことは -ed をつければよいと考える","「撮っていました」と同じだと考え、-ing の形を選ぶ","「公園で」の位置が正しい英文ならどれでもよいと考える"],"「写真を撮る」は `take pictures` で、`take` の過去形は不規則に変化する `took` です。"],
 ["基本的な語順で英文を組み立てる","「私は音楽を聴くのが好きです。」を表す正しい英文はどれ？","私は音楽を聴くのが好きです。",null,["I like listening to music.","I listening to music like.","Like I listening to music.","I music to listening like."],0,["英語の基本の順番「主語→動詞→目的語」に沿って並べる","日本語と同じ「私は→音楽を→好き」の順番で並べる","大事な語 like を先頭に置く","必要な単語がすべて入っている英文ならどれでもよいと考える"],"英語の基本は「主語＋動詞＋目的語」です。`I` の後ろに `like`、その後ろに `listening to music` を置きます。"],
 ["基本的な語順で英文を組み立てる","「彼女は放課後に図書館へ行きます。」を表す正しい英文はどれ？","彼女は放課後に図書館へ行きます。",null,["She goes to the library after school.","She after school goes to the library.","Goes she to the library after school.","She to the library goes after school."],0,["「主語→動詞」の後ろに「場所→時」を並べる英語の順番で考える","日本語と同じ「彼女は→放課後に→図書館へ→行きます」の順番で並べる","動詞 goes を先頭に置く","必要な単語がすべて入っている英文ならどれでもよいと考える"],"英語では「主語＋動詞」の後ろに「場所（`to the library`）」→「時（`after school`）」の順で続けます。"],
-["基本的な語順で英文を組み立てる","「その本を私に見せてくれますか？」を表す正しい英文はどれ？","その本を私に見せてくれますか？",null,["Can you show me the book?","Can you show me to the book?","You can show me the book?","Can show you me the book?"],0,["「Can＋主語＋動詞」の疑問文の語順と、show の後ろの「人→物」の順番の両方を確かめる","日本語の「私に」に合わせて、to を入れる","日本語と同じ順番で英単語を並べる","文の最後に ? があれば疑問文になると考える"],"`Can＋主語＋動詞の原形 〜?` の語順で、`show` の後ろは「人（`me`）→物（`the book`）」の順です。"],
-["基本的な語順で英文を組み立てる","「それはとても面白い本でした。」を表す正しい英文はどれ？","それはとても面白い本でした。",null,["It was a very interesting book.","It was interesting a very book.","It was a book very interesting.","A very interesting book it was."],0,["名詞 book の前に「a→very→interesting」の順で説明の語を並べる","日本語と同じように「本でした」の部分を最後に置く","interesting を book の後ろに置いて説明する","大事な語を先頭に置き、強調する"],"名詞の前に形容詞をつけるときは `a＋（very）＋形容詞＋名詞` の順になります。"],
+["基本的な語順で英文を組み立てる","「その本を私に見せてくれますか？」を表す正しい英文はどれ？","その本を私に見せてくれますか？",null,["Can you show me the book?","Can you show me to the book?","You can me show the book?","Can show you me the book?"],0,["「Can＋主語＋動詞」の疑問文の語順と、show の後ろの「人→物」の順番の両方を確かめる","日本語の「私に」に合わせて、to を入れる","日本語と同じ順番で英単語を並べる","文の最後に ? があれば疑問文になると考える"],"`Can＋主語＋動詞の原形 〜?` の語順で、`show` の後ろは「人（`me`）→物（`the book`）」の順です。"],
+["基本的な語順で英文を組み立てる","「それはとても面白い本でした。」を表す正しい英文はどれ？","それはとても面白い本でした。",null,["It was a very interesting book.","It was interesting a very book.","It was a book very interesting.","A very book interesting it was."],0,["名詞 book の前に「a→very→interesting」の順で説明の語を並べる","日本語と同じように「本でした」の部分を最後に置く","interesting を book の後ろに置いて説明する","大事な語を先頭に置き、強調する"],"名詞の前に形容詞をつけるときは `a＋（very）＋形容詞＋名詞` の順になります。"],
 ["理由を表現する","「私は眠いので、早く寝ます。」になるように空欄を埋めると？","I will go to bed early ___.","私は眠いので、早く寝ます。",["because I am sleepy","so I am sleepy","but I am sleepy","when I am sleepy"],0,["「眠い」が「早く寝る」の理由になっていることに注目し、理由を表すつなぎの言葉を選ぶ","「〜ので」を「だから」と考え、結果を表す語を選ぶ","「眠いときに寝る」と考え、時を表す語を選ぶ","sleepy の意味だけを確かめて選ぶ"],"理由を後ろに続けるときは `because` を使います。"],
 ["理由を表現する","「健康になりたいから、毎日走っています。」になるように空欄を埋めると？","I run every day ___.","私は毎日走っています。健康になりたいからです。",["because I want to be healthy","although I want to be healthy","so I want to be healthy","before I want to be healthy"],0,["「健康になりたい」が「毎日走る」の理由であることに注目し、理由を表すつなぎの言葉を選ぶ","「なぜなら」を「だから」と考え、結果を表す語を選ぶ","「健康になる前に走る」と考え、時を表す語を選ぶ","want to be healthy の意味だけを確かめて選ぶ"],"「なぜなら〜だから」と理由を示すのは `because` です。"],
 ["理由を表現する","「雨が降っていたので、試合を中止しました。」になるように空欄を埋めると？","We canceled the game ___.","雨が降っていたので、私たちは試合を中止しました。",["because it was raining","because it rains","because is raining","so it was raining"],0,["理由を表す because と、前の文（canceled）に合う過去の形の両方を確かめる","because が入っていればどれでもよいと考える","雨はよく降るものなので、現在形を選ぶ","「降っていた」の「いた」から、is を使う"],"前の文が過去なので、理由の部分も過去の状況（`it was raining`）に合わせて `because` でつなぎます。"],
@@ -427,7 +479,7 @@ const RAW=[
 ["質問に対して適切に答える","質問への答えとして最も適切なものは？","How do you come to school?","あなたはどうやって学校に来ますか？",["I come to school by bike.","Yes, I do.","At eight o'clock.","With my friends."],0,["How が「方法・手段」を聞いていることに注目し、通学の手段を答えている文を選ぶ","do you が含まれるので、Yes / No で答える","school から、学校に着く時刻を答える","一緒に行く人を答えれば、質問に答えたことになると考える"],"`How do you come to school?` は通学の手段を聞いているので、`by bike`（自転車で）のように答えます。"],
 // ===== 3級：テーマ問題（宇宙・AI・努力） =====
 ["受動態・現在完了を判断する","","I have never ___ such a fast computer before.","私はこれまでに、こんなに速いコンピュータを見たことがありません。",["see","saw","seen","seeing"],2,["have never と before に注目し、経験を表す現在完了（have＋過去分詞）の形を考える","「見たことがない」の「た」から、過去形を選ぶ","before（前に）から、過去の話だと考える","such a fast computer の意味から、驚きの気持ちを考える"],"`have never＋過去分詞` で「一度も〜したことがない」という経験を表します。`see` の過去分詞は `seen` です。"],
-["受動態・現在完了を判断する","","Our cars ___ in many countries.","私たちの車は多くの国で使われています。",["use","used","are used","are using"],2,["主語 Our cars が「使う」側か「使われる」側かに注目する","主語 Our cars が複数なので、s のない原形を選ぶ","in many countries から、今も続いていることを考え、進行形を選ぶ","「使われています」の「た」から、過去形を選ぶ"],"車は「使われる」側なので、受け身 `are used` です。"],
+["受動態・現在完了を判断する","","Our cars ___ in many countries.","私たちの車は多くの国で使われています。",["use","used","are used","are using"],2,["主語 Our cars が「使う」側か「使われる」側かに注目する","主語 Our cars が複数なので、s のない原形を選ぶ","in many countries から、今も続いていることを考え、進行形を選ぶ","「使われて」の部分から、過去形の used だけを選ぶ"],"車は「使われる」側なので、受け身 `are used` です。"],
 ["受動態・現在完了を判断する","","I have dreamed of going to space ___ I was a child.","私は子どものころから、宇宙へ行くことを夢見てきました。",["since","for","when","during"],0,["後ろの I was a child が「始まった時点」か「期間の長さ」かに注目する","have dreamed が現在完了なので、for を選ぶ","「子どものころ」の「ころ」から、when を選ぶ","「〜の間」と考え、during を選ぶ"],"「〜のときから（ずっと）」と始まった時点を表すのは `since` です。"],
 ["接続詞・関係代名詞を理解する","","AI is a new technology ___ will change our lives.","AIは、私たちの生活を変えるであろう新しい技術です。",["who","which","where","what"],1,["前の名詞 a new technology が物であることと、後ろに動詞 will change が続くことに注目する","AI が人のように考えるので、人を表す語を選ぶ","「生活の中で」と考え、場所を表す語を選ぶ","「何が」と考え、what を選ぶ"],"物（`a new technology`）を説明する主格の関係代名詞は `which` です。"],
 ["接続詞・関係代名詞を理解する","","People ___ work hard are respected by many others.","一生懸命働く人は、多くの人から尊敬されます。",["who","which","where","whose"],0,["前の名詞 People が人であることと、後ろに動詞 work が続くことに注目する","are respected の受け身に合わせて語を選ぶ","work から、働く場所を表す語を選ぶ","「人々の」と考え、whose を選ぶ"],"人（`People`）を説明し、後ろに動詞が続く関係代名詞は `who` です。"],
@@ -442,12 +494,36 @@ const RAW=[
 // ===== 追加（バランス調整） =====
 ["動詞の形を判断する","","An AI chat tool is a smart tool that ___ your questions.","AIチャットツールは、あなたの質問に答えてくれる賢い道具です。",["answer","answers","answering","answered"],1,["that の前の名詞 a smart tool（単数）が、that の後ろの動詞の主語になっていることに注目する","直前の your questions が複数なので、s のない形を選ぶ","「答えてくれる」から、-ing の形を選ぶ","AI が作られた道具なので、受け身の -ed を選ぶ"],"`that` の後ろの動詞の主語は `a smart tool`（単数）なので、三単現の `answers` です。"],
 ["時制を判断する","","He started working on health problems twenty years ago, and he is still working on them. He ___ hard for twenty years.","彼は20年前に健康問題に取り組み始め、今も取り組んでいます。彼は20年間ずっと懸命に働いてきました。",["works","worked","has worked","will work"],2,["for twenty years と、前の文の still（今も）の両方に注目し、過去から今まで続いていることを表す形を考える","twenty years ago から、過去形を選ぶ","is still working から、現在形を選ぶ","主語 He に合わせて、s のつく形を選ぶ"],"過去に始まって今も続いていることは、現在完了 `has worked`（ずっと〜してきた）で表します。"],
-["助動詞の後ろを判断する","","Our chips can ___ for many different things.","私たちのチップは、さまざまなことに使うことができます（使われることができます）。",["use","be used","used","using"],1,["主語 Our chips が「使う」側か「使われる」側かと、助動詞 can の後ろの形の両方に注目する","can の後ろは原形なので、use を選ぶ","「使われる」から、過去分詞だけを選ぶ","for many things から、-ing の形を選ぶ"],"チップは「使われる」側です。助動詞の後ろの受け身は `can be＋過去分詞` なので `be used` です。"],
+["助動詞の後ろを判断する","","Our chips can ___ for many different things.","私たちのチップは、さまざまな用途に使うことができます。",["use","be used","used","using"],1,["主語 Our chips が「使う」側か「使われる」側かと、助動詞 can の後ろの形の両方に注目する","can の後ろは原形なので、use を選ぶ","「使われる」から、過去分詞だけを選ぶ","for many things から、-ing の形を選ぶ"],"チップは「使われる」側です。助動詞の後ろの受け身は `can be＋過去分詞` なので `be used` です。"],
 ["比較表現を見分ける","","This is the ___ concert that I have ever seen.","これは私が今までに見た中で最高のコンサートです。",["good","better","best","well"],2,["前の the と、後ろの that I have ever seen（今までに見た中で）に注目し、比較の形を考える","than がないので、比較級ではなく原級を選ぶ","「最高」の意味から、good を選ぶ","have seen の動詞を説明するので、副詞の well を選ぶ"],"`the＋最上級＋that I have ever 〜` で「今までに〜した中で一番…」です。`good` の最上級は `best` です。"],
 ["文章の要点をつかむ","この文章が一番伝えたいことは？","Many young people around the world use AI tools. They use them to find information, study languages, and write emails. AI tools are becoming a part of our daily lives.","世界中の多くの若者がAIツールを使っています。情報を探したり、語学を勉強したり、メールを書いたりするのに使います。AIツールは私たちの日常生活の一部になりつつあります。",["AI tools are becoming a part of daily life.","AI tools are very expensive.","Young people don't like studying.","Emails are difficult to write."],0,["最後の文（まとめ）に注目し、例をまとめて言っている選択肢を選ぶ","真ん中の文の例（情報・語学・メール）のうち1つだけを選ぶ","本文に出てくる単語 emails を含む選択肢を選ぶ","自分の考えに近い選択肢を選ぶ"],"真ん中の文は具体例で、最後の文がそれをまとめた要点です。"],
 ["質問と本文の該当箇所を対応させる","質問：When will the concert start?","Hi Ken,\nWe are excited to meet you again soon. Our concert in Osaka will start at 7 p.m. on July 20. Please come early to get a good seat.\nYour friends, The Stars","ケンへ　もうすぐまた会えるのを楽しみにしています。大阪でのコンサートは7月20日の午後7時に始まります。良い席を取るために早めに来てください。　ザ・スターズより",["At 7 p.m. on July 20.","Early in the morning.","At 7 a.m. on July 2.","Soon."],0,["質問の start に注目し、本文で will start の後ろを探す","本文で最初に出てくる時を表す語 soon を選ぶ","Please come early の early から答えを考える","数字の 7 が入っている選択肢ならどれでもよいと考える"],"`will start at 7 p.m. on July 20` に対応する `At 7 p.m. on July 20.` です。"],
 ["質問に対して適切に答える","質問への答えとして最も適切なものは？","Have you ever watched the World Cup final?","あなたは今までにワールドカップの決勝戦を見たことがありますか？",["Yes, I have. It was exciting.","Yes, I did watch.","No, I don't.","I watch it tomorrow."],0,["Have you ever 〜? が「経験」を尋ねていることに注目し、have を使って答えている文を選ぶ","watched が過去形なので、did を使って答える","No で始まっていれば、どの答えでもよいと考える","World Cup から、次に見る予定を答える"],"`Have you ever 〜?` には `Yes, I have.` / `No, I haven't.` で答えます。"],
-["質問に対して適切に答える","質問への答えとして最も適切なものは？","What do you want to be in the future?","あなたは将来、何になりたいですか？",["I want to be a singer.","Yes, I want.","I was a singer.","I like singing in the past."],0,["What と want to be が「将来なりたいもの」を尋ねていることに注目し、それを具体的に答える文を選ぶ","Do you want 〜? と同じだと考え、Yes で答える","be から、過去の自分を答える","好きなことを答えれば、質問に答えたことになると考える"],"`What do you want to be?` には `I want to be 〜.` と、なりたいものを答えます。"]
+["質問に対して適切に答える","質問への答えとして最も適切なものは？","What do you want to be in the future?","あなたは将来、何になりたいですか？",["I want to be a singer.","Yes, I want.","I was a singer.","I like singing in the past."],0,["What と want to be が「将来なりたいもの」を尋ねていることに注目し、それを具体的に答える文を選ぶ","Do you want 〜? と同じだと考え、Yes で答える","be から、過去の自分を答える","好きなことを答えれば、質問に答えたことになると考える"],"`What do you want to be?` には `I want to be 〜.` と、なりたいものを答えます。"],
+// ===== 追加項目（間接疑問・疑問詞＋to・It is for to・付加疑問・現在完了進行形・分詞） =====
+["間接疑問文の語順を判断する","","Do you know ___?","あなたは、このAIツールがどのように動くか知っていますか？",["how this AI tool works","how does this AI tool work","how works this AI tool","this AI tool how works"],0,["Do you know の後ろに疑問詞が入ると、その後ろは「主語＋動詞」の普通の文の順番になることに注目する","How does 〜 work? という疑問文の形をそのまま入れる","疑問詞の直後に動詞を置く","文の最後に ? があるので、疑問文の順番ならどれでもよいと考える"],"文の中に疑問詞を入れるときは `疑問詞＋主語＋動詞`（`how this AI tool works`）の順になります。"],
+["間接疑問文の語順を判断する","","Please tell me ___ for the Earth.","私たちが地球のために何ができるか教えてください。",["what we can do","what can we do","what do we can","we can do what"],0,["tell me の後ろに「何ができるか」を入れる形だと捉え、疑問詞の後ろを「主語＋動詞」の順番にする","What can we do? という疑問文の形をそのまま入れる","can を do の前に置けばよいと考え、疑問文の do も入れる","日本語と同じ「何が→できるか」の順番で、what を最後に置く"],"`tell me＋疑問詞＋主語＋動詞` で「〜か教えて」です。`what we can do` の順になります。"],
+["間接疑問文の語順を判断する","","Can you tell me ___?","次の電車がいつ出発するか教えてくれますか？",["when the next train leaves","when does the next train leave","when leaves the next train","the next train when leaves"],0,["tell me の後ろに疑問詞のかたまりが入ると、「疑問詞＋主語＋動詞」の順番になり、動詞の形も主語に合わせることに注目する","When does 〜 leave? という疑問文の形をそのまま入れる","疑問詞の直後に動詞を置く","主語 the next train を先頭に置く"],"`when the next train leaves` の順です。疑問文の `does` は使わず、動詞は主語に合わせて `leaves` になります。"],
+["疑問詞＋to不定詞（how to など）を見抜く","","You don't need a book to learn ___ use this phone.","このスマートフォンの使い方を学ぶのに、本は必要ありません。",["how to","what to","how","to how"],0,["「使い方（どうやって使うか）」の意味と、後ろに動詞の原形 use が続くことの両方に注目し、疑問詞＋to の形を考える","「何を」と考え、what to を選ぶ","learn の後ろなので、疑問詞だけでよいと考える","to を先に置き、疑問詞を後ろにする"],"`how to＋動詞の原形` で「〜の仕方」です。"],
+["疑問詞＋to不定詞（how to など）を見抜く","","We are thinking about ___ do next for clean energy.","私たちは、クリーンエネルギーのために次に何をすべきか考えています。",["what to","how to","where to","to what"],0,["do の後ろに目的語がないことと、「次に何をすべきか」という意味の両方に注目する","「どうやって」と考え、how to を選ぶ","「どこで」と考え、where to を選ぶ","to を先に置き、疑問詞を後ろにする"],"`what to do` で「何をすべきか」です。`do` の目的語が `what` になっています。"],
+["疑問詞＋to不定詞（how to など）を見抜く","","I didn't know ___ go, so I asked a police officer.","どこへ行けばいいか分からなかったので、警察官にたずねました。",["where to","what to","who to","to where"],0,["後半の「警察官にたずねた」（道をたずねる場面）に注目し、「どこへ〜すべきか」を表す形を考える","「何を」と考え、what to を選ぶ","「誰に」と考え、who to を選ぶ","to を先に置き、疑問詞を後ろにする"],"`where to go` で「どこへ行けばいいか」です。道に迷って警察官にたずねた場面です。"],
+["疑問詞＋to不定詞（how to など）を見抜く","","I don't know ___ cook this fish. Can you show me the steps?","この魚の料理の仕方が分かりません。手順を見せてくれますか？",["how to","what to","where to","to how"],0,["後ろの Can you show me the steps?（手順を見せて）に注目し、「やり方」を表す形を考える","「何を料理するか」と考え、what to を選ぶ","「どこで料理するか」と考え、where to を選ぶ","to を先に置き、疑問詞を後ろにする"],"手順を聞いているので `how to cook`（料理の仕方）です。"],
+["It is … for 人 to 〜 の形を見抜く","","It is very easy ___ customers to buy things online.","お客さんにとって、インターネットで物を買うのはとても簡単です。",["for","of","to","with"],0,["It is very easy の後ろに「人」と to＋動詞 が続く形に注目し、「人にとって」を表す前置詞を考える","「お客さんの」と考え、of を選ぶ","「お客さんに」と考え、to を選ぶ","「お客さんと一緒に」と考え、with を選ぶ"],"`It is＋形容詞＋for＋人＋to＋動詞の原形` で「（人）にとって〜することは…だ」です。"],
+["It is … for 人 to 〜 の形を見抜く","","It is important for young players ___ healthy food.","若い選手にとって、健康的な食べ物を食べることは大切です。",["to eat","eat","eating","eats"],0,["It is important for 人 の後ろに続く形（to＋動詞の原形）を思い出す","「食べること」と考えて、-ing の形を選ぶ","players が複数なので、原形を選ぶ","主語 It に合わせて、s のつく形を選ぶ"],"`It is … for 人` の後ろは `to＋動詞の原形` です。"],
+["It is … for 人 to 〜 の形を見抜く","","___ is difficult for me to wake up early.","私にとって、早起きするのは難しいです。",["It","This","That","There"],0,["後ろに for me to 〜 が続く形に注目し、to 以下の内容を指す形の主語を考える","「これは」と考え、This を選ぶ","「それは」と考え、That を選ぶ","「〜がある」と考え、There を選ぶ"],"to 以下（早起きすること）を指す主語は `It` です。"],
+["It is … for 人 to 〜 の形を見抜く","","It is fun ___ to watch the soccer game together.","私たちにとって、一緒にサッカーの試合を見るのは楽しいです。",["for us","for we","to us","us"],0,["for の後ろの「人」は目的格（us）になることと、It is … for 人 to 〜 の形の両方に注目する","「私たちにとって」の「私たちは」から、主語の形 we を使う","「私たちに」と考え、to us を選ぶ","前置詞はいらないと考え、us だけを入れる"],"`for＋人` の「人」は目的格なので `for us` です。"],
+["付加疑問文の形を判断する","","Music makes our lives wonderful, ___ it?","音楽は私たちの人生をすばらしいものにしますよね？",["doesn't","isn't","don't","does"],0,["前の文の動詞（一般動詞の三単現 makes）と、肯定か否定かの両方に注目して付加疑問の形を決める","it があるので、be動詞の isn't を選ぶ","lives が複数なので、don't を選ぶ","前の文と同じ肯定の形にそろえる"],"肯定文の一般動詞（`makes`）には、否定の `doesn't it?` をつけます。"],
+["付加疑問文の形を判断する","","You didn't forget your training today, ___ you?","今日のトレーニングを忘れていないよね？",["did","didn't","do","were"],0,["前の文が didn't（過去の否定）であることに注目し、反対の肯定の形を考える","前の文と同じ否定の形にそろえる","today があるので、現在の do を選ぶ","you があるので、be動詞の were を選ぶ"],"否定文には肯定の付加疑問をつけます。過去なので `did you?` です。"],
+["付加疑問文の形を判断する","","This computer is very fast, ___ it?","このコンピュータはとても速いですよね？",["isn't","doesn't","is","wasn't"],0,["前の文の動詞が be動詞の is で、肯定文であることの両方に注目する","fast（速く動く）から、一般動詞の doesn't を選ぶ","前の文と同じ肯定の形にそろえる","付加疑問は過去の形にすると考える"],"肯定の be動詞（`is`）の文には `isn't it?` をつけます。"],
+["付加疑問文の形を判断する","","You can swim, ___ you?","あなたは泳げますよね？",["can't","don't","can","aren't"],0,["前の文に助動詞 can があり、肯定文であることの両方に注目する","swim が一般動詞なので、don't を選ぶ","前の文と同じ肯定の形にそろえる","you があるので、be動詞の aren't を選ぶ"],"助動詞の文には同じ助動詞を使います。肯定文なので `can't you?` です。"],
+["現在完了進行形を判断する","","I have been ___ soccer since I was a little boy.","私は小さいころからずっとサッカーをし続けています。",["playing","played","play","to play"],0,["have been の後ろに注目し、「ずっと〜し続けている」を表す形を考える","have があるので、過去分詞の played を選ぶ","since I was 〜 の was から、過去を表す形を選ぶ","主語 I に合わせて、原形を選ぶ"],"`have been＋-ing` で「（過去から今まで）ずっと〜し続けている」です。"],
+["現在完了進行形を判断する","","We ___ developing fast computer chips for many years.","私たちは何年もの間、速いコンピュータチップを開発し続けています。",["have been","has been","are been","have"],0,["後ろの developing と for many years に注目し、主語 We に合う「ずっと〜し続けている」の形を考える","been があればよいと考え、has been を選ぶ","developing が -ing なので、are を使う","have だけで現在完了になると考える"],"主語 `We` には `have been＋-ing` を使います。"],
+["現在完了進行形を判断する","","It has been ___ since this morning.","今朝からずっと雨が降り続いています。",["raining","rained","rain","rains"],0,["has been と since this morning に注目し、「ずっと〜し続けている」を表す形を考える","has があるので、過去分詞の rained を選ぶ","主語 It に合わせて、s のつく形を選ぶ","天気の話なので、原形を選ぶ"],"`has been raining` で「（今朝から）ずっと雨が降り続いている」です。"],
+["現在完了進行形を判断する","","How long ___ you been waiting for the bus?","あなたはどのくらいバスを待ち続けていますか？",["have","did","are","were"],0,["後ろの been waiting と How long（どのくらいの間）に注目し、現在完了進行形の疑問文の形を考える","waiting が -ing なので、are を選ぶ","過去のことと考え、did を選ぶ","How long から、過去の were を選ぶ"],"`How long have you been＋-ing?` で「どのくらい〜し続けていますか」です。"],
+["名詞を説明する分詞（-ing・過去分詞）を見分ける","","Look at the fans ___ happily in the stadium!","スタジアムで楽しそうに踊っているファンを見て！",["dancing","danced","dances","are dancing"],0,["空欄が名詞 the fans を後ろから説明していることと、ファンが「踊っている」側であることの両方に注目する","Look! があるので、進行形の are dancing を選ぶ","fans が複数なので、それに合う動詞の形を選ぶ","過去のことと考え、danced を選ぶ"],"「〜している（名詞）」は `名詞＋-ing` で表します。ファンが自分で踊っているので `dancing` です。"],
+["名詞を説明する分詞（-ing・過去分詞）を見分ける","","I love watching movies ___ in Japan.","私は日本で作られた映画を見るのが大好きです。",["made","making","make","makes"],0,["空欄が名詞 movies を後ろから説明していることと、映画が「作る」側か「作られる」側かの両方に注目する","watching が -ing なので、それにそろえる","movies が複数なので、原形を選ぶ","love の主語 I に合わせて、形を考える"],"映画は「作られる」側なので、過去分詞 `made` で後ろから説明します。"],
+["名詞を説明する分詞（-ing・過去分詞）を見分ける","","The boy ___ under the tree is my brother.","木の下に座っている男の子は私の弟です。",["sitting","sit","sits","is sitting"],0,["空欄が The boy を後ろから説明していて、文の本動詞は後ろの is であることに注目する","「座っている」から、進行形の is sitting を選ぶ","主語 The boy に合わせて、s のつく形を選ぶ","主語の後ろなので、原形を選ぶ"],"本動詞は `is` なので、空欄は男の子の説明です。「座っている男の子」は `the boy sitting 〜` です。"],
+["名詞を説明する分詞（-ing・過去分詞）を見分ける","","This is a phone ___ by many people.","これは多くの人に使われているスマートフォンです。",["used","using","uses","is used"],0,["空欄が a phone を後ろから説明していることと、後ろの by many people（〜によって）の両方に注目する","「使われている」の「いる」から、-ing の形を選ぶ","a phone が単数なので、s のつく形を選ぶ","受け身なので、is used を選ぶ"],"スマートフォンは「使われる」側なので、過去分詞 `used` で後ろから説明します。文にはすでに `is` があります。"]
 
 ];
 
@@ -460,13 +536,13 @@ const GRADES={
   {name:"会話を理解する力",desc:"あいさつ・お礼・誘いへの自然な受け答えを考える",items:["あいさつ・お礼への返答を選ぶ","依頼・誘いへの返答を選ぶ","疑問詞の質問に合う答えを選ぶ"]},
   {name:"英語で表現する力",desc:"日本語の意味に合わせて、英語の語順に並べる",items:["主語→動詞→目的語の語順に並べる","場所・時の語句を正しい位置に置く","否定文・疑問文の語順に並べかえる"]}]},
  "4":{label:"4級",theme:"時間の流れ（過去・未来）と、文をつなぐ力を身につける",level:"中学2年",groups:[
-  {name:"文法を見抜く力",desc:"時制・助動詞・不定詞・比較のルールから判断する",items:["過去を表す語から時制を判断する","不規則動詞の過去形を見分ける","will・be going to で未来を判断する","過去進行形を判断する","must・should・have to を使い分ける","不定詞と動名詞を見分ける","比較の形（-er・the -est・as 〜 as）を判断する"]},
-  {name:"単語・熟語を推測する力",desc:"文脈・語の働き・決まった組み合わせから候補を絞る",items:["前後の文脈から意味を推測する","状態・変化を表す動詞を区別する","重要熟語（be interested in など）を見抜く","already・yet・still の使い分けを判断する"]},
+  {name:"文法を見抜く力",desc:"時制・助動詞・不定詞・比較のルールから判断する",items:["過去を表す語から時制を判断する","不規則動詞の過去形を見分ける","will・be going to で未来を判断する","過去進行形を判断する","must・should・have to を使い分ける","不定詞と動名詞を見分ける","比較の形（-er・the -est・as 〜 as）を判断する","may の意味（推量・許可）を判断する","不定詞の3つの使い方を見分ける"]},
+  {name:"単語・熟語を推測する力",desc:"文脈・語の働き・決まった組み合わせから候補を絞る",items:["前後の文脈から意味を推測する","動詞の意味を文脈から区別する","重要熟語（be interested in など）を見抜く","already・yet・still の使い分けを判断する"]},
   {name:"英文を読み解く力",desc:"掲示・Eメール・物語から必要な情報と流れをつかむ",items:["接続詞（when・if・because）で文のつながりをつかむ","掲示・案内の条件（日時・料金・対象）を照合する","Eメールの用件をつかむ","出来事の順番を整理する","理由を本文から特定する"]},
   {name:"会話を理解する力",desc:"日常の場面と会話の流れから返答を考える",items:["買い物・道案内の決まった表現を選ぶ","電話・体調の場面の表現を選ぶ","提案・依頼への返答を判断する","会話の流れから次の発言を予測する"]},
   {name:"英語で表現する力",desc:"少し複雑な語順を正確に組み立てる",items:["不定詞・比較を含む文を組み立てる","接続詞でつないだ文を組み立てる","「人＋物」の順（give・show・teach）で並べる","There is / are の文を組み立てる"]}]},
  "3":{label:"3級",theme:"複雑な文の構造を理解し、自分の意見を伝える",level:"中学3年",groups:[
-  {name:"文法を見抜く力",desc:"文の形・動詞・文法ルールから判断する",items:["主語と動詞を見つける","動詞の形を判断する","時制を判断する","助動詞の後ろを判断する","不定詞・動名詞を見分ける","比較表現を見分ける","接続詞・関係代名詞を理解する","受動態・現在完了を判断する"]},
+  {name:"文法を見抜く力",desc:"文の形・動詞・文法ルールから判断する",items:["主語と動詞を見つける","動詞の形を判断する","時制を判断する","助動詞の後ろを判断する","不定詞・動名詞を見分ける","比較表現を見分ける","接続詞・関係代名詞を理解する","受動態・現在完了を判断する","間接疑問文の語順を判断する","疑問詞＋to不定詞（how to など）を見抜く","It is … for 人 to 〜 の形を見抜く","付加疑問文の形を判断する","現在完了進行形を判断する","名詞を説明する分詞（-ing・過去分詞）を見分ける"]},
   {name:"単語・熟語を推測する力",desc:"意味・品詞・語の組み合わせから候補を絞る",items:["前後の文脈から意味を推測する","品詞から選択肢を絞る","似た意味の単語を区別する","動詞と前置詞の組み合わせを知る","熟語・定型表現を見抜く"]},
   {name:"英文を読み解く力",desc:"文と文章のつながり、必要な情報をつかむ",items:["英文の主語・動詞を特定する","代名詞の指す内容を探す","前後の文のつながりを考える","文章の要点をつかむ","質問と本文の該当箇所を対応させる","必要な情報を探し出す"]},
   {name:"会話を理解する力",desc:"場面・意図・会話の流れから返答を考える",items:["質問の意図を理解する","状況に合う返答を選ぶ","依頼・提案への返答を判断する","会話の流れから次の発言を予測する","場面に適した表現を選ぶ"]},
@@ -478,7 +554,7 @@ const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rich=x=>esc(x).replace(/`([^`]+)`/g,"<b>$1</b>");
 const L="ABCD";
-const LABEL={mastered:"定着",learning:"学習中",review:"要復習",new:"未着手"};
+const LABEL={mastered:"定着",candidate:"定着候補",learning:"学習中",review:"要復習",new:"未着手"};
 
 /* ---- grade ---- */
 let grade="3";
@@ -489,56 +565,114 @@ setGrade(grade);
 const groupOf=s=>groups.find(g=>g.items.includes(s));
 const qCount=s=>QS.filter(q=>q.s===s).length;
 
+/* ---- 考え方のクセ（誤答の考え方の型） ---- */
+const TRAPS=[
+ ["anything",/どれでもよい|何でもよい|入っていればよい|あればよい|足りると考え|ならどれでも|どちらの人の発言でもよい/],
+ ["partial",/だけを確認|だけを確か|だけを見|だけで|だけを詳しく|だけを考え|だけに答え|だけを選|だけ注意/],
+ ["jporder",/日本語と同じ|日本語の「.*」の位置|日本語と同じように|日本語の「.*」に合わせ|日本語の「.*」から、to/],
+ ["form",/Yes \/ No|Yes で|No で始ま|疑問文なので|の質問なので|疑問文は|疑問詞なので/],
+ ["overrule",/決まって|-ed をつけ|元の形でよい|と同じ(意味|形)だと考え|長い語なので|短い語なので|はつけない|いらない|必要だと考え|疑問文の順番|\? があれば/],
+ ["jp",/日本語|訳し|訳して|「[^」]*[ぁ-んァ-ン一-龥][^」]*」/],
+ ["near",/直前の|直後の|すぐ前の|近い語|近くにある|の次の語|最後の語|最初の名詞|最初に出て|最初に書かれ|最初の文|最後の文|文の最後|文頭の語|一番最初|最初の部分|すぐ後ろ|最初の時刻|最後のほう|一番すごい/],
+ ["surface",/同じ語|同じ単語|含む|一番長い|一番短い|よく見る|語尾|大文字|共通する|という語|という単語|数字|聞いたことがある/],
+ ["meaning",/意味から|意味だけ|意味が合|想像|連想|知識|自分の|自分なら|経験|感覚|イメージ|気持ち/],
+ ["scene",/あいさつ|別れ|ていねい|お礼|自己紹介|明るい|場面だと考え|会話の(最後|終わり|始まり)|話題/],
+];
+const TRAP={
+ keyword:{name:"目立つ語に反応する",why:c=>`${c?`「${c}」`:"その手がかり"}も英文を読むヒントの1つですが、この問題の答えを決めるのは別の部分です。目立つ語にすぐ反応すると、決め手を見落とします。`,tip:"空欄や設問と直接つながっている語はどれかを、先に確かめましょう。"},
+ near:{name:"近く・最初の語につられる",why:()=>"空欄のすぐそばの語や、最初・最後に出てくる語に引っぱられています。近くにある語が、答えを決める語とは限りません。",tip:"文の骨組み（主語と動詞）や、設問が指している部分がどこかを先に確かめましょう。"},
+ jp:{name:"日本語に置きかえて考える",why:()=>"日本語の意味や言い方から判断しています。日本語と英語では、時制・語の形・前置詞の決まりが一致しないことがよくあります。",tip:"本番の試験には和訳がありません。英文の中にある形の手がかりを先に探しましょう。"},
+ jporder:{name:"日本語の語順に合わせる",why:()=>"日本語の順番のまま英語を並べています。英語は「主語→動詞→目的語→場所→時」が基本の順番です。",tip:"まず「誰が・どうする」を決めて、残りを英語の順番で後ろにつなげましょう。"},
+ meaning:{name:"意味や知識から想像する",why:()=>"英文の内容や自分の知識から答えを想像しています。意味が通じそうでも、文法の形や本文の情報と合うとは限りません。",tip:"想像する前に、英文の中に書かれている手がかりを探しましょう。"},
+ surface:{name:"見た目・同じ単語で選ぶ",why:()=>"同じ単語や見た目の特徴で選んでいます。本文と同じ語を含む選択肢は、ひっかけになっていることがよくあります。",tip:"単語が同じかどうかではなく、内容や形が合っているかで比べましょう。"},
+ partial:{name:"条件を1つしか確かめない",why:()=>"確かめている点は間違いではありませんが、それだけでは4つの候補を1つに絞れません。",tip:"「これで答えが1つに決まるか？」を自分に問いかけてから選びましょう。"},
+ anything:{name:"決め手がないまま選ぶ",why:()=>"最低限の条件を満たせば「どれでもよい」と考えています。答えを1つに決める手がかりが、まだ見つかっていません。",tip:"候補どうしの違いがどこにあるかを見て、その違いを決める手がかりを探しましょう。"},
+ form:{name:"質問の形だけを見る",why:()=>"Yes / No で答えるか、疑問文の形かといった「質問の形」に反応しています。答えを決めるのは、質問が何を尋ねているか（意図）です。",tip:"疑問詞や、質問の中心の語が何を聞いているかを先に確かめましょう。"},
+ overrule:{name:"ルールの当てはめ違い",why:()=>"知っているルールを、この問題に合わない場面で当てはめています。ルールには、使える条件や例外があります。",tip:"そのルールがこの文の形で本当に使えるかを確かめましょう。"},
+ scene:{name:"場面を取り違える",why:()=>"会話の場面や、相手が何をしたか（お礼・謝罪・誘いなど）を取り違えています。決まり文句は、使う場面とセットで選びます。",tip:"直前の相手の発言が「何をしている発言か」を先につかみましょう。"},
+};
+const trapOf=m=>(TRAPS.find(([k,re])=>re.test(m))||["keyword"])[0];
+const cueOf=m=>{const x=m.match(/^(?:主語 |前の |後ろの |文頭の |直前の |質問の |本文の )?([A-Za-z][A-Za-z0-9' .,!?:〜\/-]*?)\s*(?:（|が|の|から|に|を|と|は|で|なので)/);return x?x[1].trim():""};
+
 /* ---- storage ---- */
-const KEY="thinkTraceV3";
+const KEY="thinkTraceV4";
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 let st={skills:{},qs:{}};
 try{
  const raw=localStorage.getItem(KEY);
  if(raw)st=JSON.parse(raw);
  else{
-  const v2=JSON.parse(localStorage.getItem("thinkTraceV2")||"null");
-  if(v2){for(const k in v2.skills||{})st.skills["3:"+k]=v2.skills[k];st.qs=v2.qs||{}}
-  else{const old=JSON.parse(localStorage.getItem("thinkTraceProgress")||localStorage.getItem("thinkEnglishProgress")||"{}");
-   for(const k in old){const s=old[k].status;st.skills["3:"+k]={status:s,streak:s==="mastered"?2:0}}}
+  const v3=JSON.parse(localStorage.getItem("thinkTraceV3")||"null");
+  if(v3)st=v3;
+  else{
+   const v2=JSON.parse(localStorage.getItem("thinkTraceV2")||"null");
+   if(v2){for(const k in v2.skills||{})st.skills["3:"+k]=v2.skills[k];st.qs=v2.qs||{}}
+   else{const old=JSON.parse(localStorage.getItem("thinkTraceProgress")||localStorage.getItem("thinkEnglishProgress")||"{}");
+    for(const k in old)st.skills["3:"+k]={status:old[k].status}}
+  }
+  /* 旧ルールの「定着」は「定着候補」に移し、すぐに確認問題を出す */
+  for(const k in st.skills){
+   const s=st.skills[k],i=k.indexOf(":"),g=k.slice(0,i),name=k.slice(i+1);
+   s.ok=ALLQ.filter(q=>q.g===g&&q.s===name&&st.qs[q.id]?.ok).map(q=>q.id);
+   if(s.status==="mastered"){s.status="candidate";s.candDay=""}
+   delete s.streak;
+  }
  }
- st.skills=st.skills||{};st.qs=st.qs||{};
-}catch(e){st={skills:{},qs:{}}}
+ st.skills=st.skills||{};st.qs=st.qs||{};st.traps=st.traps||{};
+}catch(e){st={skills:{},qs:{},traps:{}}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const skey=s=>grade+":"+s;
 const statusOf=s=>st.skills[skey(s)]?.status||"new";
+const isDue=s=>{const k=st.skills[skey(s)];return !!k&&k.status==="candidate"&&(k.candDay||"")<today()};
+/* 判定：学習中（1問）→ 定着候補（違う2問）→ 定着（別の日に、まだ正解していない問題で正解）。間違えると要復習。 */
 function record(q,good){
- const r=st.qs[q.id]||{n:0};r.n++;r.ok=good;st.qs[q.id]=r;
- const k=st.skills[skey(q.s)]||{streak:0};
- if(good){k.streak=(k.streak||0)+1;k.status=k.streak>=2?"mastered":"learning"}else{k.streak=0;k.status="review"}
- st.skills[skey(q.s)]=k;save();
+ const r=st.qs[q.id]||{n:0};r.n++;r.ok=good;r.day=today();st.qs[q.id]=r;
+ const k=st.skills[skey(q.s)]||{status:"new",ok:[]};k.ok=k.ok||[];
+ const fresh=!k.ok.includes(q.id);
+ let ev;
+ if(!good){k.status="review";k.ok=[];k.candDay=null;ev="review"}
+ else if(k.status==="mastered"){ev="keep";if(fresh)k.ok.push(q.id)}
+ else if(k.status==="candidate"){
+  if(fresh&&(k.candDay||"")<today()){k.status="mastered";k.masteredDay=today();ev="mastered"}else ev="wait";
+  if(fresh)k.ok.push(q.id);
+ }else{
+  if(fresh)k.ok.push(q.id);
+  if(k.ok.length>=2){k.status="candidate";k.candDay=today();ev="candidate"}else{k.status="learning";ev="learning"}
+ }
+ st.skills[skey(q.s)]=k;save();return ev;
 }
 
 /* ---- session ---- */
 const score=q=>{const r=st.qs[q.id];return !r?1:r.ok?2:0};
 const sortQ=list=>list.map((q,i)=>({q,i})).sort((x,y)=>score(x.q)-score(y.q)||x.i-y.i).map(x=>x.q);
-const PRI={review:0,learning:1,new:2,mastered:3};
+const PRI={due:0,review:1,learning:2,new:3,candidate:4,mastered:5};
+const pri=s=>PRI[isDue(s)?"due":statusOf(s)];
 function buildSession(mode){
  let list,title;
  if(mode==="rec"){
   title="おすすめ";
-  const order=SK.map((s,i)=>({s,i})).sort((x,y)=>PRI[statusOf(x.s)]-PRI[statusOf(y.s)]||x.i-y.i);
+  const order=SK.map((s,i)=>({s,i})).sort((x,y)=>pri(x.s)-pri(y.s)||x.i-y.i);
   list=[];
-  for(const {s} of order){if(list.length>=10)break;list.push(...sortQ(QS.filter(q=>q.s===s)).slice(0,2))}
+  for(const {s} of order){if(list.length>=10)break;const okIds=st.skills[skey(s)]?.ok||[];
+   const qs=sortQ(QS.filter(q=>q.s===s));
+   list.push(...(isDue(s)?qs.filter(q=>!okIds.includes(q.id)).slice(0,1):qs.slice(0,2)))}
   list=list.slice(0,10);
+ }else if(mode==="rand"){
+  title="ランダム";list=shuffle(QS).slice(0,10);
  }else if(mode.startsWith("g:")){
   const g=groups[+mode.slice(2)];title=g.name;
   list=sortQ(QS.filter(q=>g.items.includes(q.s))).slice(0,10);
  }else{
   const s=mode.slice(2);title=s;list=sortQ(QS.filter(q=>q.s===s));
  }
- return {mode,title,list,i:0,res:[]};
+ return {mode,title,list,i:0,res:[],traps:[]};
 }
 let sess=null,perm=[],selected=null,answered=false,trOpen=false;
 
 function startSession(mode){sess=buildSession(mode);switchTab("lesson")}
 
 function renderModes(){
- const ms=[["rec","おすすめ10問"],...groups.map((g,i)=>["g:"+i,g.name])];
+ const ms=[["rec","おすすめ10問"],["rand","ランダム10問"],...groups.map((g,i)=>["g:"+i,g.name])];
  $("modes").innerHTML=ms.map(([k,n])=>`<button class="mode ${sess&&sess.mode===k?"active":""}" data-mode="${k}">${esc(n)}</button>`).join("")+(sess&&sess.mode.startsWith("s:")?`<button class="mode active" data-mode="${esc(sess.mode)}">${esc(sess.title)}</button>`:"");
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -552,63 +686,99 @@ function showLesson(){
   $("qCard").hidden=true;$("sumCard").hidden=true;
   $("qCounter").textContent=GRADES[grade].label+" · 準備中";
   $("emptyCard").innerHTML=`<h3>${GRADES[grade].label}の問題は準備中です</h3><p>学習マップ（${SK.length}項目）はできています。問題が追加されると、ここから考え方の練習ができるようになります。</p><div class="sum-actions"><button class="btn" data-go="map">${GRADES[grade].label}の学習マップを見る</button><button class="btn secondary" data-grade="3">3級の問題に挑戦する</button></div>`;
-  $("sideSkill").textContent="—";$("sideStatus").textContent="";$("lessonSkillBar").style.width="0%";$("sessTitle").textContent=GRADES[grade].label;$("sessCount").textContent="";$("dots").innerHTML="";
+  $("pointBox").hidden=true;$("sideHidden").hidden=true;$("sessTitle").textContent=GRADES[grade].label;$("sessCount").textContent="";$("dots").innerHTML="";
   return;
  }
  if(sess.res.length===sess.list.length)showSummary();else showQ();
 }
+const NUM="①②③④";
 function showQ(){
  renderModes();
  $("qCard").hidden=false;$("sumCard").hidden=true;$("emptyCard").hidden=true;
  const q=sess.list[sess.i];
  selected=null;answered=false;trOpen=false;
+ $("qCard").classList.remove("done");
  $("qCounter").textContent=`QUESTION ${String(sess.i+1).padStart(2,"0")} / ${String(sess.list.length).padStart(2,"0")}`;
- $("qTag").textContent=groupOf(q.s).name+" · "+q.s;
- $("qId").textContent=q.id+" · 英検"+GRADES[grade].label+"レベル";
+ $("qId").textContent=q.id;
  $("qPrompt").textContent=q.p||"空欄に入る語句を考えましょう。";
  const lines=q.q.split("\n");
  $("qText").className="sentence"+(lines.length>1||q.q.length>90?" convo":"")+(q.q.length>160?" passage":"");
  $("qText").innerHTML=lines.map(l=>`<span class="line">${esc(l).replace("___",'<span class="blank">(　　　)</span>')}</span>`).join("");
  renderTr(q);
- $("optLabel").textContent=q.q.includes("___")?"空欄に入る語句の選択肢":"答えの候補";
  $("qOptions").className="options"+(q.o.some(o=>o.length>22)?" wide":"");
- $("qOptions").innerHTML=q.o.map((o,i)=>`<div class="option" data-i="${i}"><b>${L[i]}.</b>${esc(o)}</div>`).join("");
- perm=shuffle([0,1,2,3]);
- $("methodChoices").innerHTML=perm.map((mi,pos)=>`<button class="method" data-pos="${pos}"><span class="radio"></span><span><b>${L[pos]}.</b> ${esc(q.m[mi])}</span></button>`).join("");
- $("submitMethod").disabled=true;$("submitMethod").textContent="この考え方で確認する";
- $("selectionHint").textContent="考え方を1つ選択してください。";
+ $("qOptions").innerHTML=q.o.map((o,i)=>`<div class="option" data-i="${i}"><b>${L[i]}</b>${esc(o)}</div>`).join("");
+ perm=shuffle(pickMethods(q));
+ $("methodChoices").innerHTML=perm.map((mi,pos)=>`<button class="method" role="radio" aria-checked="false" data-pos="${pos}"><span class="num">${pos+1}</span><span class="mtext">${esc(q.m[mi])}</span><span class="badge"></span></button>`).join("");
+ $("submitMethod").disabled=true;$("submitMethod").textContent="考え方を1つ選んでください";$("submitMethod").hidden=false;
  $("feedback").className="feedback";$("feedback").innerHTML="";
  $("nextRow").className="next-row";
  $("nextBtn").textContent=sess.i===sess.list.length-1?"結果を見る →":"次の問題へ →";
- renderSide(q);
+ renderSide(q,false);
+}
+/* 3択：4つの誤答候補のうち、最も見え透いた1つを外す */
+const OBVIOUS={anything:5,surface:4,meaning:3,scene:2,partial:1};
+function pickMethods(q){
+ const d=[1,2,3].map(i=>({i,o:OBVIOUS[trapOf(q.m[i])]||0}));
+ let drop=d[0];for(const x of d)if(x.o>=drop.o)drop=x;
+ return [0,...d.filter(x=>x!==drop).map(x=>x.i)];
+}
+function selectMethod(t){
+ selected=+t.dataset.pos;
+ document.querySelectorAll(".method").forEach(x=>{const on=x===t;x.classList.toggle("selected",on);x.setAttribute("aria-checked",on)});
+ $("submitMethod").disabled=false;$("submitMethod").textContent=`考え方 ${selected+1} で確認する`;
 }
 function renderTr(q){
  if(!q.t){$("trRow").innerHTML="";return}
  $("trRow").innerHTML=trOpen?`<div class="translation">${esc(q.t)}</div>`:`<button class="tr-btn" id="trBtn">和訳を表示（本番の試験にはありません）</button>`;
 }
-function renderSide(q){
- const s=statusOf(q.s);
- $("sideSkill").textContent=q.s;$("sideStatus").textContent=LABEL[s];
- $("lessonSkillBar").style.width={mastered:"100%",learning:"55%",review:"25%",new:"0%"}[s];
+function renderSide(q,reveal){
  $("sessTitle").textContent=sess.title;$("sessCount").textContent=`${sess.res.filter(Boolean).length} / ${sess.list.length}`;
  $("dots").innerHTML=sess.list.map((_,i)=>`<i class="${i<sess.res.length?(sess.res[i]?"good":"neutral"):i===sess.i?"now":""}"></i>`).join("");
+ $("pointBox").hidden=!reveal;$("sideHidden").hidden=reveal;
+ if(!reveal)return;
+ const s=statusOf(q.s);
+ $("sideSkill").textContent=q.s;$("sideGroup").textContent=groupOf(q.s).name;$("sideStatus").textContent=LABEL[s];
+ $("lessonSkillBar").style.width={mastered:"100%",candidate:"80%",learning:"45%",review:"20%",new:"0%"}[s];
 }
 function submit(){
  if(selected===null||answered)return;answered=true;
  const q=sess.list[sess.i],good=perm[selected]===0,bestPos=perm.indexOf(0);
- record(q,good);sess.res.push(good);
- document.querySelectorAll(".method").forEach(b=>{b.disabled=true;if(+b.dataset.pos===bestPos)b.classList.add("best")});
+ const ev=record(q,good);sess.res.push(good);
+ if(!good){const tk=trapOf(q.m[perm[selected]]);st.traps[tk]=(st.traps[tk]||0)+1;sess.traps.push(tk);save()}
+ $("qCard").classList.add("done");
+ document.querySelectorAll(".method").forEach(b=>{const p=+b.dataset.pos;b.disabled=true;b.classList.remove("selected");
+  if(p===bestPos){b.classList.add("best");b.querySelector(".badge").textContent=good?"あなたの選択・最優先":"最優先の考え方"}
+  else if(p===selected){b.classList.add("mine");b.querySelector(".badge").textContent="あなたの選択"}
+  else b.classList.add("dim")});
  $("qOptions").querySelector(`[data-i="${q.a}"]`).classList.add("correct");
+ $("submitMethod").hidden=true;
  trOpen=true;renderTr(q);
- const st2=statusOf(q.s);
- const note=st2==="mastered"?`「${esc(q.s)}」が<b>定着</b>になりました。`:st2==="learning"?`「${esc(q.s)}」は<b>学習中</b>です。あと1問続けて選べると定着です。`:`「${esc(q.s)}」を<b>要復習</b>として記録しました。別の問題で再確認しましょう。`;
+ const nm=`「${esc(q.s)}」`;
+ const note={mastered:`${nm}が<b>定着</b>になりました。別の日に、初めての問題でも考え方を使えました。`,
+  candidate:`${nm}が<b>定着候補</b>になりました。明日以降、まだ正解していない問題で確認できたら定着です。`,
+  wait:`${nm}は<b>定着候補</b>です。確認問題は明日以降、まだ正解していない問題で出題されます。`,
+  learning:`${nm}は<b>学習中</b>です。別の問題でもう1問選べると定着候補になります。`,
+  keep:`${nm}は<b>定着</b>しています。`,
+  review:`${nm}を<b>要復習</b>として記録しました。別の問題で再確認しましょう。`}[ev];
  const box=$("feedback");box.className="feedback show "+(good?"good":"neutral");
- box.innerHTML=(good?`<strong>✓ 今回、優先すべき考え方です。</strong>`:`<strong>今回、最初に注目したいのは ${L[bestPos]} の考え方です。</strong><p>${esc(q.m[0])}</p>`)
-  +`<p>${rich(q.e)}</p>`+(good?"":`<p>ほかの視点も英文を理解する助けになりますが、この問題を直接決める手がかりは ${L[bestPos]} です。</p>`)
-  +`<div class="answer">正解：${L[q.a]}. ${esc(q.o[q.a])}</div><p>${note}</p>`;
- $("submitMethod").textContent="確認済み";$("submitMethod").disabled=true;
+ box.innerHTML=`<div class="fb-head"><span class="fb-mark">${good?"✓":"!"}</span><div><strong>${good?"最優先の考え方を選べました":"もっと直接の手がかりがありました"}</strong><span class="fb-point">今回のポイント：${esc(q.s)}</span></div></div>
+  <div class="fb-step"><h4>① 正しい考え方</h4><p class="fb-method best">${bestPos+1}．${esc(q.m[0])}</p></div>
+  <div class="fb-step"><h4>② あなたの考え方との違い</h4>${good
+   ?`<p>あなたが選んだ考え方が、この問題の答えをいちばん直接決める手がかりでした。</p>`
+   :trapHtml(q)}</div>
+  <div class="fb-step"><h4>③ 英文の正解</h4><p class="fb-answer">${L[q.a]}　${esc(q.o[q.a])}</p><p>${rich(q.e)}</p></div>
+  <div class="fb-foot">${note}</div>`;
  $("nextRow").className="next-row show";
- render();renderSide(q);
+ render();renderSide(q,true);
+ box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+}
+function trapHtml(q){
+ const m=q.m[perm[selected]],tk=trapOf(m),T=TRAP[tk],bestPos=perm.indexOf(0);
+ return `<p class="fb-method mine">${selected+1}．${esc(m)}</p>
+  <p><span class="trap-tag">考え方のクセ：${T.name}</span></p>
+  <p>${esc(T.why(cueOf(m)))}</p>
+  <p>この問題では、①の考え方（<b>${bestPos+1}</b>）で確かめる部分が、答えを直接決めます。</p>
+  <p class="fb-tip">次へのヒント：${esc(T.tip)}</p>`;
 }
 function next(){
  if(sess.i<sess.list.length-1){sess.i++;showQ();window.scrollTo({top:$("lesson").offsetTop-10,behavior:"smooth"})}
@@ -618,14 +788,16 @@ function showSummary(){
  $("qCard").hidden=true;$("emptyCard").hidden=true;const c=$("sumCard");c.hidden=false;
  const n=sess.res.filter(Boolean).length,skills=[...new Set(sess.list.map(q=>q.s))];
  $("qCounter").textContent="SESSION COMPLETE";
- c.innerHTML=`<h3>${esc(sess.title)} の結果</h3><p class="subtle">優先すべき考え方を選べた問題の数です。</p><div class="big">${n} / ${sess.list.length}</div>
+ c.innerHTML=`<h3>${esc(sess.title)} の結果</h3><p class="subtle">最優先の考え方を選べた問題の数です。</p><div class="big">${n} / ${sess.list.length}</div>
  <div class="sum-list">${skills.map(s=>`<div class="sum-item"><span>${esc(s)}</span><span class="status ${statusOf(s)}">${LABEL[statusOf(s)]}</span></div>`).join("")}</div>
+ ${sess.traps.length?`<div class="sum-traps"><h4>この回で選んだ考え方のクセ</h4>${habitList(sess.traps.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{}))}</div>`:""}
  <div class="sum-actions"><button class="btn" data-mode="rec">おすすめで続ける</button><button class="btn secondary" data-mode="${esc(sess.mode)}">同じ範囲をもう一度</button><button class="btn ghost" data-go="map">学習マップを見る</button></div>`;
- renderSide(sess.list[sess.list.length-1]);$("dots").innerHTML=sess.res.map(g=>`<i class="${g?"good":"neutral"}"></i>`).join("");
+ renderSide(sess.list[sess.list.length-1],false);$("sideHidden").hidden=true;$("dots").innerHTML=sess.res.map(g=>`<i class="${g?"good":"neutral"}"></i>`).join("");
 }
 
 /* ---- home & map ---- */
-function counts(){const v=SK.map(statusOf),f=k=>v.filter(x=>x===k).length;return {mastered:f("mastered"),learning:f("learning"),review:f("review"),new:f("new")}}
+function habitList(obj,n=3){return Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,n).map(([k,v])=>`<div class="habit"><span>${esc(TRAP[k].name)}</span><b>${v}回</b></div><p class="habit-tip">${esc(TRAP[k].tip)}</p>`).join("")}
+function counts(){const v=SK.map(statusOf),f=k=>v.filter(x=>x===k).length;return {mastered:f("mastered"),candidate:f("candidate"),learning:f("learning"),review:f("review"),new:f("new")}}
 function render(){
  const G=GRADES[grade],c=counts(),pct=Math.round(c.mastered/SK.length*100);
  document.title=`ThinkTrace | 英検${G.label}の「考え方」を学ぶ`;
@@ -638,12 +810,13 @@ function render(){
  $("mapHint").textContent=QS.length?"項目を押すと、その考え方の問題に挑戦できます":"この級の問題は準備中です。マップで学ぶ考え方を確認できます";
  $("mapTheme").innerHTML=`<b>${G.label}のテーマ：</b>${esc(G.theme)}（${G.level}レベル）`;
  $("heroPercent").textContent=pct+"%";$("masteredCount").textContent=c.mastered+" / "+SK.length;$("overallBar").style.width=pct+"%";
- $("masteredStat").textContent=c.mastered;$("learningStat").textContent=c.learning;$("reviewStat").textContent=c.review;$("newStat").textContent=c.new;
+ $("masteredStat").textContent=c.mastered;$("candStat").textContent=c.candidate;$("learningStat").textContent=c.learning;$("reviewStat").textContent=c.review;$("newStat").textContent=c.new;
  $("qTotalTag").textContent=QS.length?QS.length+" QUESTIONS":"問題は準備中";
  $("startBtn").textContent=QS.length?"学習を始める →":"学習マップを見る →";
- const nextS=SK.slice().sort((x,y)=>PRI[statusOf(x)]-PRI[statusOf(y)]||SK.indexOf(x)-SK.indexOf(y))[0];
+ const nextS=SK.slice().sort((x,y)=>pri(x)-pri(y)||SK.indexOf(x)-SK.indexOf(y))[0];
  $("focusTitle").textContent=nextS;
- $("focusDesc").textContent=!QS.length?`${G.label}の問題は準備中です。まずは学習マップで、身につける考え方を確認しましょう。`:{review:"前回つまずいた考え方です。別の問題でもう一度確認しましょう。",learning:"あと1問続けて選べると定着です。",new:"この考え方を使う問題に挑戦してみましょう。",mastered:"すべて定着しています。おすすめで復習を続けましょう。"}[statusOf(nextS)];
+ $("focusDesc").textContent=!QS.length?`${G.label}の問題は準備中です。まずは学習マップで、身につける考え方を確認しましょう。`:(isDue(nextS)?"今日は確認問題の日です。まだ正解していない問題で選べると「定着」になります。":{review:"前回つまずいた考え方です。別の問題でもう一度確認しましょう。",learning:"別の問題でもう1問選べると「定着候補」になります。",new:"この考え方を使う問題に挑戦してみましょう。",candidate:"定着候補です。明日以降に確認問題が出ます。",mastered:"すべて定着しています。おすすめで復習を続けましょう。"}[statusOf(nextS)]);
+ const hb=st.traps||{};$("habits").hidden=!Object.keys(hb).length;$("habits").innerHTML=`<small>あなたの考え方のクセ（全級）</small>${habitList(hb)}`;
  $("categorySummary").innerHTML=groups.map(g=>{const n=g.items.filter(s=>statusOf(s)==="mastered").length,p=Math.round(n/g.items.length*100);
   return `<div class="category"><div class="cat-head"><span class="cat-title">${g.name}</span><span class="cat-count">${n} / ${g.items.length} 定着</span></div><div class="cat-bar"><span style="width:${p}%"></span></div><div class="skill-chips">${g.items.map(s=>`<button class="chip ${statusOf(s)}" data-skill="${esc(s)}" ${qCount(s)?"":"disabled"}>${esc(s)}</button>`).join("")}</div></div>`}).join("");
  $("fullMap").innerHTML=groups.map((g,gi)=>{const has=g.items.some(qCount);return `<div class="map-card"><h3><span>${g.name}</span>${has?`<button class="cat-start" data-mode="g:${gi}">この分野に挑戦</button>`:""}</h3><p>${g.desc}</p>${g.items.map(s=>{const st2=statusOf(s),n=qCount(s);return `<button class="map-item" data-skill="${esc(s)}" ${n?"":"disabled"}><span>${esc(s)}${n?`<small>${n}問</small>`:""}</span>${n?`<span class="status ${st2}">${LABEL[st2]}</span>`:`<span class="soon">問題準備中</span>`}</button>`}).join("")}</div>`}).join("");
@@ -658,13 +831,13 @@ document.addEventListener("click",e=>{
  if(t.dataset.go)return switchTab(t.dataset.go);
  if(t.dataset.mode)return startSession(t.dataset.mode);
  if(t.dataset.skill)return startSession("s:"+t.dataset.skill);
- if(t.classList.contains("method")&&!answered){selected=+t.dataset.pos;document.querySelectorAll(".method").forEach(x=>x.classList.toggle("selected",x===t));$("submitMethod").disabled=false;$("selectionHint").textContent="選択しました。考え方を確認しましょう。";return}
+ if(t.classList.contains("method")&&!answered){selectMethod(t);return}
  if(t.id==="trBtn"){trOpen=true;renderTr(sess.list[sess.i]);return}
  if(t.id==="submitMethod")return submit();
  if(t.id==="nextBtn")return next();
  if(t.id==="startBtn")return QS.length?startSession("rec"):switchTab("map");
  if(t.id==="resetBtn"){
-  if(t.dataset.confirm){st={skills:{},qs:{}};save();sess=null;delete t.dataset.confirm;t.textContent="学習データをリセット";t.className="btn ghost";render()}
+  if(t.dataset.confirm){st={skills:{},qs:{},traps:{}};save();sess=null;delete t.dataset.confirm;t.textContent="学習データをリセット";t.className="btn ghost";render()}
   else{t.dataset.confirm="1";t.textContent="もう一度押すとリセットします（全級）";t.className="btn danger"}
  }
 });

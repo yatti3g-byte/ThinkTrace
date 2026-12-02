@@ -720,7 +720,9 @@ function showQ(){
  $("qCard").classList.remove("done");
  $("qCounter").textContent=`第${sess.i+1}問 / ${sess.list.length}問`;
  $("qId").textContent=q.id;
- $("qPrompt").textContent=q.p||"（　）に入るものを考えましょう。";
+ /* 設問と同じ日本語を2回出さない */
+ const jaTask=!q.t&&q.p&&q.p.includes(q.q);
+ $("qPrompt").textContent=jaTask?"次の日本語を表す正しい英文はどれ？":(q.p||"（　）に入るものを考えましょう。");
  const lines=q.q.split("\n");
  $("qText").className="sentence"+(lines.length>1||q.q.length>90?" convo":"")+(q.q.length>160?" passage":"");
  $("qText").innerHTML=lines.map(l=>`<span class="line">${esc(l).replace("___",'<span class="blank">(　　　)</span>')}</span>`).join("");
@@ -748,7 +750,7 @@ function selectMethod(t){
  $("submitMethod").disabled=false;
 }
 function renderTr(q){
- if(!q.t){$("trRow").innerHTML="";return}
+ if(!q.t||/「.*[ぁ-ん一-龥].*」/.test(q.p||"")){$("trRow").innerHTML="";return}
  $("trRow").innerHTML=trOpen?`<div class="translation">${esc(q.t)}</div>`:`<button class="tr-btn" id="trBtn">日本語訳を見る（本番の試験にはありません）</button>`;
 }
 function renderSide(q,reveal){

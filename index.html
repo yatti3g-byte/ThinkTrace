@@ -593,7 +593,7 @@ setGrade(grade);
 const groupOf=s=>groups.find(g=>g.items.includes(s));
 const qCount=s=>QS.filter(q=>q.s===s).length;
 
-/* ---- 考え方のクセ（誤答の考え方の型） ---- */
+/* ---- ひっかかりやすいパターン（誤答の考え方の型） ---- */
 const TRAPS=[
  ["anything",/どれでもよい|何でもよい|入っていればよい|あればよい|足りると考え|ならどれでも|どちらの人の発言でもよい/],
  ["partial",/だけを確認|だけを確か|だけを見|だけで|だけを詳しく|だけを考え|だけに答え|だけを選|だけ注意/],
@@ -811,7 +811,7 @@ function submit(){
 }
 function trapHtml(q){
  const m=q.m[perm[selected]],tk=trapOf(m),T=TRAP[tk],bestPos=perm.indexOf(0);
- return `<p><span class="trap-tag">考え方のクセ：${T.name}</span></p>
+ return `<p><span class="trap-tag">ひっかかりやすいパターン：${T.name}</span></p>
   <p>${esc(T.why(cueOf(m)))}</p>
   <p class="fb-tip">次へのヒント：${esc(T.tip)}</p>`;
 }
@@ -825,7 +825,7 @@ function showSummary(){
  $("qCounter").textContent="おつかれさま！";
  c.innerHTML=`<h3>${esc(sess.title)}の結果</h3><p class="subtle">いちばん良い考え方を選べた問題の数です。</p><div class="big">${n} / ${sess.list.length}</div>
  <div class="sum-list">${skills.map(s=>`<div class="sum-item"><span>${esc(s)}</span><span class="status ${statusOf(s)}">${LABEL[statusOf(s)]}</span></div>`).join("")}</div>
- ${sess.traps.length?`<div class="sum-traps"><h4>今回よく出た考え方のクセ</h4>${habitList(sess.traps.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{}))}</div>`:""}
+ ${sess.traps.length?`<div class="sum-traps"><h4>今回ひっかかったパターン</h4>${habitList(sess.traps.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{}))}</div>`:""}
  <div class="sum-actions"><button class="btn" data-mode="rec">おすすめ問題を続ける</button><button class="btn secondary" data-mode="${esc(sess.mode)}">同じ範囲をもう一度</button><button class="btn ghost" data-go="map">学習マップを見る</button></div>`;
  renderSide(sess.list[sess.list.length-1],false);$("sideHidden").hidden=true;$("dots").innerHTML=sess.res.map(g=>`<i class="${g?"good":"neutral"}"></i>`).join("");
 }
@@ -851,7 +851,7 @@ function render(){
  const nextS=SK.slice().sort((x,y)=>pri(x)-pri(y)||SK.indexOf(x)-SK.indexOf(y))[0];
  $("focusTitle").textContent=nextS;
  $("focusDesc").textContent=!QS.length?`${G.label}の問題は準備中です。まずは学習マップで、身につける考え方を確認しましょう。`:(isDue(nextS)?"今日は確認の日です。まだ正解していない問題で、この考え方を選べたら「定着」です。":{review:"前に正解できなかった考え方です。別の問題でもう一度ためしてみましょう。",learning:"あと1問、別の問題で選べたら「定着候補」になります。",new:"この考え方を使う問題に挑戦してみましょう。",candidate:"「定着候補」です。明日以降に、確認の問題が出ます。",mastered:"すべての考え方が定着しています。おすすめ問題で、ときどき復習しましょう。"}[statusOf(nextS)]);
- const hb=st.traps||{};$("habits").hidden=!Object.keys(hb).length;$("habits").innerHTML=`<small>あなたによく出る考え方のクセ（すべての級）</small>${habitList(hb)}`;
+ const hb=st.traps||{};$("habits").hidden=!Object.keys(hb).length;$("habits").innerHTML=`<small>あなたがひっかかりやすいパターン（すべての級）</small>${habitList(hb)}`;
  $("categorySummary").innerHTML=groups.map(g=>{const n=g.items.filter(s=>statusOf(s)==="mastered").length,p=Math.round(n/g.items.length*100);
   const seg=["mastered","candidate","learning","review"].map(k=>{const c=g.items.filter(s=>statusOf(s)===k).length;return c?`<span class="seg ${k}" style="width:${c/g.items.length*100}%"></span>`:""}).join("");
   return `<div class="category"><div class="cat-head"><span class="cat-title">${g.name}</span><span class="cat-count">${n} / ${g.items.length} 定着</span></div><div class="cat-bar stack">${seg}</div></div>`}).join("")+`<div class="cat-legend"><span><i class="dot green"></i>定着</span><span><i class="dot teal"></i>定着候補</span><span><i class="dot blue"></i>学習中</span><span><i class="dot amber"></i>要復習</span></div><button class="btn secondary" style="width:100%" data-go="map">学習マップで項目を見る →</button>`;

@@ -90,6 +90,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .fb-pointbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 16px;background:var(--navy);color:#fff}.fb-pointbar small{font-size:11px;font-weight:800;color:#a9bee9;letter-spacing:.04em}.fb-pointbar b{font-size:16px;line-height:1.4}
 .about{max-width:760px;margin:36px auto 0;padding:22px 4px 0;border-top:1px solid var(--line);color:#45536b;font-size:13px;line-height:1.8}.about h2{font-size:15px;color:var(--ink);margin:0 0 8px}.about h3{font-size:13px;color:var(--ink);margin:16px 0 4px}.about p{margin:0}
 .faq{margin:4px 0 0}.faq dt{font-weight:700;color:var(--ink);margin-top:10px}.faq dd{margin:2px 0 0}
+.head-actions{display:flex;flex-wrap:wrap;gap:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -111,7 +112,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 
 <main>
 <section class="view active" id="home">
-  <div class="section-head"><div><h2 id="homeTitle">英検3級で学ぶこと</h2><p id="homeLead">正解の数だけでなく、答えにたどり着くための考え方が身についたかを確かめます。</p></div><button class="btn" id="startBtn">学習を始める →</button></div>
+  <div class="section-head"><div><h2 id="homeTitle">英検3級で学ぶこと</h2><p id="homeLead">正解の数だけでなく、答えにたどり着くための考え方が身についたかを確かめます。</p></div><div class="head-actions"><button class="btn secondary" id="missBtn" data-mode="miss" hidden></button><button class="btn" id="startBtn">学習を始める →</button></div></div>
   <div class="grid">
     <div class="card">
       <h3>考え方の身につき具合</h3>
@@ -696,6 +697,7 @@ const score=q=>{const r=st.qs[q.id];return !r?1:r.ok?2:0};
 const sortQ=list=>list.map((q,i)=>({q,i})).sort((x,y)=>score(x.q)-score(y.q)||x.i-y.i).map(x=>x.q);
 const PRI={due:0,review:1,learning:2,new:3,candidate:4,mastered:5};
 const pri=s=>PRI[isDue(s)?"due":statusOf(s)];
+const missed=()=>QS.filter(q=>st.qs[q.id]&&st.qs[q.id].ok===false).sort((a,b)=>(st.qs[b.id].day||"").localeCompare(st.qs[a.id].day||""));
 function buildSession(mode){
  let list,title;
  if(mode==="rec"){
@@ -708,6 +710,8 @@ function buildSession(mode){
   list=list.slice(0,10);
  }else if(mode==="rand"){
   title="ランダム";list=shuffle(QS).slice(0,10);
+ }else if(mode==="miss"){
+  title="まちがえた問題";list=missed().slice(0,10);
  }else if(mode.startsWith("g:")){
   const g=groups[+mode.slice(2)];title=g.name;
   list=sortQ(QS.filter(q=>g.items.includes(q.s))).slice(0,10);
@@ -721,7 +725,8 @@ let sess=null,perm=[],selected=null,answered=false,trOpen=false;
 function startSession(mode){sess=buildSession(mode);switchTab("lesson")}
 
 function renderModes(){
- const ms=[["rec","おすすめ10問"],["rand","ランダム10問"],...groups.map((g,i)=>["g:"+i,g.name])];
+ const nm=missed().length;
+ const ms=[["rec","おすすめ10問"],["rand","ランダム10問"],["miss",`まちがえた問題（${nm}）`],...groups.map((g,i)=>["g:"+i,g.name])];
  $("modes").innerHTML=ms.map(([k,n])=>`<button class="mode ${sess&&sess.mode===k?"active":""}" data-mode="${k}">${esc(n)}</button>`).join("")+(sess&&sess.mode.startsWith("s:")?`<button class="mode active" data-mode="${esc(sess.mode)}">${esc(sess.title)}</button>`:"");
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -731,6 +736,13 @@ function showLesson(){
  renderModes();
  const empty=!sess.list.length;
  $("emptyCard").hidden=!empty;
+ if(empty&&sess.mode==="miss"&&QS.length){
+  $("qCard").hidden=true;$("sumCard").hidden=true;
+  $("qCounter").textContent="まちがえた問題";
+  $("emptyCard").innerHTML=`<h3>まちがえた問題はありません</h3><p>${GRADES[grade].label}で、いちばん良い考え方を選べなかった問題がここに集まります。解き直して選べたら、この一覧から外れます。</p><div class="sum-actions"><button class="btn" data-mode="rec">おすすめ問題を解く</button><button class="btn secondary" data-mode="rand">ランダム10問を解く</button></div>`;
+  $("pointBox").hidden=true;$("sideHidden").hidden=true;$("sessTitle").textContent="まちがえた問題";$("sessCount").textContent="";$("dots").innerHTML="";
+  return;
+ }
  if(empty){
   $("qCard").hidden=true;$("sumCard").hidden=true;
   $("qCounter").textContent=GRADES[grade].label+" · 準備中";
@@ -827,7 +839,7 @@ function submit(){
   <div class="fb-step"><h4>答えと解説</h4><p class="fb-answer">${L[q.a]}　${esc(q.o[q.a])}</p><p>${rich(q.e)}</p></div>
   <div class="fb-foot">${note}</div>`;
  $("nextRow").className="next-row show";
- render();renderSide(q,true);
+ render();renderModes();renderSide(q,true);
  box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
 }
 function trapHtml(q){
@@ -847,7 +859,7 @@ function showSummary(){
  c.innerHTML=`<h3>${esc(sess.title)}の結果</h3><p class="subtle">いちばん良い考え方を選べた問題の数です。</p><div class="big">${n} / ${sess.list.length}</div>
  <div class="sum-list">${skills.map(s=>`<div class="sum-item"><span>${esc(s)}</span><span class="status ${statusOf(s)}">${LABEL[statusOf(s)]}</span></div>`).join("")}</div>
  ${sess.traps.length?`<div class="sum-traps"><h4>今回ひっかかったパターン</h4>${habitList(sess.traps.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{}))}</div>`:""}
- <div class="sum-actions"><button class="btn" data-mode="rec">おすすめ問題を続ける</button><button class="btn secondary" data-mode="${esc(sess.mode)}">同じ範囲をもう一度</button><button class="btn ghost" data-go="map">学習マップを見る</button></div>`;
+ <div class="sum-actions">${missed().length?`<button class="btn" data-mode="miss">まちがえた問題を復習する（${missed().length}）</button>`:""}<button class="btn${missed().length?" secondary":""}" data-mode="rec">おすすめ問題を続ける</button><button class="btn secondary" data-mode="${esc(sess.mode)}">同じ範囲をもう一度</button><button class="btn ghost" data-go="map">学習マップを見る</button></div>`;
  renderSide(sess.list[sess.list.length-1],false);$("sideHidden").hidden=true;$("dots").innerHTML=sess.res.map(g=>`<i class="${g?"good":"neutral"}"></i>`).join("");
 }
 
@@ -867,6 +879,7 @@ function render(){
  $("heroPercent").textContent=pct+"%";$("masteredCount").textContent=c.mastered+" / "+SK.length;$("overallBar").style.width=pct+"%";
  $("masteredStat").textContent=c.mastered;$("candStat").textContent=c.candidate;$("learningStat").textContent=c.learning;$("reviewStat").textContent=c.review;$("newStat").textContent=c.new;
  $("qTotalTag").textContent=QS.length?"全"+QS.length+"問":"問題は準備中";
+ {const n=missed().length;$("missBtn").hidden=!n;$("missBtn").textContent=`まちがえた問題を復習（${n}）`}
  $("startBtn").textContent=QS.length?"学習を始める →":"学習マップを見る →";
  const nextS=SK.slice().sort((x,y)=>pri(x)-pri(y)||SK.indexOf(x)-SK.indexOf(y))[0];
  $("focusTitle").textContent=nextS;

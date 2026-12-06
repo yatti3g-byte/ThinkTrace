@@ -68,6 +68,10 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:10px 16px;border-radius:99px;box-shadow:0 10px 24px rgba(16,26,44,.25);z-index:50;max-width:calc(100% - 32px);text-align:center}.toast[hidden]{display:none}
 .about{max-width:760px;margin:36px auto 0;padding:22px 4px 0;border-top:1px solid var(--line);color:#45536b;font-size:13px;line-height:1.8}.about h2{font-size:15px;color:var(--ink);margin:0 0 8px}.about h3{font-size:13px;color:var(--ink);margin:16px 0 4px}.about p{margin:0}.faq{margin:4px 0 0}.faq dt{font-weight:700;color:var(--ink);margin-top:10px}.faq dd{margin:2px 0 0}
 .footer{text-align:center;color:#8b95a5;font-size:10px;margin-top:25px}
+.bmc{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:99px;background:#ffdd00;color:#101a2c;font-size:12px;font-weight:800;text-decoration:none}.bmc:hover{filter:brightness(.96)}
+.intro{border:1.5px solid #cbd8fb;background:#f7f9ff;border-radius:14px;padding:16px 18px;margin-bottom:18px}.intro strong{display:block;font-size:14px}.intro ol{margin:10px 0 14px;padding-left:20px;font-size:13px;display:grid;gap:6px}.intro li b{color:var(--blue)}
+.howto{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:11.5px;color:var(--muted);margin:10px 0 0;align-items:center}.howto b{color:#45536b;font-weight:750;white-space:nowrap}.linkbtn{border:0;background:none;padding:0;color:var(--blue);font-weight:700;font-size:11.5px;text-decoration:underline}
+.think-first{background:var(--amberbg);border-radius:10px;padding:9px 12px;font-size:12px;color:#5c4a24;margin-bottom:6px}.reveal{border:1px dashed #b9c6e4;background:#fff;color:var(--blue);border-radius:8px;padding:4px 10px;font-size:11.5px;font-weight:750;margin-top:6px;min-height:30px}
 @media(max-width:600px){.audio{margin-left:0;width:100%}.audio .btn{flex:1}.app{padding:16px 14px 50px}.hero{padding:22px 20px}.hero-stat{min-width:auto}.main-card{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -92,7 +96,16 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 
 <main class="layout">
   <section class="card main-card" aria-label="英文と質問">
-    <div class="q-meta"><span class="q-step on" id="step1"><b>1</b>3文を読む</span><span class="q-num" id="qNum"></span></div>
+    <div class="intro" id="intro" hidden>
+      <strong>はじめての人へ　やることは3つだけ</strong>
+      <ol>
+        <li><b>まず英文を読んでみよう。</b>わからない単語があっても大丈夫。最後まで目を通そう。</li>
+        <li><b>読み方がわからないときは 🔊 で聞こう。</b>「3文を再生」で3文続けて、英文を押すとその1文だけ聞けます。</li>
+        <li><b>質問に答えたら、自分で意味を考えてから和訳で確かめよう。</b></li>
+      </ol>
+      <button class="btn" id="introOk">わかった、読んでみる</button>
+    </div>
+    <div class="q-meta"><span class="q-step on" id="step1"><b>1</b>まず英文を読んでみよう</span><span class="q-num" id="qNum"></span></div>
     <div class="topic"><i id="qIcon" aria-hidden="true"></i><span id="qTopic"></span>
       <div class="audio">
         <button class="btn secondary" id="speedBtn" aria-pressed="false">ふつう</button>
@@ -100,10 +113,11 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
       </div>
     </div>
     <div class="sents" id="sents"></div>
-    <p class="hint">英文を押すと、その1文だけを読み上げます。英文は学習用に作ったものです。</p>
+    <div class="howto"><b>🔊 3文を再生</b><span>3文を続けて聞く</span><b>英文を押す</b><span>その1文だけ聞く</span></div>
+    <p class="hint">英文は学習用に作ったものです。<button class="linkbtn" id="introShow">使い方を見る</button></p>
 
     <div class="ask">
-      <span class="q-step" id="step2"><b>2</b>質問に答える</span>
+      <span class="q-step" id="step2"><b>2</b>質問に答えよう</span>
       <p class="question" id="question" lang="en"></p>
       <div class="choices" id="choices"></div>
     </div>
@@ -111,8 +125,9 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
     <div class="feedback" id="feedback" hidden tabindex="-1" aria-live="polite">
       <div class="fb-head"><div class="fb-mark" id="fbMark"></div><div><strong id="fbTitle"></strong><small id="fbSub"></small></div></div>
       <div class="fb-step">
-        <h4><span><span class="q-step on"><b>3</b>意味のカタマリで読み直す</span></span>
-          <span class="toggles"><button class="toggle" id="slashBtn" aria-pressed="true">スラッシュ</button><button class="toggle" id="transBtn" aria-pressed="true">和訳</button></span></h4>
+        <h4><span><span class="q-step on"><b>3</b>意味のカタマリで読み直そう</span></span>
+          <span class="toggles"><button class="toggle" id="slashBtn" aria-pressed="true">スラッシュ</button><button class="toggle" id="transBtn" aria-pressed="false">和訳をはじめから表示</button></span></h4>
+        <p class="think-first" id="thinkFirst">和訳を見る前に、<b>/</b> の区切りごとに前から順に、自分で意味を考えてみよう。考えたら「和訳を見る」で確かめよう。</p>
         <div id="chunks"></div>
       </div>
       <div class="fb-step"><h4>カギになる単語</h4><div class="chips" id="keywords"></div></div>
@@ -156,7 +171,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
     <dt>英検の公式アプリですか？</dt><dd>いいえ。個人が作った学習アプリで、公益財団法人 日本英語検定協会とは関係ありません。</dd>
   </dl>
 </section>
-<div class="footer">THREESTEP · ThinkTrace の3文リーディング<br>英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。</div>
+<div class="footer">THREESTEP · ThinkTrace の3文リーディング<br>英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。<br><a class="bmc" href="https://buymeacoffee.com/formnote" target="_blank" rel="noopener">☕ 開発を応援する（Buy Me a Coffee）</a></div>
 </div>
 
 <dialog id="streakDlg" aria-labelledby="streakTitle">
@@ -207,7 +222,7 @@ const dayStr = (offset = 0) => { const d = new Date(); d.setDate(d.getDate() + o
 const shuffled = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // ---- 保存データ ----
-const DEFAULT = { grade: "5", solved: [], streak: 0, shields: 1, last: null, pending: 0, pendingStudy: null, daily: { date: "", ids: [] }, slash: true, trans: true, slow: false };
+const DEFAULT = { grade: "5", solved: [], streak: 0, shields: 1, last: null, pending: 0, pendingStudy: null, daily: { date: "", ids: [] }, slash: true, transAlways: false, slow: false, introSeen: false };
 let st;
 try { st = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { st = { ...DEFAULT }; }
 if (!Array.isArray(st.solved)) st.solved = [];
@@ -218,7 +233,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catc
 // ---- 画面の状態 ----
 let list = [], idx = 0, answered = false, order = [0, 1, 2];
 let unsolvedOnly = false, isShuffled = false, colFilter = "all";
-let speaking = false, speechId = 0;
+let speaking = false, speechId = 0, revealed = new Set();
 
 const cur = () => list[idx];
 const isSolved = id => st.solved.includes(id);
@@ -292,7 +307,7 @@ function renderStatus() {
   $("unsolvedBtn").setAttribute("aria-pressed", unsolvedOnly);
   $("shuffleBtn").setAttribute("aria-pressed", isShuffled);
   $("speedBtn").setAttribute("aria-pressed", st.slow); $("speedBtn").textContent = st.slow ? "ゆっくり" : "ふつう";
-  $("slashBtn").setAttribute("aria-pressed", st.slash); $("transBtn").setAttribute("aria-pressed", st.trans);
+  $("slashBtn").setAttribute("aria-pressed", st.slash); $("transBtn").setAttribute("aria-pressed", st.transAlways);
 }
 
 function renderGrades() {
@@ -303,7 +318,7 @@ function renderGrades() {
 
 function renderQuestion() {
   const q = cur(); if (!q) return;
-  answered = false; order = shuffled([0, 1, 2]);
+  answered = false; order = shuffled([0, 1, 2]); revealed = new Set();
   $("progressTag").textContent = `${idx + 1} / ${list.length}`;
   $("qNum").textContent = isSolved(q.id) ? "正解済み" : "";
   $("qIcon").textContent = q.icon; $("qTopic").textContent = q.topic;
@@ -318,13 +333,16 @@ function renderChunks() {
   const q = cur(); if (!q) return;
   $("chunks").innerHTML = q.sentences.map((s, i) => {
     const en = st.slash ? esc(q.slashes[i]).replace(/\//g, '<span class="sl">/</span>') : esc(s);
-    return `<div class="chunk"><p class="en" lang="en">${en}</p>${st.trans ? `<p class="ja">${esc(q.translations[i])}</p>` : ""}</div>`;
+    const ja = st.transAlways || revealed.has(i) ? `<p class="ja">${esc(q.translations[i])}</p>` : `<button class="reveal" data-reveal="${i}">和訳を見る</button>`;
+    return `<div class="chunk"><p class="en" lang="en">${en}</p>${ja}</div>`;
   }).join("");
+  $("thinkFirst").hidden = st.transAlways || revealed.size === q.sentences.length;
 }
 
 function answer(choice) {
   if (answered) return;
   answered = true;
+  if (!st.introSeen) { st.introSeen = true; save(); $("intro").hidden = true; }
   const q = cur(), ok = choice === q.answerIndex;
   document.querySelectorAll(".choice").forEach(b => {
     const c = +b.dataset.choice; b.disabled = true;
@@ -450,13 +468,16 @@ document.addEventListener("click", e => {
   else if (t.dataset.choice) answer(+t.dataset.choice);
   else if (t.dataset.filter) { colFilter = t.dataset.filter; renderCollection(); }
   else if (t.dataset.card) openCard(t.dataset.card);
+  else if (t.dataset.reveal) { revealed.add(+t.dataset.reveal); renderChunks(); }
   else if ("close" in t.dataset) t.closest("dialog").close();
 });
 document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 $("playBtn").onclick = sayAll;
 $("speedBtn").onclick = () => { st.slow = !st.slow; save(); renderStatus(); };
 $("slashBtn").onclick = () => { st.slash = !st.slash; save(); renderStatus(); renderChunks(); };
-$("transBtn").onclick = () => { st.trans = !st.trans; save(); renderStatus(); renderChunks(); };
+$("transBtn").onclick = () => { st.transAlways = !st.transAlways; save(); renderStatus(); renderChunks(); };
+$("introOk").onclick = () => { st.introSeen = true; save(); $("intro").hidden = true; $("sents").querySelector(".sent").focus(); };
+$("introShow").onclick = () => { $("intro").hidden = false; $("intro").scrollIntoView({ behavior: "smooth", block: "center" }); };
 $("nextBtn").onclick = next;
 $("unsolvedBtn").onclick = () => { stopSpeech(); unsolvedOnly = !unsolvedOnly; buildList(); idx = 0; renderQuestion(); renderStatus(); if (unsolvedOnly) toast(`まだ正解していない${list.length}問を出します`); };
 $("shuffleBtn").onclick = () => { stopSpeech(); isShuffled = !isShuffled; buildList(); idx = 0; renderQuestion(); renderStatus(); };
@@ -469,6 +490,7 @@ addEventListener("pagehide", stopSpeech);
 // ---- 起動 ----
 checkStreak();
 buildList(); renderGrades(); renderQuestion(); renderStatus();
+$("intro").hidden = st.introSeen;
 if (st.pending) setTimeout(() => openDlg("streakDlg"), 400);
 </script>
 </body>

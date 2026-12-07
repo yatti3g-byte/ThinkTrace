@@ -65,6 +65,18 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 .col-list{display:grid;gap:8px;padding:12px 18px 18px;overflow:auto;max-height:min(60vh,520px)}
 .col-item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px}.col-item:hover:not(:disabled){border-color:#9db4ef}.col-item i{font-style:normal;width:38px;height:38px;border-radius:11px;background:var(--blue2);display:grid;place-items:center;font-size:19px;flex:none}.col-item div{flex:1;min-width:0}.col-item small{font-size:10px;font-weight:800;color:var(--blue)}.col-item p{margin:1px 0 0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.col-item:disabled{background:#f7f8fb;cursor:default}.col-item:disabled i{background:#e9edf5}.col-item:disabled p{color:var(--muted)}
 .preview-quote{font-family:Georgia,"Noto Serif JP",serif;font-size:16px;line-height:1.65;margin:0}.preview-ja{font-size:12px;color:var(--muted);margin:0;padding-top:10px;border-top:1px solid var(--line)}
+.stars{color:#d69a35;letter-spacing:1px;font-size:12px;white-space:nowrap}.stars .off{color:#d5dbe6}
+.badge-review{font-size:10px;font-weight:800;color:var(--red);background:var(--redbg);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.tag-btn{border:0;background:var(--redbg);color:var(--red);border-radius:99px;padding:5px 11px;font-size:11px;font-weight:800;min-height:30px}.tag-btn[hidden]{display:none}.head-tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mode:disabled{opacity:.45;cursor:not-allowed}.mode-label{font-size:10.5px;color:var(--muted);font-weight:700;margin:12px 0 0}
+.miss-note{margin-top:8px;font-size:11.5px;color:var(--red);font-weight:700}
+.col-stats{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px 0}.col-stats span{font-size:11px;font-weight:750;color:#45536b;background:#f7f8fb;border-radius:99px;padding:4px 10px}
+.col-tabs{display:flex;gap:6px;padding:12px 18px 0;border-bottom:1px solid var(--line);padding-bottom:10px}
+.col-item .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.word{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px}.word:hover{border-color:#9db4ef}.word b{font-family:Georgia,"Noto Serif JP",serif;font-size:15px;color:var(--ink)}.word span{font-size:12px;color:var(--muted);flex:1}.word i{font-style:normal;font-size:16px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.card-hint{font-size:11px;color:var(--muted);margin:0}
+.card-acts{display:flex;gap:8px;flex-wrap:wrap}.card-acts .btn{flex:1}
+.kw-btn{cursor:pointer}.kw-btn:hover{border-color:#9db4ef}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:10px 16px;border-radius:99px;box-shadow:0 10px 24px rgba(16,26,44,.25);z-index:50;max-width:calc(100% - 32px);text-align:center}.toast[hidden]{display:none}
 .about{max-width:760px;margin:36px auto 0;padding:22px 4px 0;border-top:1px solid var(--line);color:#45536b;font-size:13px;line-height:1.8}.about h2{font-size:15px;color:var(--ink);margin:0 0 8px}.about h3{font-size:13px;color:var(--ink);margin:16px 0 4px}.about p{margin:0}.faq{margin:4px 0 0}.faq dt{font-weight:700;color:var(--ink);margin-top:10px}.faq dd{margin:2px 0 0}
 .footer{text-align:center;color:#8b95a5;font-size:10px;margin-top:25px}
@@ -92,7 +104,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
   <div class="hero-stat"><b id="heroNum">0</b><span>クリアした問題 / 全<span id="heroTotal">100</span>問</span></div>
 </section>
 
-<div class="section-head"><div><h2 id="gradeTitle">5級のリーディング練習</h2><p id="gradeDesc"></p></div><span class="tag" id="progressTag">1 / 30</span></div>
+<div class="section-head"><div><h2 id="gradeTitle">5級のリーディング練習</h2><p id="gradeDesc"></p></div><div class="head-tags"><button class="tag-btn" id="missTag" hidden></button><span class="tag" id="progressTag">1 / 30</span></div></div>
 
 <main class="layout">
   <section class="card main-card" aria-label="英文と質問">
@@ -123,7 +135,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
     </div>
 
     <div class="feedback" id="feedback" hidden tabindex="-1" aria-live="polite">
-      <div class="fb-head"><div class="fb-mark" id="fbMark"></div><div><strong id="fbTitle"></strong><small id="fbSub"></small></div></div>
+      <div class="fb-head"><div class="fb-mark" id="fbMark"></div><div><strong id="fbTitle"></strong><small id="fbSub"></small><div class="miss-note" id="missNote" hidden></div></div></div>
       <div class="fb-step">
         <h4><span><span class="q-step on"><b>3</b>意味のまとまりで読み直そう</span></span>
           <span class="toggles"><button class="toggle" id="slashBtn" aria-pressed="true">スラッシュ</button><button class="toggle" id="transBtn" aria-pressed="false">和訳をすべて表示</button></span></h4>
@@ -146,10 +158,13 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
       <h3 id="masteryTitle">5級の進み具合</h3>
       <div class="row"><span class="subtle">正解した問題</span><strong id="masteryNum">0 / 30</strong></div>
       <div class="bar green" id="masteryBar"><span style="width:0%"></span></div>
-      <div class="modes">
-        <button class="mode" id="unsolvedBtn" aria-pressed="false">未クリアだけ</button>
-        <button class="mode" id="shuffleBtn" aria-pressed="false">ランダムな順番</button>
+      <p class="mode-label">出す問題</p>
+      <div class="modes" role="group" aria-label="出す問題">
+        <button class="mode" data-mode="all">全問</button>
+        <button class="mode" data-mode="unsolved">未クリアだけ</button>
+        <button class="mode" data-mode="missed" id="missBtn">まちがえた問題（0）</button>
       </div>
+      <div class="modes"><button class="mode" id="shuffleBtn" aria-pressed="false">ランダムな順番</button></div>
       <div class="side-note">学習の記録はこのブラウザの中だけに保存され、外には送られません。</div>
     </div>
     <div class="card sister">
@@ -195,14 +210,27 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 </dialog>
 
 <dialog id="colDlg" aria-labelledby="colTitle">
-  <div class="dlg-head"><div><h2 id="colTitle">🏆 英文カード</h2><p>正解した問題がカードになります。押すと全文を読めます。</p></div><button class="x" data-close aria-label="閉じる">✕</button></div>
-  <div class="filters" id="colFilters" role="group" aria-label="級でしぼりこむ"></div>
+  <div class="dlg-head"><div><h2 id="colTitle">🏆 英文カード</h2><p>正解した問題がカードになります。別の日にもう一度正解すると★が増えます。</p></div><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div class="col-stats" id="colStats"></div>
+  <div class="col-tabs" role="group" aria-label="表示">
+    <button class="mode" data-coltab="cards" aria-pressed="true">カード</button>
+    <button class="mode" data-coltab="words" aria-pressed="false">単語帳</button>
+  </div>
+  <div class="filters" id="colFilters" role="group" aria-label="しぼりこむ"></div>
   <div class="col-list" id="colList"></div>
 </dialog>
 
 <dialog id="previewDlg" aria-labelledby="previewTitle">
   <div class="dlg-head"><div><h2 id="previewTitle"></h2><p id="previewGrade"></p></div><button class="x" data-close aria-label="閉じる">✕</button></div>
-  <div class="dlg-body"><p class="preview-quote" id="previewEn" lang="en"></p><p class="preview-ja" id="previewJa"></p></div>
+  <div class="dlg-body">
+    <div class="card-head"><span class="stars" id="cardStars"></span><span class="badge-review" id="cardMiss" hidden>要復習</span></div>
+    <p class="card-hint" id="cardHint"></p>
+    <div class="card-acts"><button class="btn navy" id="cardPlay">🔊 まとめて聞く</button><button class="btn secondary" id="cardTrans" aria-pressed="false">和訳をすべて表示</button></div>
+    <div id="cardChunks"></div>
+    <div><h4 class="subtle" style="margin:0 0 6px">カギになる単語（押すと発音）</h4><div class="chips" id="cardKw"></div></div>
+    <div><h4 class="subtle" style="margin:0 0 6px">文法のポイント</h4><div class="chips" id="cardGr"></div></div>
+    <button class="btn big" id="cardRetry">この問題をもう一度解く →</button>
+  </div>
 </dialog>
 
 <div class="toast" id="toast" role="status" hidden></div>
@@ -215,28 +243,54 @@ const GRADES = {
   "4": { label: "4級", desc: "約16〜29語・過去形／未来表現／比較・最上級／不定詞" },
   "3": { label: "3級", desc: "約20〜35語・関係代名詞／分詞／受動態／現在完了／形式主語" },
 };
-const KEY = "threeStepV1", MAX_SHIELDS = 3, PER_SHIELD = 5, DAILY_GOAL = 3;
+const KEY = "threeStepV1", MAX_SHIELDS = 3, PER_SHIELD = 5, DAILY_GOAL = 3, MAX_STARS = 3;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const dayStr = (offset = 0) => { const d = new Date(); d.setDate(d.getDate() + offset); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const shuffled = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const byId = id => QUESTIONS.find(q => q.id === id);
 
 // ---- 保存データ ----
-const DEFAULT = { grade: "5", solved: [], streak: 0, shields: 1, last: null, pending: 0, pendingStudy: null, daily: { date: "", ids: [] }, slash: true, transAlways: false, slow: false, introSeen: false };
+// qs: 問題ごとの記録 { n: 答えた回数, ok: 最後の答えが正解か, day: 最後に答えた日, at: 最後に答えた時刻, okDays: 正解した日（最大3日分） }
+const DEFAULT = { grade: "5", solved: [], qs: {}, streak: 0, shields: 1, last: null, pending: 0, pendingStudy: null, daily: { date: "", ids: [] }, slash: true, transAlways: false, slow: false, introSeen: false };
 let st;
 try { st = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { st = { ...DEFAULT }; }
 if (!Array.isArray(st.solved)) st.solved = [];
+if (!st.qs || typeof st.qs !== "object") st.qs = {};
 if (!st.daily || !Array.isArray(st.daily.ids)) st.daily = { date: "", ids: [] };
 if (!GRADES[st.grade]) st.grade = "5";
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
 // ---- 画面の状態 ----
 let list = [], idx = 0, answered = false, order = [0, 1, 2];
-let unsolvedOnly = false, isShuffled = false, colFilter = "all";
+let mode = "all", isShuffled = false, colFilter = "all", colTab = "cards";
 let speaking = false, speechId = 0, revealed = new Set();
+let cardId = null, cardRevealed = new Set(), cardTransAll = false;
 
 const cur = () => list[idx];
 const isSolved = id => st.solved.includes(id);
+
+// ---- 記録・復習・カードの★ ----
+// まちがえた問題：最後の答えがまちがいだった問題（ThinkTrace と同じ考え方）。正解するとリストから外れる。
+const isMissed = id => !!st.qs[id] && st.qs[id].ok === false;
+const missed = () => QUESTIONS.filter(q => isMissed(q.id)).sort((a, b) => (st.qs[b.id].at || 0) - (st.qs[a.id].at || 0));
+// ★：正解した日の数（別の日にもう一度正解すると増える、最大3）
+const stars = id => isSolved(id) ? Math.min(MAX_STARS, Math.max(1, (st.qs[id] && st.qs[id].okDays || []).length)) : 0;
+const starHtml = n => `<span class="stars" aria-label="★${n}">${"★".repeat(n)}<span class="off">${"★".repeat(MAX_STARS - n)}</span></span>`;
+function record(q, ok) {
+  const r = st.qs[q.id] || { n: 0, okDays: [] };
+  r.okDays = r.okDays || [];
+  r.n += 1; r.ok = ok; r.day = dayStr(); r.at = Date.now();
+  if (ok && !r.okDays.includes(r.day)) r.okDays = [...r.okDays, r.day].slice(-MAX_STARS);
+  st.qs[q.id] = r;
+}
+function starHint(id) {
+  const n = stars(id);
+  if (!n) return "正解すると、カードを手に入れられます。";
+  if (n >= MAX_STARS) return "★3のカードです。いつでも読み直せます。";
+  const days = st.qs[id] && st.qs[id].okDays || [];
+  return days.includes(dayStr()) ? `明日以降にもう一度正解すると、★${n + 1}になります。` : `今日もう一度正解すると、★${n + 1}になります。`;
+}
 
 // ---- 連続記録 ----
 function checkStreak() {
@@ -265,14 +319,33 @@ function resetStreak() {
 }
 
 // ---- 一覧 ----
+// 戻り値：選んだモードの問題がなくて「全問」に戻したとき、そのモード名
 function buildList() {
-  let qs = QUESTIONS.filter(q => q.grade === st.grade);
-  if (unsolvedOnly) {
-    const rest = qs.filter(q => !isSolved(q.id));
-    if (rest.length) qs = rest;
-    else { unsolvedOnly = false; toast("この級はすべて正解済みです。全問表示に戻しました"); }
+  let qs, fallback = null;
+  if (mode === "missed") {
+    qs = missed();
+    if (!qs.length) { fallback = "missed"; mode = "all"; }
+  }
+  if (mode !== "missed") {
+    qs = QUESTIONS.filter(q => q.grade === st.grade);
+    if (mode === "unsolved") {
+      const rest = qs.filter(q => !isSolved(q.id));
+      if (rest.length) qs = rest; else { fallback = "unsolved"; mode = "all"; }
+    }
   }
   list = isShuffled ? shuffled(qs) : qs;
+  return fallback;
+}
+function setMode(m) {
+  stopSpeech();
+  mode = m;
+  const fb = buildList(); idx = 0;
+  if (fb === "missed") toast("まちがえた問題はありません");
+  else if (fb === "unsolved") toast("この級はすべて正解済みです。全問表示に戻しました");
+  else if (m === "unsolved") toast(`まだ正解していない${list.length}問を出します`);
+  else if (m === "missed") toast(`まちがえた${list.length}問を、最近まちがえた順に出します`);
+  renderGrades(); renderQuestion(); renderStatus();
+  window.scrollTo({ top: $("gradeTitle").getBoundingClientRect().top + scrollY - 12, behavior: "smooth" });
 }
 
 // ---- 表示 ----
@@ -304,23 +377,33 @@ function renderStatus() {
     b.disabled = st.shields <= 0;
     b.textContent = st.shields > 0 ? `シールドで続ける（残り${st.shields}個）` : "シールドがありません";
   }
-  $("unsolvedBtn").setAttribute("aria-pressed", unsolvedOnly);
+  const nm = missed().length;
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  $("missBtn").textContent = `まちがえた問題（${nm}）`;
+  $("missBtn").disabled = !nm && mode !== "missed";
+  $("missTag").hidden = !nm && mode !== "missed";
+  $("missTag").textContent = mode === "missed" ? "✕ 復習をやめる" : `🔁 まちがえた問題を復習（${nm}）`;
   $("shuffleBtn").setAttribute("aria-pressed", isShuffled);
   $("speedBtn").setAttribute("aria-pressed", st.slow); $("speedBtn").textContent = st.slow ? "ゆっくり" : "ふつう";
   $("slashBtn").setAttribute("aria-pressed", st.slash); $("transBtn").setAttribute("aria-pressed", st.transAlways);
 }
 
 function renderGrades() {
-  $("grades").innerHTML = ["5", "4", "3"].map(g => `<button class="grade ${g === st.grade ? "active" : ""}" data-grade="${g}" aria-pressed="${g === st.grade}">${GRADES[g].label}</button>`).join("");
-  $("gradeTitle").textContent = `${GRADES[st.grade].label}のリーディング練習`;
-  $("gradeDesc").textContent = GRADES[st.grade].desc;
+  const rev = mode === "missed";
+  $("grades").innerHTML = ["5", "4", "3"].map(g => { const on = !rev && g === st.grade; return `<button class="grade ${on ? "active" : ""}" data-grade="${g}" aria-pressed="${on}">${GRADES[g].label}</button>`; }).join("");
+  $("gradeTitle").textContent = rev ? "まちがえた問題の復習" : `${GRADES[st.grade].label}のリーディング練習`;
+  $("gradeDesc").textContent = rev ? "最近まちがえた順に出ます。正解すると、このリストから外れます。" : GRADES[st.grade].desc;
 }
 
 function renderQuestion() {
   const q = cur(); if (!q) return;
   answered = false; order = shuffled([0, 1, 2]); revealed = new Set();
-  $("progressTag").textContent = `${idx + 1} / ${list.length}`;
-  $("qNum").textContent = isSolved(q.id) ? "正解済み" : "";
+  $("progressTag").textContent = mode === "missed" ? `復習 ${idx + 1} / ${list.length}` : `${idx + 1} / ${list.length}`;
+  const tags = [];
+  if (mode === "missed") tags.push(GRADES[q.grade].label);
+  if (isMissed(q.id)) tags.push("前回まちがえた問題");
+  else if (isSolved(q.id)) tags.push(`正解済み ${"★".repeat(stars(q.id))}`);
+  $("qNum").textContent = tags.join(" · ");
   $("qIcon").textContent = q.icon; $("qTopic").textContent = q.topic;
   $("sents").innerHTML = q.sentences.map((s, i) => `<button class="sent" data-say="${i}" aria-label="${i + 1}文目を読み上げる"><span class="n">${i + 1}</span><p lang="en">${esc(s)}</p><span class="sp" aria-hidden="true">🔈</span></button>`).join("");
   $("question").textContent = q.question;
@@ -329,12 +412,12 @@ function renderQuestion() {
   $("feedback").hidden = true;
 }
 
+const slashHtml = (q, i, slash) => slash ? esc(q.slashes[i]).replace(/\//g, '<span class="sl">/</span>') : esc(q.sentences[i]);
 function renderChunks() {
   const q = cur(); if (!q) return;
   $("chunks").innerHTML = q.sentences.map((s, i) => {
-    const en = st.slash ? esc(q.slashes[i]).replace(/\//g, '<span class="sl">/</span>') : esc(s);
     const ja = st.transAlways || revealed.has(i) ? `<p class="ja">${esc(q.translations[i])}</p>` : `<button class="reveal" data-reveal="${i}">和訳を見る</button>`;
-    return `<div class="chunk"><p class="en" lang="en">${en}</p>${ja}</div>`;
+    return `<div class="chunk"><p class="en" lang="en">${slashHtml(q, i, st.slash)}</p>${ja}</div>`;
   }).join("");
   $("thinkFirst").hidden = st.transAlways || revealed.size === q.sentences.length;
 }
@@ -344,6 +427,7 @@ function answer(choice) {
   answered = true;
   if (!st.introSeen) { st.introSeen = true; save(); $("intro").hidden = true; }
   const q = cur(), ok = choice === q.answerIndex;
+  const wasMissed = isMissed(q.id), before = stars(q.id);
   document.querySelectorAll(".choice").forEach(b => {
     const c = +b.dataset.choice; b.disabled = true;
     if (c === q.answerIndex) { b.classList.add("right"); b.insertAdjacentHTML("beforeend", '<span class="mark">正解</span>'); }
@@ -354,7 +438,9 @@ function answer(choice) {
   const fb = $("feedback");
   fb.className = `feedback ${ok ? "good" : "neutral"}`;
   $("fbMark").textContent = ok ? "✓" : "!";
+  record(q, ok);
   let askShield = false;
+  const note = $("missNote"); note.hidden = true;
   if (ok) {
     const first = !isSolved(q.id);
     askShield = recordStudy();
@@ -367,11 +453,18 @@ function answer(choice) {
       if (st.solved.length % PER_SHIELD === 0 && st.shields < MAX_SHIELDS) { st.shields += 1; toast("🛡️ 5問正解で、シールドが1個たまりました"); }
     }
     save();
-    $("fbTitle").textContent = first ? "正解！ 新しいカードを手に入れました" : "正解！ 内容を理解できました";
-    $("fbSub").textContent = "意味のまとまりで、もう一度読んでおこう。";
+    const after = stars(q.id);
+    $("fbTitle").textContent = first ? "正解！ 新しいカードを手に入れました（★1）"
+      : after > before ? `正解！ カードが★${after}になりました`
+      : wasMissed ? "正解！ 今度は読み取れました" : "正解！ 内容を理解できました";
+    $("fbSub").textContent = after < MAX_STARS ? starHint(q.id) : "意味のまとまりで、もう一度読んでおこう。";
+    if (wasMissed) { note.hidden = false; note.style.color = "var(--green)"; note.textContent = `「まちがえた問題」から外れました（のこり${missed().length}問）`; }
   } else {
+    save();
     $("fbTitle").textContent = "おしい！ 答えは本文の中にあります";
     $("fbSub").textContent = "スラッシュの区切りで読み直して、答えの場所を探そう。";
+    note.hidden = false; note.style.color = "";
+    note.textContent = wasMissed ? "この問題は「まちがえた問題」に残ります。あとでもう一度ためそう。" : "この問題は「まちがえた問題」に入りました。あとで復習できます。";
   }
   $("step2").classList.add("on");
   renderChunks();
@@ -385,17 +478,20 @@ function answer(choice) {
 
 function next() {
   stopSpeech();
-  if (unsolvedOnly) {
+  if (mode !== "all") {
     // 前の並びで次にあたる問題のうち、まだ残っているものへ進む（まちがえた問題がすぐ出直さないように）
-    const before = list, from = idx;
-    buildList();
+    const before = list, from = idx, wasMode = mode;
+    const fb = buildList();
     idx = 0;
-    if (unsolvedOnly && list.length > 1) {
+    if (fb === "missed") toast("🎉 まちがえた問題を、すべて正解しました");
+    else if (fb === "unsolved") toast("🎉 この級の問題を、すべて正解しました");
+    if (mode === wasMode && list.length > 1) {
       for (let k = 1; k <= before.length; k++) {
         const at = list.findIndex(q => q.id === before[(from + k) % before.length].id);
         if (at >= 0) { idx = at; break; }
       }
     }
+    if (fb) renderGrades();
   } else idx = (idx + 1) % list.length;
   renderQuestion(); renderStatus();
   window.scrollTo({ top: $("gradeTitle").getBoundingClientRect().top + scrollY - 12, behavior: "smooth" });
@@ -403,44 +499,74 @@ function next() {
 
 function selectGrade(g) {
   stopSpeech(); st.grade = g; save();
-  buildList(); idx = 0;
+  if (mode === "missed") mode = "all";
+  const fb = buildList(); idx = 0;
+  if (fb === "unsolved") toast("この級はすべて正解済みです。全問表示に戻しました");
   renderGrades(); renderQuestion(); renderStatus();
 }
 
 // ---- 音声 ----
 const canSpeak = "speechSynthesis" in window;
-function rate() { const g = cur() ? cur().grade : "3"; const base = g === "5" ? 0.86 : g === "4" ? 0.93 : 1; return st.slow ? base * 0.75 : base; }
+function rate(g) { const base = g === "5" ? 0.86 : g === "4" ? 0.93 : 1; return st.slow ? base * 0.75 : base; }
 function highlight(i) { document.querySelectorAll(".sent").forEach((el, j) => el.classList.toggle("playing", j === i)); }
-function setPlaying(on) { speaking = on; const b = $("playBtn"); b.textContent = on ? "⏹ 停止" : "🔊 まとめて聞く"; b.className = `btn ${on ? "stop" : "navy"}`; }
+function setPlaying(on) {
+  speaking = on;
+  const b = $("playBtn"); b.textContent = on ? "⏹ 停止" : "🔊 まとめて聞く"; b.className = `btn ${on ? "stop" : "navy"}`;
+  const c = $("cardPlay"); c.textContent = on ? "⏹ 停止" : "🔊 まとめて聞く"; c.className = `btn ${on ? "stop" : "navy"}`;
+}
 function stopSpeech() { speechId++; if (canSpeak) { try { speechSynthesis.cancel(); } catch (e) {} } highlight(-1); setPlaying(false); }
-function utter(text, onstart, onend) {
-  const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = rate();
+function utter(text, g, onstart, onend) {
+  const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = rate(g);
   u.onstart = onstart; u.onend = onend; u.onerror = onend; speechSynthesis.speak(u);
 }
 function sayOne(i) {
   if (!canSpeak) return toast("このブラウザは読み上げに対応していません");
   stopSpeech(); const id = speechId; highlight(i);
-  utter(cur().sentences[i], null, () => { if (id === speechId) highlight(-1); });
+  utter(cur().sentences[i], cur().grade, null, () => { if (id === speechId) highlight(-1); });
 }
-function sayAll() {
+// 英文をまとめて読む。onEach(i) は i 文目を読み始めたときに呼ばれる
+function sayAll(q, onEach) {
   if (!canSpeak) return toast("このブラウザは読み上げに対応していません");
   if (speaking) return stopSpeech();
-  stopSpeech(); const id = speechId, q = cur(); setPlaying(true);
-  q.sentences.forEach((s, i) => utter(s, () => { if (id === speechId) highlight(i); }, () => { if (id === speechId && i === q.sentences.length - 1) { highlight(-1); setPlaying(false); } }));
+  stopSpeech(); const id = speechId; setPlaying(true);
+  q.sentences.forEach((s, i) => utter(s, q.grade, () => { if (id === speechId && onEach) onEach(i); }, () => { if (id === speechId && i === q.sentences.length - 1) { if (onEach) onEach(-1); setPlaying(false); } }));
+}
+function sayWord(w, g) {
+  if (!canSpeak) return toast("このブラウザは読み上げに対応していません");
+  stopSpeech(); utter(w.replace(/[~〜]/g, "").replace(/\(.*?\)/g, "").trim(), g, null, null);
 }
 
-// ---- 図鑑・ダイアログ ----
+// ---- 英文カード・ダイアログ ----
 function renderCollection() {
-  const counts = { all: QUESTIONS.length };
-  Object.keys(GRADES).forEach(g => counts[g] = QUESTIONS.filter(q => q.grade === g).length);
-  $("colFilters").innerHTML = ["all", "5", "4", "3"].map(f => `<button class="mode" data-filter="${f}" aria-pressed="${f === colFilter}">${f === "all" ? "すべて" : GRADES[f].label} (${counts[f]})</button>`).join("");
-  const items = colFilter === "all" ? QUESTIONS : QUESTIONS.filter(q => q.grade === colFilter);
-  $("colList").innerHTML = items.map(q => {
-    const open = isSolved(q.id);
-    return `<button class="col-item" ${open ? `data-card="${q.id}"` : "disabled"} aria-label="${open ? esc(q.topic) + "のカードを見る" : "まだ手に入れていないカード"}">
-      <i aria-hidden="true">${open ? q.icon : "🔒"}</i><div><small>${GRADES[q.grade].label}</small><p ${open ? 'lang="en"' : ""}>${open ? esc(q.sentences[0]) : "正解すると読めるようになります"}</p></div>
-      <span class="subtle">${open ? "見る →" : ""}</span></button>`;
-  }).join("");
+  const totalWords = QUESTIONS.reduce((n, q) => n + q.keywords.length, 0);
+  const myWords = QUESTIONS.filter(q => isSolved(q.id)).reduce((n, q) => n + q.keywords.length, 0);
+  const starSum = QUESTIONS.reduce((n, q) => n + stars(q.id), 0);
+  $("colStats").innerHTML = `<span>🏆 カード ${st.solved.length} / ${QUESTIONS.length}</span><span>★ ${starSum} / ${QUESTIONS.length * MAX_STARS}</span><span>📖 単語 ${myWords} / ${totalWords}</span>`;
+  document.querySelectorAll("[data-coltab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.coltab === colTab));
+
+  const nm = missed().length;
+  const filters = [["all", "すべて"], ["5", "5級"], ["4", "4級"], ["3", "3級"]];
+  if (colTab === "cards") filters.push(["missed", `要復習 (${nm})`]);
+  if (colTab === "words" && colFilter === "missed") colFilter = "all";
+  $("colFilters").innerHTML = filters.map(([f, label]) => `<button class="mode" data-filter="${f}" aria-pressed="${f === colFilter}">${label}</button>`).join("");
+
+  const pick = colFilter === "all" ? QUESTIONS : colFilter === "missed" ? QUESTIONS.filter(q => isMissed(q.id)) : QUESTIONS.filter(q => q.grade === colFilter);
+  if (colTab === "words") {
+    const open = pick.filter(q => isSolved(q.id));
+    const locked = pick.filter(q => !isSolved(q.id)).reduce((n, q) => n + q.keywords.length, 0);
+    $("colList").innerHTML = (open.length ? open.flatMap(q => q.keywords.map(k =>
+      `<button class="word" data-word="${esc(k.word)}" data-g="${q.grade}" aria-label="${esc(k.word)}を発音する"><i aria-hidden="true">🔈</i><b lang="en">${esc(k.word)}</b><span>${esc(k.meaning)}</span><small class="subtle" aria-hidden="true">${q.icon}</small></button>`)).join("")
+      : `<p class="subtle">カードを手に入れると、その英文のカギになる単語がここに集まります。</p>`)
+      + (locked ? `<p class="subtle" style="margin:6px 0 0">🔒 あと${locked}語は、問題に正解すると増えます。</p>` : "");
+    return;
+  }
+  $("colList").innerHTML = pick.length ? pick.map(q => {
+    const open = isSolved(q.id), n = stars(q.id), miss = isMissed(q.id);
+    const canOpen = open || miss;
+    return `<button class="col-item" ${canOpen ? `data-card="${q.id}"` : "disabled"} aria-label="${canOpen ? esc(q.topic) + "のカードを見る" : "まだ手に入れていないカード"}">
+      <i aria-hidden="true">${open ? q.icon : "🔒"}</i><div><div class="meta"><small>${GRADES[q.grade].label}</small>${open ? starHtml(n) : ""}${miss ? '<span class="badge-review">要復習</span>' : ""}</div><p ${open ? 'lang="en"' : ""}>${open ? esc(q.sentences[0]) : miss ? "もう一度解いて、カードを手に入れよう" : "正解すると読めるようになります"}</p></div>
+      <span class="subtle">${canOpen ? "見る →" : ""}</span></button>`;
+  }).join("") : `<p class="subtle">ここに出るカードはありません。</p>`;
 }
 function openDlg(id) {
   stopSpeech();
@@ -448,13 +574,36 @@ function openDlg(id) {
   if (id === "colDlg") renderCollection();
   const d = $(id); if (!d.open) d.showModal();
 }
-function openCard(id) {
-  const q = QUESTIONS.find(x => x.id === id); if (!q) return;
+function renderCard() {
+  const q = byId(cardId); if (!q) return;
+  const open = isSolved(q.id), all = cardTransAll;
   $("previewTitle").textContent = `${q.icon} ${q.topic}`;
   $("previewGrade").textContent = `英検${GRADES[q.grade].label}`;
-  $("previewEn").textContent = q.sentences.join(" ");
-  $("previewJa").textContent = q.translations.join("");
-  openDlg("previewDlg");
+  $("cardStars").innerHTML = open ? starHtml(stars(q.id)) : "";
+  $("cardMiss").hidden = !isMissed(q.id);
+  $("cardHint").textContent = starHint(q.id);
+  $("cardTrans").setAttribute("aria-pressed", all);
+  $("cardChunks").innerHTML = open ? q.sentences.map((s, i) => {
+    const ja = all || cardRevealed.has(i) ? `<p class="ja">${esc(q.translations[i])}</p>` : `<button class="reveal" data-card-reveal="${i}">和訳を見る</button>`;
+    return `<div class="chunk" data-card-sent="${i}"><p class="en" lang="en">${slashHtml(q, i, true)}</p>${ja}</div>`;
+  }).join("") : `<p class="subtle">まだカードを手に入れていません。もう一度解いて正解すると、全文を読めるようになります。</p>`;
+  $("cardPlay").hidden = $("cardTrans").hidden = !open;
+  $("cardKw").innerHTML = q.keywords.map(k => `<button class="chip kw kw-btn" data-word="${esc(k.word)}" data-g="${q.grade}"><b lang="en">${esc(k.word)}</b>${esc(k.meaning)}</button>`).join("");
+  $("cardGr").innerHTML = q.grammar.map(g => `<span class="chip"># ${esc(g)}</span>`).join("");
+}
+function openCard(id) {
+  cardId = id; cardRevealed = new Set(); cardTransAll = false;
+  renderCard(); openDlg("previewDlg");
+}
+function retryCard() {
+  const q = byId(cardId); if (!q) return;
+  document.querySelectorAll("dialog[open]").forEach(d => d.close());
+  stopSpeech();
+  if (mode !== "missed" || !isMissed(q.id)) { mode = "all"; st.grade = q.grade; save(); }
+  buildList();
+  idx = Math.max(0, list.findIndex(x => x.id === q.id));
+  renderGrades(); renderQuestion(); renderStatus();
+  window.scrollTo({ top: $("gradeTitle").getBoundingClientRect().top + scrollY - 12, behavior: "smooth" });
 }
 
 let toastTimer;
@@ -464,22 +613,32 @@ function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = fals
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.grade) selectGrade(t.dataset.grade);
+  else if (t.dataset.mode) setMode(t.dataset.mode);
   else if (t.dataset.say) sayOne(+t.dataset.say);
   else if (t.dataset.choice) answer(+t.dataset.choice);
+  else if (t.dataset.coltab) { colTab = t.dataset.coltab; renderCollection(); }
   else if (t.dataset.filter) { colFilter = t.dataset.filter; renderCollection(); }
   else if (t.dataset.card) openCard(t.dataset.card);
+  else if (t.dataset.word) sayWord(t.dataset.word, t.dataset.g);
   else if (t.dataset.reveal) { revealed.add(+t.dataset.reveal); renderChunks(); }
+  else if (t.dataset.cardReveal) { cardRevealed.add(+t.dataset.cardReveal); renderCard(); }
   else if ("close" in t.dataset) t.closest("dialog").close();
 });
-document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
-$("playBtn").onclick = sayAll;
+document.querySelectorAll("dialog").forEach(d => {
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  d.addEventListener("close", stopSpeech);
+});
+$("playBtn").onclick = () => sayAll(cur(), highlight);
+$("cardPlay").onclick = () => sayAll(byId(cardId), i => document.querySelectorAll("[data-card-sent]").forEach((el, j) => el.style.background = j === i ? "#fff8e6" : ""));
+$("cardTrans").onclick = () => { cardTransAll = !cardTransAll; renderCard(); };
+$("cardRetry").onclick = retryCard;
+$("missTag").onclick = () => setMode(mode === "missed" ? "all" : "missed");
 $("speedBtn").onclick = () => { st.slow = !st.slow; save(); renderStatus(); };
 $("slashBtn").onclick = () => { st.slash = !st.slash; save(); renderStatus(); renderChunks(); };
 $("transBtn").onclick = () => { st.transAlways = !st.transAlways; save(); renderStatus(); renderChunks(); };
 $("introOk").onclick = () => { st.introSeen = true; save(); $("intro").hidden = true; $("sents").querySelector(".sent").focus(); };
 $("introShow").onclick = () => { $("intro").hidden = false; $("intro").scrollIntoView({ behavior: "smooth", block: "center" }); };
 $("nextBtn").onclick = next;
-$("unsolvedBtn").onclick = () => { stopSpeech(); unsolvedOnly = !unsolvedOnly; buildList(); idx = 0; renderQuestion(); renderStatus(); if (unsolvedOnly) toast(`まだ正解していない${list.length}問を出します`); };
 $("shuffleBtn").onclick = () => { stopSpeech(); isShuffled = !isShuffled; buildList(); idx = 0; renderQuestion(); renderStatus(); };
 $("streakBtn").onclick = () => openDlg("streakDlg");
 $("colBtn").onclick = () => openDlg("colDlg");

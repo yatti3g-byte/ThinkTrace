@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101a2c">
-<title>英検5級・4級・3級の長文が苦手でも読める3文リーディング｜ThreeStep</title>
-<meta name="description" content="英検5級・4級・3級の長文が苦手な人のための無料リーディング練習。1回3文の短い英文を、スラッシュ（意味のカタマリ）と音声読み上げで読んで、内容の質問に答えます。登録不要・スマホ対応・全100問。">
+<title>英検5級・4級・3級の長文が苦手な人向け｜短い英文を読む練習 ThreeStep</title>
+<meta name="description" content="英検5級・4級・3級に対応した無料のリーディング練習です。短い英文を、スラッシュ（意味のまとまり）と音声で読み、内容に関する質問に答えます。登録不要・スマホ対応・全100問。">
 <link rel="canonical" href="https://yatti3g-byte.github.io/ThinkTrace/reading/">
-<meta property="og:title" content="英検5級・4級・3級の長文が苦手でも読める3文リーディング｜ThreeStep">
-<meta property="og:description" content="1回3文の英文を、スラッシュと音声で読む練習。英検5級・4級・3級対応、無料・登録不要・全100問。">
+<meta property="og:title" content="英検5級・4級・3級の長文が苦手な人向け｜短い英文を読む練習 ThreeStep">
+<meta property="og:description" content="短い英文を、スラッシュと音声を使って読む練習。英検5級・4級・3級対応、無料・登録不要・全100問。">
 <meta property="og:site_name" content="ThinkTrace">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yatti3g-byte.github.io/ThinkTrace/reading/">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ThreeStep", "alternateName": "スリーステップ", "url": "https://yatti3g-byte.github.io/ThinkTrace/reading/", "description": "英検5級・4級・3級の長文が苦手な人のための無料リーディング練習。1回3文の英文を、スラッシュと音声読み上げで読んで、内容の質問に答えます。全100問。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "educationalLevel": ["英検5級", "英検4級", "英検3級"], "isPartOf": {"@type": "WebSite", "name": "ThinkTrace", "url": "https://yatti3g-byte.github.io/ThinkTrace/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ThreeStep", "alternateName": "スリーステップ", "url": "https://yatti3g-byte.github.io/ThinkTrace/reading/", "description": "英検5級・4級・3級に対応した無料のリーディング練習です。短い英文を、スラッシュと音声で読み、内容に関する質問に答えます。全100問。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "educationalLevel": ["英検5級", "英検4級", "英検3級"], "isPartOf": {"@type": "WebSite", "name": "ThinkTrace", "url": "https://yatti3g-byte.github.io/ThinkTrace/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101a2c'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='36' fill='white' text-anchor='middle'%3E3%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#f4f6fa;--paper:#fff;--ink:#172238;--muted:#68758a;--line:#e4e9f1;--navy:#101a2c;--blue:#315fce;--blue2:#eaf0ff;--green:#16835d;--greenbg:#e8f6ef;--amber:#a86a13;--amberbg:#fff4df;--red:#b54d4d;--redbg:#fbeaea;--shadow:0 12px 34px rgba(23,34,56,.07)}
@@ -79,20 +79,20 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 <body>
 <div class="app">
 <header>
-  <a class="brand" href="./"><div class="logo">3</div><div><strong>THREESTEP</strong><small>英検5級・4級・3級の3文リーディング</small></div></a>
+  <a class="brand" href="./"><div class="logo">3</div><div><strong>THREESTEP</strong><small>英検5級・4級・3級のリーディング練習</small></div></a>
   <div class="header-right">
     <div class="grades" id="grades" role="group" aria-label="級を選ぶ"></div>
     <button class="pill" id="streakBtn" aria-label="連続記録とシールド">🔥 <b id="streakNum">0</b>日 <span aria-hidden="true">·</span> 🛡️ <b id="shieldNum">1</b></button>
-    <button class="pill" id="colBtn" aria-label="3文カード図鑑">🏆 <b id="colNum">0</b></button>
+    <button class="pill" id="colBtn" aria-label="英文カード">🏆 <b id="colNum">0</b></button>
   </div>
 </header>
 
 <section class="hero">
-  <div><div class="eyebrow">READ IN THREE STEPS.</div><h1>長文は、<br>3文から。</h1><p>短い英文を3文ずつ、意味のカタマリと音声で読んでいこう。</p></div>
-  <div class="hero-stat"><b id="heroNum">0</b><span>読めた3文 / 全<span id="heroTotal">100</span>問</span></div>
+  <div><div class="eyebrow">READ IN THREE STEPS.</div><h1>長文は、<br>短い英文から。</h1><p>短い英文を、意味のまとまりと音声で読んでいこう。</p></div>
+  <div class="hero-stat"><b id="heroNum">0</b><span>クリアした問題 / 全<span id="heroTotal">100</span>問</span></div>
 </section>
 
-<div class="section-head"><div><h2 id="gradeTitle">5級の3文リーディング</h2><p id="gradeDesc"></p></div><span class="tag" id="progressTag">1 / 30</span></div>
+<div class="section-head"><div><h2 id="gradeTitle">5級のリーディング練習</h2><p id="gradeDesc"></p></div><span class="tag" id="progressTag">1 / 30</span></div>
 
 <main class="layout">
   <section class="card main-card" aria-label="英文と質問">
@@ -100,7 +100,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
       <strong>はじめての人へ　やることは3つだけ</strong>
       <ol>
         <li><b>まず英文を読んでみよう。</b>わからない単語があっても大丈夫。最後まで目を通そう。</li>
-        <li><b>読み方がわからないときは 🔊 で聞こう。</b>「3文を再生」で3文続けて、英文を押すとその1文だけ聞けます。</li>
+        <li><b>読み方がわからないときは 🔊 で聞こう。</b>「まとめて聞く」で英文を続けて聞けます。英文を押すと、その1文だけ聞けます。</li>
         <li><b>質問に答えたら、自分で意味を考えてから和訳で確かめよう。</b></li>
       </ol>
       <button class="btn" id="introOk">わかった、読んでみる</button>
@@ -109,11 +109,11 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
     <div class="topic"><i id="qIcon" aria-hidden="true"></i><span id="qTopic"></span>
       <div class="audio">
         <button class="btn secondary" id="speedBtn" aria-pressed="false">ふつう</button>
-        <button class="btn navy" id="playBtn">🔊 3文を再生</button>
+        <button class="btn navy" id="playBtn">🔊 まとめて聞く</button>
       </div>
     </div>
     <div class="sents" id="sents"></div>
-    <div class="howto"><b>🔊 3文を再生</b><span>3文を続けて聞く</span><b>英文を押す</b><span>その1文だけ聞く</span></div>
+    <div class="howto"><b>🔊 まとめて聞く</b><span>英文を続けて聞く</span><b>英文を押す</b><span>その1文だけ聞く</span></div>
     <p class="hint">英文は学習用に作ったものです。<button class="linkbtn" id="introShow">使い方を見る</button></p>
 
     <div class="ask">
@@ -125,26 +125,26 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
     <div class="feedback" id="feedback" hidden tabindex="-1" aria-live="polite">
       <div class="fb-head"><div class="fb-mark" id="fbMark"></div><div><strong id="fbTitle"></strong><small id="fbSub"></small></div></div>
       <div class="fb-step">
-        <h4><span><span class="q-step on"><b>3</b>意味のカタマリで読み直そう</span></span>
-          <span class="toggles"><button class="toggle" id="slashBtn" aria-pressed="true">スラッシュ</button><button class="toggle" id="transBtn" aria-pressed="false">和訳をはじめから表示</button></span></h4>
+        <h4><span><span class="q-step on"><b>3</b>意味のまとまりで読み直そう</span></span>
+          <span class="toggles"><button class="toggle" id="slashBtn" aria-pressed="true">スラッシュ</button><button class="toggle" id="transBtn" aria-pressed="false">和訳をすべて表示</button></span></h4>
         <p class="think-first" id="thinkFirst">和訳を見る前に、<b>/</b> の区切りごとに前から順に、自分で意味を考えてみよう。考えたら「和訳を見る」で確かめよう。</p>
         <div id="chunks"></div>
       </div>
       <div class="fb-step"><h4>カギになる単語</h4><div class="chips" id="keywords"></div></div>
-      <div class="fb-step"><h4>この3文の文法</h4><div class="chips" id="grammar"></div></div>
-      <div class="fb-foot"><button class="btn big" id="nextBtn">次の3文へ →</button></div>
+      <div class="fb-step"><h4>文法のポイント</h4><div class="chips" id="grammar"></div></div>
+      <div class="fb-foot"><button class="btn big" id="nextBtn">次の問題へ →</button></div>
     </div>
   </section>
 
   <aside class="side">
     <div class="card">
-      <h3>🎯 今日の3問</h3>
-      <div class="row"><span class="subtle">ちがう3文に正解しよう</span><strong id="dailyNum">0 / 3</strong></div>
+      <h3>🎯 今日の目標</h3>
+      <div class="row"><span class="subtle">今日は3問正解しよう</span><strong id="dailyNum">0 / 3</strong></div>
       <div class="bar" id="dailyBar"><span style="width:0%"></span></div>
     </div>
     <div class="card">
       <h3 id="masteryTitle">5級の進み具合</h3>
-      <div class="row"><span class="subtle">正解した3文</span><strong id="masteryNum">0 / 30</strong></div>
+      <div class="row"><span class="subtle">正解した問題</span><strong id="masteryNum">0 / 30</strong></div>
       <div class="bar green" id="masteryBar"><span style="width:0%"></span></div>
       <div class="modes">
         <button class="mode" id="unsolvedBtn" aria-pressed="false">未クリアだけ</button>
@@ -162,7 +162,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 
 <section class="about" aria-labelledby="aboutTitle">
   <h2 id="aboutTitle">ThreeStepについて</h2>
-  <p>ThreeStep（スリーステップ）は、英検5級・4級・3級の長文が苦手な人のための無料リーディング練習です。1回に読むのは3文だけ。読み終えたら内容の質問に答え、スラッシュで区切った「意味のカタマリ」と和訳で読み直します。音声読み上げで、英語の語順のまま聞いて理解する練習もできます。全100問（5級30問・4級30問・3級40問）を収録しています。</p>
+  <p>ThreeStep（スリーステップ）は、英検5級・4級・3級の長文が苦手な人のための無料リーディング練習です。1回に読む英文は短めです。読み終えたら内容に関する質問に答え、スラッシュで区切った「意味のまとまり」と和訳で読み直します。音声読み上げで、英語の語順のまま聞いて理解する練習もできます。全100問（5級30問・4級30問・3級40問）を収録しています。</p>
   <h3>よくある質問</h3>
   <dl class="faq">
     <dt>スラッシュリーディングとは何ですか？</dt><dd>英文を意味のまとまりごとに「/」で区切り、前から順に意味をとる読み方です。日本語の語順に並べかえずに読めるので、長い英文でも止まらずに読み進められます。</dd>
@@ -171,7 +171,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
     <dt>英検の公式アプリですか？</dt><dd>いいえ。個人が作った学習アプリで、公益財団法人 日本英語検定協会とは関係ありません。</dd>
   </dl>
 </section>
-<div class="footer">THREESTEP · ThinkTrace の3文リーディング<br>英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。<br><a class="bmc" href="https://buymeacoffee.com/formnote" target="_blank" rel="noopener">☕ 開発を応援する（Buy Me a Coffee）</a></div>
+<div class="footer">THREESTEP · ThinkTrace のリーディング練習<br>英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。<br><a class="bmc" href="https://buymeacoffee.com/formnote" target="_blank" rel="noopener">☕ 開発を応援する（Buy Me a Coffee）</a></div>
 </div>
 
 <dialog id="streakDlg" aria-labelledby="streakTitle">
@@ -189,13 +189,13 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
     <div>
       <div class="row"><span style="font-weight:750">次のシールドまで</span><span class="subtle" id="shieldText"></span></div>
       <div class="bar" id="shieldBar"><span style="width:0%"></span></div>
-      <p class="subtle" style="margin:8px 0 0">新しい3文に5問正解するごとに、シールドが1個たまります（最大3個）。</p>
+      <p class="subtle" style="margin:8px 0 0">初めて正解した問題が5問増えるごとに、シールドが1個たまります（最大3個）。</p>
     </div>
   </div>
 </dialog>
 
 <dialog id="colDlg" aria-labelledby="colTitle">
-  <div class="dlg-head"><div><h2 id="colTitle">🏆 3文カード図鑑</h2><p>正解した3文がカードになります。押すと全文を読めます。</p></div><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div class="dlg-head"><div><h2 id="colTitle">🏆 英文カード</h2><p>正解した問題がカードになります。押すと全文を読めます。</p></div><button class="x" data-close aria-label="閉じる">✕</button></div>
   <div class="filters" id="colFilters" role="group" aria-label="級でしぼりこむ"></div>
   <div class="col-list" id="colList"></div>
 </dialog>
@@ -312,7 +312,7 @@ function renderStatus() {
 
 function renderGrades() {
   $("grades").innerHTML = ["5", "4", "3"].map(g => `<button class="grade ${g === st.grade ? "active" : ""}" data-grade="${g}" aria-pressed="${g === st.grade}">${GRADES[g].label}</button>`).join("");
-  $("gradeTitle").textContent = `${GRADES[st.grade].label}の3文リーディング`;
+  $("gradeTitle").textContent = `${GRADES[st.grade].label}のリーディング練習`;
   $("gradeDesc").textContent = GRADES[st.grade].desc;
 }
 
@@ -360,14 +360,14 @@ function answer(choice) {
     askShield = recordStudy();
     if (!st.daily.ids.includes(q.id)) {
       st.daily.ids.push(q.id);
-      if (st.daily.ids.length === DAILY_GOAL) setTimeout(() => toast("🎯 今日の3問を達成しました"), 400);
+      if (st.daily.ids.length === DAILY_GOAL) setTimeout(() => toast("🎯 今日の目標を達成しました"), 400);
     }
     if (first) {
       st.solved.push(q.id);
       if (st.solved.length % PER_SHIELD === 0 && st.shields < MAX_SHIELDS) { st.shields += 1; toast("🛡️ 5問正解で、シールドが1個たまりました"); }
     }
     save();
-    $("fbTitle").textContent = first ? "正解！ 新しいカードを手に入れました" : "正解！ 3文の意味をつかめました";
+    $("fbTitle").textContent = first ? "正解！ 新しいカードを手に入れました" : "正解！ 内容を理解できました";
     $("fbSub").textContent = "意味のカタマリで、もう一度読んでおこう。";
   } else {
     $("fbTitle").textContent = "おしい！ 答えは本文の中にあります";
@@ -411,7 +411,7 @@ function selectGrade(g) {
 const canSpeak = "speechSynthesis" in window;
 function rate() { const g = cur() ? cur().grade : "3"; const base = g === "5" ? 0.86 : g === "4" ? 0.93 : 1; return st.slow ? base * 0.75 : base; }
 function highlight(i) { document.querySelectorAll(".sent").forEach((el, j) => el.classList.toggle("playing", j === i)); }
-function setPlaying(on) { speaking = on; const b = $("playBtn"); b.textContent = on ? "⏹ 停止" : "🔊 3文を再生"; b.className = `btn ${on ? "stop" : "navy"}`; }
+function setPlaying(on) { speaking = on; const b = $("playBtn"); b.textContent = on ? "⏹ 停止" : "🔊 まとめて聞く"; b.className = `btn ${on ? "stop" : "navy"}`; }
 function stopSpeech() { speechId++; if (canSpeak) { try { speechSynthesis.cancel(); } catch (e) {} } highlight(-1); setPlaying(false); }
 function utter(text, onstart, onend) {
   const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = rate();

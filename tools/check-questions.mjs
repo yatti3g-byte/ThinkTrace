@@ -12,6 +12,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const file = process.argv[2] || path.join(root, "reading/questions.js");
 const QUESTIONS = vm.runInNewContext(fs.readFileSync(file, "utf8") + "\n;QUESTIONS", {}, { filename: file });
 
+// 級ごとの問題数。問題を増やす・減らすときは、ここを変える（PR の差分で、問題数を変えたことが分かるようにするため）。
+// あわせて reading/index.html と README の「全◯問」「◯級（◯問）」も合わせる（このスクリプトがずれを見つける）。
+const EXPECTED = { "5": 30, "4": 30, "3": 40 };
 // 級ごとの語数の範囲（3文の合計）。reading/index.html の GRADES の説明と合わせる
 const WORDS = { "5": [12, 23], "4": [16, 29], "3": [20, 35] };
 // 正解と誤答の長さの比（正解だけが極端に長い／短いと、読まずに当てられる）
@@ -99,9 +102,37 @@ for (const q of QUESTIONS) {
   }
 }
 
-// ---- 全体 ----
+// ---- 全体：問題数と id のつながり ----
 const byGrade = g => QUESTIONS.filter(q => q && q.grade === g);
-const pos = [0, 0, 0]; QUESTIONS.forEach(q => q && [0, 1, 2].includes(q.answerIndex) && pos[q.answerIndex]++);
+const total = Object.values(EXPECTED).reduce((a, b) => a + b, 0);
+if (QUESTIONS.length !== total) err("全体", `問題が${QUESTIONS.length}問あります（決めた数は${total}問）。増やす・減らすときは、このスクリプトの EXPECTED も変えてください`);
+for (const [g, n] of Object.entries(EXPECTED)) {
+  const have = byGrade(g);
+  if (have.length !== n) err(`${g}級`, `${have.length}問あります（決めた数は${n}問）`);
+  // id は学習記録（正解済み・★・まちがえた問題）のキーなので、公開した id を消すと、その問題の記録とカードが消える。
+  // g5-1 から g5-30 のように、1から順に欠けずに並んでいることを確かめる
+  const nums = new Set(have.map(q => q.id).filter(id => /^g[345]-\d+$/.test(id)).map(id => +id.split("-")[1]));
+  const lost = [], extra = [];
+  for (let i = 1; i <= n; i++) if (!nums.has(i)) lost.push(`g${g}-${i}`);
+  for (const i of nums) if (i < 1 || i > n) extra.push(`g${g}-${i}`);
+  if (lost.length) err(`${g}級`, `id がありません：${lost.join(", ")}（公開した問題の id を消すと、その問題の学習記録とカードが消えます）`);
+  if (extra.length) err(`${g}級`, `id が1〜${n}の範囲の外です：${extra.join(", ")}（問題を増やしたなら EXPECTED も変えてください）`);
+}
+
+// ---- 全体：ページと README に書いた問題数がデータと合っているか ----
+const counts = { 全: QUESTIONS.length, ...Object.fromEntries(Object.keys(EXPECTED).map(g => [g, byGrade(g).length])) };
+function checkDocCounts(label, text) {
+  for (const m of text.matchAll(/全(\d+)問/g)) if (+m[1] !== counts.全) err(label, `「${m[0]}」と書かれていますが、データは${counts.全}問です`);
+  for (const m of text.matchAll(/([345])級\s*[（(]?\s*(\d+)問/g)) if (+m[2] !== counts[m[1]]) err(label, `「${m[0]}」と書かれていますが、データの${m[1]}級は${counts[m[1]]}問です`);
+}
+const readIf = p => fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null;
+const page = readIf(path.join(root, "reading/index.html"));
+if (page) checkDocCounts("reading/index.html", page);
+const readme = readIf(path.join(root, "README.md"));
+// README は ThreeStep の節だけを見る（ThinkTrace の節にも「5級 76問」などがあるため）
+const sec = readme && readme.match(/^## ThreeStep[\s\S]*?(?=^## (?!#))/m);
+if (sec) checkDocCounts("README.md（ThreeStep の節）", sec[0]);
+else if (readme) note("README.md", "ThreeStep の節が見つからないので、問題数の記載を確かめられませんでした");
 
 console.log(`問題 ${QUESTIONS.length}問（5級 ${byGrade("5").length}・4級 ${byGrade("4").length}・3級 ${byGrade("3").length}）`);
 if (notes.length) console.log(`\n注意 ${notes.length}件（確認してください。エラーではありません）\n` + notes.map(s => "  - " + s).join("\n"));

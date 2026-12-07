@@ -4,12 +4,14 @@ on:
   pull_request:
     paths:
       - "reading/**"
+      - "README.md"
       - "tools/check-questions.mjs"
       - ".github/workflows/check-questions.yml"
   push:
     branches: [main]
     paths:
       - "reading/**"
+      - "README.md"
       - "tools/check-questions.mjs"
 
 permissions:

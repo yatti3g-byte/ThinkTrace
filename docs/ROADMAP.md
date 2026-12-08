@@ -5,7 +5,7 @@
 ## 決まっていること
 
 - **ブランド**：ThinkTrace をシリーズ全体の名前にして、同じリポジトリに4つのアプリを並べる。
-- **新しい2つのアプリの名前**：円環スペリングは **WordSphere**、最長単語パズルは **WordNexus**。
+- **新しい2つのアプリの名前**：円環スペリングは **WordSphere**（`sphere/`）、最長単語パズルは **WordNexus**（`nexus/`）。フォルダ名に元の番組名（rosco など）は使わない。
   - App Store には「Word Sphere: 3D Word Puzzle」「Words Sphere」という単語ゲームがある（2026-12 時点）。商標の調査はしていない。
 - **単語の級**：2つ以上の級に出てくる語は、いちばんやさしい級にする（PR #8 で34語をそろえた）。
 - **今日の目標**：どのアプリでも合計3回分。同じ問題は1日1回分まで。
@@ -15,35 +15,22 @@
 ## 終わったこと
 
 - PR #8：`shared/`（単語リスト・連続記録・読み上げ）、ThreeStep の切り替え、チェックとテスト
+- PR #9：CLAUDE.md と ROADMAP
+- WordSphere（`sphere/`）：移植。1ゲームで今日の学習3回分（10問以上答えたゲームだけ。今日のチャレンジは1日1回まで）。共通の効果音 `shared/sfx.js` と連続記録の画面 `shared/study-ui.js` を追加
 
 ## 次の作業（この順に、1つずつ PR にする）
 
-### 1. WordSphere を `rosco/` に移植
+### 1. WordNexus を `nexus/` に移植
 
-元のファイルは、持ち主が用意した `eiken_rosco.html`（EIKEN ROSCO）です。リポジトリの `_source/` に置いてもらう（`_source/` は git に入れない）。
-
-- 名前を WordSphere にし、「El Rosco」「本家準拠」「EIKEN ROSCO」などの表現をすべて消す。
-- 単語は `shared/words.js` から作る。各級で A〜Z の各文字について、その文字で始まる語を選ぶ。Q・X・Y・Z は、始まる語がなければ「その文字を含む語」にする。
-  - 元のファイルにある文字ごとの単語リストは使わない。
-- 見た目を ThinkTrace の CSS 変数にそろえる。ゲーム画面だけ紺の背景にしてもよい。Tailwind CDN・Tone.js・Google Fonts は使わず、効果音は Web Audio で作る。
-- 読み上げは `shared/speech.js` を使う。「ネイティブ音声」という説明は消す。
-- 学習の記録：1ゲームを終えたら `Study.record("wordsphere", 日付やゲームの id, 3)` で、今日の目標の3回分にする（回数は相談して決める）。
-- 元のファイルのまちがいを直す。
-  - juice の `type` が「名詞」になっている（単語リストを共通にすれば、この項目自体がなくなる）。
-  - 結果のシェア文に「EIKEN ROSCO」が入っている。
-- ヘッダーに ThinkTrace のロゴ、🔥連続記録・🛡️シールドを置く。
-- `tools/check-words.mjs` のチェック（各級 A〜Z に2語以上、同じ文字で始まる語の意味が同じでない）が、WordSphere の選び方と合っているか確かめる。
-
-### 2. WordNexus を `letters/` に移植
-
-元のファイルは `cifras_y_letras_3_5.html` です。
+元のファイルは `cifras_y_letras_3_5.html` です（リポジトリの `_source/` に置く）。
 
 - **ファイルの先頭が欠けている**：`<!-- ... existing code ... -->` から始まり、`<!DOCTYPE html>`・`<html>`・`<meta charset>` がない。移植するときに補う。
 - 名前を WordNexus にし、「Cifras y Letras」「スペインの人気クイズ番組」などの表現を消す。
 - 単語は `shared/words.js` の2〜9文字の語を使う。元のファイルの単語リスト（重複あり、実際は325語なのに「360語以上」と書いている）は使わない。
-- 見た目・読み上げ・効果音・学習の記録は WordSphere と同じ方針。
+- 見た目・読み上げ・効果音・学習の記録は WordSphere（`sphere/index.html`）と同じ方針。`shared/sfx.js`（効果音）と `shared/study-ui.js`（連続記録の画面）をそのまま使う。
+- 学習の記録は、1ラウンドを1回分にするか、1セッション（4ラウンド）を3回分にするかを決める。
 
-### 3. 仕上げ
+### 2. 仕上げ
 
 - 4つのアプリに共通のヘッダーを付ける（ThinkTrace のロゴ、アプリの切り替え、🔥連続記録・🛡️シールド）。
   - 共通の CSS を `shared/base.css` に分けるかは、そのときに決める。

@@ -6,10 +6,10 @@
 |---|---|---|---|
 | ThinkTrace | `index.html` | https://yatti3g-byte.github.io/ThinkTrace/ | 文法・単語・読解の問題で「どこに注目すれば解けるか」を練習 |
 | ThreeStep | `reading/` | https://yatti3g-byte.github.io/ThinkTrace/reading/ | 1回3文のリーディング練習 |
-| WordSphere | `rosco/`（移植予定） | — | A〜Z の円環スペリングクイズ |
-| WordNexus | `letters/`（移植予定） | — | 9枚の文字で最長の単語を作るパズル |
+| WordSphere | `sphere/` | https://yatti3g-byte.github.io/ThinkTrace/sphere/ | A〜Z の円環スペリングクイズ |
+| WordNexus | `nexus/`（移植予定） | — | 9枚の文字で最長の単語を作るパズル |
 
-共通の部品は `shared/` にあります（単語リスト `words.js`、連続記録・シールド `study.js`、英語の読み上げ `speech.js`）。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
+共通の部品は `shared/` にあります（単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
 
 ## 作り方のルール
 
@@ -17,7 +17,7 @@
 - **見た目は ThinkTrace にそろえる。** `index.html` と `reading/index.html` の CSS 変数（`--navy`・`--blue` など）を使う。
 - **利用者は子ども。** 画面の文言はやさしい日本語で、何をすればよいか迷わないようにする。
 - **英文は学習用に作ったものにする。** 実在の人物と分かる語り手や、有名人の言葉に近い文は使わない。
-- **テレビ番組や他社の名前・ロゴを使わない。** 「El Rosco」「Cifras y Letras」「本家準拠」などの表現も使わない。
+- **テレビ番組や他社の名前・ロゴを使わない。** 「El Rosco」「Cifras y Letras」「本家準拠」などの表現も使わない。URL（フォルダ名）にも使わない。
 - **「英検」はアプリ名に入れない。** ページには「英検®は公益財団法人 日本英語検定協会の登録商標です。」と書く。
 - **事実と違う説明を書かない。** たとえば、ブラウザの読み上げ機能を「ネイティブ音声」と書かない。単語数などの数は実際のデータと合わせる。
 
@@ -25,7 +25,7 @@
 
 記録はブラウザの localStorage にあり、全アプリが同じアドレス（`yatti3g-byte.github.io`）なので共有されています。
 
-- **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）。
+- **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）、`wordSphereV1`（WordSphere の設定と自己ベスト）、`thinkTraceSfxMuted`（効果音の消音）。
 - **保存データの形を変えるとき** は、読み込むときに古い形を新しい形に直す処理を入れ、テストを書く。
 - **公開した問題の id は消さない・変えない。** 正解済み・★・カードなどの記録のキーになっている。`tools/check-questions.mjs` が欠番を止める。
 - **アプリを別のアドレス（独自ドメインなど）に移さない。** 記録が引き継がれなくなる。

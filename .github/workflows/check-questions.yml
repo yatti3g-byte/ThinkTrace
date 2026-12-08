@@ -41,22 +41,26 @@ jobs:
         run: node tools/check-questions.mjs
       - name: ページが必要なファイルを読み込んでいるか
         run: |
-          for f in '<script src="questions.js"></script>' '<script src="../shared/study.js"></script>' '<script src="../shared/speech.js"></script>'; do
-            grep -qF "$f" reading/index.html || { echo "reading/index.html が読み込んでいません: $f"; exit 1; }
-          done
-          for f in '<script src="../shared/words.js"></script>' '<script src="../shared/study.js"></script>' '<script src="../shared/study-ui.js"></script>' '<script src="../shared/speech.js"></script>' '<script src="../shared/sfx.js"></script>'; do
-            for page in sphere/index.html nexus/index.html; do
-              grep -qF "$f" "$page" || { echo "$page が読み込んでいません: $f"; exit 1; }
-            done
-          done
+          PAGES="index.html reading/index.html sphere/index.html nexus/index.html"
+          # shared/ のファイルは必ず ?v=<版の番号> を付けて読み込む（古いキャッシュを使わせないため）。番号は4つのページで同じにする
+          if grep -nE 'src="(\.\./)?shared/[a-z-]+\.js"' $PAGES; then echo "shared/ のファイルに版の番号（?v=）が付いていません"; exit 1; fi
+          V=$(grep -ohE 'shared/[a-z-]+\.js\?v=[0-9]+' $PAGES | sed 's/.*?v=//' | sort -u)
+          if [ -z "$V" ] || [ "$(echo "$V" | wc -l)" -ne 1 ]; then echo "shared/ の版の番号がそろっていません: $(echo $V)"; exit 1; fi
+          echo "shared/ の版の番号: $V"
+          need() { grep -qF "$2" "$1" || { echo "$1 に必要なものがありません: $2"; exit 1; }; }
+          need reading/index.html '<script src="questions.js"></script>'
           for page in reading/index.html sphere/index.html nexus/index.html; do
-            for f in '<script src="../shared/study.js"></script>' '<script src="../shared/study-ui.js"></script>' 'src="../shared/series-nav.js"' '<div id="seriesBrand"></div>' 'id="seriesFoot"' '日本英語検定協会の登録商標です'; do
-              grep -qF "$f" "$page" || { echo "$page に共通の部品がありません: $f"; exit 1; }
-            done
+            for f in study.js study-ui.js speech.js; do need "$page" "<script src=\"../shared/$f?v=$V\"></script>"; done
+            need "$page" "<script src=\"../shared/series-nav.js?v=$V\" data-app="
           done
-          for f in '<script src="shared/study.js"></script>' '<script src="shared/study-ui.js"></script>' 'src="shared/series-nav.js"' '<div id="seriesBrand"></div>' 'id="seriesFoot"' '日本英語検定協会の登録商標です'; do
-            grep -qF "$f" index.html || { echo "index.html に共通の部品がありません: $f"; exit 1; }
+          for page in sphere/index.html nexus/index.html; do
+            for f in words.js sfx.js; do need "$page" "<script src=\"../shared/$f?v=$V\"></script>"; done
+          done
+          for f in study.js study-ui.js; do need index.html "<script src=\"shared/$f?v=$V\"></script>"; done
+          need index.html "<script src=\"shared/series-nav.js?v=$V\" data-app="
+          for page in $PAGES; do
+            for f in '<div id="seriesBrand"></div>' 'id="seriesFoot"' '日本英語検定協会の登録商標です' 'rel="icon"'; do need "$page" "$f"; done
           done
           # アプリの一覧はフッター（shared/series-nav.js）だけ。ページの中に、ほかのアプリへのリンクを書かない
-          if grep -nE 'href="(\.\./)+"|href="(\.\./)?(reading|sphere|nexus)/"' index.html reading/index.html sphere/index.html nexus/index.html; then echo "ほかのアプリへのリンクはフッターのアプリ一覧だけにしてください"; exit 1; fi
+          if grep -nE 'href="(\.\./)+"|href="(\.\./)?(reading|sphere|nexus)/"' $PAGES; then echo "ほかのアプリへのリンクはフッターのアプリ一覧だけにしてください"; exit 1; fi
           if grep -q 'const QUESTIONS = ' reading/index.html; then echo "reading/index.html に問題データが残っています（questions.js に移してください）"; exit 1; fi

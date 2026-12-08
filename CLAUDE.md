@@ -15,7 +15,7 @@
 
 - **ビルドも外部ライブラリも使わない。** 各アプリは HTML・CSS・JavaScript だけで動かす。Tailwind・Tone.js・Google Fonts などの CDN は読み込まない。
 - **シリーズ名は StudyDesk。** 表記は `docs/BRAND.md` のとおり（「ThinkTrace シリーズ」とは書かない）。
-- **見た目は ThinkTrace にそろえる。** `index.html` と `reading/index.html` の CSS 変数（`--navy`・`--blue` など）を使う。
+- **見た目は ThinkTrace にそろえる。** ThinkTrace（`index.html`）の `:root` にある CSS 変数（`--navy`・`--blue` など）を、同じ名前・同じ値で使う（ほかのアプリで足りない変数を足すのはよい）。
 - **利用者は子ども。** 画面の文言はやさしい日本語で、何をすればよいか迷わないようにする。
 - **英文は学習用に作ったものにする。** 実在の人物と分かる語り手や、有名人の言葉に近い文は使わない。
 - **テレビ番組や他社の名前・ロゴを使わない。** 「El Rosco」「Cifras y Letras」「本家準拠」などの表現も使わない。URL（フォルダ名）にも使わない。
@@ -26,7 +26,7 @@
 
 記録はブラウザの localStorage にあり、全アプリが同じアドレス（`yatti3g-byte.github.io`）なので共有されています。
 
-- **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）、`wordSphereV1`（WordSphere の設定と自己ベスト）、`wordNexusV1`（WordNexus の設定と自己ベスト）、`thinkTraceSfxMuted`（効果音の消音）。
+- **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）、`wordSphereV1`（WordSphere の設定と自己ベスト）、`wordNexusV1`（WordNexus の設定と自己ベスト）、`thinkTraceSfxMuted`（効果音の消音）。シリーズ名が StudyDesk に変わっても、`thinkTrace…` で始まるキー名はそのまま使う（`studyDesk…` に変えない）。
 - **保存データの形を変えるとき** は、読み込むときに古い形を新しい形に直す処理を入れ、テストを書く。
 - **公開した問題の id は消さない・変えない。** 正解済み・★・カードなどの記録のキーになっている。`tools/check-questions.mjs` が欠番を止める。
 - **アプリを別のアドレス（独自ドメインなど）に移さない。** 記録が引き継がれなくなる。
@@ -42,6 +42,8 @@
   node tools/check-questions.mjs  # ThreeStep の問題データ
   ```
 
+  GitHub Actions は、この3つに加えて、4つのページの部品も確かめる：`shared/` のファイルを版の番号つきで読み込んでいるか（番号が4ページでそろっているか）、`<div id="seriesBrand">`・`<footer id="seriesFoot">`・商標の文・ファビコンがあるか、ページの中にほかのアプリへのリンク（フッターの一覧と重なるもの）を書いていないか。
+
 - 画面を変えたら、ブラウザで実際に動かして確かめる。スマホ幅（390px）で、横にはみ出さないかも見る。
   - パソコンで確かめるときは、リポジトリのルートで `python3 -m http.server 8000` を動かし、http://localhost:8000/ を開く。
   - スマホで確かめるときは、同じ Wi-Fi から `http://<パソコンの IP アドレス>:8000/` を開く。音声の読み上げは、実機（iPhone の Safari、Android の Chrome）で確かめる。
@@ -51,5 +53,12 @@
 
 - **単語**：`shared/words.js` に1語1行で書く。2つ以上の級に出てくる語は、いちばんやさしい級にする。
 - **ThreeStep の問題**：`reading/questions.js` に書く。問題を増やす・減らすときは、`tools/check-questions.mjs` の `EXPECTED` と、ページ・README の「全◯問」「◯級（◯問）」も合わせる。
+- **`shared/` を変えたら版の番号を上げる。** ページは `shared/` のファイルを `?v=YYYYMMDD`（変えた日付）を付けて読み込む。どれか1つでも変えたら、4つのページのすべての `?v=` を同じ新しい番号にする（古いキャッシュと新しいページが組み合わさると、ロゴやフッターが出なくなるため）。番号の付け忘れ・食い違いは GitHub Actions が止める。
 - 学習の記録は、`Study.record("アプリ名", 問題の id)` で残す。アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`。
-- **新しいアプリを足すとき**：`shared/study.js` の `APPS` と `shared/series-nav.js` の `APPS` に加え、`sitemap.xml`・README・GitHub Actions（共通ファイルを読み込んでいるかのチェック）も更新する。
+- **新しいアプリを足すとき**：次をすべて更新する。
+  - `shared/study.js` の `APPS` と `shared/series-nav.js` の `APPS`（`shared/` を変えるので、全ページの版の番号も上げる）
+  - `docs/BRAND.md` の一言説明の表（一覧の順番）。アプリ名は `docs/BRAND.md` の形にする
+  - ロゴのカードの割り当て：4枚は4つのアプリで使い切っている。5つ目以降は `tile` を書かず、StudyDesk のロゴ（4枚とも濃い青）を使い、アプリ名で区別する（`docs/BRAND.md` の「ロゴ」）
+  - ページ：ヘッダーに `<div id="seriesBrand"></div>`、最後に `<footer class="sd-foot" id="seriesFoot">`（商標の文はページに直接書く）、`shared/` の読み込みに版の番号、ファビコンはそのアプリのロゴ。ほかのアプリへのリンクはページに書かない
+  - `.github/workflows/check-questions.yml` のページ一覧（`PAGES`。版の番号・seriesBrand・seriesFoot・商標の文・ファビコン・リンクの重複のチェック）と `paths`
+  - `sitemap.xml`・README・この表

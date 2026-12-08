@@ -1,0 +1,53 @@
+# ThinkTrace シリーズ
+
+英検5級・4級・3級を目指す子ども向けの、無料の英語学習アプリ集です。GitHub Pages で公開しています。
+
+| アプリ | 場所 | 公開 URL | 内容 |
+|---|---|---|---|
+| ThinkTrace | `index.html` | https://yatti3g-byte.github.io/ThinkTrace/ | 文法・単語・読解の問題で「どこに注目すれば解けるか」を練習 |
+| ThreeStep | `reading/` | https://yatti3g-byte.github.io/ThinkTrace/reading/ | 1回3文のリーディング練習 |
+| WordSphere | `rosco/`（移植予定） | — | A〜Z の円環スペリングクイズ |
+| WordNexus | `letters/`（移植予定） | — | 9枚の文字で最長の単語を作るパズル |
+
+共通の部品は `shared/` にあります（単語リスト `words.js`、連続記録・シールド `study.js`、英語の読み上げ `speech.js`）。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
+
+## 作り方のルール
+
+- **ビルドも外部ライブラリも使わない。** 各アプリは HTML・CSS・JavaScript だけで動かす。Tailwind・Tone.js・Google Fonts などの CDN は読み込まない。
+- **見た目は ThinkTrace にそろえる。** `index.html` と `reading/index.html` の CSS 変数（`--navy`・`--blue` など）を使う。
+- **利用者は子ども。** 画面の文言はやさしい日本語で、何をすればよいか迷わないようにする。
+- **英文は学習用に作ったものにする。** 実在の人物と分かる語り手や、有名人の言葉に近い文は使わない。
+- **テレビ番組や他社の名前・ロゴを使わない。** 「El Rosco」「Cifras y Letras」「本家準拠」などの表現も使わない。
+- **「英検」はアプリ名に入れない。** ページには「英検®は公益財団法人 日本英語検定協会の登録商標です。」と書く。
+- **事実と違う説明を書かない。** たとえば、ブラウザの読み上げ機能を「ネイティブ音声」と書かない。単語数などの数は実際のデータと合わせる。
+
+## 学習記録を消さないためのルール（重要）
+
+記録はブラウザの localStorage にあり、全アプリが同じアドレス（`yatti3g-byte.github.io`）なので共有されています。
+
+- **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）。
+- **保存データの形を変えるとき** は、読み込むときに古い形を新しい形に直す処理を入れ、テストを書く。
+- **公開した問題の id は消さない・変えない。** 正解済み・★・カードなどの記録のキーになっている。`tools/check-questions.mjs` が欠番を止める。
+- **アプリを別のアドレス（独自ドメインなど）に移さない。** 記録が引き継がれなくなる。
+
+## 作業の流れ
+
+- `main` には直接 push しない。ブランチを作って PR を出し、マージは持ち主（yatti3g-byte）がする。
+- PR を出す前に、次の3つがすべて通ることを確かめる（GitHub Actions でも動く）。
+
+  ```sh
+  node tools/check-words.mjs      # 共通の単語リスト
+  node tools/test-study.mjs       # 連続記録・シールド・今日の目標
+  node tools/check-questions.mjs  # ThreeStep の問題データ
+  ```
+
+- 画面を変えたら、ブラウザで実際に動かして確かめる。スマホ幅（390px）で、横にはみ出さないかも見る。
+  - パソコンで確かめるときは、リポジトリのルートで `python3 -m http.server 8000` を動かし、http://localhost:8000/ を開く。
+  - スマホで確かめるときは、同じ Wi-Fi から `http://<パソコンの IP アドレス>:8000/` を開く。音声の読み上げは、実機（iPhone の Safari、Android の Chrome）で確かめる。
+- PR の説明には、目的・変更内容・確認したことを日本語で書く。
+
+## データを変えるとき
+
+- **単語**：`shared/words.js` に1語1行で書く。2つ以上の級に出てくる語は、いちばんやさしい級にする。
+- **ThreeStep の問題**：`reading/questions.js` に書く。問題を増やす・減らすときは、`tools/check-questions.mjs` の `EXPECTED` と、ページ・README の「全◯問」「◯級（◯問）」も合わせる。
+- 学習の記録は、`Study.record("アプリ名", 問題の id)` で残す。アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`。

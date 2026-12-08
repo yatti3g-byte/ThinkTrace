@@ -1,0 +1,6 @@
+# 移植元のファイルなど、公開しないもの（GitHub Pages に出さない）
+_source/
+
+# OS が作るファイル
+.DS_Store
+Thumbs.db

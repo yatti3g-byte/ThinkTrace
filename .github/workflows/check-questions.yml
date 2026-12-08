@@ -3,6 +3,7 @@ name: データのチェックとテスト
 on:
   pull_request:
     paths:
+      - "index.html"
       - "reading/**"
       - "sphere/**"
       - "nexus/**"
@@ -13,6 +14,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "index.html"
       - "reading/**"
       - "sphere/**"
       - "nexus/**"
@@ -46,5 +48,13 @@ jobs:
             for page in sphere/index.html nexus/index.html; do
               grep -qF "$f" "$page" || { echo "$page が読み込んでいません: $f"; exit 1; }
             done
+          done
+          for page in reading/index.html sphere/index.html nexus/index.html; do
+            for f in '<script src="../shared/study.js"></script>' '<script src="../shared/study-ui.js"></script>' 'src="../shared/series-nav.js"' '<nav id="seriesNav"></nav>'; do
+              grep -qF "$f" "$page" || { echo "$page に共通の部品がありません: $f"; exit 1; }
+            done
+          done
+          for f in '<script src="shared/study.js"></script>' '<script src="shared/study-ui.js"></script>' 'src="shared/series-nav.js"' '<nav id="seriesNav"></nav>'; do
+            grep -qF "$f" index.html || { echo "index.html に共通の部品がありません: $f"; exit 1; }
           done
           if grep -q 'const QUESTIONS = ' reading/index.html; then echo "reading/index.html に問題データが残っています（questions.js に移してください）"; exit 1; fi

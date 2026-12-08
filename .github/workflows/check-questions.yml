@@ -5,6 +5,7 @@ on:
     paths:
       - "reading/**"
       - "sphere/**"
+      - "nexus/**"
       - "shared/**"
       - "README.md"
       - "tools/**"
@@ -14,6 +15,7 @@ on:
     paths:
       - "reading/**"
       - "sphere/**"
+      - "nexus/**"
       - "shared/**"
       - "README.md"
       - "tools/**"
@@ -41,6 +43,8 @@ jobs:
             grep -qF "$f" reading/index.html || { echo "reading/index.html が読み込んでいません: $f"; exit 1; }
           done
           for f in '<script src="../shared/words.js"></script>' '<script src="../shared/study.js"></script>' '<script src="../shared/study-ui.js"></script>' '<script src="../shared/speech.js"></script>' '<script src="../shared/sfx.js"></script>'; do
-            grep -qF "$f" sphere/index.html || { echo "sphere/index.html が読み込んでいません: $f"; exit 1; }
+            for page in sphere/index.html nexus/index.html; do
+              grep -qF "$f" "$page" || { echo "$page が読み込んでいません: $f"; exit 1; }
+            done
           done
           if grep -q 'const QUESTIONS = ' reading/index.html; then echo "reading/index.html に問題データが残っています（questions.js に移してください）"; exit 1; fi

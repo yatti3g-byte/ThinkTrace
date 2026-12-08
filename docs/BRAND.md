@@ -33,6 +33,7 @@ ThinkTrace　ThreeStep　WordSphere　WordNexus
 - StudyDesk のロゴ：4枚とも濃い青（`#315fce`）、机は紺（`#101a2c`）。
 - 各アプリのロゴ：自分のカード1枚だけ濃い青、ほかの3枚は薄い青（`#cdd9f6`）。
   ThinkTrace 左上・ThreeStep 右上・WordSphere 左下・WordNexus 右下。
+- 5つ目以降のアプリ：カードの割り当てはない。StudyDesk のロゴ（4枚とも濃い青）を使い、アプリ名で区別する。`shared/series-nav.js` の `APPS` には `tile` を書かない。ファビコンも StudyDesk のロゴにする。
 - ファビコンも各アプリのロゴにする。ロゴを傾けない・色を変えない・影や縁取りを付けない。
 - 絵文字をロゴの代わりにしない。
 

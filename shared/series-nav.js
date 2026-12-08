@@ -3,7 +3,7 @@
 // 使い方：
 //   ヘッダーに <div id="seriesBrand"></div>
 //   ページの最後に <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は…</p></footer>
-//   <script src="../shared/series-nav.js" data-app="threestep"></script>（data-app は今いるアプリ）
+//   <script src="../shared/series-nav.js?v=20261209" data-app="threestep"></script>（data-app は今いるアプリ。?v= は README の「版の番号」）
 //
 // 表記ルール（docs/BRAND.md）：
 // - アプリの一覧はフッターだけに置く（ヘッダーにはリンクを置かない）。
@@ -17,7 +17,8 @@
   const base = me ? new URL("../", me.src).href : "./";
   const SERIES = "StudyDesk";
   const SUPPORT_URL = "https://buymeacoffee.com/formnote";
-  // tile：ロゴの4枚のうち、どれを濃い青にするか（0 左上・1 右上・2 左下・3 右下）
+  // tile：ロゴの4枚のうち、どれを濃い青にするか（0 左上・1 右上・2 左下・3 右下）。
+  // 5つ目以降のアプリは tile を書かない（StudyDesk のロゴ＝4枚とも濃い青になり、アプリ名で区別する。docs/BRAND.md）
   const APPS = [
     { id: "thinktrace", name: "ThinkTrace", desc: "どこに注目すれば解けるかを練習する問題", path: "", tile: 0 },
     { id: "threestep", name: "ThreeStep", desc: "1回3文ずつ、英文を読む練習", path: "reading/", tile: 1 },

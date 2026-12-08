@@ -1,18 +1,20 @@
-name: 問題データのチェック
+name: データのチェックとテスト
 
 on:
   pull_request:
     paths:
       - "reading/**"
+      - "shared/**"
       - "README.md"
-      - "tools/check-questions.mjs"
+      - "tools/**"
       - ".github/workflows/check-questions.yml"
   push:
     branches: [main]
     paths:
       - "reading/**"
+      - "shared/**"
       - "README.md"
-      - "tools/check-questions.mjs"
+      - "tools/**"
 
 permissions:
   contents: read
@@ -25,9 +27,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: 共通の単語リストをチェック
+        run: node tools/check-words.mjs
+      - name: 連続記録・シールド・今日の目標をテスト
+        run: node tools/test-study.mjs
       - name: ThreeStep の問題データをチェック
         run: node tools/check-questions.mjs
-      - name: ページが questions.js を読み込んでいるか
+      - name: ページが必要なファイルを読み込んでいるか
         run: |
-          grep -q '<script src="questions.js"></script>' reading/index.html || { echo "reading/index.html が questions.js を読み込んでいません"; exit 1; }
+          for f in '<script src="questions.js"></script>' '<script src="../shared/study.js"></script>' '<script src="../shared/speech.js"></script>'; do
+            grep -qF "$f" reading/index.html || { echo "reading/index.html が読み込んでいません: $f"; exit 1; }
+          done
           if grep -q 'const QUESTIONS = ' reading/index.html; then echo "reading/index.html に問題データが残っています（questions.js に移してください）"; exit 1; fi

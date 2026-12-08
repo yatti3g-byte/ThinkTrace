@@ -88,6 +88,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 .card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.card-hint{font-size:11px;color:var(--muted);margin:0}
 .card-acts{display:flex;gap:8px;flex-wrap:wrap}.card-acts .btn{flex:1}
 .kw-btn{cursor:pointer}.kw-btn:hover{border-color:#9db4ef}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:8px}.days span{aspect-ratio:1;border-radius:6px;background:#edf0f5}.days span.some{background:#b9cdf6}.days span.goal{background:var(--blue)}.days span.today{outline:2px solid var(--navy);outline-offset:1px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:10px 16px;border-radius:99px;box-shadow:0 10px 24px rgba(16,26,44,.25);z-index:50;max-width:calc(100% - 32px);text-align:center}.toast[hidden]{display:none}
 .about{max-width:760px;margin:36px auto 0;padding:22px 4px 0;border-top:1px solid var(--line);color:#45536b;font-size:13px;line-height:1.8}.about h2{font-size:15px;color:var(--ink);margin:0 0 8px}.about h3{font-size:13px;color:var(--ink);margin:16px 0 4px}.about p{margin:0}.faq{margin:4px 0 0}.faq dt{font-weight:700;color:var(--ink);margin-top:10px}.faq dd{margin:2px 0 0}
 .footer{text-align:center;color:#8b95a5;font-size:10px;margin-top:25px}
@@ -163,8 +164,9 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
   <aside class="side">
     <div class="card">
       <h3>🎯 今日の目標</h3>
-      <div class="row"><span class="subtle">今日は3問正解しよう</span><strong id="dailyNum">0 / 3</strong></div>
+      <div class="row"><span class="subtle">どのアプリでも合計3回分</span><strong id="dailyNum">0 / 3</strong></div>
       <div class="bar" id="dailyBar"><span style="width:0%"></span></div>
+      <p class="subtle" style="margin:8px 0 0">ThreeStep は1問正解で1回分。ThinkTrace のほかのアプリの学習も合わせて数えます。</p>
     </div>
     <div class="card">
       <h3 id="masteryTitle">5級の進み具合</h3>
@@ -202,7 +204,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 </div>
 
 <dialog id="streakDlg" aria-labelledby="streakTitle">
-  <div class="dlg-head"><div><h2 id="streakTitle">🛡️ 連続記録とシールド</h2><p>1問正解すると、その日の学習になります。</p></div><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div class="dlg-head"><div><h2 id="streakTitle">🛡️ 連続記録とシールド</h2><p>ThinkTrace のどのアプリでも、1回分学習するとその日の学習になります。</p></div><button class="x" data-close aria-label="閉じる">✕</button></div>
   <div class="dlg-body">
     <div class="alert" id="brokenAlert" hidden>
       <strong>連続記録が途切れかけています</strong>
@@ -216,7 +218,11 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
     <div>
       <div class="row"><span style="font-weight:750">次のシールドまで</span><span class="subtle" id="shieldText"></span></div>
       <div class="bar" id="shieldBar"><span style="width:0%"></span></div>
-      <p class="subtle" style="margin:8px 0 0">新しい問題に5問正解するごとに、シールドが1個たまります（最大3個）。</p>
+      <p class="subtle" style="margin:8px 0 0">今日の目標（どのアプリでも合計3回分）を達成した日が5日たまるごとに、シールドが1個たまります（最大3個）。</p>
+    </div>
+    <div>
+      <div class="row"><span style="font-weight:750">この2週間</span><span class="subtle" id="bestText"></span></div>
+      <div class="days" id="recentDays" aria-label="この2週間の学習"></div>
     </div>
   </div>
 </dialog>
@@ -247,6 +253,8 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 
 <div class="toast" id="toast" role="status" hidden></div>
 
+<script src="../shared/study.js"></script>
+<script src="../shared/speech.js"></script>
 <script src="questions.js"></script>
 <script>
 
@@ -255,7 +263,8 @@ const GRADES = {
   "4": { label: "4級", desc: "約16〜29語・過去形／未来表現／比較・最上級／不定詞" },
   "3": { label: "3級", desc: "約20〜35語・関係代名詞／分詞／受動態／現在完了／形式主語" },
 };
-const KEY = "threeStepV1", MAX_SHIELDS = 3, PER_SHIELD = 5, DAILY_GOAL = 3, MAX_STARS = 3;
+const KEY = "threeStepV1", MAX_STARS = 3;
+// 連続記録・シールド・今日の目標は、シリーズ共通の shared/study.js（Study）が管理する
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const dayStr = (offset = 0) => { const d = new Date(); d.setDate(d.getDate() + offset); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -264,12 +273,11 @@ const byId = id => QUESTIONS.find(q => q.id === id);
 
 // ---- 保存データ ----
 // qs: 問題ごとの記録 { n: 答えた回数, ok: 最後の答えが正解か, day: 最後に答えた日, at: 最後に答えた時刻, okDays: 正解した日（最大3日分） }
-const DEFAULT = { grade: "5", solved: [], qs: {}, streak: 0, shields: 1, last: null, pending: 0, pendingStudy: null, daily: { date: "", ids: [] }, slash: true, transAlways: false, slow: false, introSeen: false };
+const DEFAULT = { grade: "5", solved: [], qs: {}, slash: true, transAlways: false, slow: false, introSeen: false };
 let st;
 try { st = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { st = { ...DEFAULT }; }
 if (!Array.isArray(st.solved)) st.solved = [];
 if (!st.qs || typeof st.qs !== "object") st.qs = {};
-if (!st.daily || !Array.isArray(st.daily.ids)) st.daily = { date: "", ids: [] };
 if (!GRADES[st.grade]) st.grade = "5";
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
@@ -304,30 +312,13 @@ function starHint(id) {
   return days.includes(dayStr()) ? `明日以降にもう一度正解すると、★${n + 1}になります。` : `今日もう一度正解すると、★${n + 1}になります。`;
 }
 
-// ---- 連続記録 ----
-function checkStreak() {
-  if (!st.last || st.last === dayStr() || st.last === dayStr(-1)) return;
-  if (st.streak > 0 && !st.pending) { st.pending = st.streak; save(); }
-}
-function recordStudy() {
-  const today = dayStr();
-  if (st.pending) { st.pendingStudy = today; save(); return true; } // 続けるかどうかは本人が決める
-  if (st.last === today) { if (!st.streak) st.streak = 1; }
-  else if (st.last === dayStr(-1)) st.streak += 1;
-  else st.streak = 1;
-  st.last = today; save(); return false;
-}
+// ---- 連続記録（シリーズ共通） ----
 function useShield() {
-  if (st.shields <= 0 || !st.pending) return;
-  st.shields -= 1; st.streak = st.pending; st.pending = 0;
-  if (st.pendingStudy === dayStr()) { st.streak += 1; st.last = dayStr(); } else st.last = dayStr(-1);
-  st.pendingStudy = null; save(); renderStatus();
-  toast(`🛡️ シールドを使って、${st.streak}日の連続記録を続けました`);
+  if (!Study.useShield()) return;
+  renderStatus(); toast(`🛡️ シールドを使って、${Study.state().streak}日の連続記録を続けました`);
 }
 function resetStreak() {
-  const studied = st.pendingStudy === dayStr();
-  st.pending = 0; st.pendingStudy = null; st.streak = studied ? 1 : 0; st.last = studied ? dayStr() : null;
-  save(); renderStatus(); toast("連続記録をリセットしました。今日からまた始めましょう");
+  Study.resetStreak(); renderStatus(); toast("連続記録をリセットしました。今日からまた始めましょう");
 }
 
 // ---- 一覧 ----
@@ -362,32 +353,36 @@ function setMode(m) {
 
 // ---- 表示 ----
 function renderStatus() {
-  const shown = st.pending ? 0 : st.streak;
-  $("streakNum").textContent = shown; $("dlgStreak").textContent = shown;
-  $("shieldNum").textContent = st.shields; $("dlgShield").textContent = st.shields;
+  const s = Study.state();
+  $("streakNum").textContent = s.streak; $("dlgStreak").textContent = s.streak;
+  $("shieldNum").textContent = s.shields; $("dlgShield").textContent = s.shields;
   $("colNum").textContent = st.solved.length; $("heroNum").textContent = st.solved.length; $("heroTotal").textContent = QUESTIONS.length;
 
-  if (st.daily.date !== dayStr()) { st.daily = { date: dayStr(), ids: [] }; save(); }
-  const d = st.daily.ids.length;
-  $("dailyNum").textContent = d >= DAILY_GOAL ? `達成 ${d} / ${DAILY_GOAL}` : `${d} / ${DAILY_GOAL}`;
-  $("dailyBar").firstElementChild.style.width = `${Math.min(100, d / DAILY_GOAL * 100)}%`;
-  $("dailyBar").classList.toggle("green", d >= DAILY_GOAL);
+  const d = s.today.n, goal = s.today.goal;
+  $("dailyNum").textContent = s.today.done ? `達成 ${d} / ${goal}` : `${d} / ${goal}`;
+  $("dailyBar").firstElementChild.style.width = `${Math.min(100, d / goal * 100)}%`;
+  $("dailyBar").classList.toggle("green", s.today.done);
 
   const gq = QUESTIONS.filter(q => q.grade === st.grade), done = gq.filter(q => isSolved(q.id)).length;
   $("masteryTitle").textContent = `${GRADES[st.grade].label}の進み具合`;
   $("masteryNum").textContent = `${done} / ${gq.length}`;
   $("masteryBar").firstElementChild.style.width = `${done / gq.length * 100}%`;
 
-  const rem = st.solved.length % PER_SHIELD;
-  if (st.shields >= MAX_SHIELDS) { $("shieldText").textContent = "最大の3個まであります"; $("shieldBar").firstElementChild.style.width = "100%"; }
-  else { $("shieldText").textContent = `あと${PER_SHIELD - rem}問`; $("shieldBar").firstElementChild.style.width = `${rem / PER_SHIELD * 100}%`; }
+  if (s.shields >= s.maxShields) { $("shieldText").textContent = "最大の3個まであります"; $("shieldBar").firstElementChild.style.width = "100%"; }
+  else { $("shieldText").textContent = `目標を達成した日 あと${s.goalDaysPerShield - s.goalDays}日`; $("shieldBar").firstElementChild.style.width = `${s.goalDays / s.goalDaysPerShield * 100}%`; }
+  $("bestText").textContent = `いちばん長い連続記録 ${s.best}日`;
+  $("recentDays").innerHTML = s.recent.map((r, i) => {
+    const names = r.apps.map(a => s.apps[a] || a).join("・");
+    const label = `${r.date.slice(5).replace("-", "/")} ${r.goal ? "目標達成" : r.n ? `${r.n}回分` : "学習なし"}${names ? `（${names}）` : ""}`;
+    return `<span class="${r.goal ? "goal" : r.n ? "some" : ""}${i === s.recent.length - 1 ? " today" : ""}" title="${label}" aria-label="${label}"></span>`;
+  }).join("");
 
-  $("brokenAlert").hidden = !st.pending;
-  if (st.pending) {
-    $("brokenDays").textContent = st.pending;
+  $("brokenAlert").hidden = !s.pending;
+  if (s.pending) {
+    $("brokenDays").textContent = s.pending;
     const b = $("useShieldBtn");
-    b.disabled = st.shields <= 0;
-    b.textContent = st.shields > 0 ? `シールドで続ける（残り${st.shields}個）` : "シールドがありません";
+    b.disabled = s.shields <= 0;
+    b.textContent = s.shields > 0 ? `シールドで続ける（残り${s.shields}個）` : "シールドがありません";
   }
   const nm = missed().length;
   document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
@@ -461,15 +456,11 @@ function answer(choice) {
   const note = $("missNote"); note.hidden = true;
   if (ok) {
     const first = !isSolved(q.id);
-    askShield = recordStudy();
-    if (!st.daily.ids.includes(q.id)) {
-      st.daily.ids.push(q.id);
-      if (st.daily.ids.length === DAILY_GOAL) setTimeout(() => toast("🎯 今日の目標を達成しました"), 400);
-    }
-    if (first) {
-      st.solved.push(q.id);
-      if (st.solved.length % PER_SHIELD === 0 && st.shields < MAX_SHIELDS) { st.shields += 1; toast("🛡️ 5問正解で、シールドが1個たまりました"); }
-    }
+    const r = Study.record("threestep", q.id);
+    askShield = r.askShield;
+    if (r.shieldEarned) setTimeout(() => toast("🎯 今日の目標を達成！ 🛡️ シールドが1個たまりました"), 400);
+    else if (r.goalReached) setTimeout(() => toast("🎯 今日の目標を達成しました"), 400);
+    if (first) st.solved.push(q.id);
     save();
     const after = stars(q.id);
     $("fbTitle").textContent = first ? "正解！ 新しいカードを手に入れました（★1）"
@@ -524,7 +515,7 @@ function selectGrade(g) {
 }
 
 // ---- 音声 ----
-const canSpeak = "speechSynthesis" in window;
+const canSpeak = Speech.supported;
 function rate(g) { const base = g === "5" ? 0.86 : g === "4" ? 0.93 : 1; return st.slow ? base * 0.75 : base; }
 function highlight(i) { document.querySelectorAll(".sent").forEach((el, j) => el.classList.toggle("playing", j === i)); }
 function setPlaying(on) {
@@ -532,10 +523,9 @@ function setPlaying(on) {
   const b = $("playBtn"); b.textContent = on ? "⏹ 停止" : "🔊 まとめて聞く"; b.className = `btn ${on ? "stop" : "navy"}`;
   const c = $("cardPlay"); c.textContent = on ? "⏹ 停止" : "🔊 まとめて聞く"; c.className = `btn ${on ? "stop" : "navy"}`;
 }
-function stopSpeech() { speechId++; if (canSpeak) { try { speechSynthesis.cancel(); } catch (e) {} } highlight(-1); setPlaying(false); }
+function stopSpeech() { speechId++; Speech.cancel(); highlight(-1); setPlaying(false); }
 function utter(text, g, onstart, onend) {
-  const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = rate(g);
-  u.onstart = onstart; u.onend = onend; u.onerror = onend; speechSynthesis.speak(u);
+  Speech.speak(text, { rate: rate(g), onstart, onend });
 }
 function sayOne(i) {
   if (!canSpeak) return toast("このブラウザは読み上げに対応していません");
@@ -665,10 +655,11 @@ $("resetStreakBtn").onclick = resetStreak;
 addEventListener("pagehide", stopSpeech);
 
 // ---- 起動 ----
-checkStreak();
+Study.check();
+Study.subscribe(renderStatus); // ほかのタブ（別のアプリ）で学習したら反映する
 buildList(); renderGrades(); renderQuestion(); renderStatus();
 $("intro").hidden = st.introSeen;
-if (st.pending) setTimeout(() => openDlg("streakDlg"), 400);
+if (Study.state().pending) setTimeout(() => openDlg("streakDlg"), 400);
 </script>
 </body>
 </html>

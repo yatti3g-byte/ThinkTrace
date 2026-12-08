@@ -1,4 +1,4 @@
-// ThinkTrace シリーズ共通の効果音（Web Audio で音を作る。音のファイルも外部ライブラリも使わない）
+// StudyDesk 共通の効果音（Web Audio で音を作る。音のファイルも外部ライブラリも使わない）
 //
 // 使い方：Sfx.play("correct") / Sfx.setMuted(true) / Sfx.isMuted()
 // 音の種類：tap・correct・wrong・pass・deal・tick・urgent・finish・fanfare

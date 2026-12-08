@@ -1,6 +1,6 @@
-# ThinkTrace シリーズ
+# StudyDesk（リポジトリ名は ThinkTrace）
 
-英検5級・4級・3級を目指す子ども向けの、無料の英語学習アプリ集です。GitHub Pages で公開しています。
+英検5級・4級・3級を目指す子ども向けの、無料の英語学習アプリ集 **StudyDesk** です。GitHub Pages で公開しています。名前・ロゴ・ヘッダーとフッターの形は `docs/BRAND.md` に従う。
 
 | アプリ | 場所 | 公開 URL | 内容 |
 |---|---|---|---|
@@ -9,11 +9,12 @@
 | WordSphere | `sphere/` | https://yatti3g-byte.github.io/ThinkTrace/sphere/ | A〜Z の円環スペリングクイズ |
 | WordNexus | `nexus/` | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字で最長の単語を作るパズル |
 
-共通の部品は `shared/` にあります（単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、アプリの切り替え `series-nav.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。4つのアプリはどれも、ページの上にアプリの切り替え、ヘッダーに🔥連続記録・🛡️シールドのボタンを置く。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
+共通の部品は `shared/` にあります（単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、ロゴ・アプリ名・フッターのアプリ一覧 `series-nav.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。4つのアプリはどれも、ヘッダーにアプリのロゴと名前（`<div id="seriesBrand">`）と🔥連続記録・🛡️シールドのボタン、フッター（`<footer id="seriesFoot">`）にアプリの一覧を置く。ほかのアプリへのリンクはフッターの一覧だけにする。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
 
 ## 作り方のルール
 
 - **ビルドも外部ライブラリも使わない。** 各アプリは HTML・CSS・JavaScript だけで動かす。Tailwind・Tone.js・Google Fonts などの CDN は読み込まない。
+- **シリーズ名は StudyDesk。** 表記は `docs/BRAND.md` のとおり（「ThinkTrace シリーズ」とは書かない）。
 - **見た目は ThinkTrace にそろえる。** `index.html` と `reading/index.html` の CSS 変数（`--navy`・`--blue` など）を使う。
 - **利用者は子ども。** 画面の文言はやさしい日本語で、何をすればよいか迷わないようにする。
 - **英文は学習用に作ったものにする。** 実在の人物と分かる語り手や、有名人の言葉に近い文は使わない。

@@ -1,4 +1,4 @@
-// ThinkTrace シリーズ共通の「連続記録とシールド」の画面（shared/study.js の Study を表示する）
+// StudyDesk 共通の「連続記録とシールド」の画面（shared/study.js の Study を表示する）
 //
 // 使い方：
 //   <script src="../shared/study.js"></script>

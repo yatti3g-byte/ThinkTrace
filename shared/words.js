@@ -1,4 +1,4 @@
-// ThinkTrace シリーズ共通の単語リスト（全396語）
+// StudyDesk 共通の単語リスト（全396語）
 // WordSphere・WordNexus・ThreeStep などが同じリストを使う。級と訳はここだけで決める。
 //
 // 1語の項目

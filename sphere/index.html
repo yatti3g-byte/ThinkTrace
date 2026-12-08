@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a2c">
+<title>A〜Zの英単語スペリングクイズ（英検5級・4級・3級）｜WordSphere</title>
+<meta name="description" content="A〜Zの26文字それぞれから始まる英単語を、日本語の意味から思い出してつづる無料のスペリングクイズ。英検5級・4級・3級の単語で遊べます。登録不要・スマホ対応。ThinkTrace シリーズのアプリです。">
+<link rel="canonical" href="https://yatti3g-byte.github.io/ThinkTrace/sphere/">
+<meta property="og:title" content="A〜Zの英単語スペリングクイズ｜WordSphere">
+<meta property="og:description" content="A〜Zの26文字、日本語の意味から英単語をつづろう。英検5級・4級・3級の単語、無料・登録不要。">
+<meta property="og:site_name" content="ThinkTrace">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yatti3g-byte.github.io/ThinkTrace/sphere/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WordSphere", "url": "https://yatti3g-byte.github.io/ThinkTrace/sphere/", "description": "A〜Zの26文字それぞれから始まる英単語を、日本語の意味から思い出してつづる無料のスペリングクイズ。英検5級・4級・3級の単語で遊べます。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "educationalLevel": ["英検5級", "英検4級", "英検3級"], "isPartOf": {"@type": "WebSite", "name": "ThinkTrace", "url": "https://yatti3g-byte.github.io/ThinkTrace/"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101a2c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='white' stroke-width='5'/%3E%3Ccircle cx='32' cy='15' r='5' fill='%2379a0f5'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f6fa;--paper:#fff;--ink:#172238;--muted:#68758a;--line:#e4e9f1;--navy:#101a2c;--blue:#315fce;--blue2:#eaf0ff;--green:#16835d;--greenbg:#e8f6ef;--amber:#a86a13;--amberbg:#fff4df;--red:#b54d4d;--redbg:#fbeaea;--shadow:0 12px 34px rgba(23,34,56,.07)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.6;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}a{color:var(--blue)}
+.app{max-width:760px;margin:auto;padding:22px 24px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}.logo{width:39px;height:39px;border-radius:12px;background:var(--navy);display:grid;place-items:center}.brand strong{display:block;font-size:15px;letter-spacing:.04em}.brand small{color:var(--muted);font-size:11px}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:34px}.pill:hover{border-color:#9db4ef}.pill b{color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:750;font-size:13px;box-shadow:0 5px 12px #315fce22;min-height:42px}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#eef2fa;color:#34435e;box-shadow:none}.btn.navy{background:var(--navy);box-shadow:0 6px 14px #101a2c33}.btn.big{width:100%;padding:14px;font-size:15px;min-height:52px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.pass{background:var(--amberbg);color:var(--amber);border:1.5px solid #e0b44a;box-shadow:none}.btn.answer{background:var(--green);box-shadow:0 5px 12px #16835d33}
+.subtle{font-size:11.5px;color:var(--muted)}
+.choice-row{display:flex;gap:6px;flex-wrap:wrap}.opt{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:750;color:#4a566c;min-height:38px}.opt[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.label{font-size:11px;font-weight:800;color:var(--muted);margin:16px 0 6px;letter-spacing:.04em}
+
+/* スタート */
+.hero{background:var(--navy);color:#fff;border-radius:22px;padding:26px 26px 22px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff15;border-radius:50%;right:-60px;top:-110px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
+.eyebrow{font-size:10px;letter-spacing:.18em;color:#a9bee9;font-weight:800}.hero h1{font-size:clamp(24px,4.4vw,34px);line-height:1.25;margin:8px 0 8px;letter-spacing:-.03em}.hero p{color:#c5cede;margin:0;font-size:13px;position:relative;z-index:1}
+.setup{margin-top:16px}.best{font-size:12px;color:var(--muted);margin-top:10px}.start-btns{display:grid;gap:8px;margin-top:18px}
+.how{margin:14px 0 0;padding-left:18px;font-size:12.5px;color:#45536b;display:grid;gap:4px}
+
+/* ゲーム */
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.status>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center}.status>div>span{display:block;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.06em}.status b{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}.status .urgent{color:var(--red)}
+.stage{background:radial-gradient(circle at 50% 20%,#1e2f50,var(--navy) 70%);border-radius:22px;padding:14px;box-shadow:var(--shadow)}
+.ring{position:relative;width:min(100%,380px);aspect-ratio:1;margin:0 auto}
+.node{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#2a3d63;color:#dfe7f7;border:1.5px solid #4a6091;transition:transform .2s,background .2s}
+.node.correct{background:var(--green);border-color:#7fd3b2;color:#fff}.node.wrong{background:var(--red);border-color:#f0a3a3;color:#fff}.node.passed{background:#e0b44a;border-color:#f6dc9c;color:#3d2a05}
+.node.active{transform:translate(-50%,-50%) scale(1.35);background:var(--blue);border-color:#fff;color:#fff;box-shadow:0 0 0 4px #315fce55;z-index:2}
+.node.pop{animation:pop .35s ease}.node.shake{animation:shake .35s ease}
+@keyframes pop{50%{transform:translate(-50%,-50%) scale(1.5)}}@keyframes shake{25%{transform:translate(calc(-50% - 5px),-50%)}75%{transform:translate(calc(-50% + 5px),-50%)}}
+.core{position:absolute;inset:17%;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;gap:6px}
+.core .rule{font-size:11.5px;font-weight:800;color:var(--blue);background:var(--blue2);border-radius:99px;padding:3px 10px}.core .pos{font-size:10.5px;color:var(--muted);font-weight:700}
+.core .clue{font-size:clamp(15px,3.6vw,19px);font-weight:800;line-height:1.35;margin:0;max-width:95%}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:92%}.slots span{width:19px;height:24px;border-radius:5px;border:1px solid var(--line);background:#f7f8fb;display:grid;place-items:center;font-size:13px;font-weight:800;color:#9aa5b6;font-family:Georgia,serif}.slots span.typed{background:var(--blue2);border-color:#9db4ef;color:var(--blue)}.slots span.hint{color:#45536b}.slots span.key{background:var(--amberbg);border-color:#e0b44a;color:var(--amber)}
+.feedback{min-height:26px;text-align:center;font-size:13.5px;font-weight:800;margin:10px 0 4px}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.feedback.pass{color:var(--amber)}
+.controls{margin-top:6px}.controls .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.answer-box{position:relative}.answer-box input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 92px 10px 14px;font-size:22px;font-weight:800;letter-spacing:.12em;text-align:center;font-family:Georgia,serif;color:var(--ink);background:#fff}.answer-box input:focus{border-color:var(--blue);outline:none}
+.answer-box .del{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#eef2fa;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:750;color:#34435e;min-height:34px}
+.panel{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}.panel[hidden]{display:none}.key{border:1px solid var(--line);background:#fff;border-radius:11px;font-size:21px;font-weight:800;font-family:Georgia,serif;min-height:48px;box-shadow:0 3px 0 #e4e9f1}.key:active{transform:translateY(2px);box-shadow:none;background:var(--blue2)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.quit{display:block;margin:14px auto 0;border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline}
+
+/* 結果 */
+.result-head{text-align:center}.result-head .badge{font-size:40px;line-height:1}.result-head h2{margin:6px 0 2px;font-size:22px}.result-head p{margin:0;color:var(--muted);font-size:13px}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 10px}.scores>div{background:#f7f8fb;border-radius:12px;padding:10px;text-align:center}.scores>div>span{font-size:11px;color:var(--muted);font-weight:700}.scores b{display:block;font-size:24px;white-space:nowrap}
+.emoji{background:#f7f8fb;border-radius:12px;padding:8px;text-align:center;letter-spacing:2px;font-size:15px;word-break:break-all}
+.study-note{font-size:12px;text-align:center;margin:10px 0 0;color:var(--muted)}.study-note.ok{color:var(--green);font-weight:750}
+.review-title{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px;font-size:12px;font-weight:800;color:#45536b}
+.review{display:grid;gap:6px;max-height:min(46vh,420px);overflow:auto;padding:2px}
+.rv{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px}.rv:hover{border-color:#9db4ef}.rv .ic{font-size:14px}.rv div{flex:1;min-width:0}.rv b{font-family:Georgia,serif;font-size:16px}.rv .pos{font-size:10px;color:var(--muted);margin-left:6px}.rv p{margin:0;font-size:12px;color:#45536b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rv s{font-size:11px;color:var(--red);margin-left:6px}.rv .sp{color:#9aa5b6;font-size:13px}
+.result-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.result-acts .wide{grid-column:1/-1}
+
+/* ダイアログ・トースト・説明 */
+dialog.help{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));box-shadow:0 24px 60px rgba(16,26,44,.25);color:var(--ink)}dialog.help::backdrop{background:rgba(16,26,44,.55)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}.dlg-head h2{margin:0;font-size:16px}.x{border:0;background:#eef2fa;border-radius:50%;width:34px;height:34px;font-weight:800;color:#45536b;flex:none}
+.dlg-body{padding:14px 18px 18px;font-size:13px;color:#45536b}.dlg-body ul{padding-left:0;list-style:none;display:grid;gap:8px;margin:0}.dlg-body li{display:flex;gap:10px;align-items:center}.dot{width:18px;height:18px;border-radius:50%;flex:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:10px 16px;border-radius:99px;box-shadow:0 10px 24px rgba(16,26,44,.25);z-index:50;max-width:calc(100% - 32px);text-align:center}.toast[hidden]{display:none}
+.about{max-width:760px;margin:36px auto 0;padding:22px 4px 0;border-top:1px solid var(--line);color:#45536b;font-size:13px;line-height:1.8}.about h2{font-size:15px;color:var(--ink);margin:0 0 8px}.about p{margin:0 0 8px}
+.sisters{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.sisters a{font-size:12px;font-weight:750;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;color:var(--ink)}
+.footer{text-align:center;color:#8b95a5;font-size:10px;margin-top:25px}.bmc{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:99px;background:#ffdd00;color:#101a2c;font-size:12px;font-weight:800;text-decoration:none}
+[hidden]{display:none!important}
+@media(max-width:600px){.app{padding:14px 12px 50px}header{margin-bottom:14px}.hero{padding:22px 20px 20px}.status{margin-bottom:8px}.stage{padding:8px}.ring{width:min(100%,330px)}.node{width:23px;height:23px;font-size:10.5px}.slots span{width:15px;height:20px;font-size:12px}.core{inset:15%;gap:4px}.core .clue{font-size:16px}.feedback{margin:6px 0 2px;min-height:22px}.key{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <a class="brand" href="./"><div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="12" r="7" fill="#79a0f5"/></svg></div><div><strong>WORDSPHERE</strong><small>ThinkTrace シリーズ · A〜Zの英単語スペリング</small></div></a>
+  <div class="header-right">
+    <button class="pill" id="streakBtn">🔥 <b data-streak>0</b>日 <span aria-hidden="true">·</span> 🛡️ <b data-shields>1</b></button>
+    <button class="pill" id="soundBtn" aria-pressed="true" aria-label="効果音">🔊</button>
+    <button class="pill" id="voiceBtn" aria-pressed="true" aria-label="答えの英単語を読み上げる">🗣️</button>
+    <button class="pill" id="helpBtn">遊び方</button>
+  </div>
+</header>
+
+<!-- スタート -->
+<section id="start">
+  <div class="hero">
+    <div class="eyebrow">A TO Z, 26 WORDS.</div>
+    <h1>A〜Zの26文字、<br>英単語をつづろう。</h1>
+    <p>日本語の意味を見て、その文字から始まる英単語を思い出そう。わからなければ「あとで」で後回しにできます。</p>
+  </div>
+  <div class="card setup">
+    <div class="label">級を選ぶ</div>
+    <div class="choice-row" id="gradeOpts" role="group" aria-label="級"></div>
+    <div class="label">時間</div>
+    <div class="choice-row" id="timeOpts" role="group" aria-label="時間">
+      <button class="opt" data-time="240">4分</button>
+      <button class="opt" data-time="0">時間なし（じっくり）</button>
+    </div>
+    <p class="best" id="bestText"></p>
+    <div class="start-btns">
+      <button class="btn big" id="dailyBtn">📅 今日のチャレンジ</button>
+      <button class="btn big secondary" id="randomBtn">🎲 ランダムで遊ぶ</button>
+    </div>
+    <p class="subtle" style="margin:8px 0 0">「今日のチャレンジ」は、同じ日・同じ級ならだれでも同じ26問です。</p>
+    <ol class="how">
+      <li>まん中の日本語に合う英単語を、文字パネルかキーボードでつづる</li>
+      <li>「答える」でチェック。わからなければ「あとで」で次の文字へ</li>
+      <li>1周したら、「あとで」にした文字にもう一度ちょうせん</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ゲーム -->
+<section id="game" hidden>
+  <div class="status">
+    <div><span>のこり時間</span><b id="timeNum">4:00</b></div>
+    <div><span>正解</span><b><span id="scoreNum">0</span><small class="subtle"> / 26</small></b></div>
+    <div><span>まわり</span><b id="lapNum">1周目</b></div>
+  </div>
+  <div class="stage">
+    <div class="ring" id="ring">
+      <div class="core" aria-live="polite">
+        <span class="rule" id="ruleText">A で始まる</span>
+        <p class="clue" id="clueText"></p>
+        <span class="pos" id="posText"></span>
+        <div class="slots" id="slots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <div class="feedback" id="feedback" role="status"></div>
+  <div class="card controls">
+    <div class="row">
+      <span class="subtle">英単語をつづろう</span>
+      <div class="choice-row" role="group" aria-label="入力のしかた"><button class="opt" data-input="panel">文字パネル</button><button class="opt" data-input="keyboard">キーボード</button></div>
+    </div>
+    <div class="answer-box">
+      <input id="answer" type="text" inputmode="latin" autocomplete="off" autocapitalize="none" spellcheck="false" lang="en" aria-label="答えの英単語" readonly>
+      <button class="del" id="delBtn" aria-label="1文字消す">⌫ 消す</button>
+    </div>
+    <div class="panel" id="panel"></div>
+    <div class="acts">
+      <button class="btn pass" id="passBtn">⏭ あとで</button>
+      <button class="btn answer" id="answerBtn">答える</button>
+    </div>
+  </div>
+  <button class="quit" id="quitBtn">ここでおわる</button>
+</section>
+
+<!-- 結果 -->
+<section id="result" hidden>
+  <div class="card">
+    <div class="result-head"><div class="badge" id="resBadge">🎉</div><h2 id="resTitle"></h2><p id="resSub"></p></div>
+    <div class="scores"><div><span>正解</span><b><span id="resScore">0</span><small class="subtle"> / 26</small></b></div><div><span>のこり時間</span><b id="resTime">0:00</b></div></div>
+    <div class="emoji" id="resEmoji" aria-label="26文字の結果"></div>
+    <p class="study-note" id="studyNote"></p>
+    <div class="review-title"><span>ふりかえり（押すと発音）</span><span id="resGrade"></span></div>
+    <div class="review" id="review"></div>
+    <div class="result-acts">
+      <button class="btn secondary wide" id="shareBtn">📋 結果をコピー</button>
+      <button class="btn secondary" id="backBtn">級・時間を変える</button>
+      <button class="btn" id="retryBtn">🎲 もう一度</button>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <h2>WordSphereについて</h2>
+  <p>WordSphere（ワードスフィア）は、英検5級・4級・3級の英単語を、日本語の意味から思い出してつづる無料のスペリングクイズです。A〜Zの26文字それぞれについて1語ずつ出ます。Q・X・Y・Z のように、その文字で始まる単語が少ない文字は「その文字を含む単語」も出ます。</p>
+  <p>単語はシリーズ共通の単語リスト（<span id="wordCount"></span>）から出ます。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
+  <div class="sisters"><a href="../">ThinkTrace（考え方を学ぶ問題）</a><a href="../reading/">ThreeStep（3文リーディング）</a></div>
+</section>
+<div class="footer">WORDSPHERE · ThinkTrace シリーズ<br>英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。<br><a class="bmc" href="https://buymeacoffee.com/formnote" target="_blank" rel="noopener">☕ 開発を応援する（Buy Me a Coffee）</a></div>
+</div>
+
+<dialog class="help" id="helpDlg" aria-labelledby="helpTitle">
+  <div class="dlg-head"><h2 id="helpTitle">📖 WordSphereの遊び方</h2><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div class="dlg-body">
+    <ul>
+      <li><span class="dot" style="background:var(--blue)"></span>いま答える文字</li>
+      <li><span class="dot" style="background:#2a3d63"></span>まだ答えていない文字</li>
+      <li><span class="dot" style="background:#e0b44a"></span>「あとで」にした文字。1周したら、もう一度出ます</li>
+      <li><span class="dot" style="background:var(--green)"></span>正解</li>
+      <li><span class="dot" style="background:var(--red)"></span>まちがい（答えは結果の画面で確かめられます）</li>
+    </ul>
+    <p>26文字すべてに答えるか、時間が0になるとおわりです。結果の画面で、全部の単語の意味と発音を確かめられます。</p>
+    <p>10問以上答えておわると、今日の学習3回分になります（ThinkTrace シリーズの連続記録・今日の目標に入ります）。</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="../shared/words.js"></script>
+<script src="../shared/study.js"></script>
+<script src="../shared/study-ui.js"></script>
+<script src="../shared/speech.js"></script>
+<script src="../shared/sfx.js"></script>
+<script>
+const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
+const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");
+const CONTAINS_OK = "qxyz";       // その文字で始まる語が少ないので「含む語」も出す（tools/check-words.mjs と合わせる）
+const MIN_ATTEMPTS = 10;          // 今日の学習に数えるのに必要な、答えた数
+const STUDY_WEIGHT = 3;           // 1ゲームで今日の学習3回分
+const KEY = "wordSphereV1";       // このアプリの設定と最高記録
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const display = w => w.proper ? w.word[0].toUpperCase() + w.word.slice(1) : w.word;
+const dayStr = Study._dayStr;
+
+// ---- 設定と最高記録 ----
+let pref = { grade: "5", time: 240, input: "panel", voice: true, best: {} };
+try { pref = Object.assign(pref, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+if (!GRADES[pref.grade]) pref.grade = "5";
+if (![0, 240].includes(+pref.time)) pref.time = 240;
+if (!pref.best || typeof pref.best !== "object") pref.best = {};
+const savePref = () => { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch (e) {} };
+
+// ---- 出題 ----
+// その級の語のうち、文字 c で始まる語。Q・X・Y・Z は、c を含む語も候補にする
+function candidates(grade, c) {
+  const ws = WORDS.filter(w => w.grade === grade);
+  const starts = ws.filter(w => w.word[0] === c).map(w => ({ ...w, type: "starts" }));
+  const contains = CONTAINS_OK.includes(c) ? ws.filter(w => w.word[0] !== c && w.word.includes(c)).map(w => ({ ...w, type: "contains" })) : [];
+  return [...starts, ...contains];
+}
+// 日付と級から毎回同じ乱数を作る（今日のチャレンジ用）
+function seeded(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return () => { h += h << 13; h ^= h >>> 7; h += h << 3; h ^= h >>> 17; h += h << 5; return (h >>> 0) / 4294967296; };
+}
+function buildDeck(grade, daily) {
+  const rnd = daily ? seeded(`wordsphere-${grade}-${dayStr()}`) : Math.random;
+  return ALPHABET.map(c => {
+    const list = candidates(grade, c);
+    const w = list[Math.floor(rnd() * list.length)];
+    return { ...w, char: c, status: "new", passed: false, typed: "" };
+  });
+}
+
+// ---- ゲームの状態 ----
+let game = null;
+const cur = () => game.deck[game.idx];
+
+function startGame(daily) {
+  Sfx.play("fanfare"); Speech.cancel();
+  game = { grade: pref.grade, daily, deck: buildDeck(pref.grade, daily), idx: 0, lap: 1, time: +pref.time, left: +pref.time, timer: null, playing: true, attempts: 0, date: dayStr(), id: daily ? `daily-${pref.grade}-${dayStr()}` : `random-${Date.now()}` };
+  $("start").hidden = true; $("result").hidden = true; $("game").hidden = false;
+  $("answer").value = ""; $("feedback").textContent = "";
+  renderRing(); renderQuestion(); renderStatus();
+  clearInterval(game.timer);
+  if (game.time) game.timer = setInterval(tick, 1000);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function tick() {
+  if (!game || !game.playing) return;
+  game.left -= 1; renderStatus();
+  if (game.left <= 10 && game.left > 0) Sfx.play("urgent");
+  if (game.left <= 0) endGame("time");
+}
+const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+// ---- 表示 ----
+function renderStatus() {
+  const t = $("timeNum");
+  t.textContent = game.time ? fmt(Math.max(0, game.left)) : "なし";
+  t.classList.toggle("urgent", !!game.time && game.left <= 15);
+  $("scoreNum").textContent = game.deck.filter(d => d.status === "correct").length;
+  $("lapNum").textContent = `${game.lap}周目`;
+}
+function renderRing() {
+  const ring = $("ring");
+  ring.querySelectorAll(".node").forEach(n => n.remove());
+  game.deck.forEach((d, i) => {
+    const a = (-90 + 360 / game.deck.length * i) * Math.PI / 180;
+    const n = document.createElement("div");
+    n.className = `node ${d.status === "new" ? "" : d.status}${game.playing && i === game.idx ? " active" : ""}`;
+    n.id = `node-${i}`; n.textContent = d.char.toUpperCase(); n.setAttribute("aria-hidden", "true");
+    n.style.left = `${50 + 45 * Math.cos(a)}%`; n.style.top = `${50 + 45 * Math.sin(a)}%`;
+    ring.appendChild(n);
+  });
+}
+function renderQuestion() {
+  const d = cur(), C = d.char.toUpperCase();
+  $("ruleText").textContent = d.type === "contains" ? `${C} を含む` : `${C} で始まる`;
+  $("clueText").textContent = d.ja;
+  $("posText").textContent = `${d.pos} · ${d.word.length}文字`;
+  renderSlots(); renderPanel();
+  document.querySelectorAll(".node").forEach((n, i) => n.classList.toggle("active", game.playing && i === game.idx));
+}
+function renderSlots() {
+  const d = cur(), v = $("answer").value.toLowerCase(), keyAt = d.type === "contains" ? d.word.indexOf(d.char) : 0;
+  $("slots").innerHTML = [...d.word].map((ch, i) => {
+    if (v[i]) return `<span class="typed">${esc(v[i])}</span>`;
+    if (i === keyAt) return `<span class="${d.type === "contains" ? "key" : "hint"}">${d.char}</span>`;
+    return "<span>_</span>";
+  }).join("");
+}
+// 答えに使う文字＋ほかの文字で、8枚（足りなければ4の倍数まで）の文字パネルを作る
+function renderPanel() {
+  const panel = $("panel");
+  panel.hidden = pref.input !== "panel";
+  if (panel.hidden) return;
+  const need = [...new Set(cur().word)];
+  const size = Math.max(8, Math.ceil(need.length / 4) * 4);
+  const pool = [...need];
+  while (pool.length < size) { const c = ALPHABET[Math.floor(Math.random() * 26)]; if (!pool.includes(c)) pool.push(c); }
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  panel.innerHTML = pool.map(c => `<button class="key" data-key="${c}" lang="en">${c}</button>`).join("");
+}
+function feedback(text, kind) {
+  const f = $("feedback"); f.textContent = text; f.className = `feedback ${kind}`;
+  clearTimeout(feedback.t); feedback.t = setTimeout(() => { f.textContent = ""; }, 2600);
+}
+function typeChar(c) {
+  if (!game || !game.playing) return;
+  const input = $("answer");
+  if (input.value.length >= 20) return;
+  input.value += c; Sfx.play("tap"); renderSlots();
+}
+function backspace() {
+  if (!game || !game.playing) return;
+  $("answer").value = $("answer").value.slice(0, -1); renderSlots();
+}
+
+// ---- 答える・あとで ----
+function answer() {
+  if (!game || !game.playing) return;
+  const v = $("answer").value.trim().toLowerCase();
+  if (!v) { feedback("英単語を入れてから「答える」を押そう", "pass"); return; }
+  const d = cur(), node = $(`node-${game.idx}`);
+  d.typed = v; game.attempts += 1;
+  if (pref.voice) Speech.speak(d.word, { rate: 0.9 });
+  if (v === d.word) {
+    d.status = "correct"; Sfx.play("correct"); feedback(`⭕ 正解！ ${display(d)}`, "good");
+    if (node) { node.classList.remove("pop"); void node.offsetWidth; node.classList.add("pop"); }
+  } else {
+    d.status = "wrong"; Sfx.play("wrong"); feedback(`答えは ${display(d)}`, "bad");
+    if (node) { node.classList.remove("shake"); void node.offsetWidth; node.classList.add("shake"); }
+  }
+  advance();
+}
+function pass() {
+  if (!game || !game.playing) return;
+  const d = cur(); d.status = "passed"; d.passed = true;
+  Sfx.play("pass"); feedback(`⏭ ${d.char.toUpperCase()} はあとで`, "pass");
+  advance();
+}
+// 次の「まだ」か「あとで」の文字へ。1周をこえたら周の数を1つ増やす
+function advance() {
+  $("answer").value = "";
+  const n = game.deck.length;
+  for (let k = 1; k <= n; k++) {
+    const i = (game.idx + k) % n;
+    if (game.deck[i].status === "new" || game.deck[i].status === "passed") {
+      if (i <= game.idx) game.lap += 1;
+      game.idx = i;
+      renderRing(); renderQuestion(); renderStatus();
+      return;
+    }
+  }
+  endGame("done");
+}
+
+// ---- おわり ----
+function endGame(reason) {
+  if (!game || !game.playing) return;
+  game.playing = false; clearInterval(game.timer);
+  Sfx.play("finish");
+  const deck = game.deck, score = deck.filter(d => d.status === "correct").length;
+  const k = `${game.grade}`, prev = pref.best[k] || 0;
+  if (score > prev) { pref.best[k] = score; savePref(); }
+
+  $("game").hidden = true; $("result").hidden = false;
+  $("resBadge").textContent = score === 26 ? "👑" : reason === "done" ? "🎓" : reason === "time" ? "⏰" : "🙌";
+  $("resTitle").textContent = score === 26 ? "パーフェクト！ 26文字ぜんぶ正解" : reason === "done" ? "26文字 さいごまでできた！" : reason === "time" ? "時間になりました" : "おつかれさま！";
+  $("resSub").textContent = `${GRADES[game.grade]}・${game.daily ? `今日のチャレンジ（${game.date.slice(5).replace("-", "/")}）` : "ランダム"}${score > prev && prev ? `・自己ベスト更新（前は${prev}問）` : ""}`;
+  $("resScore").textContent = score;
+  $("resTime").textContent = game.time ? fmt(Math.max(0, game.left)) : "なし";
+  $("resGrade").textContent = `英検${GRADES[game.grade]}`;
+  $("resEmoji").textContent = emojiRow();
+
+  // 今日の学習（シリーズ共通）
+  const note = $("studyNote");
+  if (game.attempts >= MIN_ATTEMPTS) {
+    const r = Study.record("wordsphere", game.id, STUDY_WEIGHT);
+    note.className = "study-note ok";
+    note.textContent = r.counted ? "✅ 今日の学習3回分になりました" : "✅ このチャレンジは今日の学習に入っています";
+    StudyUI.notify(r, toast, studyUI);
+  } else {
+    note.className = "study-note";
+    note.textContent = `${MIN_ATTEMPTS}問以上答えておわると、今日の学習3回分になります（今回は${game.attempts}問）`;
+  }
+
+  $("review").innerHTML = deck.map(d => {
+    const ic = d.status === "correct" ? (d.passed ? "🟡" : "🟢") : d.status === "wrong" ? "🔴" : "⚪";
+    const miss = d.status === "wrong" && d.typed ? `<s lang="en">${esc(d.typed)}</s>` : "";
+    return `<button class="rv" data-say="${esc(d.word)}" aria-label="${esc(display(d))}を発音する"><span class="ic" aria-hidden="true">${ic}</span><div><b lang="en">${esc(display(d))}</b><span class="pos">${esc(d.pos)}</span>${miss}<p>${esc(d.ja)}</p></div><span class="sp" aria-hidden="true">🔈</span></button>`;
+  }).join("");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+const emojiRow = () => game.deck.map(d => d.status === "correct" ? (d.passed ? "🟡" : "🟢") : d.status === "wrong" ? "🔴" : "⚪").join("");
+
+async function share() {
+  const score = game.deck.filter(d => d.status === "correct").length;
+  const text = `WordSphere ${GRADES[game.grade]} ${game.daily ? `今日のチャレンジ ${game.date}` : "ランダム"}\n${emojiRow()}\n正解 ${score}/26${game.time ? `（のこり ${fmt(Math.max(0, game.left))}）` : ""}\nhttps://yatti3g-byte.github.io/ThinkTrace/sphere/`;
+  try { await navigator.clipboard.writeText(text); toast("結果をコピーしました"); }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("結果をコピーしました"); } catch (e2) { toast("コピーできませんでした"); }
+    ta.remove();
+  }
+}
+
+// ---- 設定の表示 ----
+function renderSetup() {
+  $("gradeOpts").innerHTML = ["5", "4", "3"].map(g => `<button class="opt" data-grade="${g}" aria-pressed="${g === pref.grade}">${GRADES[g]}</button>`).join("");
+  document.querySelectorAll("[data-time]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.time === +pref.time));
+  const best = pref.best[pref.grade];
+  $("bestText").textContent = best ? `${GRADES[pref.grade]}の自己ベスト：${best} / 26` : "";
+}
+function renderInputMode() {
+  document.querySelectorAll("[data-input]").forEach(b => b.setAttribute("aria-pressed", b.dataset.input === pref.input));
+  const input = $("answer");
+  if (pref.input === "keyboard") { input.removeAttribute("readonly"); if (game && game.playing) input.focus(); }
+  else input.setAttribute("readonly", "");
+  if (game && game.playing) renderPanel();
+}
+function renderToggles() {
+  $("soundBtn").textContent = Sfx.isMuted() ? "🔇" : "🔊"; $("soundBtn").setAttribute("aria-pressed", !Sfx.isMuted());
+  $("voiceBtn").textContent = pref.voice ? "🗣️" : "🤐"; $("voiceBtn").setAttribute("aria-pressed", pref.voice);
+}
+
+let toastTimer;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 3200); }
+
+// ---- イベント ----
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.grade) { pref.grade = t.dataset.grade; savePref(); renderSetup(); }
+  else if (t.dataset.time) { pref.time = +t.dataset.time; savePref(); renderSetup(); }
+  else if (t.dataset.input) { pref.input = t.dataset.input; savePref(); renderInputMode(); }
+  else if (t.dataset.key) typeChar(t.dataset.key);
+  else if (t.dataset.say) Speech.speak(t.dataset.say, { rate: 0.9 });
+  else if ("close" in t.dataset) t.closest("dialog").close();
+});
+$("dailyBtn").onclick = () => startGame(true);
+$("randomBtn").onclick = () => startGame(false);
+$("retryBtn").onclick = () => startGame(false);
+$("backBtn").onclick = () => { $("result").hidden = true; $("start").hidden = false; renderSetup(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+$("shareBtn").onclick = share;
+$("answerBtn").onclick = answer;
+$("passBtn").onclick = pass;
+$("delBtn").onclick = backspace;
+$("quitBtn").onclick = () => endGame("quit");
+$("helpBtn").onclick = () => $("helpDlg").showModal();
+$("helpDlg").addEventListener("click", e => { if (e.target === $("helpDlg")) $("helpDlg").close(); });
+$("soundBtn").onclick = () => { Sfx.setMuted(!Sfx.isMuted()); renderToggles(); Sfx.play("tap"); };
+$("voiceBtn").onclick = () => { pref.voice = !pref.voice; savePref(); renderToggles(); if (!pref.voice) Speech.cancel(); };
+$("answer").addEventListener("input", e => { e.target.value = e.target.value.toLowerCase().replace(/[^a-z]/g, ""); renderSlots(); });
+$("answer").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); answer(); } });
+// パソコンのキーボード（文字パネルのとき）：a〜z・BackSpace・Enter
+document.addEventListener("keydown", e => {
+  if (!game || !game.playing || document.activeElement === $("answer") || document.querySelector("dialog[open]")) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); typeChar(e.key.toLowerCase()); }
+  else if (e.key === "Backspace") { e.preventDefault(); backspace(); }
+  else if (e.key === "Enter") { e.preventDefault(); answer(); }
+});
+addEventListener("pagehide", () => Speech.cancel());
+
+// ---- 起動 ----
+const studyUI = StudyUI.mount({ button: $("streakBtn") });
+studyUI.setToast(toast);
+$("wordCount").textContent = `${WORDS.length}語。5級 ${WORDS.filter(w => w.grade === "5").length}語・4級 ${WORDS.filter(w => w.grade === "4").length}語・3級 ${WORDS.filter(w => w.grade === "3").length}語`;
+renderSetup(); renderInputMode(); renderToggles();
+</script>
+</body>
+</html>

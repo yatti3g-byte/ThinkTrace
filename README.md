@@ -76,13 +76,19 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 
 ## シリーズ共通の仕組み（`shared/`）
 
-ThinkTrace・ThreeStep と、これから加わる WordSphere（A〜Z の円環スペリング）・WordNexus（9文字で最長の単語）は、同じアドレス（`yatti3g-byte.github.io`）で公開しているので、ブラウザの保存データを共有できます。共通の部分は `shared/` に1つずつ置き、各アプリが読み込みます。
+ThinkTrace・ThreeStep・WordSphere（`sphere/`、A〜Z の円環スペリング）と、これから加わる WordNexus（9文字で最長の単語）は、同じアドレス（`yatti3g-byte.github.io`）で公開しているので、ブラウザの保存データを共有できます。共通の部分は `shared/` に1つずつ置き、各アプリが読み込みます。
 
 | ファイル | 役割 |
 |---|---|
 | `shared/words.js` | 共通の単語リスト（1語1行）。級と訳はここだけで決める |
 | `shared/study.js` | 連続記録・シールド・今日の目標（`Study`）。保存先は localStorage の `thinkTraceStudyV1` |
+| `shared/study-ui.js` | 連続記録とシールドの画面（`StudyUI`）。ボタン1つにつなぐだけで使える |
 | `shared/speech.js` | 英語の読み上げ（`Speech`）。端末にある英語の声を選んで読む |
+| `shared/sfx.js` | 効果音（`Sfx`）。Web Audio で作る。消音の設定は全アプリ共通 |
+
+### WordSphere（`sphere/`）
+
+A〜Z の26文字それぞれについて、日本語の意味から英単語を思い出してつづるクイズです。単語は `shared/words.js` から、その級の「その文字で始まる語」を選びます（Q・X・Y・Z は「その文字を含む語」も候補）。「今日のチャレンジ」は、日付と級が同じならだれでも同じ26問です。10問以上答えて終えると、今日の学習3回分になります（今日のチャレンジは1日1回まで）。設定と自己ベストは localStorage の `wordSphereV1` に保存します。
 
 ### 連続記録・シールド・今日の目標のルール
 

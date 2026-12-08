@@ -29,7 +29,7 @@
     .series-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;overflow:visible}
     .series-nav a{justify-content:center;text-align:center;padding:6px 2px;font-size:11px;border-radius:10px;flex-direction:column;gap:2px}
     .series-nav i{width:20px;height:20px;font-size:11px}
-    .series-nav small{font-size:9px}
+    .series-nav small{font-size:9px;white-space:nowrap;letter-spacing:-.03em}
   }`;
 
   function render() {

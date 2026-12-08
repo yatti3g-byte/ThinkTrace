@@ -1,47 +1,96 @@
-// ThinkTrace シリーズ共通の「アプリの切り替え」（ページのいちばん上に出す細い帯）
+// StudyDesk 共通のブランド表示：ヘッダーのロゴ・アプリ名と、フッターのアプリ一覧
 //
-// 使い方：ページの好きな場所に <nav id="seriesNav"></nav> を置き、
-//   <script src="../shared/series-nav.js" data-app="threestep"></script>
-// のように読み込む（data-app は今いるアプリ）。リンク先は、このファイルの場所から計算するので、
-// どのフォルダのページからでも同じ書き方でよい。
+// 使い方：
+//   ヘッダーに <div id="seriesBrand"></div>
+//   ページの最後に <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は…</p></footer>
+//   <script src="../shared/series-nav.js" data-app="threestep"></script>（data-app は今いるアプリ）
+//
+// 表記ルール（docs/BRAND.md）：
+// - アプリの一覧はフッターだけに置く（ヘッダーにはリンクを置かない）。
+// - 一覧はいつも同じ順番・同じ一言説明。表示しているアプリ自身は太字にして、リンクを付けない。
+// - リンク先は、このファイルの場所から計算するので、どのフォルダのページからでも同じ書き方でよい。
 (function (root) {
   "use strict";
   const me = document.currentScript;
   const current = me && me.dataset.app;
-  // shared/series-nav.js の1つ上のフォルダが、シリーズのトップ
+  // shared/series-nav.js の1つ上のフォルダが、StudyDesk のトップ
   const base = me ? new URL("../", me.src).href : "./";
+  const SERIES = "StudyDesk";
+  const SUPPORT_URL = "https://buymeacoffee.com/formnote";
+  // tile：ロゴの4枚のうち、どれを濃い青にするか（0 左上・1 右上・2 左下・3 右下）
   const APPS = [
-    { id: "thinktrace", name: "ThinkTrace", sub: "考え方", path: "", icon: "T" },
-    { id: "threestep", name: "ThreeStep", sub: "3文を読む", path: "reading/", icon: "3" },
-    { id: "wordsphere", name: "WordSphere", sub: "A〜Zをつづる", path: "sphere/", icon: "◎" },
-    { id: "wordnexus", name: "WordNexus", sub: "長い単語を作る", path: "nexus/", icon: "▦" },
+    { id: "thinktrace", name: "ThinkTrace", desc: "どこに注目すれば解けるかを練習する問題", path: "", tile: 0 },
+    { id: "threestep", name: "ThreeStep", desc: "1回3文ずつ、英文を読む練習", path: "reading/", tile: 1 },
+    { id: "wordsphere", name: "WordSphere", desc: "A〜Zの26文字で英単語をつづるクイズ", path: "sphere/", tile: 2 },
+    { id: "wordnexus", name: "WordNexus", desc: "9枚の文字でいちばん長い英単語を作るパズル", path: "nexus/", tile: 3 },
   ];
+  const BLUE = "#315fce", LIGHT = "#cdd9f6", NAVY = "#101a2c";
+
+  // ロゴ：机の上に4枚のカード。tile を指定するとそのカードだけ濃い青（アプリのロゴ）、
+  // 指定しないと4枚とも濃い青（StudyDesk のロゴ）。
+  function logo(tile, size, label) {
+    const pos = [[8, 4], [34, 4], [8, 26], [34, 26]];
+    const cards = pos.map(([x, y], i) =>
+      `<rect x="${x}" y="${y}" width="22" height="18" rx="4" fill="${tile == null || tile === i ? BLUE : LIGHT}"/>`).join("");
+    const desk = `<rect x="2" y="48" width="60" height="7" rx="3" fill="${NAVY}"/><rect x="8" y="53" width="6" height="9" rx="2" fill="${NAVY}"/><rect x="50" y="53" width="6" height="9" rx="2" fill="${NAVY}"/>`;
+    const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" ${a11y}>${cards}${desk}</svg>`;
+  }
+
   const CSS = `
-  .series-nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:2px}
-  .series-nav::-webkit-scrollbar{display:none}
-  .series-nav a{flex:none;display:flex;align-items:center;gap:7px;text-decoration:none;color:#45536b;background:#fff;border:1px solid var(--line,#e4e9f1);border-radius:99px;padding:5px 12px 5px 5px;font-size:12px;font-weight:750;line-height:1.2}
-  .series-nav a:hover{border-color:#9db4ef}
-  .series-nav i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#eef2fa;color:var(--navy,#101a2c);display:grid;place-items:center;font-size:12px;font-weight:800}
-  .series-nav small{display:block;font-size:10px;font-weight:700;color:var(--muted,#68758a)}
-  .series-nav a[aria-current="page"]{background:var(--navy,#101a2c);border-color:var(--navy,#101a2c);color:#fff}
-  .series-nav a[aria-current="page"] i{background:#fff}.series-nav a[aria-current="page"] small{color:#a9bee9}
+  .sd-brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .sd-brand svg{flex:none;display:block}
+  .sd-brand b{display:block;font-size:18px;font-weight:850;line-height:1.15;color:var(--navy,#101a2c);letter-spacing:-.01em}
+  .sd-brand small{display:block;font-size:11px;font-weight:700;color:var(--muted,#68758a);line-height:1.3}
+  .sd-foot{margin:34px 0 0;padding:22px 12px 8px;border-top:1px solid var(--line,#e4e9f1);text-align:center;color:var(--muted,#68758a);font-size:12px;line-height:1.7}
+  .sd-foot p{margin:0 0 6px}
+  .sd-foot .sd-me{font-size:13px;color:var(--ink,#172033)}
+  .sd-foot .sd-me b{color:var(--navy,#101a2c)}
+  .sd-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:640px;margin:10px auto 14px;padding:0;list-style:none;text-align:left}
+  .sd-apps a,.sd-apps span{display:flex;align-items:center;gap:10px;min-height:52px;box-sizing:border-box;height:100%;padding:8px 12px;border-radius:14px;border:1px solid var(--line,#e4e9f1);background:#fff;text-decoration:none;color:var(--ink,#172033)}
+  .sd-apps a:hover{border-color:#9db4ef}
+  .sd-apps b{display:block;font-size:13px;font-weight:800;line-height:1.3}
+  .sd-apps small{display:block;font-size:11px;font-weight:600;line-height:1.4;color:var(--muted,#68758a)}
+  .sd-apps span{background:#eef2fa;border-color:#c9d6f3}
+  .sd-apps em{font-style:normal;font-size:10px;font-weight:800;color:var(--blue,#315fce);margin-left:4px}
+  .sd-apps svg{flex:none}
+  .sd-foot .sd-support{color:var(--blue,#315fce);font-weight:750;text-decoration:none}
+  .sd-foot .sd-support:hover{text-decoration:underline}
+  .sd-foot .sd-legal{font-size:11px}
+  /* スマホ：1行目にアプリ名と連続記録、2行目にそのアプリの道具（級・音・遊び方など） */
   @media(max-width:600px){
-    .series-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;overflow:visible}
-    .series-nav a{justify-content:center;text-align:center;padding:6px 2px;font-size:11px;border-radius:10px;flex-direction:column;gap:2px}
-    .series-nav i{width:20px;height:20px;font-size:11px}
-    .series-nav small{font-size:9px;white-space:nowrap;letter-spacing:-.03em}
+    .sd-apps{grid-template-columns:1fr}
+    .sd-head{row-gap:8px!important;column-gap:8px!important;justify-content:flex-start!important}
+    .sd-head .header-right{display:contents}
+    .sd-head>*,.sd-head .header-right>*{order:3}
+    .sd-head>.sd-brand{order:0}
+    .sd-head #streakBtn{order:1;margin-left:auto}
+    .sd-head::after{content:"";flex-basis:100%;order:2;height:0}
   }`;
 
   function render() {
-    const nav = document.getElementById("seriesNav");
-    if (!nav) return;
-    if (!document.getElementById("series-nav-style")) {
-      const s = document.createElement("style"); s.id = "series-nav-style"; s.textContent = CSS; document.head.appendChild(s);
+    if (!document.getElementById("sd-style")) {
+      const s = document.createElement("style"); s.id = "sd-style"; s.textContent = CSS; document.head.appendChild(s);
     }
-    nav.className = "series-nav";
-    nav.setAttribute("aria-label", "ThinkTrace シリーズのアプリ");
-    nav.innerHTML = APPS.map(a => `<a href="${base}${a.path}"${a.id === current ? ' aria-current="page"' : ""}><i aria-hidden="true">${a.icon}</i><span>${a.name}<small>${a.sub}</small></span></a>`).join("");
+    const app = APPS.find(a => a.id === current);
+    const brand = document.getElementById("seriesBrand");
+    if (brand && app) {
+      brand.className = "sd-brand";
+      if (brand.parentElement && brand.parentElement.tagName === "HEADER") brand.parentElement.classList.add("sd-head");
+      brand.innerHTML = `${logo(app.tile, 40)}<div><b>${app.name}</b><small>${SERIES}</small></div>`;
+    }
+    const foot = document.getElementById("seriesFoot");
+    if (foot && !foot.querySelector(".sd-apps")) {
+      const items = APPS.map(a => {
+        const inner = `${logo(a.tile, 30)}<div><b>${a.name}${a.id === current ? "<em>いまここ</em>" : ""}</b><small>${a.desc}</small></div>`;
+        return a.id === current ? `<li><span aria-current="page">${inner}</span></li>` : `<li><a href="${base}${a.path}">${inner}</a></li>`;
+      }).join("");
+      const head = `<p class="sd-me">${app ? `<b>${app.name}</b> · ` : ""}${SERIES}</p>`
+        + `<nav aria-label="${SERIES}のアプリ"><p>${SERIES}のアプリ</p><ul class="sd-apps">${items}</ul></nav>`
+        + `<p><a class="sd-support" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ ${SERIES}を応援する</a></p>`;
+      foot.insertAdjacentHTML("afterbegin", head);
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
-  root.SeriesNav = { apps: APPS, render };
+  root.SeriesNav = { series: SERIES, apps: APPS, logo, render };
 })(window);

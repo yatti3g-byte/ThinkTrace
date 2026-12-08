@@ -16,23 +16,16 @@
 
 - PR #8：`shared/`（単語リスト・連続記録・読み上げ）、ThreeStep の切り替え、チェックとテスト
 - PR #9：CLAUDE.md と ROADMAP
-- WordSphere（`sphere/`）：移植。1ゲームで今日の学習3回分（10問以上答えたゲームだけ。今日のチャレンジは1日1回まで）。共通の効果音 `shared/sfx.js` と連続記録の画面 `shared/study-ui.js` を追加
+- WordSphere（`sphere/`）：移植。1ゲームで今日の学習3回分（10問以上答えたゲームだけ。今日のチャレンジは1日1回まで）。共通の効果音 `shared/sfx.js` と連続記録の画面 `shared/study-ui.js` を追加（PR #10）
+- WordNexus（`nexus/`）：移植。点になる単語で答えた1ラウンドで今日の学習1回分（4ラウンドで最大4回分）
 
 ## 次の作業（この順に、1つずつ PR にする）
 
-### 1. WordNexus を `nexus/` に移植
-
-元のファイルは `cifras_y_letras_3_5.html` です（リポジトリの `_source/` に置く）。
-
-- **ファイルの先頭が欠けている**：`<!-- ... existing code ... -->` から始まり、`<!DOCTYPE html>`・`<html>`・`<meta charset>` がない。移植するときに補う。
-- 名前を WordNexus にし、「Cifras y Letras」「スペインの人気クイズ番組」などの表現を消す。
-- 単語は `shared/words.js` の2〜9文字の語を使う。元のファイルの単語リスト（重複あり、実際は325語なのに「360語以上」と書いている）は使わない。
-- 見た目・読み上げ・効果音・学習の記録は WordSphere（`sphere/index.html`）と同じ方針。`shared/sfx.js`（効果音）と `shared/study-ui.js`（連続記録の画面）をそのまま使う。
-- 学習の記録は、1ラウンドを1回分にするか、1セッション（4ラウンド）を3回分にするかを決める。
-
-### 2. 仕上げ
+### 1. 仕上げ
 
 - 4つのアプリに共通のヘッダーを付ける（ThinkTrace のロゴ、アプリの切り替え、🔥連続記録・🛡️シールド）。
+  - ThreeStep の連続記録の画面を `shared/study-ui.js` に置きかえる（今は ThreeStep だけ独自の画面）。
+  - WordNexus は「自分で判定」モードで、リストにない文字の並びでも点と今日の学習になる。子ども向けに残すかを決める。
   - 共通の CSS を `shared/base.css` に分けるかは、そのときに決める。
 - ThinkTrace（`index.html`）も `Study.record("thinktrace", 問題の id)` で連続記録に参加させる。ThinkTrace には今、連続記録の仕組みがない。
 - README・sitemap.xml・各ページの説明を更新する。

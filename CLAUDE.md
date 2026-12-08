@@ -7,7 +7,7 @@
 | ThinkTrace | `index.html` | https://yatti3g-byte.github.io/ThinkTrace/ | 文法・単語・読解の問題で「どこに注目すれば解けるか」を練習 |
 | ThreeStep | `reading/` | https://yatti3g-byte.github.io/ThinkTrace/reading/ | 1回3文のリーディング練習 |
 | WordSphere | `sphere/` | https://yatti3g-byte.github.io/ThinkTrace/sphere/ | A〜Z の円環スペリングクイズ |
-| WordNexus | `nexus/`（移植予定） | — | 9枚の文字で最長の単語を作るパズル |
+| WordNexus | `nexus/` | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字で最長の単語を作るパズル |
 
 共通の部品は `shared/` にあります（単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
 
@@ -25,7 +25,7 @@
 
 記録はブラウザの localStorage にあり、全アプリが同じアドレス（`yatti3g-byte.github.io`）なので共有されています。
 
-- **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）、`wordSphereV1`（WordSphere の設定と自己ベスト）、`thinkTraceSfxMuted`（効果音の消音）。
+- **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）、`wordSphereV1`（WordSphere の設定と自己ベスト）、`wordNexusV1`（WordNexus の設定と自己ベスト）、`thinkTraceSfxMuted`（効果音の消音）。
 - **保存データの形を変えるとき** は、読み込むときに古い形を新しい形に直す処理を入れ、テストを書く。
 - **公開した問題の id は消さない・変えない。** 正解済み・★・カードなどの記録のキーになっている。`tools/check-questions.mjs` が欠番を止める。
 - **アプリを別のアドレス（独自ドメインなど）に移さない。** 記録が引き継がれなくなる。

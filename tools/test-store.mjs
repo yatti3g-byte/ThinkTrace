@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+// shared/store.js（保存と読み込み）のテストと、保存のキー名のチェック。
+// 使い方（リポジトリのルートで）: node tools/test-store.mjs
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = f => fs.readFileSync(path.join(root, f), "utf8");
+const ctx = {}; vm.runInNewContext(read("shared/store.js"), ctx);
+const create = ctx.createStudyDeskStore;
+const sctx = {}; vm.runInNewContext(read("shared/study.js"), sctx);
+const createStudy = sctx.createThinkTraceStudy;
+
+const memStorage = (init = {}, { quota = Infinity } = {}) => {
+  const m = new Map(Object.entries(init));
+  return {
+    getItem: k => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => { if (!k.startsWith("__") && String(v).length > quota) throw new Error("QuotaExceededError"); m.set(k, String(v)); },
+    removeItem: k => m.delete(k),
+    _m: m,
+  };
+};
+const blocked = { getItem() { throw new Error("SecurityError"); }, setItem() { throw new Error("SecurityError"); }, removeItem() { throw new Error("SecurityError"); } };
+
+let passed = 0;
+const test = (name, fn) => { try { fn(); passed++; console.log(`  ✓ ${name}`); } catch (e) { console.error(`  ✗ ${name}\n    ${e.message}`); process.exitCode = 1; } };
+
+console.log("shared/store.js");
+
+test("書いて読める。ないときは fallback", () => {
+  const S = create(memStorage());
+  assert.equal(S.available, true);
+  assert.equal(JSON.stringify(S.read("threeStepV1", { a: 1 })), '{"a":1}');
+  assert.equal(S.write("threeStepV1", { solved: ["5-001"] }), true);
+  assert.equal(JSON.stringify(S.read("threeStepV1", {})), '{"solved":["5-001"]}');
+  assert.equal(S.writeText("thinkTraceGrade", "4"), true);
+  assert.equal(S.readText("thinkTraceGrade"), "4");
+  assert.equal(S.readText("wordNexusV1"), null);
+});
+
+test("こわれた記録は消さずに「キー名_broken」に残す（最初のものだけ）", () => {
+  const st = memStorage({ thinkTraceV4: "{こわれた" });
+  const S = create(st);
+  assert.equal(S.read("thinkTraceV4", "fb"), "fb");
+  assert.equal(st._m.get("thinkTraceV4_broken"), "{こわれた");
+  S.write("thinkTraceV4", { qs: {} });
+  st._m.set("thinkTraceV4", "{また");
+  S.read("thinkTraceV4", null);
+  assert.equal(st._m.get("thinkTraceV4_broken"), "{こわれた");
+});
+
+test("保存できないブラウザ：available は false、onFail はすぐ呼ばれ、例外は出ない", () => {
+  const S = create(blocked);
+  assert.equal(S.available, false);
+  assert.equal(S.read("threeStepV1", 7), 7);
+  assert.equal(S.write("threeStepV1", {}), false);
+  let n = 0; S.onFail(() => n++);
+  assert.equal(n, 1);
+  const N = create(null);
+  assert.equal(N.available, false);
+  assert.equal(N.readText("x"), null);
+});
+
+test("容量がいっぱいで保存に失敗したら、onFail を1回だけ呼ぶ", () => {
+  const S = create(memStorage({}, { quota: 10 }));
+  let n = 0; S.onFail(() => n++);
+  assert.equal(S.write("wordSphereV1", { ok: 1 }), true);
+  assert.equal(S.write("wordSphereV1", { best: "x".repeat(50) }), false);
+  S.write("wordSphereV1", { best: "y".repeat(50) });
+  assert.equal(n, 1);
+  assert.equal(S.failed, true);
+});
+
+test("shared/study.js も、こわれた連続記録を thinkTraceStudyV1_broken に残す", () => {
+  const st = memStorage({ thinkTraceStudyV1: "not json" });
+  const Study = createStudy({ storage: st, now: () => new Date("2026-12-09T09:00:00") });
+  Study.check();
+  assert.equal(st._m.get("thinkTraceStudyV1_broken"), "not json");
+});
+
+console.log("保存のキー名");
+
+const S = create(memStorage());
+const known = new Set([...Object.keys(S.KEYS), ...Object.keys(S.LEGACY_KEYS)]);
+const sources = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html",
+  ...fs.readdirSync(path.join(root, "shared")).filter(f => f.endsWith(".js")).map(f => `shared/${f}`)];
+
+test("ページと shared/ で使っているキーは、すべて Store.KEYS か LEGACY_KEYS にある", () => {
+  const unknown = [];
+  for (const f of sources) {
+    for (const m of read(f).matchAll(/["'`]((?:thinkTrace|thinkEnglish|threeStep|wordSphere|wordNexus)[A-Za-z0-9]*)["'`]/g)) {
+      if (!known.has(m[1])) unknown.push(`${f}: ${m[1]}`);
+    }
+  }
+  assert.deepEqual(unknown, [], "shared/store.js の KEYS に書いてください");
+});
+
+test("ページは localStorage を直接さわらない（Store を通す）", () => {
+  const direct = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html"].filter(f => /localStorage/.test(read(f)));
+  assert.deepEqual(direct, []);
+});
+
+test("いま使っているキーは、すべて CLAUDE.md の「保存のキー名は変えない」に書いてある", () => {
+  const doc = read("CLAUDE.md");
+  const missing = Object.keys(S.KEYS).filter(k => !doc.includes(`\`${k}\``));
+  assert.deepEqual(missing, []);
+});
+
+if (!process.exitCode) console.log(`${passed}件のテストがすべて通りました ✓`);

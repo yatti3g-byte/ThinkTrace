@@ -219,10 +219,11 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="../shared/study.js?v=20261209"></script>
-<script src="../shared/study-ui.js?v=20261209"></script>
-<script src="../shared/speech.js?v=20261209"></script>
-<script src="../shared/series-nav.js?v=20261209" data-app="threestep"></script>
+<script src="../shared/store.js?v=2026120902"></script>
+<script src="../shared/study.js?v=2026120902"></script>
+<script src="../shared/study-ui.js?v=2026120902"></script>
+<script src="../shared/speech.js?v=2026120902"></script>
+<script src="../shared/series-nav.js?v=2026120902" data-app="threestep"></script>
 <script src="questions.js"></script>
 <script>
 
@@ -243,11 +244,11 @@ const byId = id => QUESTIONS.find(q => q.id === id);
 // qs: 問題ごとの記録 { n: 答えた回数, ok: 最後の答えが正解か, day: 最後に答えた日, at: 最後に答えた時刻, okDays: 正解した日（最大3日分） }
 const DEFAULT = { grade: "5", solved: [], qs: {}, slash: true, transAlways: false, slow: false, introSeen: false };
 let st;
-try { st = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { st = { ...DEFAULT }; }
+try { st = Object.assign({}, DEFAULT, Store.read(KEY, {})); } catch (e) { st = { ...DEFAULT }; }
 if (!Array.isArray(st.solved)) st.solved = [];
 if (!st.qs || typeof st.qs !== "object") st.qs = {};
 if (!GRADES[st.grade]) st.grade = "5";
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const save = () => Store.write(KEY, st);
 
 // ---- 画面の状態 ----
 let list = [], idx = 0, answered = false, order = [0, 1, 2];

@@ -29,7 +29,14 @@
     const num = (v, d = 0) => (Number.isFinite(+v) && +v >= 0 ? Math.floor(+v) : d);
 
     function read(key) {
-      try { const raw = storage && storage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+      let raw = null;
+      try { raw = storage && storage.getItem(key); } catch (e) { return null; }
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch (e) {
+        // こわれた記録は消さずに「キー名_broken」に残す（shared/store.js と同じ決まり）
+        try { if (storage.getItem(key + "_broken") == null) storage.setItem(key + "_broken", raw); } catch (e2) {}
+        return null;
+      }
     }
     function write(data) {
       memory = data;
@@ -147,7 +154,9 @@
   root.createThinkTraceStudy = createStudy;
   if (typeof root.document !== "undefined") {
     let storage = null;
-    try { storage = root.localStorage; storage.getItem(KEY); } catch (e) { storage = null; }
+    const S = root.Store; // shared/store.js（先に読み込む）。保存の失敗をまとめて知らせるため、これを通す
+    if (S && S.available) storage = { getItem: k => S.readText(k), setItem: (k, v) => { if (!S.writeText(k, v)) throw new Error("保存できませんでした"); } };
+    else if (!S) { try { storage = root.localStorage; storage.getItem(KEY); } catch (e) { storage = null; } }
     root.Study = createStudy({ storage });
     // ほかのタブ（別のアプリ）で記録が変わったら、この画面にも反映する
     root.addEventListener("storage", e => { if (e.key === KEY) root.Study._onStorage(); });

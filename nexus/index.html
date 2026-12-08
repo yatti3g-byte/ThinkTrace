@@ -210,12 +210,13 @@ dialog.help{border:0;border-radius:20px;padding:0;width:min(460px,calc(100% - 32
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="../shared/words.js?v=20261209"></script>
-<script src="../shared/study.js?v=20261209"></script>
-<script src="../shared/study-ui.js?v=20261209"></script>
-<script src="../shared/speech.js?v=20261209"></script>
-<script src="../shared/sfx.js?v=20261209"></script>
-<script src="../shared/series-nav.js?v=20261209" data-app="wordnexus"></script>
+<script src="../shared/store.js?v=2026120902"></script>
+<script src="../shared/words.js?v=2026120902"></script>
+<script src="../shared/study.js?v=2026120902"></script>
+<script src="../shared/study-ui.js?v=2026120902"></script>
+<script src="../shared/speech.js?v=2026120902"></script>
+<script src="../shared/sfx.js?v=2026120902"></script>
+<script src="../shared/series-nav.js?v=2026120902" data-app="wordnexus"></script>
 <script>
 const LEVELS = { all: "全部の級（5〜3級）", "5": "5級", "4": "4級", "3": "3級" };
 const MODES = { standard: { label: "4ラウンド", rounds: 4 }, endless: { label: "エンドレス", rounds: Infinity }, practice: { label: "1ラウンド", rounds: 1 } };
@@ -233,13 +234,13 @@ const inLevel = (w, level) => level === "all" || w.grade === level;
 
 // ---- 設定と自己ベスト ----
 let pref = { level: "all", mode: "standard", time: 60, dict: "strict", best: {} };
-try { pref = Object.assign(pref, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+try { pref = Object.assign(pref, Store.read(KEY, {})); } catch (e) {}
 if (!LEVELS[pref.level]) pref.level = "all";
 if (!MODES[pref.mode]) pref.mode = "standard";
 if (![0, 45, 60].includes(+pref.time)) pref.time = 60;
 if (!["strict", "honor"].includes(pref.dict)) pref.dict = "strict";
 if (!pref.best || typeof pref.best !== "object") pref.best = {};
-const savePref = () => { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch (e) {} };
+const savePref = () => Store.write(KEY, pref);
 
 // ---- 点数 ----
 // 基本：文字数 × 1（2文字から）／長さボーナス：5文字以上 +2、7文字以上 +4、9文字 +8／級ボーナス：3級 +2、4級 +1

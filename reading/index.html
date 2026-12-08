@@ -24,7 +24,7 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}.logo{width:39px;height:39px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}.brand strong{display:block;font-size:15px;letter-spacing:.04em}.brand small{color:var(--muted);font-size:11px}
 .header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .grades{display:flex;background:#e9edf5;border-radius:99px;padding:3px;gap:2px}.grade{border:0;background:none;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:32px}.grade.active{background:var(--navy);color:#fff}
-.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:34px}.pill:hover{border-color:#9db4ef}.pill b{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:44px}.pill:hover{border-color:#9db4ef}.pill b{color:var(--ink)}
 .hero{background:var(--navy);color:#fff;border-radius:22px;padding:27px 30px;display:flex;justify-content:space-between;gap:20px;align-items:center;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff15;border-radius:50%;right:4%;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}.eyebrow{font-size:10px;letter-spacing:.18em;color:#a9bee9;font-weight:800}.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:8px 0 9px;letter-spacing:-.04em}.hero p{color:#c5cede;margin:0;font-size:13px}.hero-stat{position:relative;z-index:1;min-width:120px;text-align:center}.hero-stat b{font-size:34px;display:block;line-height:1.1}.hero-stat span{font-size:11px;color:#bdc8da}
 .section-head{display:flex;justify-content:space-between;align-items:end;margin:24px 0 13px;gap:15px;flex-wrap:wrap}.section-head h2{margin:0;font-size:19px;letter-spacing:-.02em}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
 .tag{font-size:10px;color:var(--blue);background:var(--blue2);border-radius:99px;padding:5px 9px;font-weight:800;white-space:nowrap}
@@ -70,8 +70,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));max-height:calc(100% - 48px);box-shadow:0 24px 60px rgba(16,26,44,.25);color:var(--ink)}dialog::backdrop{background:rgba(16,26,44,.55)}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}.dlg-head h2{margin:0;font-size:16px}.dlg-head p{margin:2px 0 0;font-size:11px;color:var(--muted)}.x{border:0;background:#eef2fa;border-radius:50%;width:34px;height:34px;font-weight:800;color:#45536b;flex:none}
 .dlg-body{padding:16px 18px;display:grid;gap:12px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f7f8fb;border-radius:12px;padding:12px;text-align:center}.stat span{font-size:11px;color:var(--muted);font-weight:700}.stat b{display:block;font-size:24px}
-.alert{border:1.5px solid #e0b44a;background:var(--amberbg);border-radius:13px;padding:13px}.alert strong{display:block;font-size:13px;color:var(--amber)}.alert p{margin:4px 0 10px;font-size:12px;color:#5c4a24}.alert .acts{display:flex;gap:8px}.alert .acts .btn{flex:1}
 .filters{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px 0}
 .col-list{display:grid;gap:8px;padding:12px 18px 18px;overflow:auto;max-height:min(60vh,520px)}
 .col-item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px}.col-item:hover:not(:disabled){border-color:#9db4ef}.col-item i{font-style:normal;width:38px;height:38px;border-radius:11px;background:var(--blue2);display:grid;place-items:center;font-size:19px;flex:none}.col-item div{flex:1;min-width:0}.col-item small{font-size:10px;font-weight:800;color:var(--blue)}.col-item p{margin:1px 0 0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.col-item:disabled{background:#f7f8fb;cursor:default}.col-item:disabled i{background:#e9edf5}.col-item:disabled p{color:var(--muted)}
@@ -88,7 +86,6 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 .card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.card-hint{font-size:11px;color:var(--muted);margin:0}
 .card-acts{display:flex;gap:8px;flex-wrap:wrap}.card-acts .btn{flex:1}
 .kw-btn{cursor:pointer}.kw-btn:hover{border-color:#9db4ef}
-.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:8px}.days span{aspect-ratio:1;border-radius:6px;background:#edf0f5}.days span.some{background:#b9cdf6}.days span.goal{background:var(--blue)}.days span.today{outline:2px solid var(--navy);outline-offset:1px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:10px 16px;border-radius:99px;box-shadow:0 10px 24px rgba(16,26,44,.25);z-index:50;max-width:calc(100% - 32px);text-align:center}.toast[hidden]{display:none}
 .about{max-width:760px;margin:36px auto 0;padding:22px 4px 0;border-top:1px solid var(--line);color:#45536b;font-size:13px;line-height:1.8}.about h2{font-size:15px;color:var(--ink);margin:0 0 8px}.about h3{font-size:13px;color:var(--ink);margin:16px 0 4px}.about p{margin:0}.faq{margin:4px 0 0}.faq dt{font-weight:700;color:var(--ink);margin-top:10px}.faq dd{margin:2px 0 0}
 .footer{text-align:center;color:#8b95a5;font-size:10px;margin-top:25px}
@@ -102,11 +99,12 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 </head>
 <body>
 <div class="app">
+<nav id="seriesNav"></nav>
 <header>
   <a class="brand" href="./"><div class="logo">3</div><div><strong>THREESTEP</strong><small>英検5級・4級・3級のリーディング練習</small></div></a>
   <div class="header-right">
     <div class="grades" id="grades" role="group" aria-label="級を選ぶ"></div>
-    <button class="pill" id="streakBtn" aria-label="連続記録とシールド">🔥 <b id="streakNum">0</b>日 <span aria-hidden="true">·</span> 🛡️ <b id="shieldNum">1</b></button>
+    <button class="pill" id="streakBtn" aria-label="連続記録とシールド">🔥 <b data-streak>0</b>日 <span aria-hidden="true">·</span> 🛡️ <b data-shields>1</b></button>
     <button class="pill" id="colBtn" aria-label="英文カード">🏆 <b id="colNum">0</b></button>
   </div>
 </header>
@@ -203,30 +201,6 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 <div class="footer">THREESTEP · ThinkTrace のリーディング練習<br>英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。<br><a class="bmc" href="https://buymeacoffee.com/formnote" target="_blank" rel="noopener">☕ 開発を応援する（Buy Me a Coffee）</a></div>
 </div>
 
-<dialog id="streakDlg" aria-labelledby="streakTitle">
-  <div class="dlg-head"><div><h2 id="streakTitle">🛡️ 連続記録とシールド</h2><p>ThinkTrace のどのアプリでも、1回分学習するとその日の学習になります。</p></div><button class="x" data-close aria-label="閉じる">✕</button></div>
-  <div class="dlg-body">
-    <div class="alert" id="brokenAlert" hidden>
-      <strong>連続記録が途切れかけています</strong>
-      <p>前回の学習から1日以上あきました。シールドを1個使うと、<b id="brokenDays">0</b>日の連続記録を続けられます。</p>
-      <div class="acts"><button class="btn" id="useShieldBtn">シールドで続ける</button><button class="btn secondary" id="resetStreakBtn">リセットする</button></div>
-    </div>
-    <div class="stats">
-      <div class="stat"><span>連続記録</span><b>🔥 <span id="dlgStreak">0</span><small style="font-size:12px">日</small></b></div>
-      <div class="stat"><span>シールド</span><b>🛡️ <span id="dlgShield">1</span><small style="font-size:12px"> / 3</small></b></div>
-    </div>
-    <div>
-      <div class="row"><span style="font-weight:750">次のシールドまで</span><span class="subtle" id="shieldText"></span></div>
-      <div class="bar" id="shieldBar"><span style="width:0%"></span></div>
-      <p class="subtle" style="margin:8px 0 0">今日の目標（どのアプリでも合計3回分）を達成した日が5日たまるごとに、シールドが1個たまります（最大3個）。</p>
-    </div>
-    <div>
-      <div class="row"><span style="font-weight:750">この2週間</span><span class="subtle" id="bestText"></span></div>
-      <div class="days" id="recentDays" aria-label="この2週間の学習"></div>
-    </div>
-  </div>
-</dialog>
-
 <dialog id="colDlg" aria-labelledby="colTitle">
   <div class="dlg-head"><div><h2 id="colTitle">🏆 英文カード</h2><p>正解した問題がカードになります。別の日にもう一度正解すると★が増えます。</p></div><button class="x" data-close aria-label="閉じる">✕</button></div>
   <div class="col-stats" id="colStats"></div>
@@ -254,7 +228,9 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="../shared/study.js"></script>
+<script src="../shared/study-ui.js"></script>
 <script src="../shared/speech.js"></script>
+<script src="../shared/series-nav.js" data-app="threestep"></script>
 <script src="questions.js"></script>
 <script>
 
@@ -312,15 +288,6 @@ function starHint(id) {
   return days.includes(dayStr()) ? `明日以降にもう一度正解すると、★${n + 1}になります。` : `今日もう一度正解すると、★${n + 1}になります。`;
 }
 
-// ---- 連続記録（シリーズ共通） ----
-function useShield() {
-  if (!Study.useShield()) return;
-  renderStatus(); toast(`🛡️ シールドを使って、${Study.state().streak}日の連続記録を続けました`);
-}
-function resetStreak() {
-  Study.resetStreak(); renderStatus(); toast("連続記録をリセットしました。今日からまた始めましょう");
-}
-
 // ---- 一覧 ----
 // 戻り値：選んだモードの問題がなくて「全問」に戻したとき、そのモード名
 function buildList() {
@@ -354,8 +321,6 @@ function setMode(m) {
 // ---- 表示 ----
 function renderStatus() {
   const s = Study.state();
-  $("streakNum").textContent = s.streak; $("dlgStreak").textContent = s.streak;
-  $("shieldNum").textContent = s.shields; $("dlgShield").textContent = s.shields;
   $("colNum").textContent = st.solved.length; $("heroNum").textContent = st.solved.length; $("heroTotal").textContent = QUESTIONS.length;
 
   const d = s.today.n, goal = s.today.goal;
@@ -368,22 +333,6 @@ function renderStatus() {
   $("masteryNum").textContent = `${done} / ${gq.length}`;
   $("masteryBar").firstElementChild.style.width = `${done / gq.length * 100}%`;
 
-  if (s.shields >= s.maxShields) { $("shieldText").textContent = "最大の3個まであります"; $("shieldBar").firstElementChild.style.width = "100%"; }
-  else { $("shieldText").textContent = `目標を達成した日 あと${s.goalDaysPerShield - s.goalDays}日`; $("shieldBar").firstElementChild.style.width = `${s.goalDays / s.goalDaysPerShield * 100}%`; }
-  $("bestText").textContent = `いちばん長い連続記録 ${s.best}日`;
-  $("recentDays").innerHTML = s.recent.map((r, i) => {
-    const names = r.apps.map(a => s.apps[a] || a).join("・");
-    const label = `${r.date.slice(5).replace("-", "/")} ${r.goal ? "目標達成" : r.n ? `${r.n}回分` : "学習なし"}${names ? `（${names}）` : ""}`;
-    return `<span class="${r.goal ? "goal" : r.n ? "some" : ""}${i === s.recent.length - 1 ? " today" : ""}" title="${label}" aria-label="${label}"></span>`;
-  }).join("");
-
-  $("brokenAlert").hidden = !s.pending;
-  if (s.pending) {
-    $("brokenDays").textContent = s.pending;
-    const b = $("useShieldBtn");
-    b.disabled = s.shields <= 0;
-    b.textContent = s.shields > 0 ? `シールドで続ける（残り${s.shields}個）` : "シールドがありません";
-  }
   const nm = missed().length;
   document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
   $("missBtn").textContent = `まちがえた問題（${nm}）`;
@@ -452,14 +401,10 @@ function answer(choice) {
   fb.className = `feedback ${ok ? "good" : "neutral"}`;
   $("fbMark").textContent = ok ? "✓" : "!";
   record(q, ok);
-  let askShield = false;
   const note = $("missNote"); note.hidden = true;
   if (ok) {
     const first = !isSolved(q.id);
-    const r = Study.record("threestep", q.id);
-    askShield = r.askShield;
-    if (r.shieldEarned) setTimeout(() => toast("🎯 今日の目標を達成！ 🛡️ シールドが1個たまりました"), 400);
-    else if (r.goalReached) setTimeout(() => toast("🎯 今日の目標を達成しました"), 400);
+    StudyUI.notify(Study.record("threestep", q.id), toast, studyUI);
     if (first) st.solved.push(q.id);
     save();
     const after = stars(q.id);
@@ -482,7 +427,6 @@ function answer(choice) {
   fb.hidden = false;
   renderStatus();
   setTimeout(() => fb.scrollIntoView({ behavior: "smooth", block: "nearest" }), 80);
-  if (askShield) setTimeout(() => openDlg("streakDlg"), 900);
 }
 
 function next() {
@@ -578,7 +522,6 @@ function renderCollection() {
 }
 function openDlg(id) {
   stopSpeech();
-  if (id === "streakDlg") renderStatus();
   if (id === "colDlg") renderCollection();
   const d = $(id); if (!d.open) d.showModal();
 }
@@ -648,18 +591,15 @@ $("introOk").onclick = () => { st.introSeen = true; save(); $("intro").hidden = 
 $("introShow").onclick = () => { $("intro").hidden = false; $("intro").scrollIntoView({ behavior: "smooth", block: "center" }); };
 $("nextBtn").onclick = next;
 $("shuffleBtn").onclick = () => { stopSpeech(); isShuffled = !isShuffled; buildList(); idx = 0; renderQuestion(); renderStatus(); };
-$("streakBtn").onclick = () => openDlg("streakDlg");
 $("colBtn").onclick = () => openDlg("colDlg");
-$("useShieldBtn").onclick = useShield;
-$("resetStreakBtn").onclick = resetStreak;
 addEventListener("pagehide", stopSpeech);
 
 // ---- 起動 ----
-Study.check();
-Study.subscribe(renderStatus); // ほかのタブ（別のアプリ）で学習したら反映する
+const studyUI = StudyUI.mount({ button: $("streakBtn") }); // 連続記録とシールドの画面（シリーズ共通）
+studyUI.setToast(toast);
+Study.subscribe(renderStatus); // ほかのタブ（別のアプリ）で学習したら、今日の目標の表示も変える
 buildList(); renderGrades(); renderQuestion(); renderStatus();
 $("intro").hidden = st.introSeen;
-if (Study.state().pending) setTimeout(() => openDlg("streakDlg"), 400);
 </script>
 </body>
 </html>

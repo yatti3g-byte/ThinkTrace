@@ -9,7 +9,7 @@
 | WordSphere | `sphere/` | https://yatti3g-byte.github.io/ThinkTrace/sphere/ | A〜Z の円環スペリングクイズ |
 | WordNexus | `nexus/` | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字で最長の単語を作るパズル |
 
-共通の部品は `shared/` にあります（単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
+共通の部品は `shared/` にあります（単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、アプリの切り替え `series-nav.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。4つのアプリはどれも、ページの上にアプリの切り替え、ヘッダーに🔥連続記録・🛡️シールドのボタンを置く。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
 
 ## 作り方のルール
 
@@ -51,3 +51,4 @@
 - **単語**：`shared/words.js` に1語1行で書く。2つ以上の級に出てくる語は、いちばんやさしい級にする。
 - **ThreeStep の問題**：`reading/questions.js` に書く。問題を増やす・減らすときは、`tools/check-questions.mjs` の `EXPECTED` と、ページ・README の「全◯問」「◯級（◯問）」も合わせる。
 - 学習の記録は、`Study.record("アプリ名", 問題の id)` で残す。アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`。
+- **新しいアプリを足すとき**：`shared/study.js` の `APPS` と `shared/series-nav.js` の `APPS` に加え、`sitemap.xml`・README・GitHub Actions（共通ファイルを読み込んでいるかのチェック）も更新する。

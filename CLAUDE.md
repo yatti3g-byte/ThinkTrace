@@ -13,7 +13,7 @@
 
 ## 作り方のルール
 
-- **ビルドも外部ライブラリも使わない。** 各アプリは HTML・CSS・JavaScript だけで動かす。Tailwind・Tone.js・Google Fonts などの CDN は読み込まない。
+- **ビルドも外部ライブラリも使わない。** 各アプリは HTML・CSS・JavaScript だけで動かす。Tailwind・Tone.js・Google Fonts などの CDN は読み込まない。例外は、開発のときだけ使うテストの道具 Playwright（`tools/browser-check.mjs`）。アプリのページからは読み込まず、`package.json` や `node_modules/` もリポジトリに入れない。
 - **シリーズ名は StudyDesk。** 表記は `docs/BRAND.md` のとおり（「ThinkTrace シリーズ」とは書かない）。
 - **見た目は ThinkTrace にそろえる。** ThinkTrace（`index.html`）の `:root` にある CSS 変数（`--navy`・`--blue` など）を、同じ名前・同じ値で使う（ほかのアプリで足りない変数を足すのはよい）。
 - **利用者は子ども。** 画面の文言はやさしい日本語で、何をすればよいか迷わないようにする。
@@ -47,7 +47,9 @@
 
   GitHub Actions は、この5つに加えて、4つのページの部品も確かめる：`shared/` のファイルを版の番号つきで読み込んでいるか（番号が4ページでそろっているか）、`<div id="seriesBrand">`・`<footer id="seriesFoot">`・商標の文・ファビコンがあるか、ページの中にほかのアプリへのリンク（フッターの一覧と重なるもの）を書いていないか。
 
-- 画面を変えたら、ブラウザで実際に動かして確かめる。スマホ幅（390px）で、横にはみ出さないかも見る。
+- 画面や `shared/` を変えたら、`node tools/browser-check.mjs` も通す（GitHub Actions でも動く）。4つのアプリをスマホ幅（390px）とパソコン幅（1280px）で開き、エラー・外への通信・ヘッダーとフッター・はみ出し・基本の操作（1問答える・ゲームを始める）・記録を保存できないときのお知らせを確かめる。はじめての1回だけ `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る（入っている Chrome を使うときは `CHROME=/path/to/chrome`）。
+- 新しい画面や操作を足したら、`tools/browser-check.mjs` の確かめる内容も足す。
+- 自動チェックに加えて、ブラウザで実際に動かして確かめる。スマホ幅（390px）で、横にはみ出さないかも見る。
   - パソコンで確かめるときは、リポジトリのルートで `python3 -m http.server 8000` を動かし、http://localhost:8000/ を開く。
   - スマホで確かめるときは、同じ Wi-Fi から `http://<パソコンの IP アドレス>:8000/` を開く。音声の読み上げは、実機（iPhone の Safari、Android の Chrome）で確かめる。
 - PR の説明には、目的・変更内容・確認したことを日本語で書く。

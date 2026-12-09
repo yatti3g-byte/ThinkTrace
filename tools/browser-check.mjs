@@ -1,0 +1,187 @@
+#!/usr/bin/env node
+// 4つのアプリをブラウザで実際に開いて確かめる（Playwright）。
+//
+// 使い方（リポジトリのルートで）:
+//   npm install --no-save playwright@1.63.0   # はじめての1回だけ（開発のときだけ使う道具。アプリには入らない）
+//   npx playwright install chromium            # ブラウザを入れる（1回だけ）
+//   node tools/browser-check.mjs
+//   CHROME=/usr/bin/google-chrome node tools/browser-check.mjs   # 入っている Chrome を使うとき
+//
+// 確かめること（4つのページ × スマホ幅 390px・パソコン幅 1280px）：
+// - JavaScript のエラー・コンソールのエラーが出ない。読み込めないファイル（404）がない
+// - 外のサイトに通信しない（CDN などを使わない決まり）
+// - ヘッダーにアプリのロゴと名前、🔥連続記録のボタン。フッターにアプリ一覧（4つ・今のアプリは「いまここ」）と商標の文
+// - 横にはみ出さない
+// それぞれのアプリで、いちばん基本の操作（1問答える・ゲームを始める）をしてもエラーが出ないこと、
+// 記録を保存できないブラウザでもエラーにならず、お知らせが出ることも確かめる。
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+
+let chromium;
+try { ({ chromium } = await import("playwright")); } catch (e) { try { ({ chromium } = createRequire(import.meta.url)("playwright")); } catch (e2) {
+  console.error("playwright が入っていません。次を実行してから、もう一度ためしてください。\n  npm install --no-save playwright@1.63.0\n  npx playwright install chromium");
+  process.exit(1);
+} }
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".xml": "application/xml", ".txt": "text/plain" };
+
+// リポジトリのルートをそのまま配る小さなサーバー（GitHub Pages と同じく /ThinkTrace/ の下に置く）
+const BASE = "/ThinkTrace/";
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, "http://x");
+  if (!url.pathname.startsWith(BASE)) { res.writeHead(404); return res.end(); }
+  let p = path.join(root, decodeURIComponent(url.pathname.slice(BASE.length)));
+  if (!p.startsWith(root)) { res.writeHead(403); return res.end(); }
+  if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p = path.join(p, "index.html");
+  if (!fs.existsSync(p)) { res.writeHead(404); return res.end("not found"); }
+  res.writeHead(200, { "content-type": TYPES[path.extname(p)] || "application/octet-stream" });
+  fs.createReadStream(p).pipe(res);
+});
+await new Promise(r => server.listen(0, "127.0.0.1", r));
+const ORIGIN = `http://127.0.0.1:${server.address().port}`;
+
+const APPS = [
+  { id: "thinktrace", name: "ThinkTrace", path: "" },
+  { id: "threestep", name: "ThreeStep", path: "reading/" },
+  { id: "wordsphere", name: "WordSphere", path: "sphere/" },
+  { id: "wordnexus", name: "WordNexus", path: "nexus/" },
+];
+const VIEWS = [{ name: "スマホ", width: 390, height: 844, isMobile: true, hasTouch: true }, { name: "パソコン", width: 1280, height: 800 }];
+
+// 読み上げは、テストでは音を出さずに記録だけする
+const QUIET = `(() => { try {
+  const s = window.speechSynthesis; if (!s) return;
+  s.getVoices = () => [{ name: "Test English", lang: "en-US", localService: true, default: true }];
+  s.speak = u => setTimeout(() => u.onend && u.onend(), 5); s.cancel = () => {};
+} catch (e) {} })();`;
+const BLOCK_STORAGE = `Object.defineProperty(window, "localStorage", { get() { throw new DOMException("blocked", "SecurityError"); } });`;
+
+const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+let failures = 0, checks = 0;
+const ok = (cond, label) => { checks++; if (!cond) { failures++; console.error(`    ✗ ${label}`); } };
+
+async function open(app, view, { blockStorage = false } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: view.width, height: view.height }, isMobile: !!view.isMobile, hasTouch: !!view.hasTouch, locale: "ja-JP" });
+  await ctx.addInitScript(QUIET);
+  if (blockStorage) await ctx.addInitScript(BLOCK_STORAGE);
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(5000);
+  const problems = [];
+  page.on("pageerror", e => problems.push(`エラー: ${e.message}`));
+  page.on("console", m => { if (m.type() === "error") problems.push(`コンソールのエラー: ${m.text()}`); });
+  page.on("response", r => { if (r.status() >= 400 && r.url().startsWith(ORIGIN)) problems.push(`読み込めない（${r.status()}）: ${r.url().slice(ORIGIN.length)}`); });
+  await page.route("**/*", route => {
+    const u = route.request().url();
+    if (u.startsWith(ORIGIN) || u.startsWith("data:") || u.startsWith("blob:")) return route.continue();
+    problems.push(`外への通信: ${u}`); return route.abort();
+  });
+  await page.goto(`${ORIGIN}${BASE}${app.path}`, { waitUntil: "load" });
+  await page.waitForTimeout(400);
+  // はじめての人向けの案内や、途切れかけのお知らせが開いていたら閉じる
+  await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close()));
+  return { ctx, page, problems };
+}
+
+async function checkLayout(app, page) {
+  const r = await page.evaluate(() => {
+    const brand = document.getElementById("seriesBrand");
+    const foot = document.getElementById("seriesFoot");
+    const items = foot ? [...foot.querySelectorAll(".sd-apps li")] : [];
+    const curItem = foot && foot.querySelector('[aria-current="page"]');
+    const visible = el => !!el && el.checkVisibility() && el.getBoundingClientRect().width > 0;
+    return {
+      brandName: brand && brand.querySelector("b") ? brand.querySelector("b").textContent : null,
+      logo: !!(brand && brand.querySelector("svg")),
+      streak: visible(document.getElementById("streakBtn")),
+      apps: items.length,
+      links: foot ? foot.querySelectorAll(".sd-apps a[href]").length : 0,
+      current: curItem ? curItem.textContent : "",
+      footVisible: visible(foot),
+      legal: !!foot && foot.textContent.includes("日本英語検定協会の登録商標です"),
+      support: !!(foot && foot.querySelector(".sd-support")),
+      icon: !!document.querySelector('link[rel="icon"]'),
+      warn: !!document.getElementById("sdWarn"),
+      overflow: document.documentElement.scrollWidth - innerWidth,
+    };
+  });
+  ok(r.brandName === app.name, `ヘッダーのアプリ名が「${app.name}」（いま: ${r.brandName}）`);
+  ok(r.logo, "ヘッダーにロゴがある");
+  ok(r.streak, "🔥連続記録のボタンが見える");
+  ok(r.footVisible, "フッターが見える");
+  ok(r.apps === 4 && r.links === 3, `フッターのアプリ一覧が4つ（リンクは今のアプリ以外の3つ）（いま: ${r.apps}・${r.links}）`);
+  ok(r.current.includes(app.name) && r.current.includes("いまここ"), "フッターで今のアプリに「いまここ」");
+  ok(r.legal, "フッターに商標の文がある");
+  ok(r.support, "フッターに応援リンクがある");
+  ok(r.icon, "ファビコンがある");
+  ok(!r.warn, "保存できるブラウザでは、保存できないお知らせは出ない");
+  ok(r.overflow <= 0, `横にはみ出さない（${r.overflow}px はみ出し）`);
+}
+
+// それぞれのアプリで、いちばん基本の操作をする
+const PLAY = {
+  async thinktrace(page) {
+    await page.click("#startBtn"); await page.waitForTimeout(200);
+    await page.locator(".method").first().click(); await page.click("#submitMethod"); await page.waitForTimeout(150);
+    ok(((await page.textContent("#feedback")) || "").trim().length > 0, "ThinkTrace：考え方を選んで決定すると、説明が出る");
+    await page.click("#nextBtn"); await page.waitForTimeout(150);
+    ok(await page.locator(".method").count() > 0, "ThinkTrace：次の問題に進める");
+  },
+  async threestep(page) {
+    if (await page.isVisible("#introOk")) await page.click("#introOk");
+    const before = await page.evaluate(() => Study.state().today.n);
+    const i = await page.evaluate(() => cur().answerIndex);
+    await page.click(`[data-choice="${i}"]`); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => Study.state().today.n) === before + 1, "ThreeStep：正解すると今日の学習が1回分ふえる");
+    await page.click("#nextBtn"); await page.waitForTimeout(150);
+    ok(await page.locator("[data-choice]").count() > 0, "ThreeStep：次の問題に進める");
+  },
+  async wordsphere(page) {
+    await page.click("#dailyBtn"); await page.waitForTimeout(200);
+    const w = await page.evaluate(() => cur().word);
+    await page.evaluate(w => { document.getElementById("answer").value = w; }, w);
+    await page.click("#answerBtn"); await page.waitForTimeout(150);
+    ok((await page.textContent("#scoreNum")).trim() === "1", "WordSphere：今日のチャレンジで1問正解できる");
+  },
+  async wordnexus(page) {
+    await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
+    const word = await page.evaluate(() => { const best = solve(r.hand.map(t => t.ch), s.level)[0]; return best && best.word; });
+    ok(!!word, "WordNexus：配られた9枚で作れる単語がある");
+    if (word) {
+      await page.evaluate(w => { for (const c of w.toUpperCase()) { const t = r.hand.find(x => !x.used && x.ch === c); pickTile(t.id); } }, word);
+      await page.click("#submitBtn"); await page.waitForTimeout(200);
+      ok(await page.evaluate(() => Study.state().today.n) >= 1, "WordNexus：リストの単語で答えると今日の学習が1回分ふえる");
+    }
+  },
+};
+
+for (const app of APPS) {
+  console.log(`${app.name}（/${app.path}）`);
+  for (const view of VIEWS) {
+    const f0 = failures;
+    const { ctx, page, problems } = await open(app, view);
+    await checkLayout(app, page);
+    if (view.isMobile) {
+      try { await PLAY[app.id](page); } catch (e) { ok(false, `${app.name}：基本の操作ができる（${e.message.split("\n")[0]}）`); }
+      ok((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "操作のあとも横にはみ出さない");
+    }
+    ok(problems.length === 0, `エラーや外への通信がない${problems.length ? "\n      " + problems.join("\n      ") : ""}`);
+    console.log(`  ${view.name}（${view.width}px）${failures > f0 ? "" : " ✓"}`);
+    await ctx.close();
+  }
+  const f1 = failures;
+  const { ctx, page, problems } = await open(app, VIEWS[0], { blockStorage: true });
+  ok(problems.length === 0, `記録を保存できないブラウザでも、エラーが出ない${problems.length ? "\n      " + problems.join("\n      ") : ""}`);
+  ok(await page.evaluate(() => { const e = document.getElementById("sdWarn"); return !!e && e.checkVisibility(); }), "記録を保存できないブラウザでは、お知らせが出る");
+  ok(await page.evaluate(() => !!document.querySelector("#seriesFoot .sd-apps")), "記録を保存できないブラウザでも、フッターが出る");
+  console.log(`  記録を保存できないブラウザ${failures > f1 ? "" : " ✓"}`);
+  await ctx.close();
+}
+
+await browser.close();
+server.close();
+if (failures) { console.error(`\n${checks}件のうち ${failures}件が失敗しました`); process.exit(1); }
+console.log(`\n${checks}件のチェックがすべて通りました ✓`);

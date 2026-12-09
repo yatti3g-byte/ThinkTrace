@@ -4,3 +4,8 @@ _source/
 # OS が作るファイル
 .DS_Store
 Thumbs.db
+
+# 開発のときだけ使う道具（tools/browser-check.mjs の Playwright）
+node_modules/
+package.json
+package-lock.json

@@ -177,7 +177,7 @@ dialog.help{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32
 <section class="about">
   <h2>WordSphereについて</h2>
   <p>WordSphere（ワードスフィア）は、英検5級・4級・3級の英単語を、日本語の意味から思い出してつづる無料のスペリングクイズです。A〜Zの26文字それぞれについて1語ずつ出ます。Q・X・Y・Z のように、その文字で始まる単語が少ない文字は「その文字を含む単語」も出ます。</p>
-  <p>単語はシリーズ共通の単語リスト（<span id="wordCount"></span>）から出ます。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
+  <p>単語はStudyDesk共通の単語リスト（<span id="wordCount"></span>）から出ます。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
@@ -199,13 +199,13 @@ dialog.help{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="../shared/store.js?v=2026120902"></script>
-<script src="../shared/words.js?v=2026120902"></script>
-<script src="../shared/study.js?v=2026120902"></script>
-<script src="../shared/study-ui.js?v=2026120902"></script>
-<script src="../shared/speech.js?v=2026120902"></script>
-<script src="../shared/sfx.js?v=2026120902"></script>
-<script src="../shared/series-nav.js?v=2026120902" data-app="wordsphere"></script>
+<script src="../shared/store.js?v=2026120903"></script>
+<script src="../shared/words.js?v=2026120903"></script>
+<script src="../shared/study.js?v=2026120903"></script>
+<script src="../shared/study-ui.js?v=2026120903"></script>
+<script src="../shared/speech.js?v=2026120903"></script>
+<script src="../shared/sfx.js?v=2026120903"></script>
+<script src="../shared/series-nav.js?v=2026120903" data-app="wordsphere"></script>
 <script>
 const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");
@@ -216,7 +216,7 @@ const KEY = "wordSphereV1";       // このアプリの設定と最高記録
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const display = w => w.proper ? w.word[0].toUpperCase() + w.word.slice(1) : w.word;
-const dayStr = Study._dayStr;
+const dayStr = Study.today; // 「今日」は全アプリ共通（shared/study.js）
 
 // ---- 設定と最高記録 ----
 let pref = { grade: "5", time: 240, input: "panel", voice: true, best: {} };

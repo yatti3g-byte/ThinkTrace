@@ -56,6 +56,7 @@
 - **単語**：`shared/words.js` に1語1行で書く。2つ以上の級に出てくる語は、いちばんやさしい級にする。
 - **ThreeStep の問題**：`reading/questions.js` に書く。問題を増やす・減らすときは、`tools/check-questions.mjs` の `EXPECTED` と、ページ・README の「全◯問」「◯級（◯問）」も合わせる。
 - **`shared/` を変えたら版の番号を上げる。** ページは `shared/` のファイルを `?v=YYYYMMDD`（変えた日付。同じ日に2回目からは `YYYYMMDD02` のように2けたの番号を足す）を付けて読み込む。`store.js` はほかの `shared/` より先に読み込む。どれか1つでも変えたら、4つのページのすべての `?v=` を同じ新しい番号にする（古いキャッシュと新しいページが組み合わさると、ロゴやフッターが出なくなるため）。番号の付け忘れ・食い違いは GitHub Actions が止める。
+- **「今日」の日付は `Study.today()` で決める**（`"YYYY-MM-DD"`、昨日は `Study.today(-1)`）。ページで `new Date()` から日付の文字を作らない（連続記録とアプリごとの「今日解いた」がずれないように。`tools/test-study.mjs` が止める）。
 - 学習の記録は、`Study.record("アプリ名", 問題の id)` で残す。アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`。
 - **新しいアプリを足すとき**：次をすべて更新する。
   - `shared/study.js` の `APPS` と `shared/series-nav.js` の `APPS`（`shared/` を変えるので、全ページの版の番号も上げる）

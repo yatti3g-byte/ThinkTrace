@@ -183,7 +183,7 @@ dialog.help{border:0;border-radius:20px;padding:0;width:min(460px,calc(100% - 32
 <section class="about">
   <h2>WordNexusについて</h2>
   <p>WordNexus（ワードネクサス）は、配られた9枚のアルファベットで、できるだけ長い英単語を作る無料の単語パズルです。英検5級・4級・3級の単語で判定し、ラウンドのあとには、その9枚で作れたいちばん長い単語を、意味と発音つきで確かめられます。</p>
-  <p>判定に使う単語は、シリーズ共通の単語リストのうち2〜9文字の<span id="wordCount"></span>です。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
+  <p>判定に使う単語は、StudyDesk共通の単語リストのうち2〜9文字の<span id="wordCount"></span>です。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
@@ -210,13 +210,13 @@ dialog.help{border:0;border-radius:20px;padding:0;width:min(460px,calc(100% - 32
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="../shared/store.js?v=2026120902"></script>
-<script src="../shared/words.js?v=2026120902"></script>
-<script src="../shared/study.js?v=2026120902"></script>
-<script src="../shared/study-ui.js?v=2026120902"></script>
-<script src="../shared/speech.js?v=2026120902"></script>
-<script src="../shared/sfx.js?v=2026120902"></script>
-<script src="../shared/series-nav.js?v=2026120902" data-app="wordnexus"></script>
+<script src="../shared/store.js?v=2026120903"></script>
+<script src="../shared/words.js?v=2026120903"></script>
+<script src="../shared/study.js?v=2026120903"></script>
+<script src="../shared/study-ui.js?v=2026120903"></script>
+<script src="../shared/speech.js?v=2026120903"></script>
+<script src="../shared/sfx.js?v=2026120903"></script>
+<script src="../shared/series-nav.js?v=2026120903" data-app="wordnexus"></script>
 <script>
 const LEVELS = { all: "全部の級（5〜3級）", "5": "5級", "4": "4級", "3": "3級" };
 const MODES = { standard: { label: "4ラウンド", rounds: 4 }, endless: { label: "エンドレス", rounds: Infinity }, practice: { label: "1ラウンド", rounds: 1 } };
@@ -441,7 +441,7 @@ function renderSetup() {
   document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === pref.mode));
   document.querySelectorAll("[data-time]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.time === +pref.time));
   document.querySelectorAll("[data-dict]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dict === pref.dict));
-  $("dictDesc").textContent = pref.dict === "strict" ? `シリーズ共通の単語リスト（2〜9文字の${DICT.size}語）にある単語だけが点になります。` : "リストにない英単語でも点になります。正しい英単語かどうかは自分で確かめよう。";
+  $("dictDesc").textContent = pref.dict === "strict" ? `StudyDesk共通の単語リスト（2〜9文字の${DICT.size}語）にある単語だけが点になります。` : "リストにない英単語でも点になります。正しい英単語かどうかは自分で確かめよう。";
   const best = pref.best[`${pref.mode}-${pref.level}`];
   $("bestText").textContent = pref.mode !== "endless" && best ? `自己ベスト（${MODES[pref.mode].label}・${LEVELS[pref.level]}）：${best}点` : "";
 }

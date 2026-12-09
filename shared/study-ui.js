@@ -32,7 +32,7 @@
   .sui-legend{display:flex;gap:10px;margin-top:6px;font-size:10.5px;color:var(--muted,#68758a)}.sui-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}`;
 
   const HTML = `
-  <div class="sui-head"><div><h2 id="suiTitle">🛡️ 連続記録とシールド</h2><p>ThinkTrace のどのアプリでも、1回分学習するとその日の学習になります。</p></div><button class="sui-x" data-sui-close aria-label="閉じる">✕</button></div>
+  <div class="sui-head"><div><h2 id="suiTitle">🛡️ 連続記録とシールド</h2><p>StudyDeskのどのアプリでも、1回分学習するとその日の学習になります。</p></div><button class="sui-x" data-sui-close aria-label="閉じる">✕</button></div>
   <div class="sui-body">
     <div class="sui-alert" data-sui-alert hidden>
       <strong>連続記録が途切れかけています</strong>

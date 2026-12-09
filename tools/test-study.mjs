@@ -167,4 +167,21 @@ test("保存できたあとは、ほかのタブが保存した記録を読む�
   assert.equal(S.state().today.n, 3);
 });
 
+test("today()：今日の日付（端末の時計の日付）。today(-1) は昨日。夜12時で日付が変わる", () => {
+  let t = new Date("2026-12-31T23:59:30");
+  const S = create({ storage: memStorage(), now: () => new Date(t) });
+  assert.equal(S.today(), "2026-12-31"); assert.equal(S.today(-1), "2026-12-30");
+  t = new Date("2027-01-01T00:00:10");
+  assert.equal(S.today(), "2027-01-01"); assert.equal(S.today(-1), "2026-12-31");
+});
+
+test("ページは「今日」の日付を自分で作らない（Study.today を使う）", () => {
+  const own = [];
+  for (const f of ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html"]) {
+    const src = fs.readFileSync(path.join(root, f), "utf8");
+    for (const pat of [/getFullYear\(/, /toISOString\(\)\.slice\(0, ?10\)/, /toLocaleDateString\(/, /Study\._dayStr/]) if (pat.test(src)) own.push(`${f}: ${pat}`);
+  }
+  assert.deepEqual(own, []);
+});
+
 console.log(process.exitCode ? "\n失敗したテストがあります" : `\n${passed}件のテストがすべて通りました ✓`);

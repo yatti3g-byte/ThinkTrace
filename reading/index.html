@@ -219,11 +219,11 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="../shared/store.js?v=2026120902"></script>
-<script src="../shared/study.js?v=2026120902"></script>
-<script src="../shared/study-ui.js?v=2026120902"></script>
-<script src="../shared/speech.js?v=2026120902"></script>
-<script src="../shared/series-nav.js?v=2026120902" data-app="threestep"></script>
+<script src="../shared/store.js?v=2026120903"></script>
+<script src="../shared/study.js?v=2026120903"></script>
+<script src="../shared/study-ui.js?v=2026120903"></script>
+<script src="../shared/speech.js?v=2026120903"></script>
+<script src="../shared/series-nav.js?v=2026120903" data-app="threestep"></script>
 <script src="questions.js"></script>
 <script>
 
@@ -236,7 +236,7 @@ const KEY = "threeStepV1", MAX_STARS = 3;
 // 連続記録・シールド・今日の目標は、シリーズ共通の shared/study.js（Study）が管理する
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const dayStr = (offset = 0) => { const d = new Date(); d.setDate(d.getDate() + offset); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const dayStr = Study.today; // 「今日」は全アプリ共通（shared/study.js）
 const shuffled = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const byId = id => QUESTIONS.find(q => q.id === id);
 

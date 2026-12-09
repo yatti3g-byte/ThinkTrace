@@ -153,7 +153,9 @@
     }
     function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 
-    return { KEY, DAILY_GOAL, MAX_SHIELDS, GOAL_DAYS_PER_SHIELD, APPS, check, record, useShield, resetStreak, state, subscribe, _dayStr: dayStr, _onStorage: emit };
+    // today()：今日の日付 "YYYY-MM-DD"（端末の時計の日付）。today(-1) で昨日。
+    // 4つのアプリは「今日」をすべてこれで決める（連続記録と、アプリごとの「今日解いた」がずれないように）。
+    return { KEY, DAILY_GOAL, MAX_SHIELDS, GOAL_DAYS_PER_SHIELD, APPS, check, record, useShield, resetStreak, state, subscribe, today: dayStr, _dayStr: dayStr, _onStorage: emit };
   }
 
   root.createThinkTraceStudy = createStudy;

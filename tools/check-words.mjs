@@ -34,7 +34,7 @@ for (const [i, w] of WORDS.entries()) {
   if (typeof w.pos !== "string" || !w.pos.split("・").every(p => POS.has(p))) err(id, `pos が決まった品詞ではありません（${w.pos}）`);
   if (typeof w.ja !== "string" || !w.ja.trim()) err(id, "ja がありません");
   if ("cefr" in w) {
-    const gradeForCefr = { A1: "5", A2: "4", B1: "3" };
+    const gradeForCefr = { A1: "4", A2: "3", B1: "3" };
     if (!Object.prototype.hasOwnProperty.call(gradeForCefr, w.cefr)) err(id, `cefr は A1・A2・B1 のどれかにしてください（${w.cefr}）`);
     else if (w.grade !== gradeForCefr[w.cefr]) err(id, `cefr ${w.cefr} は ${gradeForCefr[w.cefr]}級でなければなりません（grade: ${w.grade}）`);
   }

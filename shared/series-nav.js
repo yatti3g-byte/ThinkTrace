@@ -106,6 +106,11 @@
   function watchSave() { if (root.Store) root.Store.onFail(showSaveNotice); }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchSave); else watchSave();
+
+  // インターネットにつながっていないときも開けるように、サービスワーカー（StudyDesk のトップの sw.js）を登録する
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    root.addEventListener("load", () => { navigator.serviceWorker.register(base + "sw.js").catch(() => {}); });
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
   root.SeriesNav = { series: SERIES, apps: APPS, logo, render };
 })(window);

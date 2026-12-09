@@ -11,6 +11,9 @@ on:
       - "README.md"
       - "CLAUDE.md"
       - "tools/**"
+      - "sw.js"
+      - "icons/**"
+      - "**/manifest.webmanifest"
       - ".github/workflows/check-questions.yml"
   push:
     branches: [main]
@@ -23,6 +26,9 @@ on:
       - "README.md"
       - "CLAUDE.md"
       - "tools/**"
+      - "sw.js"
+      - "icons/**"
+      - "**/manifest.webmanifest"
 
 permissions:
   contents: read
@@ -94,7 +100,7 @@ jobs:
           need index.html "<link rel=\"stylesheet\" href=\"shared/base.css?v=$V\">"
           need index.html "<script src=\"shared/series-nav.js?v=$V\" data-app="
           for page in $PAGES; do
-            for f in '<div id="seriesBrand"></div>' 'id="seriesFoot"' '日本英語検定協会の登録商標です' 'rel="icon"'; do need "$page" "$f"; done
+            for f in '<div id="seriesBrand"></div>' 'id="seriesFoot"' '日本英語検定協会の登録商標です' 'rel="icon"' 'rel="manifest"' 'rel="apple-touch-icon"'; do need "$page" "$f"; done
           done
           # アプリの一覧はフッター（shared/series-nav.js）だけ。ページの中に、ほかのアプリへのリンクを書かない
           if grep -nE 'href="(\.\./)+"|href="(\.\./)?(reading|sphere|nexus)/"' $PAGES; then echo "ほかのアプリへのリンクはフッターのアプリ一覧だけにしてください"; exit 1; fi

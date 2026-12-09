@@ -283,6 +283,44 @@ for (const app of APPS) {
   console.log(`  ThreeStep の正解・WordSphere の自己ベスト${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
+// オフライン（PWA）：一度開けば、つながっていなくても4つのアプリを開ける。ホーム画面に追加するための情報がある
+{
+  console.log("オフライン・ホーム画面に追加（PWA）");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(QUIET);
+  const page = await ctx.newPage(); page.setDefaultTimeout(8000);
+  const errors = []; page.on("pageerror", e => errors.push(e.message));
+  for (const app of APPS) {
+    await page.goto(`${ORIGIN}${BASE}${app.path}`);
+    const m = await page.evaluate(async () => {
+      const link = document.querySelector('link[rel="manifest"]'); if (!link) return null;
+      const res = await fetch(link.href); const j = await res.json();
+      const icons = await Promise.all((j.icons || []).map(async i => (await fetch(new URL(i.src, link.href))).ok));
+      const apple = document.querySelector('link[rel="apple-touch-icon"]');
+      return { name: j.short_name, start: new URL(j.start_url, link.href).href, scope: new URL(j.scope, link.href).pathname, display: j.display, icons, apple: apple ? (await fetch(apple.href)).ok : false };
+    });
+    ok(m && m.name === app.name && m.display === "standalone" && m.start === `${ORIGIN}${BASE}${app.path}` && m.scope === BASE,
+      `${app.name}：ホーム画面に追加するための情報（名前・最初のページ・範囲）（いま: ${JSON.stringify(m && { name: m.name, start: m.start, scope: m.scope })}）`);
+    ok(m && m.icons.length >= 2 && m.icons.every(Boolean) && m.apple, `${app.name}：アイコンが読み込める`);
+  }
+  await page.goto(`${ORIGIN}${BASE}`);
+  const ready = await page.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(r => !!r.active), new Promise(r => setTimeout(() => r(false), 5000))]));
+  ok(ready, "サービスワーカーが動いている");
+  await page.waitForTimeout(800); // はじめに保存する分を待つ
+  await ctx.setOffline(true);
+  for (const app of APPS) {
+    let loaded = true;
+    try { await page.goto(`${ORIGIN}${BASE}${app.path}`, { waitUntil: "load" }); await page.waitForTimeout(300); } catch (e) { loaded = false; }
+    const name = loaded ? await page.evaluate(() => { const b = document.querySelector("#seriesBrand b"); return b && b.textContent; }) : null;
+    const foot = loaded ? await page.evaluate(() => !!document.querySelector("#seriesFoot .sd-apps")) : false;
+    ok(name === app.name && foot, `${app.name}：つながっていなくても開ける（ヘッダー・フッターも出る）`);
+  }
+  await ctx.setOffline(false);
+  ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
+  console.log(`  4つのアプリ${failures > f0 ? "" : " ✓"}`);
+  await ctx.close();
+}
 // 保存できないときは、「ほかのアプリも」と言わない（共通の級を保存できていないため）
 {
   const f0 = failures;

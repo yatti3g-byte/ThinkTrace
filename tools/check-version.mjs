@@ -11,6 +11,8 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
 const PAGES = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html"];
+// sw.js（サービスワーカー）の VERSION も、ページの版の番号と同じにする
+const SW = "sw.js";
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 const versionsIn = text => [...text.matchAll(/shared\/[a-z-]+\.(?:js|css)\?v=([0-9]+)/g)].map(m => m[1]);
 // 20261209 と 2026120901 は同じ「その日の1回目」として、10けたにそろえてくらべる
@@ -34,6 +36,11 @@ for (const p of PAGES) {
   const vs = versionsIn(fs.readFileSync(p, "utf8"));
   if (!vs.length) fail(`${p}：shared/ を ?v= つきで読み込んでいません`);
   vs.forEach(v => now.add(v));
+}
+if (fs.existsSync(SW)) {
+  const m = fs.readFileSync(SW, "utf8").match(/const VERSION = "([0-9]+)"/);
+  if (!m) fail(`${SW}：const VERSION = "版の番号" が見つかりません`);
+  else now.add(m[1]);
 }
 for (const v of now) if (!/^20\d{6}(\d{2})?$/.test(v)) fail(`版の番号「${v}」の形がちがいます（YYYYMMDD か YYYYMMDD02 のように）`);
 if (now.size > 1) fail(`版の番号が4ページでそろっていません：${[...now].join("・")}`);

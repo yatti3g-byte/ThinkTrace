@@ -168,11 +168,12 @@ const PLAY = {
     ok((await page.textContent("#scoreNum")).trim() === "1", "WordSphere：今日のチャレンジで1問正解できる");
   },
   async wordnexus(page) {
-    ok(await page.evaluate(() => solve("APPLEXXXX".split(""), "3").some(w => w.word === "apple")), "WordNexus：5級の共通単語も3級で正解候補になる");
-    ok(await page.evaluate(() => solve("ABILITYX".split(""), "3").some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も級を問わず候補になる");
+    ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：5級の共通単語も3級で正解候補になる");
+    ok(await page.evaluate(() => solve("ABILITYX".split("")).some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も候補になる");
+    ok(await page.locator("[data-level]").count() === 0, "WordNexus：級のボタンがない");
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
     ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");
-    const word = await page.evaluate(() => { const best = solve(r.hand.map(t => t.ch), s.level)[0]; return best && best.word; });
+    const word = await page.evaluate(() => { const best = solve(r.hand.map(t => t.ch))[0]; return best && best.word; });
     ok(!!word, "WordNexus：配られた9枚で作れる単語がある");
     if (word) {
       await page.evaluate(w => { for (const c of w.toUpperCase()) { const t = r.hand.find(x => !x.used && x.ch === c); pickTile(t.id); } }, word);
@@ -220,11 +221,8 @@ for (const app of APPS) {
   ok(((await page.textContent("#sdToast")) || "").includes("ほかのアプリも4級"), "ThreeStep で4級を選ぶと「ほかのアプリも4級ではじまります」");
   await go(""); ok(await pressed('#grades [data-grade="4"]') === "true", "ThinkTrace も4級ではじまる");
   await go("sphere/"); ok(await pressed('[data-grade="4"]') === "true", "WordSphere も4級ではじまる");
-  await go("nexus/"); ok(await pressed('[data-level="4"]') === "true", "WordNexus も4級ではじまる");
-  await page.click('[data-level="all"]'); await go("nexus/");
-  ok(await pressed('[data-level="all"]') === "true", "WordNexus で「全部の級」にすると、次に開いてもそのまま");
   await go("sphere/"); await page.click('[data-grade="3"]'); await page.waitForTimeout(100);
-  await go("nexus/"); ok(await pressed('[data-level="3"]') === "true", "ほかのアプリで3級を選ぶと、WordNexus も3級になる");
+  await go("nexus/"); ok(await page.locator("[data-level]").count() === 0, "WordNexus は共通の級に影響されない");
   await go("reading/"); ok(await page.evaluate(() => document.querySelector('#grades [data-grade="3"]').getAttribute("aria-pressed")) === "true", "ThreeStep も3級になる");
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
   console.log(`  ThreeStep → ThinkTrace・WordSphere・WordNexus${failures > f0 ? "" : " ✓"}`);
@@ -336,9 +334,7 @@ for (const app of APPS) {
   const cases = [
     ["ThinkTrace", "", '#grades [data-grade="5"]', "#sdToast"],
     ["ThreeStep", "reading/", '#grades [data-grade="4"]', "#sdToast"],
-    ["WordSphere", "sphere/", '[data-grade="3"]', "#sdToast"],
-    ["WordNexus", "nexus/", '[data-level="4"]', "#sdToast"],
-  ];
+    ["WordSphere", "sphere/", '[data-grade="3"]', "#sdToast"],  ];
   for (const [name, p, sel, toastSel] of cases) {
     await go(p); if (await page.isVisible("#introOk")) await page.click("#introOk");
     await page.click(sel); await page.waitForTimeout(150);

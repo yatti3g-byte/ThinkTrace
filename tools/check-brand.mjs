@@ -59,7 +59,7 @@ for (const app of APPS) {
 // README の見出しと、「ThinkTrace シリーズ」と書いていないか
 const readme = fs.readFileSync("README.md", "utf8");
 if (readme.split("\n")[0].trim() !== `# ${SERIES}`) fail(`README.md：いちばん上の見出しは「# ${SERIES}」`);
-const texts = ["README.md", "CLAUDE.md", "docs/ROADMAP.md", "sw.js", ...APPS.map(a => `${a.dir}index.html`),
+const texts = ["README.md", "CLAUDE.md", "AGENTS.md", "docs/ROADMAP.md", "sw.js", ...APPS.map(a => `${a.dir}index.html`),
   ...fs.readdirSync("shared").map(f => `shared/${f}`)];
 for (const f of texts) {
   const lines = fs.readFileSync(f, "utf8").split("\n");

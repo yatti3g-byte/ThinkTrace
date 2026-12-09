@@ -181,6 +181,32 @@ for (const app of APPS) {
   await ctx.close();
 }
 
+// 選んだ級は全アプリ共通：ThreeStep で4級を選ぶ → ほかのアプリも4級ではじまる
+{
+  console.log("選んだ級（全アプリ共通）");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(QUIET);
+  const page = await ctx.newPage(); page.setDefaultTimeout(5000);
+  const errors = []; page.on("pageerror", e => errors.push(e.message));
+  const go = async p => { await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(300); await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); };
+  const pressed = sel => page.evaluate(sel => { const b = document.querySelector(sel); return b ? b.getAttribute("aria-pressed") : null; }, sel);
+  await go("reading/"); if (await page.isVisible("#introOk")) await page.click("#introOk");
+  await page.click('#grades [data-grade="4"]'); await page.waitForTimeout(150);
+  ok(((await page.textContent("#toast")) || "").includes("ほかのアプリも4級"), "ThreeStep で4級を選ぶと「ほかのアプリも4級ではじまります」");
+  await go(""); ok(await pressed('#grades [data-grade="4"]') === "true", "ThinkTrace も4級ではじまる");
+  await go("sphere/"); ok(await pressed('[data-grade="4"]') === "true", "WordSphere も4級ではじまる");
+  await go("nexus/"); ok(await pressed('[data-level="4"]') === "true", "WordNexus も4級ではじまる");
+  await page.click('[data-level="all"]'); await go("nexus/");
+  ok(await pressed('[data-level="all"]') === "true", "WordNexus で「全部の級」にすると、次に開いてもそのまま");
+  await go("sphere/"); await page.click('[data-grade="3"]'); await page.waitForTimeout(100);
+  await go("nexus/"); ok(await pressed('[data-level="3"]') === "true", "ほかのアプリで3級を選ぶと、WordNexus も3級になる");
+  await go("reading/"); ok(await page.evaluate(() => document.querySelector('#grades [data-grade="3"]').getAttribute("aria-pressed")) === "true", "ThreeStep も3級になる");
+  ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
+  console.log(`  ThreeStep → ThinkTrace・WordSphere・WordNexus${failures > f0 ? "" : " ✓"}`);
+  await ctx.close();
+}
+
 await browser.close();
 server.close();
 if (failures) { console.error(`\n${checks}件のうち ${failures}件が失敗しました`); process.exit(1); }

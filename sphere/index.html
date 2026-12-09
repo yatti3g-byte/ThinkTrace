@@ -199,13 +199,13 @@ dialog.help{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="../shared/store.js?v=2026120903"></script>
-<script src="../shared/words.js?v=2026120903"></script>
-<script src="../shared/study.js?v=2026120903"></script>
-<script src="../shared/study-ui.js?v=2026120903"></script>
-<script src="../shared/speech.js?v=2026120903"></script>
-<script src="../shared/sfx.js?v=2026120903"></script>
-<script src="../shared/series-nav.js?v=2026120903" data-app="wordsphere"></script>
+<script src="../shared/store.js?v=2026120904"></script>
+<script src="../shared/words.js?v=2026120904"></script>
+<script src="../shared/study.js?v=2026120904"></script>
+<script src="../shared/study-ui.js?v=2026120904"></script>
+<script src="../shared/speech.js?v=2026120904"></script>
+<script src="../shared/sfx.js?v=2026120904"></script>
+<script src="../shared/series-nav.js?v=2026120904" data-app="wordsphere"></script>
 <script>
 const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");
@@ -222,6 +222,7 @@ const dayStr = Study.today; // 「今日」は全アプリ共通（shared/study.
 let pref = { grade: "5", time: 240, input: "panel", voice: true, best: {} };
 try { pref = Object.assign(pref, Store.read(KEY, {})); } catch (e) {}
 if (!GRADES[pref.grade]) pref.grade = "5";
+{ const sg = Store.grade(); if (sg) pref.grade = sg.grade; } // 選んだ級は全アプリ共通（Store.grade）
 if (![0, 240].includes(+pref.time)) pref.time = 240;
 if (!pref.best || typeof pref.best !== "object") pref.best = {};
 const savePref = () => Store.write(KEY, pref);
@@ -449,7 +450,10 @@ function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = fals
 // ---- イベント ----
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
-  if (t.dataset.grade) { pref.grade = t.dataset.grade; savePref(); renderSetup(); }
+  if (t.dataset.grade) {
+    if (t.dataset.grade !== pref.grade) { Store.setGrade(t.dataset.grade); toast(`${GRADES[t.dataset.grade]}にしました。ほかのアプリも${GRADES[t.dataset.grade]}ではじまります`); }
+    pref.grade = t.dataset.grade; savePref(); renderSetup();
+  }
   else if (t.dataset.time) { pref.time = +t.dataset.time; savePref(); renderSetup(); }
   else if (t.dataset.input) { pref.input = t.dataset.input; savePref(); renderInputMode(); }
   else if (t.dataset.key) typeChar(t.dataset.key);

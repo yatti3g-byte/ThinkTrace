@@ -210,13 +210,13 @@ dialog.help{border:0;border-radius:20px;padding:0;width:min(460px,calc(100% - 32
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="../shared/store.js?v=2026120903"></script>
-<script src="../shared/words.js?v=2026120903"></script>
-<script src="../shared/study.js?v=2026120903"></script>
-<script src="../shared/study-ui.js?v=2026120903"></script>
-<script src="../shared/speech.js?v=2026120903"></script>
-<script src="../shared/sfx.js?v=2026120903"></script>
-<script src="../shared/series-nav.js?v=2026120903" data-app="wordnexus"></script>
+<script src="../shared/store.js?v=2026120904"></script>
+<script src="../shared/words.js?v=2026120904"></script>
+<script src="../shared/study.js?v=2026120904"></script>
+<script src="../shared/study-ui.js?v=2026120904"></script>
+<script src="../shared/speech.js?v=2026120904"></script>
+<script src="../shared/sfx.js?v=2026120904"></script>
+<script src="../shared/series-nav.js?v=2026120904" data-app="wordnexus"></script>
 <script>
 const LEVELS = { all: "全部の級（5〜3級）", "5": "5級", "4": "4級", "3": "3級" };
 const MODES = { standard: { label: "4ラウンド", rounds: 4 }, endless: { label: "エンドレス", rounds: Infinity }, practice: { label: "1ラウンド", rounds: 1 } };
@@ -233,9 +233,12 @@ const display = w => (w.proper ? w.word[0].toUpperCase() + w.word.slice(1) : w.w
 const inLevel = (w, level) => level === "all" || w.grade === level;
 
 // ---- 設定と自己ベスト ----
-let pref = { level: "all", mode: "standard", time: 60, dict: "strict", best: {} };
+let pref = { level: "all", mode: "standard", time: 60, dict: "strict", best: {}, gradeAt: 0 };
 try { pref = Object.assign(pref, Store.read(KEY, {})); } catch (e) {}
 if (!LEVELS[pref.level]) pref.level = "all";
+// 選んだ級は全アプリ共通（Store.grade）。ほかのアプリで新しく級を選んでいたら、その級にする。
+// 「全部の級」は WordNexus だけの選び方なので、共通の級には書かない（次にどこかで級を選ぶまでそのまま）
+{ const sg = Store.grade(); if (sg && sg.at !== pref.gradeAt) { pref.level = sg.grade; pref.gradeAt = sg.at; } }
 if (!MODES[pref.mode]) pref.mode = "standard";
 if (![0, 45, 60].includes(+pref.time)) pref.time = 60;
 if (!["strict", "honor"].includes(pref.dict)) pref.dict = "strict";
@@ -453,7 +456,14 @@ function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = fals
 // ---- イベント ----
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
-  if (t.dataset.level) { pref.level = t.dataset.level; savePref(); renderSetup(); }
+  if (t.dataset.level) {
+    const l = t.dataset.level;
+    if (l !== "all" && l !== pref.level) {
+      Store.setGrade(l); const sg = Store.grade(); if (sg) pref.gradeAt = sg.at;
+      toast(`${LEVELS[l]}にしました。ほかのアプリも${LEVELS[l]}ではじまります`);
+    }
+    pref.level = l; savePref(); renderSetup();
+  }
   else if (t.dataset.mode) { pref.mode = t.dataset.mode; savePref(); renderSetup(); }
   else if (t.dataset.time) { pref.time = +t.dataset.time; savePref(); renderSetup(); }
   else if (t.dataset.dict) { pref.dict = t.dataset.dict; savePref(); renderSetup(); }

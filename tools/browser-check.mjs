@@ -244,6 +244,7 @@ for (const app of APPS) {
     ok(await page.locator("#setup").isVisible(), legacy ? "WordNexus：旧保存データでも起動する" : "WordNexus：保存データなしで起動する");
     ok(await page.locator("[data-level]").count() === 0, "WordNexus：初回・旧保存データでも級ボタンがない");
     if (legacy && legacy.best && legacy.best["standard-4"]) ok((await page.locator("#bestText").textContent()).includes("55点"), "WordNexus：旧形式の自己ベストの最高点55点を引き継ぐ");
+    if (legacy && legacy.best && legacy.best["standard-4"]) ok(await page.evaluate(() => { const best = Store.read("wordNexusV1", {}).best; return best.standard === 55 && best["standard-all"] === 40 && best["standard-4"] === 55; }), "WordNexus：新しい自己ベストを保存し、旧キーも残す");
     ok(errors.length === 0, `WordNexus：起動時にエラーが出ない${errors.length ? "\\n      " + errors.join("\\n      ") : ""}`);
     await ctx.close();
   }

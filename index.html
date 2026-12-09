@@ -913,7 +913,6 @@ document.addEventListener("click",e=>{
  if(t.dataset.skill)return startSession("s:"+t.dataset.skill);
  if(t.classList.contains("method")&&!answered){selectMethod(t);return}
  if(t.id==="trBtn"){trOpen=true;renderTr(sess.list[sess.i]);return}
- if(t.id==="submitMethod")return submit();
  if(t.id==="nextBtn")return next();
  if(t.id==="startBtn")return QS.length?startSession("rec"):switchTab("map");
  if(t.id==="resetBtn"){

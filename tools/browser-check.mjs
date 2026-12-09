@@ -171,6 +171,8 @@ const PLAY = {
     ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：5級の共通単語も3級で正解候補になる");
     ok(await page.evaluate(() => solve("ABILITYX".split("")).some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も候補になる");
     ok(await page.locator("[data-level]").count() === 0, "WordNexus：級のボタンがない");
+    const help = await page.locator("#helpDlg").textContent();
+    ok(!help.includes("WordNexus専用") && !help.includes("級を問わず"), "WordNexus：ヘルプに専用辞書・級選択の説明がない");
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
     ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");
     const word = await page.evaluate(() => { const best = solve(r.hand.map(t => t.ch))[0]; return best && best.word; });
@@ -225,8 +227,26 @@ for (const app of APPS) {
   await go("nexus/"); ok(await page.locator("[data-level]").count() === 0, "WordNexus は共通の級に影響されない");
   await go("reading/"); ok(await page.evaluate(() => document.querySelector('#grades [data-grade="3"]').getAttribute("aria-pressed")) === "true", "ThreeStep も3級になる");
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
-  console.log(`  ThreeStep → ThinkTrace・WordSphere・WordNexus${failures > f0 ? "" : " ✓"}`);
+  console.log(`  ThreeStep → ThinkTrace・WordSphere${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
+}
+// WordNexus：保存データがない場合と、level / gradeAt を含む旧データの起動確認。
+{
+  console.log("WordNexus の初回起動・旧保存データ");
+  const f0 = failures;
+  for (const legacy of [null, { level: "4", gradeAt: 123, mode: "standard", time: 60, dict: "strict", best: {} }]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(QUIET);
+    if (legacy) await ctx.addInitScript(value => localStorage.setItem("wordNexusV1", JSON.stringify(value)), legacy);
+    const page = await ctx.newPage(); page.setDefaultTimeout(5000);
+    const errors = []; page.on("pageerror", e => errors.push(e.message));
+    await page.goto(`${ORIGIN}${BASE}nexus/`); await page.waitForTimeout(300);
+    ok(await page.locator("#setup").isVisible(), legacy ? "WordNexus：旧保存データでも起動する" : "WordNexus：保存データなしで起動する");
+    ok(await page.locator("[data-level]").count() === 0, "WordNexus：初回・旧保存データでも級ボタンがない");
+    ok(errors.length === 0, `WordNexus：起動時にエラーが出ない${errors.length ? "\\n      " + errors.join("\\n      ") : ""}`);
+    await ctx.close();
+  }
+  console.log(`  初回起動・旧保存データ${failures > f0 ? "" : " ✓"}`);
 }
 // ダイアログ（shared/ui.js）：外側・Esc・閉じるボタンで閉じ、開く前のボタンにもどる
 {

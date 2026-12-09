@@ -9,3 +9,6 @@ Thumbs.db
 node_modules/
 package.json
 package-lock.json
+
+# 確認用のスクリーンショット（リポジトリに入れない）
+/*.png

@@ -145,8 +145,10 @@ async function checkLayout(app, page, view) {
 const PLAY = {
   async thinktrace(page) {
     await page.click("#startBtn"); await page.waitForTimeout(200);
-    await page.locator(".method").first().click(); await page.click("#submitMethod"); await page.waitForTimeout(150);
-    ok(((await page.textContent("#feedback")) || "").trim().length > 0, "ThinkTrace：考え方を選んで決定すると、説明が出る");
+    ok(await page.locator("#submitMethod").count() === 0, "ThinkTrace：決定ボタンが表示されない");
+    await page.locator(".method").first().click(); await page.waitForTimeout(150);
+    ok(((await page.textContent("#feedback")) || "").trim().length > 0, "ThinkTrace：考え方を1回タップすると、すぐに説明が出る");
+    ok(await page.locator(".method:disabled").count() === 3, "ThinkTrace：回答後は選択肢が無効になり、二重回答を防ぐ");
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     ok(await page.locator(".method").count() > 0, "ThinkTrace：次の問題に進める");
   },

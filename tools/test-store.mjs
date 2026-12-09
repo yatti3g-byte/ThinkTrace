@@ -105,6 +105,59 @@ test("watch：ほかのタブが書きかえたときだけ知らせる（自分
   st._m.set("wordNexusV1", "{}"); S.check(); assert.equal(n, 1);
 });
 
+test("バックアップ：書き出し → 読み込みで同じ記録にもどる。ファイルにないキーは消す", () => {
+  const a = memStorage({ thinkTraceStudyV1: '{"days":{"2026-12-09":{"n":3}}}', threeStepV1: '{"solved":["5-001"]}', thinkTraceGrade: "4", thinkTraceSfxMuted: "1", thinkTraceV3: '{"old":1}', other: "x" });
+  const A = create(a);
+  const backup = JSON.parse(JSON.stringify(A.exportAll(Date.UTC(2026, 11, 9))));
+  assert.equal(backup.format, "studydesk-backup"); assert.equal(backup.version, 1);
+  assert.deepEqual(Object.keys(backup.data).sort(), ["thinkTraceGrade", "thinkTraceSfxMuted", "thinkTraceStudyV1", "thinkTraceV3", "threeStepV1"]);
+  const b = memStorage({ threeStepV1: '{"solved":["9-999"]}', wordNexusV1: '{"best":{}}', other: "y" });
+  const B = create(b);
+  const r = B.importAll(backup, 5);
+  assert.equal(r.ok, true); assert.equal(r.count, 5);
+  for (const k of Object.keys(backup.data)) assert.equal(b._m.get(k), backup.data[k]);
+  assert.equal(b._m.has("wordNexusV1"), false); // ファイルにないので消す
+  assert.equal(b._m.get("other"), "y"); // StudyDesk 以外のキーにはさわらない
+  assert.equal(B.canUndoImport(), true);
+});
+
+test("バックアップ：読み込む前の記録にもどせる。もどしたら、もどす用の記録は消える", () => {
+  const b = memStorage({ threeStepV1: '{"solved":["9-999"]}', wordNexusV1: '{"best":{"standard":5}}' });
+  const B = create(b);
+  B.importAll({ format: "studydesk-backup", version: 1, exportedAt: "2026-12-01T00:00:00Z", data: { threeStepV1: '{"solved":[]}' } });
+  assert.equal(b._m.get("threeStepV1"), '{"solved":[]}');
+  assert.equal(B.undoImport(), true);
+  assert.equal(b._m.get("threeStepV1"), '{"solved":["9-999"]}');
+  assert.equal(b._m.get("wordNexusV1"), '{"best":{"standard":5}}');
+  assert.equal(B.canUndoImport(), false);
+  assert.equal(b._m.has("thinkTraceBeforeRestore"), false);
+});
+
+test("バックアップ：StudyDesk の記録でないファイル・こわれたファイルは読まない（記録は変えない）", () => {
+  const b = memStorage({ threeStepV1: '{"solved":["a"]}' }), B = create(b);
+  for (const bad of [null, {}, { format: "other" }, { format: "studydesk-backup", version: 2, data: {} },
+    { format: "studydesk-backup", version: 1, data: { threeStepV1: { solved: [] } } },
+    { format: "studydesk-backup", version: 1, data: { unknownKey: "x" } }]) {
+    const r = B.importAll(bad);
+    assert.equal(r.ok, false); assert.ok(r.error.length > 0);
+  }
+  assert.equal(b._m.get("threeStepV1"), '{"solved":["a"]}');
+  assert.equal(B.canUndoImport(), false);
+  // 知らない項目はとばして、知っている項目だけ読む
+  assert.equal(B.importAll({ format: "studydesk-backup", version: 1, data: { threeStepV1: '{"solved":[]}', unknownKey: "x" } }).ok, true);
+  assert.equal(b._m.has("unknownKey"), false);
+});
+
+test("バックアップ：もどす用の記録（thinkTraceBeforeRestore）は書き出さない", () => {
+  const S = create(memStorage({ thinkTraceBeforeRestore: "{}", threeStepV1: "{}" }));
+  assert.deepEqual(Object.keys(S.exportAll().data), ["threeStepV1"]);
+});
+
+test("バックアップ：保存できないブラウザでは読み込まない", () => {
+  const S = create(blocked);
+  assert.equal(S.importAll({ format: "studydesk-backup", version: 1, data: { threeStepV1: "{}" } }).ok, false);
+});
+
 console.log("保存のキー名");
 
 const S = create(memStorage());

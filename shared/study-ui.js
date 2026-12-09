@@ -29,6 +29,12 @@
   .sui-bar{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden;margin-top:8px}.sui-bar span{display:block;height:100%;background:var(--blue,#315fce);border-radius:20px;transition:width .25s}
   .sui-days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:8px}.sui-days span{aspect-ratio:1;border-radius:6px;background:#edf0f5}
   .sui-days span.some{background:#b9cdf6}.sui-days span.goal{background:var(--blue,#315fce)}.sui-days span.today{outline:2px solid var(--navy,#101a2c);outline-offset:1px}
+  .sui-backup{border-top:1px solid var(--line,#e4e9f1);padding-top:12px}
+  .sui-backup .sui-acts{margin-top:8px}.sui-backup .sui-acts button{background:#eef2fa;color:#34435e}
+  .sui-confirm{margin-top:10px;border:1.5px solid #e0b44a;background:#fff4df;border-radius:13px;padding:12px}.sui-confirm[hidden],.sui-undo[hidden]{display:none}
+  .sui-confirm p{margin:0 0 8px;font-size:12px;color:#5c4a24}.sui-confirm .sui-acts button.sui-go{background:var(--blue,#315fce);color:#fff}
+  .sui-undo{margin-top:8px;width:100%;border:0;border-radius:10px;padding:10px;min-height:44px;font-weight:750;font-size:12px;background:transparent;color:var(--blue,#315fce);text-decoration:underline;cursor:pointer;font-family:inherit}
+  .sui-msg{margin:8px 0 0;font-size:12px;font-weight:700;color:#b54d4d}.sui-msg.ok{color:var(--green,#16835d)}.sui-msg:empty{display:none}
   .sui-legend{display:flex;gap:10px;margin-top:6px;font-size:10.5px;color:var(--muted,#68758a)}.sui-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}`;
 
   const HTML = `
@@ -57,6 +63,18 @@
       <div class="sui-row"><b>この2週間</b><span class="sui-sub" data-sui-best></span></div>
       <div class="sui-days" data-sui-days aria-label="この2週間の学習"></div>
       <div class="sui-legend"><span><i style="background:var(--blue,#315fce)"></i>目標達成</span><span><i style="background:#b9cdf6"></i>少し学習</span><span><i style="background:#edf0f5"></i>学習なし</span></div>
+    </div>
+    <div class="sui-backup">
+      <div class="sui-row"><b>記録のバックアップ</b><span class="sui-sub">おうちの人といっしょに</span></div>
+      <p class="sui-note">機種を変えるときや、ブラウザのデータを消す前に、記録をファイルに書き出しておけます。StudyDesk の4つのアプリの記録が、まとめて入ります。</p>
+      <div class="sui-acts"><button data-sui-export>記録を書き出す</button><button data-sui-import>ファイルから読み込む</button></div>
+      <input type="file" accept=".json,application/json" data-sui-file hidden>
+      <div class="sui-confirm" data-sui-confirm hidden>
+        <p data-sui-confirmtext></p>
+        <div class="sui-acts"><button class="sui-go" data-sui-go>置きかえる</button><button data-sui-cancel>やめる</button></div>
+      </div>
+      <button class="sui-undo" data-sui-undo hidden>読み込む前の記録にもどす</button>
+      <p class="sui-msg" role="status" data-sui-msg></p>
     </div>
   </div>`;
 
@@ -97,14 +115,62 @@
         b.disabled = s.shields <= 0;
         b.textContent = s.shields > 0 ? `シールドで続ける（残り${s.shields}個）` : "シールドがありません";
       }
+      const S = root.Store;
+      q("[data-sui-undo]").hidden = !(S && S.canUndoImport && S.canUndoImport());
+      q("[data-sui-export]").disabled = q("[data-sui-import]").disabled = !(S && S.available);
       if (onChange) onChange(s);
     }
     const open = () => { render(); if (!dlg.open) dlg.showModal(); };
+
+    // ---- 記録のバックアップ（書き出し・読み込み。shared/store.js） ----
+    let pending = null; // 読み込もうとしているファイルの中身（「置きかえる」を押すまで使わない）
+    const msg = (t, good = false) => { const m = q("[data-sui-msg]"); m.textContent = t || ""; m.classList.toggle("ok", good); }; // ダイアログの中に出す（トーストはダイアログの後ろにかくれるため）
+    const when = iso => { const d = new Date(iso); return isNaN(d) ? "" : `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`; };
+    function exportFile() {
+      const data = JSON.stringify(root.Store.exportAll(), null, 1);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+      a.download = `studydesk-kiroku-${root.Study.today()}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      msg("✅ 記録をファイルに書き出しました。なくさないように保存しておいてね。", true);
+    }
+    async function readFile(file) {
+      msg(""); pending = null; q("[data-sui-confirm]").hidden = true;
+      let obj = null;
+      try { obj = JSON.parse(await file.text()); } catch (e) { return msg("StudyDesk の記録のファイルではありません。"); }
+      const c = root.Store.checkBackup(obj);
+      if (!c.ok) return msg(c.error);
+      pending = obj;
+      const d = c.exportedAt ? when(c.exportedAt) : "";
+      q("[data-sui-confirmtext]").textContent = `${d ? `${d}に書き出した` : "このファイルの"}記録に置きかえます。いまのこの端末の記録は、ファイルの記録に変わります（あとで「読み込む前の記録にもどす」でもどせます）。`;
+      q("[data-sui-confirm]").hidden = false;
+      q("[data-sui-go]").focus();
+    }
+    function doImport() {
+      if (!pending) return;
+      const r = root.Store.importAll(pending); pending = null;
+      q("[data-sui-confirm]").hidden = true;
+      if (!r.ok) return msg(r.error);
+      msg("✅ 記録を読み込みました。ページを開き直します…", true);
+      setTimeout(() => root.location.reload(), 600); // 4つのアプリの画面に、読み込んだ記録を出すため
+    }
+    function doUndo() {
+      if (!root.Store.undoImport()) return msg("もどせませんでした。");
+      msg("✅ 読み込む前の記録にもどしました。ページを開き直します…", true);
+      setTimeout(() => root.location.reload(), 600);
+    }
+    q("[data-sui-file]").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) readFile(f); });
 
     dlg.addEventListener("click", e => {
       if (e.target === dlg || e.target.closest("[data-sui-close]")) dlg.close();
       else if (e.target.closest("[data-sui-use]")) { if (root.Study.useShield()) toastIn(`🛡️ シールドを使って、${root.Study.state().streak}日の連続記録を続けました`); }
       else if (e.target.closest("[data-sui-reset]")) { root.Study.resetStreak(); toastIn("連続記録をリセットしました。今日からまた始めましょう"); }
+      else if (e.target.closest("[data-sui-export]")) exportFile();
+      else if (e.target.closest("[data-sui-import]")) q("[data-sui-file]").click();
+      else if (e.target.closest("[data-sui-go]")) doImport();
+      else if (e.target.closest("[data-sui-cancel]")) { pending = null; q("[data-sui-confirm]").hidden = true; msg(""); }
+      else if (e.target.closest("[data-sui-undo]")) doUndo();
     });
     let toastIn = msg => {};
     if (button) button.addEventListener("click", open);

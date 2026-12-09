@@ -96,10 +96,10 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 | `shared/base.css` | 4つのアプリで同じ見た目（色の CSS 変数・土台・キーボード操作の枠・カード・動きを減らす設定）。アプリだけの形は各ページの `<style>` に書く |
 | `shared/ui.js` | 短いお知らせ（`UI.toast`）とダイアログ（`UI.open`・`UI.close`）。ダイアログは外側・Esc・閉じるボタンで閉じ、閉じたら開く前のボタンにもどる |
 | `shared/rand.js` | 乱数とシャッフル（`Rand.shuffle`・`Rand.pick`・`Rand.int`）と、同じ文字からいつも同じ乱数を出す `Rand.seeded`（WordSphere の今日のチャレンジ） |
-| `shared/store.js` | 保存と読み込み（`Store`）。全アプリ共通の「選んだ級」（`Store.grade()`・`Store.setGrade()`）もここ（WordNexusは使わない）。ほかのタブが記録を変えたら知らせる `Store.watch()` もある。4つのアプリと `shared/` は localStorage をこれを通して使う。キー名の一覧（`KEYS`）もここ。こわれた記録は `キー名_broken` に残す |
+| `shared/store.js` | 保存と読み込み（`Store`）。全アプリ共通の「選んだ級」（`Store.grade()`・`Store.setGrade()`）もここ（WordNexusは使わない）。ほかのタブが記録を変えたら知らせる `Store.watch()` と、記録のバックアップ（`Store.exportAll()`・`Store.importAll()`・`Store.undoImport()`）もある。4つのアプリと `shared/` は localStorage をこれを通して使う。キー名の一覧（`KEYS`）もここ。こわれた記録は `キー名_broken` に残す |
 | `shared/words.js` | 共通の単語リスト（1語1行）。級と訳はここだけで決める |
 | `shared/study.js` | 連続記録・シールド・今日の目標（`Study`）。保存先は localStorage の `thinkTraceStudyV1`。「今日」の日付（`Study.today()`）も全アプリでこれを使う |
-| `shared/study-ui.js` | 連続記録とシールドの画面（`StudyUI`）。ボタン1つにつなぐだけで使える |
+| `shared/study-ui.js` | 連続記録とシールドの画面（`StudyUI`）。ボタン1つにつなぐだけで使える。いちばん下の「記録のバックアップ」で、4つのアプリの記録をファイルに書き出し・読み込みできる（読み込みはそっくり置きかえ。読み込む前の記録にもどせる） |
 | `shared/series-nav.js` | StudyDesk のロゴとアプリ名（ヘッダーの `<div id="seriesBrand">`）と、アプリの一覧・応援リンク（`<footer id="seriesFoot">`）。表記は `docs/BRAND.md` |
 | `shared/speech.js` | 英語の読み上げ（`Speech`）。端末にある英語の声を選んで読む |
 | `shared/sfx.js` | 効果音（`Sfx`）。Web Audio で作る。消音の設定は全アプリ共通 |

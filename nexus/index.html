@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../icons/wordnexus-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="WordNexus">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026120909">
+<link rel="stylesheet" href="../shared/base.css?v=2026120910">
 <style>
 
 a{color:var(--blue)}
@@ -191,7 +191,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
       <li>配られた9枚のアルファベットを1回ずつ使って、英単語を1つ作ります。</li>
       <li>「母音」「子音」を1枚ずつ選ぶか、「おまかせ」で9枚まとめて配ります。「おまかせ」なら、6〜9文字の単語を必ず1つ含み、作れる単語が多い組み合わせを探します。</li>
       <li>「単語リストで判定」では、英検5級・4級・3級の共通単語と、WordNexus専用の基本英単語にある単語が点になります。級を問わず正解できます。</li>
-      <li>WordSphereと共有する単語リストはそのままにし、WordNexus専用の追加辞書を使います。</li>
+      <li>WordSphereと共通の単語リストを使います。</li>
       <li>「リストにない単語も自分で判定」では、リストにない英単語でも点になります（正しい英単語かどうかは自分で確かめよう）。</li>
     </ul>
     <h3>点数</h3>
@@ -206,16 +206,15 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 </dialog>
 
 
-<script src="../shared/store.js?v=2026120909"></script>
-<script src="../shared/ui.js?v=2026120909"></script>
-<script src="../shared/rand.js?v=2026120909"></script>
-<script src="../shared/words.js?v=2026120909"></script>
-<script src="words-extra.js"></script>
-<script src="../shared/study.js?v=2026120909"></script>
-<script src="../shared/study-ui.js?v=2026120909"></script>
-<script src="../shared/speech.js?v=2026120909"></script>
-<script src="../shared/sfx.js?v=2026120909"></script>
-<script src="../shared/series-nav.js?v=2026120909" data-app="wordnexus"></script>
+<script src="../shared/store.js?v=2026120910"></script>
+<script src="../shared/ui.js?v=2026120910"></script>
+<script src="../shared/rand.js?v=2026120910"></script>
+<script src="../shared/words.js?v=2026120910"></script>
+<script src="../shared/study.js?v=2026120910"></script>
+<script src="../shared/study-ui.js?v=2026120910"></script>
+<script src="../shared/speech.js?v=2026120910"></script>
+<script src="../shared/sfx.js?v=2026120910"></script>
+<script src="../shared/series-nav.js?v=2026120910" data-app="wordnexus"></script>
 <script>
 const LEVELS = { all: "全部の級（5〜3級）", "5": "5級", "4": "4級", "3": "3級" };
 const MODES = { standard: { label: "4ラウンド", rounds: 4 }, endless: { label: "エンドレス", rounds: Infinity }, practice: { label: "1ラウンド", rounds: 1 } };
@@ -226,12 +225,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const shuffle = a => Rand.shuffle(a); // 乱数は全アプリ共通（shared/rand.js）
 
-// ---- 単語（共通辞書＋WordNexus専用の追加辞書） ----
-// shared/words.js は WordSphere と共有するため変更せず、追加語はこのページだけで使う。
-const DICT = new Map([
-  ...WORDS.filter(w => w.word.length >= 2 && w.word.length <= 9),
-  ...NEXUS_EXTRA_WORDS.map(word => ({ word, source: "extra" })),
-].map(w => [w.word, w]));
+// ---- 単語（StudyDesk 共通辞書） ----
+const DICT = new Map(WORDS.filter(w => w.word.length >= 2 && w.word.length <= 9).map(w => [w.word, w]));
 const display = w => (w.proper ? w.word[0].toUpperCase() + w.word.slice(1) : w.word);
 const inLevel = (w, level) => level === "all" || w.grade === level;
 
@@ -361,7 +356,7 @@ function renderPlay() {
   $("liveLen").textContent = `${w.length}文字・${sc.total}点`;
   const st = $("liveStatus");
   if (w.length < 2) { st.textContent = "2文字以上の英単語を作ろう"; st.className = "st"; }
-  else if (sc.entry) { st.textContent = sc.entry.grade ? `✅ 「${sc.entry.ja}」（${sc.entry.grade}級）` : "✅ 追加辞書にある単語"; st.className = "st ok"; }
+  else if (sc.entry) { st.textContent = sc.entry.grade ? `✅ 「${sc.entry.ja}」（${sc.entry.grade}級）` : "✅ 単語リストにある単語"; st.className = "st ok"; }
   else if (s.dict === "honor") { st.textContent = "🙋 リストにない単語（正しい英単語なら点になります）"; st.className = "st warn"; }
   else { st.textContent = "単語リストにない単語です。ほかの単語をさがそう"; st.className = "st warn"; }
 }
@@ -399,7 +394,7 @@ function finishRound() {
     : w.length === 9 ? "🎊 9文字ぜんぶ使えた！ パーフェクト！"
     : w.length >= 7 ? `🔥 ${w.length}文字の長い単語！`
     : `✨ ${w.length}文字の単語ができた！`;
-  const badge = sc.valid ? (sc.entry ? `<span class="badge ok">${sc.entry.grade ? `${sc.entry.grade}級の単語` : "追加辞書"}</span>` : '<span class="badge self">自分で判定</span>') : '<span class="badge ng">点なし</span>';
+  const badge = sc.valid ? (sc.entry ? `<span class="badge ok">${`${sc.entry.grade}級の単語`}</span>` : '<span class="badge self">自分で判定</span>') : '<span class="badge ng">点なし</span>';
   const parts = sc.valid ? `基本 ${sc.base}点${sc.length ? `＋長さ +${sc.length}点` : ""}${sc.grade ? `＋級 +${sc.grade}点` : ""}` : "";
   $("yours").innerHTML = `<div><span class="w" lang="en">${esc(w ? (sc.entry ? display(sc.entry) : w) : "なし")}</span>${badge}${w && /^[a-z]+$/.test(w) ? `<button class="say" data-say="${esc(w)}">🔊 発音</button>` : ""}</div>
     ${sc.entry && sc.entry.ja ? `<p>${esc(sc.entry.pos)}・${esc(sc.entry.ja)}</p>` : ""}${parts ? `<p>${parts}</p>` : ""}

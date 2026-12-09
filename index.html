@@ -57,6 +57,7 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 .option{border:0;background:none;border-radius:0;padding:4px 0;font-size:14px;color:#3d4a60;cursor:default}.option b{color:#8a94a6;font-weight:700;margin-right:9px;font-size:12px}.option.correct{color:var(--green);font-weight:800;background:none;border:0}.option.correct b{color:var(--green)}.option.correct:after{content:" ✓"}
 .think{margin-top:20px;background:var(--blue2);border:1.5px solid #c8d6fb;border-radius:16px;padding:16px}.think-head{margin-bottom:6px}
 .think .method-title{font-size:16px;font-weight:800;margin:0 0 12px;color:var(--ink)}
+.method-hint{font-size:12px;color:var(--muted);margin:-6px 0 12px}
 .methods{gap:9px}.method{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #b8c9f3;border-radius:13px;padding:13px 14px;font-size:14px;font-weight:600;line-height:1.55;color:var(--ink);box-shadow:0 2px 0 #c8d6fb;min-height:56px;transition:transform .12s,border-color .12s,background .12s}
 .method:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}
 .method .num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--blue2);color:var(--blue);font-weight:800;display:grid;place-items:center;font-size:13px;margin-top:-1px}.method .mtext{flex:1}.method .badge{flex:none;font-size:10px;font-weight:800;border-radius:99px;padding:3px 8px;white-space:nowrap;align-self:center}.method .badge:empty{display:none}
@@ -84,8 +85,6 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 .sum-traps{border:1px solid #f3dfb6;background:#fffaf0;border-radius:13px;padding:12px 14px;margin:0 0 14px}
 @media(max-width:600px){.method{flex-wrap:wrap}.method .badge{order:3;flex-basis:auto;margin-left:38px;align-self:flex-start}.method .mtext{flex:1 1 calc(100% - 40px)}}
 .stat-note{font-size:10.5px;color:var(--muted);margin:10px 0 0;line-height:1.7}.stat-note b{color:#45536b}.map-note{flex-basis:100%;margin:0}
-.btn.decide{background:var(--navy);box-shadow:0 6px 14px #101a2c33}.btn.decide:disabled{background:#e2e6ee;color:#8a94a6;box-shadow:none;opacity:1}
-.decide-hint{margin:14px 0 0;font-size:12px;color:#4a5a7a;text-align:center}.decide-hint+.btn.big{margin-top:8px}
 .h4-note{font-weight:500;margin-left:4px}
 .rule{margin-top:12px;font-size:11.5px;color:#45536b}.rule summary{cursor:pointer;font-weight:700;color:var(--blue);font-size:12px;min-height:32px;display:flex;align-items:center}.rule dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 10px;margin:6px 0 0;background:#f7f8fb;border-radius:10px;padding:10px 12px}.rule dt{font-weight:800}.rule dd{margin:0;color:var(--muted)}
 .map-rule{flex-basis:100%}.map-rule .rule{margin-top:0}
@@ -167,8 +166,8 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
       <div class="think" id="think">
         <div class="think-head"><span class="q-step on"><b>2</b>考え方を選ぶ</span></div>
         <div class="method-title">どこに注目すれば、答えが分かりますか？</div>
-        <div class="methods" id="methodChoices" role="radiogroup" aria-label="考え方の選択肢"></div>
-        <button class="btn big decide" id="submitMethod" disabled>決定する</button>
+        <p class="method-hint">押すと、答えが決まるよ</p>
+        <div class="methods" id="methodChoices" role="group" aria-label="考え方の選択肢"></div>
       </div>
       <div class="feedback" id="feedback" aria-live="polite" tabindex="-1"></div>
       <div class="next-row" id="nextRow"><button class="btn big" id="nextBtn">次の問題へ →</button></div>
@@ -787,8 +786,7 @@ function showQ(){
  $("qOptions").className="options"+(q.o.some(o=>o.length>22)?" wide":"");
  $("qOptions").innerHTML=q.o.map((o,i)=>`<div class="option" data-i="${i}"><b>${L[i]}</b>${esc(o)}</div>`).join("");
  perm=shuffle(pickMethods(q));
- $("methodChoices").innerHTML=perm.map((mi,pos)=>`<button class="method" role="radio" aria-checked="false" data-pos="${pos}"><span class="num">${pos+1}</span><span class="mtext">${esc(q.m[mi])}</span><span class="badge"></span></button>`).join("");
- $("submitMethod").disabled=true;$("submitMethod").hidden=false;
+ $("methodChoices").innerHTML=perm.map((mi,pos)=>`<button class="method" data-pos="${pos}"><span class="num">${pos+1}</span><span class="mtext">${esc(q.m[mi])}</span><span class="badge"></span></button>`).join("");
  $("feedback").className="feedback";$("feedback").innerHTML="";
  $("nextRow").className="next-row";
  $("nextBtn").textContent=sess.i===sess.list.length-1?"結果を見る →":"次の問題へ →";
@@ -810,8 +808,8 @@ function pickMethods(q){
 }
 function selectMethod(t){
  selected=+t.dataset.pos;
- document.querySelectorAll(".method").forEach(x=>{const on=x===t;x.classList.toggle("selected",on);x.setAttribute("aria-checked",on)});
- $("submitMethod").disabled=false;
+ document.querySelectorAll(".method").forEach(x=>{const on=x===t;x.classList.toggle("selected",on)});
+ submit();
 }
 const QJA={"How much is a ticket for a student?": "学生のチケットはいくらですか？", "When can you NOT visit the museum?": "博物館に行けないのはいつですか？", "What should you do to join the club?": "部に入るには、何をすればよいですか？", "What time should Emma come to the park?": "エマは何時に公園に来ればよいですか？", "What did Taro do after lunch?": "タロウは昼食のあとに何をしましたか？", "What did Yuki do before breakfast?": "ユキは朝食の前に何をしましたか？", "What did Ken do last?": "ケンが最後にしたことは何ですか？", "Why didn't Mika go to the park?": "ミカはなぜ公園に行かなかったのですか？", "Why did Tom's team win the game?": "トムのチームはなぜ試合に勝ったのですか？", "Why is the new computer popular?": "新しいコンピュータはなぜ人気があるのですか？", "What time can people go into the hall?": "何時から会場に入れますか？", "What does Maki want Lisa to do by Friday?": "マキは金曜日までにリサに何をしてほしいのですか？", "What did Emi do first?": "エミが最初にしたことは何ですか？", "Why does the writer enjoy visiting Kyoto?": "書き手はなぜ京都を訪れるのを楽しんでいるのですか？", "When does the museum close?": "博物館は何時に閉まりますか？", "What does Lisa's brother play?": "リサの弟は何を演奏しますか？", "Where did Tom go last summer?": "トムは去年の夏にどこへ行きましたか？", "How much is the ticket?": "切符はいくらですか？", "How many books can you borrow at one time?": "一度に何冊の本を借りられますか？", "When should you arrive?": "何時に着けばよいですか？", "What is the writer's second reason?": "書き手の2つ目の理由は何ですか？", "When will the concert start?": "コンサートはいつ始まりますか？"};
 function renderTr(q){
@@ -840,7 +838,6 @@ function submit(){
   else if(p===selected){b.classList.add("mine");b.querySelector(".badge").textContent="あなたの選択"}
   else b.classList.add("dim")});
  $("qOptions").querySelector(`[data-i="${q.a}"]`).classList.add("correct");
- $("submitMethod").hidden=true;
  trOpen=true;renderTr(q);
  const nm=`「${esc(q.s)}」`;
  const note={mastered:`${nm}が<b>「定着」</b>しました！ 別の日に、まだ正解していない問題でもこの考え方を使えました。`,
@@ -858,6 +855,7 @@ function submit(){
  $("nextRow").className="next-row show";
  render();renderModes();renderSide(q,true);
  box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+ box.focus({preventScroll:true});
 }
 function trapHtml(q){
  const m=q.m[perm[selected]],tk=trapOf(m),T=TRAP[tk],bestPos=perm.indexOf(0);
@@ -918,7 +916,6 @@ document.addEventListener("click",e=>{
  if(t.dataset.skill)return startSession("s:"+t.dataset.skill);
  if(t.classList.contains("method")&&!answered){selectMethod(t);return}
  if(t.id==="trBtn"){trOpen=true;renderTr(sess.list[sess.i]);return}
- if(t.id==="submitMethod")return submit();
  if(t.id==="nextBtn")return next();
  if(t.id==="startBtn")return QS.length?startSession("rec"):switchTab("map");
  if(t.id==="resetBtn"){

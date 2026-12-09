@@ -47,6 +47,8 @@ jobs:
           node-version: 20
       - name: 共通の単語リストをチェック
         run: node tools/check-words.mjs
+      - name: WordNexus 専用の追加単語をチェック
+        run: node tools/check-nexus-words.mjs
       - name: 連続記録・シールド・今日の目標をテスト
         run: node tools/test-study.mjs
       - name: 保存と読み込み・保存のキー名をテスト

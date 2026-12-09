@@ -151,12 +151,12 @@
       if (!pending) return;
       const r = root.Store.importAll(pending); pending = null;
       q("[data-sui-confirm]").hidden = true;
-      if (!r.ok) return msg(r.error);
+      if (!r.ok) { render(); return msg(r.error); } // 途中で失敗したときは「読み込む前の記録にもどす」を出す
       msg("✅ 記録を読み込みました。ページを開き直します…", true);
       setTimeout(() => root.location.reload(), 600); // 4つのアプリの画面に、読み込んだ記録を出すため
     }
     function doUndo() {
-      if (!root.Store.undoImport()) return msg("もどせませんでした。");
+      if (!root.Store.undoImport()) return msg("もどせませんでした。ほかのタブを閉じてから、もう一度押してください。");
       msg("✅ 読み込む前の記録にもどしました。ページを開き直します…", true);
       setTimeout(() => root.location.reload(), 600);
     }

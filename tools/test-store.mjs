@@ -148,6 +148,50 @@ test("バックアップ：StudyDesk の記録でないファイル・こわれ�
   assert.equal(b._m.has("unknownKey"), false);
 });
 
+test("バックアップ：中身の形がちがう記録は読まない（記録は変えない）。昔のキーの形がちがうときは、そこだけ読みとばす", () => {
+  const b = memStorage({ threeStepV1: '{"solved":["a"]}' }), B = create(b);
+  const file = data => ({ format: "studydesk-backup", version: 1, data });
+  for (const data of [{ threeStepV1: "not json" }, { threeStepV1: "[1,2]" }, { threeStepV1: '{"solved":"a"}' }, { thinkTraceStudyV1: "null" },
+    { thinkTraceGrade: "9" }, { thinkTraceSfxMuted: "yes" }, { thinkTraceSharedGrade: '{"grade":"1"}' }, { wordNexusV1: '{"best":[1]}' },
+    { threeStepV1: '{"solved":[]}', thinkTraceV4: "123" }]) {
+    const r = B.importAll(file(data));
+    assert.equal(r.ok, false, JSON.stringify(data)); assert.match(r.error, /こわれています/);
+  }
+  assert.equal(b._m.get("threeStepV1"), '{"solved":["a"]}');
+  assert.equal(B.canUndoImport(), false);
+  const r = B.importAll(file({ threeStepV1: '{"solved":[]}', thinkTraceV2: "oops" }));
+  assert.equal(r.ok, true); assert.equal(b._m.has("thinkTraceV2"), false);
+  assert.equal(B.importAll(file({ threeStepV1: JSON.stringify({ solved: ["x".repeat(4.5 * 1024 * 1024)] }) })).ok, false);
+});
+
+test("バックアップ：途中で保存できなくなったら、もどせたときだけ「もどしました」と言う", () => {
+  // 読み込む前の記録は書けるが、置きかえの途中で書けなくなる
+  const make = failUndo => {
+    const st = memStorage({ threeStepV1: '{"solved":["mine"]}', wordSphereV1: '{"best":{"5":10}}' });
+    let writes = 0; const real = st.setItem;
+    st.setItem = (k, v) => {
+      if (k.startsWith("__")) return real(k, v);
+      writes++;
+      if (k === "thinkTraceBeforeRestore") return real(k, v);
+      if (writes === 3 || (failUndo && writes > 3)) throw new Error("QuotaExceededError");
+      return real(k, v);
+    };
+    return st;
+  };
+  const backup = { format: "studydesk-backup", version: 1, data: { threeStepV1: '{"solved":["new"]}', wordSphereV1: '{"best":{}}' } };
+  // もどせる場合
+  const s1 = make(false), S1 = create(s1);
+  const r1 = S1.importAll(backup);
+  assert.equal(r1.ok, false); assert.match(r1.error, /読み込む前の状態にもどしました/);
+  assert.equal(s1._m.get("threeStepV1"), '{"solved":["mine"]}');
+  // もどせない場合：「もどしました」と言わず、もどす用の記録を残す
+  const s2 = make(true), S2 = create(s2);
+  const r2 = S2.importAll(backup);
+  assert.equal(r2.ok, false); assert.equal(r2.partial, true);
+  assert.doesNotMatch(r2.error, /もどしました/);
+  assert.equal(S2.canUndoImport(), true);
+});
+
 test("バックアップ：もどす用の記録（thinkTraceBeforeRestore）は書き出さない", () => {
   const S = create(memStorage({ thinkTraceBeforeRestore: "{}", threeStepV1: "{}" }));
   assert.deepEqual(Object.keys(S.exportAll().data), ["threeStepV1"]);

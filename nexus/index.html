@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WordNexus", "url": "https://yatti3g-byte.github.io/ThinkTrace/nexus/", "description": "配られた9枚のアルファベットで、できるだけ長い英単語を作る無料の単語パズル。英検5級・4級・3級の単語で判定します。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "educationalLevel": ["英検5級", "英検4級", "英検3級"], "isPartOf": {"@type": "WebSite", "name": "ThinkTrace", "url": "https://yatti3g-byte.github.io/ThinkTrace/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026120907">
+<link rel="stylesheet" href="../shared/base.css?v=2026120908">
 <style>
 
 a{color:var(--blue)}
@@ -201,14 +201,15 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 </dialog>
 
 
-<script src="../shared/store.js?v=2026120907"></script>
-<script src="../shared/ui.js?v=2026120907"></script>
-<script src="../shared/words.js?v=2026120907"></script>
-<script src="../shared/study.js?v=2026120907"></script>
-<script src="../shared/study-ui.js?v=2026120907"></script>
-<script src="../shared/speech.js?v=2026120907"></script>
-<script src="../shared/sfx.js?v=2026120907"></script>
-<script src="../shared/series-nav.js?v=2026120907" data-app="wordnexus"></script>
+<script src="../shared/store.js?v=2026120908"></script>
+<script src="../shared/ui.js?v=2026120908"></script>
+<script src="../shared/rand.js?v=2026120908"></script>
+<script src="../shared/words.js?v=2026120908"></script>
+<script src="../shared/study.js?v=2026120908"></script>
+<script src="../shared/study-ui.js?v=2026120908"></script>
+<script src="../shared/speech.js?v=2026120908"></script>
+<script src="../shared/sfx.js?v=2026120908"></script>
+<script src="../shared/series-nav.js?v=2026120908" data-app="wordnexus"></script>
 <script>
 const LEVELS = { all: "全部の級（5〜3級）", "5": "5級", "4": "4級", "3": "3級" };
 const MODES = { standard: { label: "4ラウンド", rounds: 4 }, endless: { label: "エンドレス", rounds: Infinity }, practice: { label: "1ラウンド", rounds: 1 } };
@@ -217,7 +218,7 @@ const CONSONANTS = "BCDFGHJKLMNPQRSTVWXYZRSTNLDCMPH".split("");
 const KEY = "wordNexusV1";   // このアプリの設定と自己ベスト
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const shuffle = a => Rand.shuffle(a); // 乱数は全アプリ共通（shared/rand.js）
 
 // ---- 単語（共通の単語リストのうち 2〜9 文字） ----
 const DICT = new Map(WORDS.filter(w => w.word.length >= 2 && w.word.length <= 9).map(w => [w.word, w]));
@@ -299,7 +300,7 @@ function renderDeal() {
 function pick(kind) {
   if (r.picked.length >= 9) return;
   const pool = kind === "vowel" ? VOWELS : CONSONANTS;
-  r.picked.push(pool[Math.floor(Math.random() * pool.length)]);
+  r.picked.push(Rand.pick(pool));
   Sfx.play("deal"); renderDeal();
   if (r.picked.length === 9) setTimeout(() => startPlay(r.picked), 350);
 }
@@ -307,10 +308,10 @@ function pick(kind) {
 function autoDeal() {
   const words = [...DICT.values()].filter(w => inLevel(w, s.level));
   const long = words.filter(w => w.word.length >= 6);
-  const seed = (long.length ? long : words)[Math.floor(Math.random() * (long.length ? long : words).length)];
+  const seed = Rand.pick(long.length ? long : words);
   const chars = seed.word.toUpperCase().split("");
   const all = [...VOWELS, ...CONSONANTS];
-  while (chars.length < 9) chars.push(all[Math.floor(Math.random() * all.length)]);
+  while (chars.length < 9) chars.push(Rand.pick(all));
   Sfx.play("deal");
   startPlay(shuffle(chars));
 }

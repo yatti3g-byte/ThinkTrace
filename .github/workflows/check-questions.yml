@@ -43,6 +43,8 @@ jobs:
         run: node tools/test-study.mjs
       - name: 保存と読み込み・保存のキー名をテスト
         run: node tools/test-store.mjs
+      - name: 乱数とシャッフルをテスト
+        run: node tools/test-rand.mjs
       - name: ThreeStep の問題データをチェック
         run: node tools/check-questions.mjs
       - name: shared/ を変えたら版の番号が上がっているか
@@ -81,14 +83,14 @@ jobs:
           need() { grep -qF "$2" "$1" || { echo "$1 に必要なものがありません: $2"; exit 1; }; }
           need reading/index.html '<script src="questions.js"></script>'
           for page in reading/index.html sphere/index.html nexus/index.html; do
-            for f in store.js ui.js study.js study-ui.js speech.js; do need "$page" "<script src=\"../shared/$f?v=$V\"></script>"; done
+            for f in store.js ui.js rand.js study.js study-ui.js speech.js; do need "$page" "<script src=\"../shared/$f?v=$V\"></script>"; done
             need "$page" "<link rel=\"stylesheet\" href=\"../shared/base.css?v=$V\">"
             need "$page" "<script src=\"../shared/series-nav.js?v=$V\" data-app="
           done
           for page in sphere/index.html nexus/index.html; do
             for f in words.js sfx.js; do need "$page" "<script src=\"../shared/$f?v=$V\"></script>"; done
           done
-          for f in store.js ui.js study.js study-ui.js; do need index.html "<script src=\"shared/$f?v=$V\"></script>"; done
+          for f in store.js ui.js rand.js study.js study-ui.js; do need index.html "<script src=\"shared/$f?v=$V\"></script>"; done
           need index.html "<link rel=\"stylesheet\" href=\"shared/base.css?v=$V\">"
           need index.html "<script src=\"shared/series-nav.js?v=$V\" data-app="
           for page in $PAGES; do

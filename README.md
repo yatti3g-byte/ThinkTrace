@@ -82,6 +82,7 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 |---|---|
 | `shared/base.css` | 4つのアプリで同じ見た目（色の CSS 変数・土台・キーボード操作の枠・カード・動きを減らす設定）。アプリだけの形は各ページの `<style>` に書く |
 | `shared/ui.js` | 短いお知らせ（`UI.toast`）とダイアログ（`UI.open`・`UI.close`）。ダイアログは外側・Esc・閉じるボタンで閉じ、閉じたら開く前のボタンにもどる |
+| `shared/rand.js` | 乱数とシャッフル（`Rand.shuffle`・`Rand.pick`・`Rand.int`）と、同じ文字からいつも同じ乱数を出す `Rand.seeded`（WordSphere の今日のチャレンジ） |
 | `shared/store.js` | 保存と読み込み（`Store`）。全アプリ共通の「選んだ級」（`Store.grade()`・`Store.setGrade()`）もここ。ほかのタブが記録を変えたら知らせる `Store.watch()` もある。4つのアプリと `shared/` は localStorage をこれを通して使う。キー名の一覧（`KEYS`）もここ。こわれた記録は `キー名_broken` に残す |
 | `shared/words.js` | 共通の単語リスト（1語1行）。級と訳はここだけで決める |
 | `shared/study.js` | 連続記録・シールド・今日の目標（`Study`）。保存先は localStorage の `thinkTraceStudyV1`。「今日」の日付（`Study.today()`）も全アプリでこれを使う |
@@ -120,6 +121,7 @@ A〜Z の26文字それぞれについて、日本語の意味から英単語を
 node tools/check-words.mjs     # 単語リストのチェック
 node tools/test-study.mjs      # 連続記録・シールド・今日の目標のテスト
 node tools/test-store.mjs      # 保存と読み込み・保存のキー名のテスト
+node tools/test-rand.mjs       # 乱数とシャッフルのテスト
 node tools/check-version.mjs   # shared/ を変えたら版の番号が上がっているか
 node tools/check-questions.mjs # ThreeStep の問題データのチェック
 ```

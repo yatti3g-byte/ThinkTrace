@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WordSphere", "url": "https://yatti3g-byte.github.io/ThinkTrace/sphere/", "description": "A〜Zの26文字それぞれから始まる英単語を、日本語の意味から思い出してつづる無料のスペリングクイズ。英検5級・4級・3級の単語で遊べます。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "educationalLevel": ["英検5級", "英検4級", "英検3級"], "isPartOf": {"@type": "WebSite", "name": "ThinkTrace", "url": "https://yatti3g-byte.github.io/ThinkTrace/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026120907">
+<link rel="stylesheet" href="../shared/base.css?v=2026120908">
 <style>
 
 a{color:var(--blue)}
@@ -191,14 +191,15 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 </dialog>
 
 
-<script src="../shared/store.js?v=2026120907"></script>
-<script src="../shared/ui.js?v=2026120907"></script>
-<script src="../shared/words.js?v=2026120907"></script>
-<script src="../shared/study.js?v=2026120907"></script>
-<script src="../shared/study-ui.js?v=2026120907"></script>
-<script src="../shared/speech.js?v=2026120907"></script>
-<script src="../shared/sfx.js?v=2026120907"></script>
-<script src="../shared/series-nav.js?v=2026120907" data-app="wordsphere"></script>
+<script src="../shared/store.js?v=2026120908"></script>
+<script src="../shared/ui.js?v=2026120908"></script>
+<script src="../shared/rand.js?v=2026120908"></script>
+<script src="../shared/words.js?v=2026120908"></script>
+<script src="../shared/study.js?v=2026120908"></script>
+<script src="../shared/study-ui.js?v=2026120908"></script>
+<script src="../shared/speech.js?v=2026120908"></script>
+<script src="../shared/sfx.js?v=2026120908"></script>
+<script src="../shared/series-nav.js?v=2026120908" data-app="wordsphere"></script>
 <script>
 const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");
@@ -235,17 +236,11 @@ function candidates(grade, c) {
   const contains = CONTAINS_OK.includes(c) ? ws.filter(w => w.word[0] !== c && w.word.includes(c)).map(w => ({ ...w, type: "contains" })) : [];
   return [...starts, ...contains];
 }
-// 日付と級から毎回同じ乱数を作る（今日のチャレンジ用）
-function seeded(str) {
-  let h = 2166136261 >>> 0;
-  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return () => { h += h << 13; h ^= h >>> 7; h += h << 3; h ^= h >>> 17; h += h << 5; return (h >>> 0) / 4294967296; };
-}
 function buildDeck(grade, daily) {
-  const rnd = daily ? seeded(`wordsphere-${grade}-${dayStr()}`) : Math.random;
+  const rnd = daily ? Rand.seeded(`wordsphere-${grade}-${dayStr()}`) : undefined; // 今日のチャレンジは、日付と級から毎回同じ乱数（shared/rand.js）
   return ALPHABET.map(c => {
     const list = candidates(grade, c);
-    const w = list[Math.floor(rnd() * list.length)];
+    const w = Rand.pick(list, rnd);
     return { ...w, char: c, status: "new", passed: false, typed: "" };
   });
 }
@@ -315,10 +310,9 @@ function renderPanel() {
   if (panel.hidden) return;
   const need = [...new Set(cur().word)];
   const size = Math.max(8, Math.ceil(need.length / 4) * 4);
-  const pool = [...need];
-  while (pool.length < size) { const c = ALPHABET[Math.floor(Math.random() * 26)]; if (!pool.includes(c)) pool.push(c); }
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  panel.innerHTML = pool.map(c => `<button class="key" data-key="${c}" lang="en">${c}</button>`).join("");
+  const keys = [...need];
+  while (keys.length < size) { const c = Rand.pick(ALPHABET); if (!keys.includes(c)) keys.push(c); }
+  panel.innerHTML = Rand.shuffle(keys).map(c => `<button class="key" data-key="${c}" lang="en">${c}</button>`).join("");
 }
 function feedback(text, kind) {
   const f = $("feedback"); f.textContent = text; f.className = `feedback ${kind}`;

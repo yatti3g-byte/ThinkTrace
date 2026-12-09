@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ThinkTrace", "alternateName": "シンクトレース", "url": "https://yatti3g-byte.github.io/ThinkTrace/", "description": "英検5級・4級・3級の文法・単語・読解・会話の問題を、無料・登録不要で練習できる学習アプリ。答えではなく「どこに注目すれば解けるか」を選ぶので、まちがえた理由が分かります。スマホ対応・全329問。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "educationalLevel": ["英検5級", "英検4級", "英検3級"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="shared/base.css?v=2026120907">
+<link rel="stylesheet" href="shared/base.css?v=2026120908">
 <style>
 
 .app{max-width:1120px;margin:auto;padding:22px 24px 60px}
@@ -216,11 +216,12 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
-<script src="shared/store.js?v=2026120907"></script>
-<script src="shared/ui.js?v=2026120907"></script>
-<script src="shared/study.js?v=2026120907"></script>
-<script src="shared/study-ui.js?v=2026120907"></script>
-<script src="shared/series-nav.js?v=2026120907" data-app="thinktrace"></script>
+<script src="shared/store.js?v=2026120908"></script>
+<script src="shared/ui.js?v=2026120908"></script>
+<script src="shared/rand.js?v=2026120908"></script>
+<script src="shared/study.js?v=2026120908"></script>
+<script src="shared/study-ui.js?v=2026120908"></script>
+<script src="shared/series-nav.js?v=2026120908" data-app="thinktrace"></script>
 <script>
 const RAW5=[
 // ===== 文法を見抜く力 =====
@@ -741,7 +742,7 @@ function renderModes(){
  const ms=[["rec","おすすめ10問"],["rand","ランダム10問"],["miss",`まちがえた問題（${nm}）`],...groups.map((g,i)=>["g:"+i,g.name])];
  $("modes").innerHTML=ms.map(([k,n])=>`<button class="mode ${sess&&sess.mode===k?"active":""}" data-mode="${k}">${esc(n)}</button>`).join("")+(sess&&sess.mode.startsWith("s:")?`<button class="mode active" data-mode="${esc(sess.mode)}">${esc(sess.title)}</button>`:"");
 }
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const shuffle=a=>Rand.shuffle(a); /* 乱数は全アプリ共通（shared/rand.js） */
 
 function showLesson(){
  if(!sess)sess=buildSession("rec");

@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../icons/wordnexus-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="WordNexus">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026120910">
+<link rel="stylesheet" href="../shared/base.css?v=2026120911">
 <style>
 
 a{color:var(--blue)}
@@ -96,8 +96,6 @@ dialog.help{width:min(460px,calc(100% - 32px))}
     <p>配られた9枚のアルファベットを1回ずつ使って、できるだけ長い英単語を作ろう。長いほど高得点です。</p>
   </div>
   <div class="card setup">
-    <div class="label">級</div>
-    <div class="choice-row" id="levelOpts" role="group" aria-label="級"></div>
     <div class="label">遊び方</div>
     <div class="mode-grid" role="group" aria-label="遊び方">
       <button class="mode" data-mode="standard"><b>🏆 4ラウンド</b><span>4回続けて、合計点をきそう</span></button>
@@ -136,7 +134,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
       <button class="btn secondary" id="consBtn">＋ 子音（bcd…）</button>
       <button class="btn auto" id="autoBtn">⚡ おまかせで9枚</button>
     </div>
-    <p class="lead" style="margin:10px 0 0">「おまかせ」なら、選んだ級の単語で6文字以上の単語が必ず作れます。</p>
+    <p class="lead" style="margin:10px 0 0">「おまかせ」なら、6〜9文字の単語が必ず作れます。</p>
   </div>
 
   <div class="stage" id="playPanel" hidden>
@@ -177,7 +175,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 
 <section class="about">
   <h2>WordNexusについて</h2>
-  <p>WordNexus（ワードネクサス）は、配られた9枚のアルファベットで、できるだけ長い英単語を作る無料の単語パズルです。英検5級・4級・3級の単語で判定し、ラウンドのあとには、その9枚で作れたいちばん長い単語を、意味と発音つきで確かめられます。</p>
+  <p>WordNexus（ワードネクサス）は、配られた9枚のアルファベットで、できるだけ長い英単語を作る無料の単語パズルです。共通の単語リストにある単語で判定し、ラウンドのあとには、その9枚で作れたいちばん長い単語を、意味と発音つきで確かめられます。</p>
   <p>判定に使う単語は、StudyDesk共通の単語リストのうち2〜9文字の<span id="wordCount"></span>です。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
@@ -190,7 +188,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
     <ul>
       <li>配られた9枚のアルファベットを1回ずつ使って、英単語を1つ作ります。</li>
       <li>「母音」「子音」を1枚ずつ選ぶか、「おまかせ」で9枚まとめて配ります。「おまかせ」なら、6〜9文字の単語を必ず1つ含み、作れる単語が多い組み合わせを探します。</li>
-      <li>「単語リストで判定」では、英検5級・4級・3級の共通単語と、WordNexus専用の基本英単語にある単語が点になります。級を問わず正解できます。</li>
+      <li>「単語リストで判定」では、StudyDesk共通の単語リストにある単語が点になります。</li>
       <li>WordSphereと共通の単語リストを使います。</li>
       <li>「リストにない単語も自分で判定」では、リストにない英単語でも点になります（正しい英単語かどうかは自分で確かめよう）。</li>
     </ul>
@@ -206,17 +204,16 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 </dialog>
 
 
-<script src="../shared/store.js?v=2026120910"></script>
-<script src="../shared/ui.js?v=2026120910"></script>
-<script src="../shared/rand.js?v=2026120910"></script>
-<script src="../shared/words.js?v=2026120910"></script>
-<script src="../shared/study.js?v=2026120910"></script>
-<script src="../shared/study-ui.js?v=2026120910"></script>
-<script src="../shared/speech.js?v=2026120910"></script>
-<script src="../shared/sfx.js?v=2026120910"></script>
-<script src="../shared/series-nav.js?v=2026120910" data-app="wordnexus"></script>
+<script src="../shared/store.js?v=2026120911"></script>
+<script src="../shared/ui.js?v=2026120911"></script>
+<script src="../shared/rand.js?v=2026120911"></script>
+<script src="../shared/words.js?v=2026120911"></script>
+<script src="../shared/study.js?v=2026120911"></script>
+<script src="../shared/study-ui.js?v=2026120911"></script>
+<script src="../shared/speech.js?v=2026120911"></script>
+<script src="../shared/sfx.js?v=2026120911"></script>
+<script src="../shared/series-nav.js?v=2026120911" data-app="wordnexus"></script>
 <script>
-const LEVELS = { all: "全部の級（5〜3級）", "5": "5級", "4": "4級", "3": "3級" };
 const MODES = { standard: { label: "4ラウンド", rounds: 4 }, endless: { label: "エンドレス", rounds: Infinity }, practice: { label: "1ラウンド", rounds: 1 } };
 const VOWELS = "AEIOUAEIOEA".split("");
 const CONSONANTS = "BCDFGHJKLMNPQRSTVWXYZRSTNLDCMPH".split("");
@@ -228,15 +225,10 @@ const shuffle = a => Rand.shuffle(a); // 乱数は全アプリ共通（shared/ra
 // ---- 単語（StudyDesk 共通辞書） ----
 const DICT = new Map(WORDS.filter(w => w.word.length >= 2 && w.word.length <= 9).map(w => [w.word, w]));
 const display = w => (w.proper ? w.word[0].toUpperCase() + w.word.slice(1) : w.word);
-const inLevel = (w, level) => level === "all" || w.grade === level;
 
 // ---- 設定と自己ベスト ----
-let pref = { level: "all", mode: "standard", time: 60, dict: "strict", best: {}, gradeAt: 0 };
+let pref = { mode: "standard", time: 60, dict: "strict", best: {} };
 try { pref = Object.assign(pref, Store.read(KEY, {})); } catch (e) {}
-if (!LEVELS[pref.level]) pref.level = "all";
-// 選んだ級は全アプリ共通（Store.grade）。ほかのアプリで新しく級を選んでいたら、その級にする。
-// 「全部の級」は WordNexus だけの選び方なので、共通の級には書かない（次にどこかで級を選ぶまでそのまま）
-{ const sg = Store.grade(); if (sg && sg.at !== pref.gradeAt) { pref.level = sg.grade; pref.gradeAt = sg.at; } }
 if (!MODES[pref.mode]) pref.mode = "standard";
 if (![0, 45, 60].includes(+pref.time)) pref.time = 60;
 if (!["strict", "honor"].includes(pref.dict)) pref.dict = "strict";
@@ -256,11 +248,11 @@ function score(word, dict) {
   const len = word.length, entry = DICT.get(word) || null;
   if (len < 2 || (dict === "strict" && !entry)) return { valid: false, total: 0, base: 0, length: 0, grade: 0, entry };
   const length = len === 9 ? 8 : len >= 7 ? 4 : len >= 5 ? 2 : 0;
-  const grade = entry && entry.grade ? (entry.grade === "3" ? 2 : entry.grade === "4" ? 1 : 0) : 0;
+  const grade = entry ? (entry.grade === "3" ? 2 : entry.grade === "4" ? 1 : 0) : 0;
   return { valid: true, total: len + length + grade, base: len, length, grade, entry };
 }
 // 9枚で作れる、登録済みの単語（級を問わず長い順）
-function solve(chars, level) {
+function solve(chars) {
   const have = {};
   chars.forEach(c => { c = c.toLowerCase(); have[c] = (have[c] || 0) + 1; });
   const out = [];
@@ -273,12 +265,12 @@ function solve(chars, level) {
 }
 
 // ---- ゲームの状態 ----
-let s = null;   // セッション：{ id, level, mode, time, dict, round, total, history }
+let s = null;   // セッション：{ id, mode, time, dict, round, total, history }
 let r = null;   // ラウンド：{ picked: [], hand: [{id, ch, used}], built: [id], left, timer, active }
 
 function startSession() {
   Sfx.play("fanfare");
-  s = { id: `s${Date.now()}`, level: pref.level, mode: pref.mode, time: +pref.time, dict: pref.dict, round: 0, total: 0, history: [], counted: 0 };
+  s = { id: `s${Date.now()}`, mode: pref.mode, time: +pref.time, dict: pref.dict, round: 0, total: 0, history: [], counted: 0 };
   newRound();
 }
 function newRound() {
@@ -309,18 +301,15 @@ function pick(kind) {
   if (r.picked.length === 9) setTimeout(() => startPlay(r.picked), 350);
 }
 // 6〜9文字の単語を必ず1つ含め、候補が多くなる9枚を探す。
-// 級を選んだ場合はその級の語を優先して種にし、正解候補は共通辞書全体から探す。
 function autoDeal() {
-  const long = [...DICT.values()].filter(w => w.word.length >= 6 && w.word.length <= 9
-    && (s.level === "all" || !w.grade || w.grade === s.level));
-  const fallback = [...DICT.values()].filter(w => w.word.length >= 6 && w.word.length <= 9);
-  const seed = Rand.pick(long.length ? long : fallback);
+  const long = [...DICT.values()].filter(w => w.word.length >= 6 && w.word.length <= 9);
+  const seed = Rand.pick(long);
   const all = [...VOWELS, ...CONSONANTS];
   let bestChars = seed.word.toUpperCase().split(""), bestCount = -1;
   for (let attempt = 0; attempt < 24; attempt++) {
     const chars = seed.word.toUpperCase().split("");
     while (chars.length < 9) chars.push(Rand.pick(all));
-    const count = solve(chars, s.level).length;
+    const count = solve(chars).length;
     if (count > bestCount) { bestChars = chars; bestCount = count; }
     if (count >= 8) break;
   }
@@ -356,7 +345,7 @@ function renderPlay() {
   $("liveLen").textContent = `${w.length}文字・${sc.total}点`;
   const st = $("liveStatus");
   if (w.length < 2) { st.textContent = "2文字以上の英単語を作ろう"; st.className = "st"; }
-  else if (sc.entry) { st.textContent = sc.entry.grade ? `✅ 「${sc.entry.ja}」（${sc.entry.grade}級）` : "✅ 単語リストにある単語"; st.className = "st ok"; }
+  else if (sc.entry) { st.textContent = `✅ 「${sc.entry.ja}」（${sc.entry.grade}級）`; st.className = "st ok"; }
   else if (s.dict === "honor") { st.textContent = "🙋 リストにない単語（正しい英単語なら点になります）"; st.className = "st warn"; }
   else { st.textContent = "単語リストにない単語です。ほかの単語をさがそう"; st.className = "st warn"; }
 }
@@ -394,14 +383,14 @@ function finishRound() {
     : w.length === 9 ? "🎊 9文字ぜんぶ使えた！ パーフェクト！"
     : w.length >= 7 ? `🔥 ${w.length}文字の長い単語！`
     : `✨ ${w.length}文字の単語ができた！`;
-  const badge = sc.valid ? (sc.entry ? `<span class="badge ok">${`${sc.entry.grade}級の単語`}</span>` : '<span class="badge self">自分で判定</span>') : '<span class="badge ng">点なし</span>';
+  const badge = sc.valid ? (sc.entry ? `<span class="badge ok">${sc.entry.grade}級の単語</span>` : '<span class="badge self">自分で判定</span>') : '<span class="badge ng">点なし</span>';
   const parts = sc.valid ? `基本 ${sc.base}点${sc.length ? `＋長さ +${sc.length}点` : ""}${sc.grade ? `＋級 +${sc.grade}点` : ""}` : "";
   $("yours").innerHTML = `<div><span class="w" lang="en">${esc(w ? (sc.entry ? display(sc.entry) : w) : "なし")}</span>${badge}${w && /^[a-z]+$/.test(w) ? `<button class="say" data-say="${esc(w)}">🔊 発音</button>` : ""}</div>
-    ${sc.entry && sc.entry.ja ? `<p>${esc(sc.entry.pos)}・${esc(sc.entry.ja)}</p>` : ""}${parts ? `<p>${parts}</p>` : ""}
+    ${sc.entry ? `<p>${esc(sc.entry.pos)}・${esc(sc.entry.ja)}</p>` : ""}${parts ? `<p>${parts}</p>` : ""}
     <p>配られた9枚：<b lang="en" style="letter-spacing:.2em">${dealt.join("").toLowerCase()}</b></p>`;
 
-  const best = solve(dealt, s.level).slice(0, 6);
-  $("bestTitle").textContent = best.length ? `この9枚で作れる単語（級を問わず・最大 ${best[0].word.length}文字）` : "この9枚で作れる登録単語はありませんでした";
+  const best = solve(dealt).slice(0, 6);
+  $("bestTitle").textContent = best.length ? `この9枚で作れる単語（最大 ${best[0].word.length}文字）` : "この9枚で作れる登録単語はありませんでした";
   $("bestList").innerHTML = best.map(b => `<button class="bw" data-say="${b.word}"><div><b lang="en">${esc(display(b))}</b><span class="g">${b.grade}級・${b.word.length}文字</span>${b.ja ? `<p>${esc(b.pos)}・${esc(b.ja)}</p>` : ""}</div><span class="sp" aria-hidden="true">🔈</span></button>`).join("");
 
   // 今日の学習（シリーズ共通）：単語リストにある単語で答えたラウンドを1回分
@@ -428,16 +417,16 @@ function next() {
 function showFinal() {
   if (r) { r.active = false; clearInterval(r.timer); }
   Sfx.play("fanfare"); show("final");
-  const k = `${s.mode}-${s.level}`, prev = pref.best[k] || 0;
+  const k = s.mode, prev = pref.best[k] || 0;
   if (s.mode !== "endless" && s.total > prev) { pref.best[k] = s.total; savePref(); }
   $("finalTotal").textContent = s.total;
   const avg = s.history.length ? s.total / s.history.length : 0;
   $("finalComment").textContent = avg >= 12 ? "👑 すごい！ 長い単語をどんどん作れています" : avg >= 8 ? "🌟 いい調子！ 7文字以上の単語もねらってみよう" : avg >= 4 ? "👍 ナイス！ 次は5文字以上をねらおう" : "🙌 ナイスチャレンジ！ くり返すと単語が見つけやすくなるよ";
-  $("finalBest").textContent = s.mode === "endless" ? `${s.history.length}ラウンド遊びました` : s.total > prev && prev ? `自己ベスト更新！（前は${prev}点）` : prev ? `自己ベスト：${Math.max(prev, s.total)}点（${MODES[s.mode].label}・${LEVELS[s.level]}）` : "";
+  $("finalBest").textContent = s.mode === "endless" ? `${s.history.length}ラウンド遊びました` : s.total > prev && prev ? `自己ベスト更新！（前は${prev}点）` : prev ? `自己ベスト：${Math.max(prev, s.total)}点（${MODES[s.mode].label}）` : "";
   $("history").innerHTML = s.history.map(h => `<div class="hist"><div><small>ラウンド ${h.round}</small><br><b lang="en">${esc(h.word ? (h.entry ? display(h.entry) : h.word) : "（なし）")}</b> <small>${h.entry ? esc(h.entry.ja) : h.valid ? "自分で判定" : "点なし"}</small></div><b>+${h.points}点</b></div>`).join("");
 }
 async function copyResult() {
-  const lines = [`WordNexus ${LEVELS[s.level]}・${MODES[s.mode].label}`, `合計 ${s.total}点（${s.history.length}ラウンド）`,
+  const lines = [`WordNexus・${MODES[s.mode].label}`, `合計 ${s.total}点（${s.history.length}ラウンド）`,
     ...s.history.map(h => `${h.word.length >= 9 ? "👑" : h.word.length >= 7 ? "🔥" : h.valid ? "🔤" : "💦"} R${h.round} ${h.word || "なし"}（${h.word.length}文字・+${h.points}点）`),
     "https://yatti3g-byte.github.io/ThinkTrace/nexus/"];
   const text = lines.join("\n");
@@ -452,13 +441,12 @@ async function copyResult() {
 
 // ---- 設定の表示 ----
 function renderSetup() {
-  $("levelOpts").innerHTML = ["all", "5", "4", "3"].map(l => `<button class="opt" data-level="${l}" aria-pressed="${l === pref.level}">${LEVELS[l]}</button>`).join("");
   document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === pref.mode));
   document.querySelectorAll("[data-time]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.time === +pref.time));
   document.querySelectorAll("[data-dict]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dict === pref.dict));
   $("dictDesc").textContent = pref.dict === "strict" ? `StudyDesk共通の単語リスト（2〜9文字の${DICT.size}語）にある単語だけが点になります。` : "リストにない英単語でも点になります。正しい英単語かどうかは自分で確かめよう。";
-  const best = pref.best[`${pref.mode}-${pref.level}`];
-  $("bestText").textContent = pref.mode !== "endless" && best ? `自己ベスト（${MODES[pref.mode].label}・${LEVELS[pref.level]}）：${best}点` : "";
+  const best = pref.best[pref.mode];
+  $("bestText").textContent = pref.mode !== "endless" && best ? `自己ベスト（${MODES[pref.mode].label}）：${best}点` : "";
 }
 function renderSound() { $("soundBtn").textContent = Sfx.isMuted() ? "🔇" : "🔊"; $("soundBtn").setAttribute("aria-pressed", !Sfx.isMuted()); }
 
@@ -467,16 +455,7 @@ function toast(msg) { UI.toast(msg); } // 短いお知らせは全アプリ共�
 // ---- イベント ----
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
-  if (t.dataset.level) {
-    const l = t.dataset.level;
-    if (l !== "all" && l !== pref.level) {
-      // 保存できなかったら、ほかのアプリのことは言わない
-      if (Store.setGrade(l)) { const sg = Store.grade(); if (sg) pref.gradeAt = sg.at; toast(`${LEVELS[l]}にしました。ほかのアプリも${LEVELS[l]}ではじまります`); }
-      else toast(`${LEVELS[l]}にしました`);
-    }
-    pref.level = l; savePref(); renderSetup();
-  }
-  else if (t.dataset.mode) { pref.mode = t.dataset.mode; savePref(); renderSetup(); }
+  if (t.dataset.mode) { pref.mode = t.dataset.mode; savePref(); renderSetup(); }
   else if (t.dataset.time) { pref.time = +t.dataset.time; savePref(); renderSetup(); }
   else if (t.dataset.dict) { pref.dict = t.dataset.dict; savePref(); renderSetup(); }
   else if (t.dataset.pick) pickTile(+t.dataset.pick);

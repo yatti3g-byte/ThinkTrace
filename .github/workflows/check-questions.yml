@@ -10,6 +10,7 @@ on:
       - "shared/**"
       - "README.md"
       - "CLAUDE.md"
+      - "docs/**"
       - "tools/**"
       - "sw.js"
       - "icons/**"
@@ -25,6 +26,7 @@ on:
       - "shared/**"
       - "README.md"
       - "CLAUDE.md"
+      - "docs/**"
       - "tools/**"
       - "sw.js"
       - "icons/**"
@@ -51,6 +53,8 @@ jobs:
         run: node tools/test-store.mjs
       - name: 乱数とシャッフルをテスト
         run: node tools/test-rand.mjs
+      - name: StudyDesk の名前の書き方（検索エンジン・SNS・ホーム画面向けの情報）
+        run: node tools/check-brand.mjs
       - name: ThreeStep の問題データをチェック
         run: node tools/check-questions.mjs
       - name: shared/ を変えたら版の番号が上がっているか

@@ -54,3 +54,19 @@ ThinkTrace　ThreeStep　WordSphere　WordNexus
 1〜3は `shared/series-nav.js` が出す。4はページの `<footer id="seriesFoot">` に書く（JavaScript が動かなくても出るように）。
 
 **ほかのアプリへのリンクは、このフッターの一覧だけ。** ページの中（カード・説明・よくある質問）にはリンクを書かず、アプリ名を書くだけにする。GitHub Actions がこれを確かめる。
+
+## 7. 検索エンジン・SNS・ホーム画面向けの情報
+
+StudyDesk がシリーズ名、各アプリ名がアプリの名前。ページの `<head>` とホーム画面の情報はこの形にそろえる（`tools/check-brand.mjs` が確かめる）。
+
+| 場所 | 書き方 | 例（ThreeStep） |
+|---|---|---|
+| `<title>`・`og:title` | 「（検索で探される説明）｜アプリ名（StudyDesk）」。同じ文にする | 英検5級・4級・3級の長文が苦手な人向け｜短い英文を読む練習｜ThreeStep（StudyDesk） |
+| `description`・`og:description` | 説明のあと、最後に「StudyDeskのアプリです。」 | …全100問。StudyDeskのアプリです。 |
+| `og:site_name` | StudyDesk | StudyDesk |
+| 構造化データ（JSON-LD） | `WebApplication` の `name` はアプリ名、`isPartOf` は `WebSite`「StudyDesk」（`url` は StudyDesk のトップ）。トップページ（ThinkTrace）には `WebSite`「StudyDesk」も書く | `"name": "ThreeStep"`, `"isPartOf": {"@type": "WebSite", "name": "StudyDesk", …}` |
+| `manifest.webmanifest` | `short_name` はアプリ名、`name` は「アプリ名（StudyDesk）」 | ThreeStep／ThreeStep（StudyDesk） |
+| `apple-mobile-web-app-title` | アプリ名 | ThreeStep |
+
+- 「ThinkTrace シリーズ」とは書かない。ThinkTrace はアプリ名としてだけ使う（公開アドレスの `/ThinkTrace/` とリポジトリ名はそのまま）。
+- README の見出しも、いちばん上は「StudyDesk」、その下に各アプリ。

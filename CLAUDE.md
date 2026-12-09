@@ -14,7 +14,7 @@
 ## 作り方のルール
 
 - **ビルドも外部ライブラリも使わない。** 各アプリは HTML・CSS・JavaScript だけで動かす。Tailwind・Tone.js・Google Fonts などの CDN は読み込まない。例外は、開発のときだけ使うテストの道具 Playwright（`tools/browser-check.mjs`）。アプリのページからは読み込まず、`package.json` や `node_modules/` もリポジトリに入れない。
-- **シリーズ名は StudyDesk。** 表記は `docs/BRAND.md` のとおり（「ThinkTrace シリーズ」とは書かない）。
+- **シリーズ名は StudyDesk、ThinkTrace はアプリ名。** 表記は `docs/BRAND.md` のとおり（「ThinkTrace シリーズ」とは書かない）。検索エンジン・SNS・ホーム画面向けの情報（`<title>`・`og:title`・`description`・`og:site_name`・構造化データの `isPartOf`・`manifest.webmanifest`）も `docs/BRAND.md` の 7 の形にする（`tools/check-brand.mjs` が止める）。
 - **見た目は ThinkTrace にそろえる。** 色の CSS 変数（`--navy`・`--blue` など）は `shared/base.css` の `:root` にあり、4つのアプリが読み込む。名前と値は変えない（足すのはよい）。4つのアプリで同じ見た目（土台・キーボード操作の枠・カード・動きを減らす設定など）は `shared/base.css` に、そのアプリだけの形は各ページの `<style>` に書く（ページの `<style>` があとに読まれるので、同じものを書けばページが勝つ）。
 - **利用者は子ども。** 画面の文言はやさしい日本語で、何をすればよいか迷わないようにする。
 - **短いお知らせは `UI.toast(文)`、ダイアログは `<dialog class="sd-dialog">` と `UI.open(id)`**（`shared/ui.js`）。ページで自分のトーストを作らない。ダイアログは外側・Esc・`data-close` のボタンで閉じ、閉じたら開く前のボタンにもどる（自動で設定される）。
@@ -37,18 +37,19 @@
 ## 作業の流れ
 
 - `main` には直接 push しない。ブランチを作って PR を出し、マージは持ち主（yatti3g-byte）がする。
-- PR を出す前に、次の6つがすべて通ることを確かめる（GitHub Actions でも動く）。
+- PR を出す前に、次の7つがすべて通ることを確かめる（GitHub Actions でも動く）。
 
   ```sh
   node tools/check-words.mjs      # 共通の単語リスト
   node tools/test-study.mjs       # 連続記録・シールド・今日の目標
   node tools/test-store.mjs       # 保存と読み込み・保存のキー名
   node tools/test-rand.mjs        # 乱数とシャッフル
+  node tools/check-brand.mjs      # StudyDesk の名前の書き方（タイトル・説明・構造化データ・manifest・README）
   node tools/check-questions.mjs  # ThreeStep の問題データ
   node tools/check-version.mjs    # shared/ を変えたら版の番号が上がっているか（origin/main とくらべる）
   ```
 
-  GitHub Actions は、この6つに加えて、4つのページの部品も確かめる：`shared/` のファイルを版の番号つきで読み込んでいるか（番号が4ページでそろっているか）、`<div id="seriesBrand">`・`<footer id="seriesFoot">`・商標の文・ファビコンがあるか、ページの中にほかのアプリへのリンク（フッターの一覧と重なるもの）を書いていないか。
+  GitHub Actions は、この7つに加えて、4つのページの部品も確かめる：`shared/` のファイルを版の番号つきで読み込んでいるか（番号が4ページでそろっているか）、`<div id="seriesBrand">`・`<footer id="seriesFoot">`・商標の文・ファビコンがあるか、ページの中にほかのアプリへのリンク（フッターの一覧と重なるもの）を書いていないか。
 
 - 画面や `shared/` を変えたら、`node tools/browser-check.mjs` も通す（GitHub Actions でも動く）。4つのアプリをスマホ幅（390px）とパソコン幅（1280px）で開き、エラー・外への通信・ヘッダーとフッター・はみ出し・基本の操作（1問答える・ゲームを始める）・記録を保存できないときのお知らせを確かめる。はじめての1回だけ `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る（入っている Chrome を使うときは `CHROME=/path/to/chrome`）。
 - 新しい画面や操作を足したら、`tools/browser-check.mjs` の確かめる内容も足す。

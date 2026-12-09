@@ -188,8 +188,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
     <ul>
       <li>配られた9枚のアルファベットを1回ずつ使って、英単語を1つ作ります。</li>
       <li>「母音」「子音」を1枚ずつ選ぶか、「おまかせ」で9枚まとめて配ります。「おまかせ」なら、6〜9文字の単語を必ず1つ含み、作れる単語が多い組み合わせを探します。</li>
-      <li>「単語リストで判定」では、StudyDesk共通の単語リストにある単語が点になります。</li>
-      <li>WordSphereと共通の単語リストを使います。</li>
+      <li>WordSphereと共通のStudyDesk単語リストにある単語が点になります。</li>
       <li>「リストにない単語も自分で判定」では、リストにない英単語でも点になります（正しい英単語かどうかは自分で確かめよう）。</li>
     </ul>
     <h3>点数</h3>
@@ -233,11 +232,24 @@ if (!MODES[pref.mode]) pref.mode = "standard";
 if (![0, 45, 60].includes(+pref.time)) pref.time = 60;
 if (!["strict", "honor"].includes(pref.dict)) pref.dict = "strict";
 if (!pref.best || typeof pref.best !== "object") pref.best = {};
+// 遊び方ごとの自己ベストへ移行。旧キーは残し、新旧の高い点を採用する。
+function migrateBest(best) {
+  for (const mode of Object.keys(MODES)) {
+    const oldKeys = ["all", "5", "4", "3"].map(grade => `${mode}-${grade}`);
+    const scores = [best[mode], ...oldKeys.map(key => best[key])]
+      .filter(value => Number.isFinite(+value)).map(Number);
+    if (scores.length) best[mode] = Math.max(...scores);
+  }
+  return best;
+}
+pref.best = migrateBest(pref.best);
 // 自己ベストは、ほかのタブで出した記録と合わせて高いほうを残す（古い記録で上書きして消さないため）
 function mergeBest() {
   const cur = Store.read(KEY, {});
   const b = cur && cur.best && typeof cur.best === "object" ? cur.best : {};
   for (const k in b) if (Number.isFinite(+b[k]) && +b[k] > +(pref.best[k] || 0)) pref.best[k] = +b[k];
+  migrateBest(b);
+  for (const mode of Object.keys(MODES)) if (Number.isFinite(+b[mode]) && +b[mode] > +(pref.best[mode] || 0)) pref.best[mode] = +b[mode];
 }
 const savePref = () => { mergeBest(); return Store.write(KEY, pref); };
 Store.watch(KEY, mergeBest);

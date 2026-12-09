@@ -206,6 +206,30 @@ for (const app of APPS) {
   console.log(`  ThreeStep → ThinkTrace・WordSphere・WordNexus${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
+// 保存できないときは、「ほかのアプリも」と言わない（共通の級を保存できていないため）
+{
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(QUIET); await ctx.addInitScript(BLOCK_STORAGE);
+  const page = await ctx.newPage(); page.setDefaultTimeout(5000);
+  const errors = []; page.on("pageerror", e => errors.push(e.message));
+  const go = async p => { await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(300); await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); };
+  const cases = [
+    ["ThinkTrace", "", '#grades [data-grade="5"]', "#ttToast"],
+    ["ThreeStep", "reading/", '#grades [data-grade="4"]', "#toast"],
+    ["WordSphere", "sphere/", '[data-grade="3"]', "#toast"],
+    ["WordNexus", "nexus/", '[data-level="4"]', "#toast"],
+  ];
+  for (const [name, p, sel, toastSel] of cases) {
+    await go(p); if (await page.isVisible("#introOk")) await page.click("#introOk");
+    await page.click(sel); await page.waitForTimeout(150);
+    const t = ((await page.textContent(toastSel)) || "").trim();
+    ok(/級にしました$/.test(t) && !t.includes("ほかのアプリ"), `${name}：保存できないときは「ほかのアプリも」と言わない（いま: ${t}）`);
+  }
+  ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
+  console.log(`  記録を保存できないときの知らせ${failures > f0 ? "" : " ✓"}`);
+  await ctx.close();
+}
 
 await browser.close();
 server.close();

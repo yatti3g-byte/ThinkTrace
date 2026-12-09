@@ -459,8 +459,9 @@ document.addEventListener("click", e => {
   if (t.dataset.level) {
     const l = t.dataset.level;
     if (l !== "all" && l !== pref.level) {
-      Store.setGrade(l); const sg = Store.grade(); if (sg) pref.gradeAt = sg.at;
-      toast(`${LEVELS[l]}にしました。ほかのアプリも${LEVELS[l]}ではじまります`);
+      // 保存できなかったら、ほかのアプリのことは言わない
+      if (Store.setGrade(l)) { const sg = Store.grade(); if (sg) pref.gradeAt = sg.at; toast(`${LEVELS[l]}にしました。ほかのアプリも${LEVELS[l]}ではじまります`); }
+      else toast(`${LEVELS[l]}にしました`);
     }
     pref.level = l; savePref(); renderSetup();
   }

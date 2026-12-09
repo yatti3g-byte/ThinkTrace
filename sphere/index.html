@@ -451,7 +451,7 @@ function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = fals
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.grade) {
-    if (t.dataset.grade !== pref.grade) { Store.setGrade(t.dataset.grade); toast(`${GRADES[t.dataset.grade]}にしました。ほかのアプリも${GRADES[t.dataset.grade]}ではじまります`); }
+    if (t.dataset.grade !== pref.grade) { const g = GRADES[t.dataset.grade]; toast(Store.setGrade(t.dataset.grade) ? `${g}にしました。ほかのアプリも${g}ではじまります` : `${g}にしました`); } // 保存できなかったら、ほかのアプリのことは言わない
     pref.grade = t.dataset.grade; savePref(); renderSetup();
   }
   else if (t.dataset.time) { pref.time = +t.dataset.time; savePref(); renderSetup(); }

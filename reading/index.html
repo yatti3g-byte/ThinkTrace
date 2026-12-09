@@ -447,7 +447,7 @@ function next() {
 function selectGrade(g) {
   const changed = g !== st.grade;
   stopSpeech(); st.grade = g; save();
-  if (changed) { Store.setGrade(g); toast(`${GRADES[g].label}にしました。ほかのアプリも${GRADES[g].label}ではじまります`); }
+  if (changed) toast(Store.setGrade(g) ? `${GRADES[g].label}にしました。ほかのアプリも${GRADES[g].label}ではじまります` : `${GRADES[g].label}にしました`); // 保存できなかったら、ほかのアプリのことは言わない
   if (mode === "missed") mode = "all";
   const fb = buildList(); idx = 0;
   if (fb === "unsolved") toast("この級はすべて正解済みです。全問表示に戻しました");

@@ -904,7 +904,7 @@ function switchTab(name){document.querySelectorAll(".tab").forEach(b=>b.classLis
 /* ---- events ---- */
 document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t||t.disabled)return;
- if(t.dataset.grade){if(t.dataset.grade!==grade){setGrade(t.dataset.grade);Store.setGrade(grade);ttToast(`${GRADES[grade].label}にしました。ほかのアプリも${GRADES[grade].label}ではじまります`);sess=null}const cur=document.querySelector(".tab.active").dataset.tab;return switchTab(t.closest("#emptyCard")?"lesson":cur)}
+ if(t.dataset.grade){if(t.dataset.grade!==grade){setGrade(t.dataset.grade);ttToast(Store.setGrade(grade)?`${GRADES[grade].label}にしました。ほかのアプリも${GRADES[grade].label}ではじまります`:`${GRADES[grade].label}にしました`);sess=null}const cur=document.querySelector(".tab.active").dataset.tab;return switchTab(t.closest("#emptyCard")?"lesson":cur)}
  if(t.dataset.tab)return switchTab(t.dataset.tab);
  if(t.dataset.go)return switchTab(t.dataset.go);
  if(t.dataset.mode)return startSession(t.dataset.mode);

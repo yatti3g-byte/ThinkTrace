@@ -19,7 +19,8 @@
 
   function createStudy({ storage, now = () => new Date() } = {}) {
     const listeners = new Set();
-    let memory = null; // localStorage が使えないとき（プライベートモードなど）の置き場
+    let memory = null; // いちばん新しい記録（localStorage が使えないときは、ここだけに置く）
+    let unsaved = false; // 最後の保存に失敗したか。失敗している間は、古い保存値ではなく memory を使う
 
     const dayStr = (offset = 0) => {
       const d = now(); d.setDate(d.getDate() + offset);
@@ -38,9 +39,12 @@
         return null;
       }
     }
+    // 保存：まず memory を最新にする。保存に失敗したら unsaved にして、次の保存でもう一度試す
+    // （容量がいっぱい・保存が止められたときでも、画面を開いている間の進み具合を失わないため）
     function write(data) {
-      memory = data;
-      try { storage && storage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+      memory = JSON.parse(JSON.stringify(data));
+      if (!storage) return;
+      try { storage.setItem(KEY, JSON.stringify(data)); unsaved = false; } catch (e) { unsaved = true; }
     }
 
     // ThreeStep が使っていた記録（threeStepV1）から、初回だけ引き継ぐ
@@ -65,8 +69,9 @@
 
     // 読み込み：形をととのえる（壊れた値や古い形でも動くように）
     function load() {
-      let data = read(KEY);
-      if (!data || typeof data !== "object") data = storage ? migrate(fresh()) : (memory || fresh());
+      // 保存に失敗している間は、保存されている古い値より memory（最新）を使う
+      let data = unsaved && memory ? JSON.parse(JSON.stringify(memory)) : read(KEY);
+      if (!data || typeof data !== "object") data = storage ? migrate(fresh()) : (memory ? JSON.parse(JSON.stringify(memory)) : fresh());
       const d = Object.assign(fresh(), data);
       d.streak = num(d.streak); d.best = Math.max(num(d.best), d.streak); d.pending = num(d.pending);
       d.shields = Math.min(MAX_SHIELDS, num(d.shields, 1)); d.goalDays = Math.min(GOAL_DAYS_PER_SHIELD - 1, num(d.goalDays));

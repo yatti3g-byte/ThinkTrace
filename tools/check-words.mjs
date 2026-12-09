@@ -33,8 +33,13 @@ for (const [i, w] of WORDS.entries()) {
   if (!GRADES.includes(w.grade)) err(id, `grade が "5" "4" "3" のどれでもありません（${w.grade}）`);
   if (typeof w.pos !== "string" || !w.pos.split("・").every(p => POS.has(p))) err(id, `pos が決まった品詞ではありません（${w.pos}）`);
   if (typeof w.ja !== "string" || !w.ja.trim()) err(id, "ja がありません");
+  if ("cefr" in w) {
+    const gradeForCefr = { A1: "5", A2: "4", B1: "3" };
+    if (!Object.prototype.hasOwnProperty.call(gradeForCefr, w.cefr)) err(id, `cefr は A1・A2・B1 のどれかにしてください（${w.cefr}）`);
+    else if (w.grade !== gradeForCefr[w.cefr]) err(id, `cefr ${w.cefr} は ${gradeForCefr[w.cefr]}級でなければなりません（grade: ${w.grade}）`);
+  }
   if ("proper" in w && w.proper !== true) err(id, "proper は true か、書かないかのどちらかにしてください");
-  for (const k of Object.keys(w)) if (!["word", "grade", "pos", "ja", "proper"].includes(k)) err(id, `知らない項目です: ${k}`);
+  for (const k of Object.keys(w)) if (!["word", "grade", "pos", "ja", "proper", "cefr"].includes(k)) err(id, `知らない項目です: ${k}`);
 }
 
 for (const g of GRADES) {

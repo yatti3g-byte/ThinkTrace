@@ -66,7 +66,7 @@
 - **`shared/` を変えたら版の番号を上げる。** ページは `shared/` のファイル（`base.css` も）を `?v=YYYYMMDD`（変えた日付。同じ日に2回目からは `YYYYMMDD02` のように2けたの番号を足す）を付けて読み込む。`store.js` はほかの `shared/` より先に読み込み、そのすぐあとに `ui.js`・`rand.js` を読み込む。どれか1つでも変えたら、4つのページのすべての `?v=` と `sw.js` の `VERSION` を同じ新しい番号にする（古いキャッシュと新しいページが組み合わさると、ロゴやフッターが出なくなるため）。番号の付け忘れ・食い違い・上げ忘れは `tools/check-version.mjs` と GitHub Actions が止める。
 - **「今日」の日付は `Study.today()` で決める**（`"YYYY-MM-DD"`、昨日は `Study.today(-1)`）。ページで `new Date()` から日付の文字を作らない（連続記録とアプリごとの「今日解いた」がずれないように。`tools/test-study.mjs` が止める）。
 - **乱数とシャッフルは `Rand`**（`shared/rand.js`：`Rand.shuffle`・`Rand.pick`・`Rand.int`・`Rand.seeded`）。ページで `Math.random` を直接使わない（`tools/test-rand.mjs` が止める）。`Rand.seeded` の計算は WordSphere の「今日のチャレンジ」の問題を決めているので変えない。
-- **選んだ級は全アプリ共通**（`Store.grade()`・`Store.setGrade(g)`、保存先は `thinkTraceSharedGrade`）。ページを開いたときは共通の級を使い、子どもが級のボタンを押したときだけ `Store.setGrade` で書く（開いただけ・カードから別の級の問題を開いただけでは書かない）。WordNexus の「全部の級」はそのアプリだけの選び方で、共通の級には書かない。
+- **選んだ級は全アプリ共通**（`Store.grade()`・`Store.setGrade(g)`、保存先は `thinkTraceSharedGrade`）。ページを開いたときは共通の級を使い、子どもが級のボタンを押したときだけ `Store.setGrade` で書く（開いただけ・カードから別の級の問題を開いただけでは書かない）。WordNexus は級を選ばない（共通の級を使わない）。
 - 学習の記録は、`Study.record("アプリ名", 問題の id)` で残す。アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`。
 - **新しいアプリを足すとき**：次をすべて更新する。
   - `shared/study.js` の `APPS` と `shared/series-nav.js` の `APPS`（`shared/` を変えるので、全ページの版の番号も上げる）

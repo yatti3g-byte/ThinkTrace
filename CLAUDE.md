@@ -29,6 +29,7 @@
 
 - **保存と読み込みは `shared/store.js` の `Store` を通す。** ページで `localStorage` を直接さわらない（`Store.read`・`Store.write`・`Store.readText`・`Store.writeText`）。こわれた記録は `キー名_broken` に残り、保存できないブラウザではヘッダーの下にお知らせが出る。
 - **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）、`thinkTraceGrade`（ThinkTrace で選んだ級）、`wordSphereV1`（WordSphere の設定と自己ベスト）、`wordNexusV1`（WordNexus の設定と自己ベスト）、`thinkTraceSfxMuted`（効果音の消音）、`thinkTraceSharedGrade`（全アプリ共通の選んだ級）。シリーズ名が StudyDesk に変わっても、`thinkTrace…` で始まるキー名はそのまま使う（`studyDesk…` に変えない）。昔の ThinkTrace のキー（`thinkTraceV3`・`thinkTraceV2`・`thinkTraceProgress`・`thinkEnglishProgress`）は引き継ぎのために読むだけ。新しいキーを足すときは `shared/store.js` の `KEYS` とこの一覧に書く（`tools/test-store.mjs` が食い違いを止める）。
+- **ほかのタブが記録を変えたら読み直す。** 同じアプリを2つのタブで開くと、古い記録のまま保存してほかのタブの進み具合を消してしまう。記録を画面の中に持っているページは `Store.watch(キー名, 読み直す関数)` を使う（ほかのタブが書いたとき・タブにもどってきたときに呼ばれる）。自己ベストのように「高いほうを残す」ものは、保存の前に保存済みの値と合わせる。
 - **保存データの形を変えるとき** は、読み込むときに古い形を新しい形に直す処理を入れ、テストを書く。
 - **公開した問題の id は消さない・変えない。** 正解済み・★・カードなどの記録のキーになっている。`tools/check-questions.mjs` が欠番を止める。
 - **アプリを別のアドレス（独自ドメインなど）に移さない。** 記録が引き継がれなくなる。

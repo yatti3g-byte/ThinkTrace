@@ -94,6 +94,17 @@ test("選んだ級（全アプリ共通）：ボタンを押したときだけ�
   assert.equal(JSON.stringify(S.grade()), '{"grade":"3","at":0}');
 });
 
+test("watch：ほかのタブが書きかえたときだけ知らせる（自分で書いたときは知らせない）", () => {
+  const st = memStorage({ threeStepV1: '{"solved":[]}' }), S = create(st);
+  let n = 0; S.watch("threeStepV1", () => n++);
+  S.check(); assert.equal(n, 0);
+  S.write("threeStepV1", { solved: ["a"] }); S.check(); assert.equal(n, 0);
+  st._m.set("threeStepV1", '{"solved":["a","b"]}'); // ほかのタブが書いた
+  S.check(); assert.equal(n, 1);
+  S.check(); assert.equal(n, 1);
+  st._m.set("wordNexusV1", "{}"); S.check(); assert.equal(n, 1);
+});
+
 console.log("保存のキー名");
 
 const S = create(memStorage());

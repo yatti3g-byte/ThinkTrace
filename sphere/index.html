@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WordSphere", "url": "https://yatti3g-byte.github.io/ThinkTrace/sphere/", "description": "A〜Zの26文字それぞれから始まる英単語を、日本語の意味から思い出してつづる無料のスペリングクイズ。英検5級・4級・3級の単語で遊べます。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "educationalLevel": ["英検5級", "英検4級", "英検3級"], "isPartOf": {"@type": "WebSite", "name": "ThinkTrace", "url": "https://yatti3g-byte.github.io/ThinkTrace/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026120906">
+<link rel="stylesheet" href="../shared/base.css?v=2026120907">
 <style>
 
 a{color:var(--blue)}
@@ -191,14 +191,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 </dialog>
 
 
-<script src="../shared/store.js?v=2026120906"></script>
-<script src="../shared/ui.js?v=2026120906"></script>
-<script src="../shared/words.js?v=2026120906"></script>
-<script src="../shared/study.js?v=2026120906"></script>
-<script src="../shared/study-ui.js?v=2026120906"></script>
-<script src="../shared/speech.js?v=2026120906"></script>
-<script src="../shared/sfx.js?v=2026120906"></script>
-<script src="../shared/series-nav.js?v=2026120906" data-app="wordsphere"></script>
+<script src="../shared/store.js?v=2026120907"></script>
+<script src="../shared/ui.js?v=2026120907"></script>
+<script src="../shared/words.js?v=2026120907"></script>
+<script src="../shared/study.js?v=2026120907"></script>
+<script src="../shared/study-ui.js?v=2026120907"></script>
+<script src="../shared/speech.js?v=2026120907"></script>
+<script src="../shared/sfx.js?v=2026120907"></script>
+<script src="../shared/series-nav.js?v=2026120907" data-app="wordsphere"></script>
 <script>
 const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");
@@ -218,7 +218,14 @@ if (!GRADES[pref.grade]) pref.grade = "5";
 { const sg = Store.grade(); if (sg) pref.grade = sg.grade; } // 選んだ級は全アプリ共通（Store.grade）
 if (![0, 240].includes(+pref.time)) pref.time = 240;
 if (!pref.best || typeof pref.best !== "object") pref.best = {};
-const savePref = () => Store.write(KEY, pref);
+// 自己ベストは、ほかのタブで出した記録と合わせて高いほうを残す（古い記録で上書きして消さないため）
+function mergeBest() {
+  const cur = Store.read(KEY, {});
+  const b = cur && cur.best && typeof cur.best === "object" ? cur.best : {};
+  for (const k in b) if (Number.isFinite(+b[k]) && +b[k] > +(pref.best[k] || 0)) pref.best[k] = +b[k];
+}
+const savePref = () => { mergeBest(); return Store.write(KEY, pref); };
+Store.watch(KEY, mergeBest);
 
 // ---- 出題 ----
 // その級の語のうち、文字 c で始まる語。Q・X・Y・Z は、c を含む語も候補にする

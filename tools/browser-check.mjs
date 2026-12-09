@@ -213,7 +213,7 @@ for (const app of APPS) {
   const pressed = sel => page.evaluate(sel => { const b = document.querySelector(sel); return b ? b.getAttribute("aria-pressed") : null; }, sel);
   await go("reading/"); if (await page.isVisible("#introOk")) await page.click("#introOk");
   await page.click('#grades [data-grade="4"]'); await page.waitForTimeout(150);
-  ok(((await page.textContent("#toast")) || "").includes("ほかのアプリも4級"), "ThreeStep で4級を選ぶと「ほかのアプリも4級ではじまります」");
+  ok(((await page.textContent("#sdToast")) || "").includes("ほかのアプリも4級"), "ThreeStep で4級を選ぶと「ほかのアプリも4級ではじまります」");
   await go(""); ok(await pressed('#grades [data-grade="4"]') === "true", "ThinkTrace も4級ではじまる");
   await go("sphere/"); ok(await pressed('[data-grade="4"]') === "true", "WordSphere も4級ではじまる");
   await go("nexus/"); ok(await pressed('[data-level="4"]') === "true", "WordNexus も4級ではじまる");
@@ -226,6 +226,34 @@ for (const app of APPS) {
   console.log(`  ThreeStep → ThinkTrace・WordSphere・WordNexus${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
+// ダイアログ（shared/ui.js）：外側・Esc・閉じるボタンで閉じ、開く前のボタンにもどる
+{
+  console.log("ダイアログ（ヘルプ・カード）");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(QUIET);
+  const page = await ctx.newPage(); page.setDefaultTimeout(5000);
+  const errors = []; page.on("pageerror", e => errors.push(e.message));
+  const go = async p => { await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(300); await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); };
+  const isOpen = id => page.evaluate(id => document.getElementById(id).open, id);
+  const focused = () => page.evaluate(() => document.activeElement && document.activeElement.id);
+  for (const [name, p, btn, dlg] of [["WordSphere", "sphere/", "helpBtn", "helpDlg"], ["WordNexus", "nexus/", "helpBtn", "helpDlg"], ["ThreeStep", "reading/", "colBtn", "colDlg"]]) {
+    await go(p); if (await page.isVisible("#introOk")) await page.click("#introOk");
+    await page.focus(`#${btn}`); await page.keyboard.press("Enter"); await page.waitForTimeout(100);
+    ok(await isOpen(dlg), `${name}：ボタンでダイアログが開く`);
+    await page.keyboard.press("Escape"); await page.waitForTimeout(100);
+    ok(!(await isOpen(dlg)) && (await focused()) === btn, `${name}：Esc で閉じ、開いたボタンにもどる（いま: ${await focused()}）`);
+    await page.click(`#${btn}`); await page.waitForTimeout(100);
+    await page.mouse.click(5, 5); await page.waitForTimeout(100);
+    ok(!(await isOpen(dlg)), `${name}：外側（暗いところ）を押すと閉じる`);
+    await page.click(`#${btn}`); await page.waitForTimeout(100);
+    const closeBtn = page.locator(`#${dlg} [data-close]`).first();
+    if (await closeBtn.count()) { await closeBtn.click(); await page.waitForTimeout(100); ok(!(await isOpen(dlg)), `${name}：閉じるボタンで閉じる`); }
+  }
+  ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
+  console.log(`  WordSphere・WordNexus のヘルプ、ThreeStep のカード${failures > f0 ? "" : " ✓"}`);
+  await ctx.close();
+}
 // 保存できないときは、「ほかのアプリも」と言わない（共通の級を保存できていないため）
 {
   const f0 = failures;
@@ -235,10 +263,10 @@ for (const app of APPS) {
   const errors = []; page.on("pageerror", e => errors.push(e.message));
   const go = async p => { await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(300); await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); };
   const cases = [
-    ["ThinkTrace", "", '#grades [data-grade="5"]', "#ttToast"],
-    ["ThreeStep", "reading/", '#grades [data-grade="4"]', "#toast"],
-    ["WordSphere", "sphere/", '[data-grade="3"]', "#toast"],
-    ["WordNexus", "nexus/", '[data-level="4"]', "#toast"],
+    ["ThinkTrace", "", '#grades [data-grade="5"]', "#sdToast"],
+    ["ThreeStep", "reading/", '#grades [data-grade="4"]', "#sdToast"],
+    ["WordSphere", "sphere/", '[data-grade="3"]', "#sdToast"],
+    ["WordNexus", "nexus/", '[data-level="4"]', "#sdToast"],
   ];
   for (const [name, p, sel, toastSel] of cases) {
     await go(p); if (await page.isVisible("#introOk")) await page.click("#introOk");

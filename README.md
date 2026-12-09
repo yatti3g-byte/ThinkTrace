@@ -81,6 +81,7 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 | ファイル | 役割 |
 |---|---|
 | `shared/base.css` | 4つのアプリで同じ見た目（色の CSS 変数・土台・キーボード操作の枠・カード・動きを減らす設定）。アプリだけの形は各ページの `<style>` に書く |
+| `shared/ui.js` | 短いお知らせ（`UI.toast`）とダイアログ（`UI.open`・`UI.close`）。ダイアログは外側・Esc・閉じるボタンで閉じ、閉じたら開く前のボタンにもどる |
 | `shared/store.js` | 保存と読み込み（`Store`）。全アプリ共通の「選んだ級」（`Store.grade()`・`Store.setGrade()`）もここ。4つのアプリと `shared/` は localStorage をこれを通して使う。キー名の一覧（`KEYS`）もここ。こわれた記録は `キー名_broken` に残す |
 | `shared/words.js` | 共通の単語リスト（1語1行）。級と訳はここだけで決める |
 | `shared/study.js` | 連続記録・シールド・今日の目標（`Study`）。保存先は localStorage の `thinkTraceStudyV1`。「今日」の日付（`Study.today()`）も全アプリでこれを使う |

@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ThreeStep", "alternateName": "スリーステップ", "url": "https://yatti3g-byte.github.io/ThinkTrace/reading/", "description": "英検5級・4級・3級に対応した無料のリーディング練習です。短い英文を、スラッシュと音声で読み、内容に関する質問に答えます。全100問。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "educationalLevel": ["英検5級", "英検4級", "英検3級"], "isPartOf": {"@type": "WebSite", "name": "ThinkTrace", "url": "https://yatti3g-byte.github.io/ThinkTrace/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026120905">
+<link rel="stylesheet" href="../shared/base.css?v=2026120906">
 <style>
 
 a{color:var(--blue)}
@@ -66,7 +66,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .subtle{font-size:11px;color:var(--muted)}
 .modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mode{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 11px;font-size:11px;font-weight:700;color:#4a566c;min-height:34px}.mode[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .side-note{padding:12px;background:#f7f8fb;border-radius:11px;color:var(--muted);font-size:10.5px;margin-top:12px}
-dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));max-height:calc(100% - 48px);box-shadow:0 24px 60px rgba(16,26,44,.25);color:var(--ink)}dialog::backdrop{background:rgba(16,26,44,.55)}
+
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}.dlg-head h2{margin:0;font-size:16px}.dlg-head p{margin:2px 0 0;font-size:11px;color:var(--muted)}.x{border:0;background:#eef2fa;border-radius:50%;width:34px;height:34px;font-weight:800;color:#45536b;flex:none}
 .dlg-body{padding:16px 18px;display:grid;gap:12px}
 .filters{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px 0}
@@ -85,7 +85,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 .card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.card-hint{font-size:11px;color:var(--muted);margin:0}
 .card-acts{display:flex;gap:8px;flex-wrap:wrap}.card-acts .btn{flex:1}
 .kw-btn{cursor:pointer}.kw-btn:hover{border-color:#9db4ef}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:10px 16px;border-radius:99px;box-shadow:0 10px 24px rgba(16,26,44,.25);z-index:50;max-width:calc(100% - 32px);text-align:center}.toast[hidden]{display:none}
+
 .about h3{font-size:13px;color:var(--ink);margin:16px 0 4px}.about p{margin:0}.faq{margin:4px 0 0}.faq dt{font-weight:700;color:var(--ink);margin-top:10px}.faq dd{margin:2px 0 0}
 .intro{border:1.5px solid #cbd8fb;background:#f7f9ff;border-radius:14px;padding:16px 18px;margin-bottom:18px}.intro strong{display:block;font-size:14px}.intro ol{margin:10px 0 14px;padding-left:20px;font-size:13px;display:grid;gap:6px}.intro li b{color:var(--blue)}
 .howto{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:11.5px;color:var(--muted);margin:10px 0 0;align-items:center}.howto b{color:#45536b;font-weight:750;white-space:nowrap}.linkbtn{border:0;background:none;padding:0;color:var(--blue);font-weight:700;font-size:11.5px;text-decoration:underline}
@@ -191,7 +191,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
 
-<dialog id="colDlg" aria-labelledby="colTitle">
+<dialog class="sd-dialog" id="colDlg" aria-labelledby="colTitle">
   <div class="dlg-head"><div><h2 id="colTitle">🏆 英文カード</h2><p>正解した問題がカードになります。別の日にもう一度正解すると★が増えます。</p></div><button class="x" data-close aria-label="閉じる">✕</button></div>
   <div class="col-stats" id="colStats"></div>
   <div class="col-tabs" role="group" aria-label="表示">
@@ -202,7 +202,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
   <div class="col-list" id="colList"></div>
 </dialog>
 
-<dialog id="previewDlg" aria-labelledby="previewTitle">
+<dialog class="sd-dialog" id="previewDlg" aria-labelledby="previewTitle">
   <div class="dlg-head"><div><h2 id="previewTitle"></h2><p id="previewGrade"></p></div><button class="x" data-close aria-label="閉じる">✕</button></div>
   <div class="dlg-body">
     <div class="card-head"><span class="stars" id="cardStars"></span><span class="badge-review" id="cardMiss" hidden>要復習</span></div>
@@ -215,13 +215,13 @@ dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));
   </div>
 </dialog>
 
-<div class="toast" id="toast" role="status" hidden></div>
 
-<script src="../shared/store.js?v=2026120905"></script>
-<script src="../shared/study.js?v=2026120905"></script>
-<script src="../shared/study-ui.js?v=2026120905"></script>
-<script src="../shared/speech.js?v=2026120905"></script>
-<script src="../shared/series-nav.js?v=2026120905" data-app="threestep"></script>
+<script src="../shared/store.js?v=2026120906"></script>
+<script src="../shared/ui.js?v=2026120906"></script>
+<script src="../shared/study.js?v=2026120906"></script>
+<script src="../shared/study-ui.js?v=2026120906"></script>
+<script src="../shared/speech.js?v=2026120906"></script>
+<script src="../shared/series-nav.js?v=2026120906" data-app="threestep"></script>
 <script src="questions.js"></script>
 <script>
 
@@ -517,7 +517,7 @@ function renderCollection() {
 function openDlg(id) {
   stopSpeech();
   if (id === "colDlg") renderCollection();
-  const d = $(id); if (!d.open) d.showModal();
+  UI.open(id); // 閉じたら、開く前に押したボタンにもどる（shared/ui.js）
 }
 function renderCard() {
   const q = byId(cardId); if (!q) return;
@@ -551,8 +551,7 @@ function retryCard() {
   window.scrollTo({ top: $("gradeTitle").getBoundingClientRect().top + scrollY - 12, behavior: "smooth" });
 }
 
-let toastTimer;
-function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 3200); }
+function toast(msg) { UI.toast(msg); } // 短いお知らせは全アプリ共通（shared/ui.js）
 
 // ---- イベント ----
 document.addEventListener("click", e => {
@@ -567,12 +566,8 @@ document.addEventListener("click", e => {
   else if (t.dataset.word) sayWord(t.dataset.word, t.dataset.g);
   else if (t.dataset.reveal) { revealed.add(+t.dataset.reveal); renderChunks(); }
   else if (t.dataset.cardReveal) { cardRevealed.add(+t.dataset.cardReveal); renderCard(); }
-  else if ("close" in t.dataset) t.closest("dialog").close();
 });
-document.querySelectorAll("dialog").forEach(d => {
-  d.addEventListener("click", e => { if (e.target === d) d.close(); });
-  d.addEventListener("close", stopSpeech);
-});
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", stopSpeech)); // 閉じ方（外側・Esc・data-close）は shared/ui.js
 $("playBtn").onclick = () => sayAll(cur(), highlight);
 $("cardPlay").onclick = () => sayAll(byId(cardId), i => document.querySelectorAll("[data-card-sent]").forEach((el, j) => el.style.background = j === i ? "#fff8e6" : ""));
 $("cardTrans").onclick = () => { cardTransAll = !cardTransAll; renderCard(); };

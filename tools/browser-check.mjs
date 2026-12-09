@@ -167,7 +167,10 @@ const PLAY = {
     ok((await page.textContent("#scoreNum")).trim() === "1", "WordSphere：今日のチャレンジで1問正解できる");
   },
   async wordnexus(page) {
+    ok(await page.evaluate(() => solve("APPLEXXXX".split(""), "3").some(w => w.word === "apple")), "WordNexus：5級の共通単語も3級で正解候補になる");
+    ok(await page.evaluate(() => solve("BEAUTIFUL".split(""), "3").some(w => w.word === "beautiful")), "WordNexus：専用の追加辞書も級を問わず候補になる");
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
+    ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");
     const word = await page.evaluate(() => { const best = solve(r.hand.map(t => t.ch), s.level)[0]; return best && best.word; });
     ok(!!word, "WordNexus：配られた9枚で作れる単語がある");
     if (word) {

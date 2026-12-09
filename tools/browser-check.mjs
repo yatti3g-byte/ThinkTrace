@@ -160,6 +160,7 @@ const PLAY = {
     ok(await page.locator("[data-choice]").count() > 0, "ThreeStep：次の問題に進める");
   },
   async wordsphere(page) {
+    ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     const w = await page.evaluate(() => cur().word);
     await page.evaluate(w => { document.getElementById("answer").value = w; }, w);

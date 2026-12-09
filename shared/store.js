@@ -7,6 +7,9 @@
 //   Store.writeText("thinkTraceGrade", "4") 文字のまま保存する
 //   Store.available                         この画面で保存できるか
 //   Store.onFail(fn)                        保存に失敗したら1回だけ知らせる（series-nav.js が画面にお知らせを出す）
+//   Store.watch("threeStepV1", fn)         ほかのタブ（別のアプリ・同じアプリ）がこのキーを書きかえたら fn() を呼ぶ。
+//                                           タブにもどってきたとき（スマホで裏にあったタブなど）にも確かめる。
+//                                           ページは fn の中で記録を読み直す（古い記録で上書きして、ほかのタブの進み具合を消さないため）
 //   Store.grade()                           全アプリ共通の「選んだ級」{ grade: "5"|"4"|"3", at: 選んだ時刻 }（まだないときは null）
 //   Store.setGrade("4")                     級を選んだ（子どもが級のボタンを押した）ときだけ呼ぶ。ほかのアプリも次からこの級ではじまる
 //
@@ -57,9 +60,10 @@
     function readText(key) {
       try { return storage ? storage.getItem(key) : null; } catch (e) { return null; }
     }
+    const seen = {}; // このタブが最後に読んだ・書いた中身（watch で、ほかのタブが変えたかをくらべる）
     function writeText(key, text) {
       if (!available) return false;
-      try { storage.setItem(key, String(text)); return true; } catch (e) { fail(); return false; }
+      try { storage.setItem(key, String(text)); seen[key] = String(text); return true; } catch (e) { fail(); return false; }
     }
     function read(key, fallback = null) {
       const raw = readText(key);
@@ -88,8 +92,25 @@
       return write(GRADE_KEY, { grade: String(g), at: now });
     }
 
+    // ほかのタブがキーを書きかえたら知らせる。check() は、タブにもどってきたときなどに呼ぶ
+    const watchers = new Map();
+    function watch(key, fn) {
+      if (!watchers.has(key)) watchers.set(key, new Set());
+      watchers.get(key).add(fn);
+      if (!(key in seen)) seen[key] = readText(key);
+      return () => watchers.get(key).delete(fn);
+    }
+    function check(key) {
+      for (const k of key ? [key] : [...watchers.keys()]) {
+        const now = readText(k);
+        if (now === seen[k]) continue;
+        seen[k] = now;
+        (watchers.get(k) || []).forEach(fn => { try { fn(); } catch (e) {} });
+      }
+    }
+
     return {
-      KEYS, LEGACY_KEYS, grade, setGrade,
+      KEYS, LEGACY_KEYS, grade, setGrade, watch, check,
       get available() { return available; },
       get failed() { return failed; },
       read, write, readText, writeText,
@@ -102,5 +123,9 @@
     let storage = null;
     try { storage = root.localStorage; } catch (e) { storage = null; }
     root.Store = createStore(storage);
+    // ほかのタブが書きかえたとき・このタブにもどってきたときに、Store.watch の相手に知らせる
+    root.addEventListener("storage", e => { if (e.key) root.Store.check(e.key); else root.Store.check(); });
+    root.document.addEventListener("visibilitychange", () => { if (root.document.visibilityState === "visible") root.Store.check(); });
+    root.addEventListener("pageshow", e => { if (e.persisted) root.Store.check(); });
   }
 })(typeof window !== "undefined" ? window : globalThis);

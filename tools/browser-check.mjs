@@ -254,6 +254,35 @@ for (const app of APPS) {
   console.log(`  WordSphere・WordNexus のヘルプ、ThreeStep のカード${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
+// 同じアプリを2つのタブで開いても、片方の進み具合を消さない（shared/store.js の Store.watch）
+{
+  console.log("2つのタブで同時に使う");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(QUIET);
+  const errors = [];
+  const tab = async p => { const pg = await ctx.newPage(); pg.setDefaultTimeout(5000); pg.on("pageerror", e => errors.push(e.message)); await pg.goto(`${ORIGIN}${BASE}${p}`); await pg.waitForTimeout(300); await pg.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); return pg; };
+  // ThreeStep：タブ A で1問、タブ B で別の1問に正解 → 両方とも正解済みに残る
+  const a = await tab("reading/"), b = await tab("reading/");
+  for (const pg of [a, b]) if (await pg.isVisible("#introOk")) await pg.click("#introOk");
+  await b.evaluate(() => { idx = (idx + 1) % list.length; renderQuestion(); }); // B は2問目へ
+  const answer = async pg => { const q = await pg.evaluate(() => ({ id: cur().id, i: cur().answerIndex })); await pg.click(`[data-choice="${q.i}"]`); await pg.waitForTimeout(250); return q.id; };
+  const idA = await answer(a), idB = await answer(b);
+  const solved = await a.evaluate(() => Store.read("threeStepV1", {}).solved || []);
+  ok(idA !== idB && solved.includes(idA) && solved.includes(idB), `ThreeStep：2つのタブで正解した問題が両方残る（${idA}・${idB} → ${solved.join(",")}）`);
+  await a.close(); await b.close();
+  // WordSphere：別のタブで出した自己ベストを、古いタブの保存で消さない
+  const s1 = await tab("sphere/"), s2 = await tab("sphere/");
+  await s1.evaluate(() => { pref.best["5"] = 20; savePref(); });
+  await s2.waitForTimeout(150);
+  await s2.click('[data-time="0"]').catch(() => {}); // 設定を変えて保存する
+  await s2.evaluate(() => savePref());
+  ok(await s2.evaluate(() => Store.read("wordSphereV1", {}).best["5"]) === 20, "WordSphere：古いタブで保存しても、ほかのタブの自己ベストが残る");
+  await s1.close(); await s2.close();
+  ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
+  console.log(`  ThreeStep の正解・WordSphere の自己ベスト${failures > f0 ? "" : " ✓"}`);
+  await ctx.close();
+}
 // 保存できないときは、「ほかのアプリも」と言わない（共通の級を保存できていないため）
 {
   const f0 = failures;

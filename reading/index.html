@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ThreeStep", "alternateName": "スリーステップ", "url": "https://yatti3g-byte.github.io/ThinkTrace/reading/", "description": "英検5級・4級・3級に対応した無料のリーディング練習です。短い英文を、スラッシュと音声で読み、内容に関する質問に答えます。全100問。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "educationalLevel": ["英検5級", "英検4級", "英検3級"], "isPartOf": {"@type": "WebSite", "name": "ThinkTrace", "url": "https://yatti3g-byte.github.io/ThinkTrace/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026120906">
+<link rel="stylesheet" href="../shared/base.css?v=2026120907">
 <style>
 
 a{color:var(--blue)}
@@ -216,12 +216,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 </dialog>
 
 
-<script src="../shared/store.js?v=2026120906"></script>
-<script src="../shared/ui.js?v=2026120906"></script>
-<script src="../shared/study.js?v=2026120906"></script>
-<script src="../shared/study-ui.js?v=2026120906"></script>
-<script src="../shared/speech.js?v=2026120906"></script>
-<script src="../shared/series-nav.js?v=2026120906" data-app="threestep"></script>
+<script src="../shared/store.js?v=2026120907"></script>
+<script src="../shared/ui.js?v=2026120907"></script>
+<script src="../shared/study.js?v=2026120907"></script>
+<script src="../shared/study-ui.js?v=2026120907"></script>
+<script src="../shared/speech.js?v=2026120907"></script>
+<script src="../shared/series-nav.js?v=2026120907" data-app="threestep"></script>
 <script src="questions.js"></script>
 <script>
 
@@ -241,13 +241,23 @@ const byId = id => QUESTIONS.find(q => q.id === id);
 // ---- 保存データ ----
 // qs: 問題ごとの記録 { n: 答えた回数, ok: 最後の答えが正解か, day: 最後に答えた日, at: 最後に答えた時刻, okDays: 正解した日（最大3日分） }
 const DEFAULT = { grade: "5", solved: [], qs: {}, slash: true, transAlways: false, slow: false, introSeen: false };
-let st;
-try { st = Object.assign({}, DEFAULT, Store.read(KEY, {})); } catch (e) { st = { ...DEFAULT }; }
-if (!Array.isArray(st.solved)) st.solved = [];
-if (!st.qs || typeof st.qs !== "object") st.qs = {};
-if (!GRADES[st.grade]) st.grade = "5";
+function loadSt() {
+  let s;
+  try { s = Object.assign({}, DEFAULT, Store.read(KEY, {})); } catch (e) { s = { ...DEFAULT }; }
+  if (!Array.isArray(s.solved)) s.solved = [];
+  if (!s.qs || typeof s.qs !== "object") s.qs = {};
+  if (!GRADES[s.grade]) s.grade = "5";
+  return s;
+}
+let st = loadSt();
 { const sg = Store.grade(); if (sg) st.grade = sg.grade; } // 選んだ級は全アプリ共通（Store.grade）
 const save = () => Store.write(KEY, st);
+// ほかのタブ（ThreeStep をもう1つ開いているときなど）が記録を変えたら、読み直す。
+// 古い記録のまま保存して、ほかのタブで正解した問題を消さないため。いま見ている級はそのまま
+Store.watch(KEY, () => {
+  const g = st.grade; st = loadSt(); st.grade = g;
+  renderStatus(); if ($("colDlg").open) renderCollection();
+});
 
 // ---- 画面の状態 ----
 let list = [], idx = 0, answered = false, order = [0, 1, 2];

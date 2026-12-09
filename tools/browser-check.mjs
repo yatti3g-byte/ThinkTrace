@@ -86,7 +86,7 @@ async function open(app, view, { blockStorage = false } = {}) {
   return { ctx, page, problems };
 }
 
-async function checkLayout(app, page) {
+async function checkLayout(app, page, view) {
   const r = await page.evaluate(() => {
     const brand = document.getElementById("seriesBrand");
     const foot = document.getElementById("seriesFoot");
@@ -106,6 +106,22 @@ async function checkLayout(app, page) {
       icon: !!document.querySelector('link[rel="icon"]'),
       warn: !!document.getElementById("sdWarn"),
       overflow: document.documentElement.scrollWidth - innerWidth,
+      layoutWidth: innerWidth,
+      baseCss: getComputedStyle(document.documentElement).getPropertyValue("--navy").trim(),
+      // body は横にはみ出した分を切って見せない（overflow-x:clip）ので、画面の右からはみ出して切れている部品をさがす
+      cut: (() => {
+        const out = [];
+        const scrolls = el => { for (let p = el.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o === "auto" || o === "scroll" || o === "hidden") return p !== document.body && p !== document.documentElement; } return false; };
+        for (const el of document.querySelectorAll("body *")) {
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0 || !el.checkVisibility()) continue;
+          if (r.right > innerWidth + 1 || r.left < -1) {
+            if (scrolls(el) || getComputedStyle(el).position === "fixed") continue;
+            out.push(`${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : ""}（${Math.round(r.left)}〜${Math.round(r.right)}px）`);
+          }
+        }
+        return out.slice(0, 5);
+      })(),
     };
   });
   ok(r.brandName === app.name, `ヘッダーのアプリ名が「${app.name}」（いま: ${r.brandName}）`);
@@ -119,6 +135,10 @@ async function checkLayout(app, page) {
   ok(r.icon, "ファビコンがある");
   ok(!r.warn, "保存できるブラウザでは、保存できないお知らせは出ない");
   ok(r.overflow <= 0, `横にはみ出さない（${r.overflow}px はみ出し）`);
+  // スマホでは、はみ出した部品があると画面全体が縮んで表示される（文字が小さくなり、押しにくくなる）
+  ok(r.layoutWidth <= view.width, `画面全体が縮んで表示されていない（画面の幅 ${view.width}px・ページの幅 ${r.layoutWidth}px）`);
+  ok(r.cut.length === 0, `画面の右からはみ出して切れている部品がない${r.cut.length ? "：" + r.cut.join("、") : ""}`);
+  ok(r.baseCss === "#101a2c", `共通の CSS（shared/base.css）が効いている（--navy: ${r.baseCss || "なし"}）`);
 }
 
 // それぞれのアプリで、いちばん基本の操作をする
@@ -163,7 +183,7 @@ for (const app of APPS) {
   for (const view of VIEWS) {
     const f0 = failures;
     const { ctx, page, problems } = await open(app, view);
-    await checkLayout(app, page);
+    await checkLayout(app, page, view);
     if (view.isMobile) {
       try { await PLAY[app.id](page); } catch (e) { ok(false, `${app.name}：基本の操作ができる（${e.message.split("\n")[0]}）`); }
       ok((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "操作のあとも横にはみ出さない");

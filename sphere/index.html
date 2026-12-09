@@ -16,27 +16,24 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WordSphere", "url": "https://yatti3g-byte.github.io/ThinkTrace/sphere/", "description": "A〜Zの26文字それぞれから始まる英単語を、日本語の意味から思い出してつづる無料のスペリングクイズ。英検5級・4級・3級の単語で遊べます。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "educationalLevel": ["英検5級", "英検4級", "英検3級"], "isPartOf": {"@type": "WebSite", "name": "ThinkTrace", "url": "https://yatti3g-byte.github.io/ThinkTrace/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/base.css?v=2026120905">
 <style>
-:root{--bg:#f4f6fa;--paper:#fff;--ink:#172238;--muted:#68758a;--line:#e4e9f1;--navy:#101a2c;--blue:#315fce;--blue2:#eaf0ff;--green:#16835d;--greenbg:#e8f6ef;--amber:#a86a13;--amberbg:#fff4df;--red:#b54d4d;--redbg:#fbeaea;--shadow:0 12px 34px rgba(23,34,56,.07)}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.6;overflow-x:clip}
-button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}a{color:var(--blue)}
+
+a{color:var(--blue)}
 .app{max-width:760px;margin:auto;padding:22px 24px 60px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:34px}.pill:hover{border-color:#9db4ef}.pill b{color:var(--ink)}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}
-.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:750;font-size:13px;box-shadow:0 5px 12px #315fce22;min-height:42px}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#eef2fa;color:#34435e;box-shadow:none}.btn.navy{background:var(--navy);box-shadow:0 6px 14px #101a2c33}.btn.big{width:100%;padding:14px;font-size:15px;min-height:52px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:34px}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:750;font-size:13px;box-shadow:0 5px 12px #315fce22;min-height:42px}.btn.navy{background:var(--navy);box-shadow:0 6px 14px #101a2c33}.btn.big{width:100%;padding:14px;font-size:15px;min-height:52px}.btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.pass{background:var(--amberbg);color:var(--amber);border:1.5px solid #e0b44a;box-shadow:none}.btn.answer{background:var(--green);box-shadow:0 5px 12px #16835d33}
 .subtle{font-size:11.5px;color:var(--muted)}
 .choice-row{display:flex;gap:6px;flex-wrap:wrap}.opt{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:750;color:#4a566c;min-height:38px}.opt[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .label{font-size:11px;font-weight:800;color:var(--muted);margin:16px 0 6px;letter-spacing:.04em}
-
 /* スタート */
 .hero{background:var(--navy);color:#fff;border-radius:22px;padding:26px 26px 22px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff15;border-radius:50%;right:-60px;top:-110px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
-.eyebrow{font-size:10px;letter-spacing:.18em;color:#a9bee9;font-weight:800}.hero h1{font-size:clamp(24px,4.4vw,34px);line-height:1.25;margin:8px 0 8px;letter-spacing:-.03em}.hero p{color:#c5cede;margin:0;font-size:13px;position:relative;z-index:1}
+.hero h1{font-size:clamp(24px,4.4vw,34px);line-height:1.25;margin:8px 0 8px;letter-spacing:-.03em}.hero p{color:#c5cede;margin:0;font-size:13px;position:relative;z-index:1}
 .setup{margin-top:16px}.best{font-size:12px;color:var(--muted);margin-top:10px}.start-btns{display:grid;gap:8px;margin-top:18px}
 .how{margin:14px 0 0;padding-left:18px;font-size:12.5px;color:#45536b;display:grid;gap:4px}
-
 /* ゲーム */
 .status{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.status>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center}.status>div>span{display:block;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.06em}.status b{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}.status .urgent{color:var(--red)}
 .stage{background:radial-gradient(circle at 50% 20%,#1e2f50,var(--navy) 70%);border-radius:22px;padding:14px;box-shadow:var(--shadow)}
@@ -57,7 +54,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .panel{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}.panel[hidden]{display:none}.key{border:1px solid var(--line);background:#fff;border-radius:11px;font-size:21px;font-weight:800;font-family:Georgia,serif;min-height:48px;box-shadow:0 3px 0 #e4e9f1}.key:active{transform:translateY(2px);box-shadow:none;background:var(--blue2)}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
 .quit{display:block;margin:14px auto 0;border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline}
-
 /* 結果 */
 .result-head{text-align:center}.result-head .badge{font-size:40px;line-height:1}.result-head h2{margin:6px 0 2px;font-size:22px}.result-head p{margin:0;color:var(--muted);font-size:13px}
 .scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 10px}.scores>div{background:#f7f8fb;border-radius:12px;padding:10px;text-align:center}.scores>div>span{font-size:11px;color:var(--muted);font-weight:700}.scores b{display:block;font-size:24px;white-space:nowrap}
@@ -67,17 +63,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .review{display:grid;gap:6px;max-height:min(46vh,420px);overflow:auto;padding:2px}
 .rv{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px}.rv:hover{border-color:#9db4ef}.rv .ic{font-size:14px}.rv div{flex:1;min-width:0}.rv b{font-family:Georgia,serif;font-size:16px}.rv .pos{font-size:10px;color:var(--muted);margin-left:6px}.rv p{margin:0;font-size:12px;color:#45536b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rv s{font-size:11px;color:var(--red);margin-left:6px}.rv .sp{color:#9aa5b6;font-size:13px}
 .result-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.result-acts .wide{grid-column:1/-1}
-
 /* ダイアログ・トースト・説明 */
 dialog.help{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));box-shadow:0 24px 60px rgba(16,26,44,.25);color:var(--ink)}dialog.help::backdrop{background:rgba(16,26,44,.55)}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}.dlg-head h2{margin:0;font-size:16px}.x{border:0;background:#eef2fa;border-radius:50%;width:34px;height:34px;font-weight:800;color:#45536b;flex:none}
 .dlg-body{padding:14px 18px 18px;font-size:13px;color:#45536b}.dlg-body ul{padding-left:0;list-style:none;display:grid;gap:8px;margin:0}.dlg-body li{display:flex;gap:10px;align-items:center}.dot{width:18px;height:18px;border-radius:50%;flex:none}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:10px 16px;border-radius:99px;box-shadow:0 10px 24px rgba(16,26,44,.25);z-index:50;max-width:calc(100% - 32px);text-align:center}.toast[hidden]{display:none}
-.about{max-width:760px;margin:36px auto 0;padding:22px 4px 0;border-top:1px solid var(--line);color:#45536b;font-size:13px;line-height:1.8}.about h2{font-size:15px;color:var(--ink);margin:0 0 8px}.about p{margin:0 0 8px}
-
+.about p{margin:0 0 8px}
 [hidden]{display:none!important}
 @media(max-width:600px){.app{padding:14px 12px 50px}header{margin-bottom:14px}.hero{padding:22px 20px 20px}.status{margin-bottom:8px}.stage{padding:8px}.ring{width:min(100%,330px)}.node{width:23px;height:23px;font-size:10.5px}.slots span{width:15px;height:20px;font-size:12px}.core{inset:15%;gap:4px}.core .clue{font-size:16px}.feedback{margin:6px 0 2px;min-height:22px}.key{min-height:44px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -199,13 +192,13 @@ dialog.help{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="../shared/store.js?v=2026120904"></script>
-<script src="../shared/words.js?v=2026120904"></script>
-<script src="../shared/study.js?v=2026120904"></script>
-<script src="../shared/study-ui.js?v=2026120904"></script>
-<script src="../shared/speech.js?v=2026120904"></script>
-<script src="../shared/sfx.js?v=2026120904"></script>
-<script src="../shared/series-nav.js?v=2026120904" data-app="wordsphere"></script>
+<script src="../shared/store.js?v=2026120905"></script>
+<script src="../shared/words.js?v=2026120905"></script>
+<script src="../shared/study.js?v=2026120905"></script>
+<script src="../shared/study-ui.js?v=2026120905"></script>
+<script src="../shared/speech.js?v=2026120905"></script>
+<script src="../shared/sfx.js?v=2026120905"></script>
+<script src="../shared/series-nav.js?v=2026120905" data-app="wordsphere"></script>
 <script>
 const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");

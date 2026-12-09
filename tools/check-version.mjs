@@ -12,7 +12,7 @@ import fs from "node:fs";
 
 const PAGES = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html"];
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-const versionsIn = text => [...text.matchAll(/shared\/[a-z-]+\.js\?v=([0-9]+)/g)].map(m => m[1]);
+const versionsIn = text => [...text.matchAll(/shared\/[a-z-]+\.(?:js|css)\?v=([0-9]+)/g)].map(m => m[1]);
 // 20261209 と 2026120901 は同じ「その日の1回目」として、10けたにそろえてくらべる
 const norm = v => (v.length === 8 ? `${v}01` : v);
 
@@ -39,7 +39,10 @@ for (const v of now) if (!/^20\d{6}(\d{2})?$/.test(v)) fail(`版の番号「${v}
 if (now.size > 1) fail(`版の番号が4ページでそろっていません：${[...now].join("・")}`);
 
 // shared/ が変わっていたら、番号が上がっているか
-const changed = git("diff", "--name-only", base, "--", "shared/").split("\n").filter(Boolean);
+const changed = [...new Set([
+  ...git("diff", "--name-only", base, "--", "shared/").split("\n"),
+  ...git("ls-files", "--others", "--exclude-standard", "--", "shared/").split("\n"), // まだ git add していない新しいファイル
+].filter(Boolean))];
 let before = new Set();
 try { before = new Set(versionsIn(git("show", `${base}:index.html`))); } catch (e) {}
 const cur = [...now][0], old = [...before].sort().pop();

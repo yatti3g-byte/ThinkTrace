@@ -23,6 +23,7 @@
 - 仕上げ：4つのアプリの上にアプリの切り替え（`shared/series-nav.js`）、ThinkTrace も連続記録に参加、ThreeStep の連続記録の画面を共通の `study-ui.js` に置きかえ、WordNexus の「自分で判定」で答えたラウンドは今日の学習に数えない
 - StudyDesk ブランド：ロゴ（机の上の4枚のカード）、1行のヘッダー、全アプリ同じフッター、重複していたアプリへのリンクを削除（PR #13）
 - shared/ の読み込みに版の番号（PR #14）
+- 共通化⑥：共通の CSS `shared/base.css`（4ページで同じルールを移した。見た目は変えない）。browser-check に「画面全体が縮んでいない」「右から切れている部品がない」「base.css が効いている」を追加
 - 共通化⑤：選んだ級を全アプリで共通に（`Store.grade()`・`thinkTraceSharedGrade`）。級のボタンを押すと「ほかのアプリも◯級ではじまります」と知らせる
 - 共通化④：ブラウザでの自動チェック `tools/browser-check.mjs`（4ページ × スマホ・パソコン、基本の操作、記録を保存できないとき）。GitHub Actions でも動く
 - 共通化③：`shared/` を変えたのに版の番号を上げ忘れたら止める（`tools/check-version.mjs`）
@@ -38,7 +39,7 @@
 3. ~~`shared/` を変えたのに版の番号が上がっていないとき、GitHub Actions で止める~~ 済み
 4. ~~ブラウザでの自動チェック（Playwright。開発のときだけ使う道具として、外部ライブラリの例外にしてよいと決めた）~~ 済み（`tools/browser-check.mjs`）
 5. ~~選んだ級を全アプリで共通にする~~ 済み
-6. 共通の CSS（`shared/base.css`）
+6. ~~共通の CSS（`shared/base.css`）~~ 済み
 7. 短いお知らせ（トースト）とヘルプ画面の共通化
 8. あとで：別のタブとの同期の確認、シャッフルと乱数、PWA
 

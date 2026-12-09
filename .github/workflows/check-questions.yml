@@ -69,8 +69,8 @@ jobs:
         run: |
           PAGES="index.html reading/index.html sphere/index.html nexus/index.html"
           # shared/ のファイルは必ず ?v=<版の番号> を付けて読み込む（古いキャッシュを使わせないため）。番号は4つのページで同じにする
-          if grep -nE 'src="(\.\./)?shared/[a-z-]+\.js"' $PAGES; then echo "shared/ のファイルに版の番号（?v=）が付いていません"; exit 1; fi
-          V=$(grep -ohE 'shared/[a-z-]+\.js\?v=[0-9]+' $PAGES | sed 's/.*?v=//' | sort -u)
+          if grep -nE '(src|href)="(\.\./)?shared/[a-z-]+\.(js|css)"' $PAGES; then echo "shared/ のファイルに版の番号（?v=）が付いていません"; exit 1; fi
+          V=$(grep -ohE 'shared/[a-z-]+\.(js|css)\?v=[0-9]+' $PAGES | sed 's/.*?v=//' | sort -u)
           if [ -z "$V" ] || [ "$(echo "$V" | wc -l)" -ne 1 ]; then echo "shared/ の版の番号がそろっていません: $(echo $V)"; exit 1; fi
           echo "shared/ の版の番号: $V"
           # store.js は、ほかの shared/ より先に読み込む
@@ -82,12 +82,14 @@ jobs:
           need reading/index.html '<script src="questions.js"></script>'
           for page in reading/index.html sphere/index.html nexus/index.html; do
             for f in store.js study.js study-ui.js speech.js; do need "$page" "<script src=\"../shared/$f?v=$V\"></script>"; done
+            need "$page" "<link rel=\"stylesheet\" href=\"../shared/base.css?v=$V\">"
             need "$page" "<script src=\"../shared/series-nav.js?v=$V\" data-app="
           done
           for page in sphere/index.html nexus/index.html; do
             for f in words.js sfx.js; do need "$page" "<script src=\"../shared/$f?v=$V\"></script>"; done
           done
           for f in store.js study.js study-ui.js; do need index.html "<script src=\"shared/$f?v=$V\"></script>"; done
+          need index.html "<link rel=\"stylesheet\" href=\"shared/base.css?v=$V\">"
           need index.html "<script src=\"shared/series-nav.js?v=$V\" data-app="
           for page in $PAGES; do
             for f in '<div id="seriesBrand"></div>' 'id="seriesFoot"' '日本英語検定協会の登録商標です' 'rel="icon"'; do need "$page" "$f"; done

@@ -16,28 +16,25 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WordNexus", "url": "https://yatti3g-byte.github.io/ThinkTrace/nexus/", "description": "配られた9枚のアルファベットで、できるだけ長い英単語を作る無料の単語パズル。英検5級・4級・3級の単語で判定します。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "educationalLevel": ["英検5級", "英検4級", "英検3級"], "isPartOf": {"@type": "WebSite", "name": "ThinkTrace", "url": "https://yatti3g-byte.github.io/ThinkTrace/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/base.css?v=2026120905">
 <style>
-:root{--bg:#f4f6fa;--paper:#fff;--ink:#172238;--muted:#68758a;--line:#e4e9f1;--navy:#101a2c;--blue:#315fce;--blue2:#eaf0ff;--green:#16835d;--greenbg:#e8f6ef;--amber:#a86a13;--amberbg:#fff4df;--red:#b54d4d;--redbg:#fbeaea;--shadow:0 12px 34px rgba(23,34,56,.07)}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.6;overflow-x:clip}
-button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}a{color:var(--blue)}
+
+a{color:var(--blue)}
 .app{max-width:760px;margin:auto;padding:22px 24px 60px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:34px}.pill:hover{border-color:#9db4ef}.pill b{color:var(--ink)}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}
-.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:750;font-size:13px;box-shadow:0 5px 12px #315fce22;min-height:42px}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#eef2fa;color:#34435e;box-shadow:none}.btn.big{width:100%;padding:14px;font-size:15px;min-height:52px}.btn.answer{background:var(--green);box-shadow:0 5px 12px #16835d33}.btn:disabled{opacity:.5;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:34px}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:750;font-size:13px;box-shadow:0 5px 12px #315fce22;min-height:42px}.btn.big{width:100%;padding:14px;font-size:15px;min-height:52px}.btn.answer{background:var(--green);box-shadow:0 5px 12px #16835d33}.btn:disabled{opacity:.5;cursor:not-allowed}
 .subtle{font-size:11.5px;color:var(--muted)}
 .choice-row{display:flex;gap:6px;flex-wrap:wrap}.opt{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:750;color:#4a566c;min-height:38px}.opt[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .label{font-size:11px;font-weight:800;color:var(--muted);margin:16px 0 6px;letter-spacing:.04em}.label:first-child{margin-top:0}
 .mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mode{border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px 12px;text-align:left;min-height:64px}.mode b{display:block;font-size:13px}.mode span{font-size:11px;color:var(--muted)}.mode[aria-pressed="true"]{border:2px solid var(--navy);padding:9px 11px;background:#f7f9ff}
 @media(max-width:600px){.mode-grid{grid-template-columns:1fr}.mode{min-height:0}}
-
 /* スタート */
 .hero{background:var(--navy);color:#fff;border-radius:22px;padding:26px 26px 22px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff15;border-radius:50%;right:-60px;top:-110px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
-.eyebrow{font-size:10px;letter-spacing:.18em;color:#a9bee9;font-weight:800}.hero h1{font-size:clamp(24px,4.4vw,34px);line-height:1.25;margin:8px 0 8px;letter-spacing:-.03em}.hero p{color:#c5cede;margin:0;font-size:13px;position:relative;z-index:1}
+.hero h1{font-size:clamp(24px,4.4vw,34px);line-height:1.25;margin:8px 0 8px;letter-spacing:-.03em}.hero p{color:#c5cede;margin:0;font-size:13px;position:relative;z-index:1}
 .setup{margin-top:16px}.score-rule{margin:14px 0 0;padding:12px 14px;background:#f7f8fb;border-radius:12px;font-size:12.5px;color:#45536b}.score-rule b{color:var(--ink)}
 .best{font-size:12px;color:var(--muted);margin:12px 0 0}
-
 /* ラウンド */
 .status{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.status .tag{font-size:11px;font-weight:800;color:var(--blue);background:var(--blue2);border-radius:99px;padding:5px 11px}
 .timer{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:800;font-variant-numeric:tabular-nums}.timer.urgent{color:var(--red);border-color:#f0a3a3;animation:pulse .7s infinite}@keyframes pulse{50%{transform:scale(1.06)}}
@@ -56,7 +53,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .hand{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
 @media(max-width:600px){.app{padding:14px 12px 50px}.stage{padding:14px 10px}.hand{grid-template-columns:repeat(5,1fr)}.slots9{gap:4px}.word .tile{width:34px;font-size:18px}}
 .submit{margin-top:14px}
-
 /* 結果 */
 .res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}.res-head small{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:.06em}.res-head h2{margin:2px 0 0;font-size:19px}.pts{font-size:28px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
 .yours{margin-top:14px;padding:12px 14px;border-radius:13px;background:#f7f8fb}.yours .w{font-family:Georgia,serif;font-size:24px;font-weight:800}.badge{font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;margin-left:6px;vertical-align:4px}.badge.ok{background:var(--greenbg);color:var(--green)}.badge.ng{background:var(--redbg);color:var(--red)}.badge.self{background:var(--amberbg);color:var(--amber)}
@@ -66,20 +62,16 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .sec-title{font-size:12px;font-weight:800;color:#45536b;margin:16px 0 0}
 .study-note{font-size:12px;margin:12px 0 0;color:var(--muted)}.study-note.ok{color:var(--green);font-weight:750}
 .res-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
-
 /* 最終結果 */
 .final{text-align:center}.final .total{font-size:56px;font-weight:800;color:var(--blue);line-height:1.1;font-variant-numeric:tabular-nums}.final .comment{font-weight:750;margin:6px 0 0}
 .history{display:grid;gap:6px;margin:16px 0 0;text-align:left}.hist{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}.hist b{font-family:Georgia,serif}.hist small{color:var(--muted)}
 .final-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-
 dialog.help{border:0;border-radius:20px;padding:0;width:min(460px,calc(100% - 32px));max-height:calc(100% - 48px);box-shadow:0 24px 60px rgba(16,26,44,.25);color:var(--ink)}dialog.help::backdrop{background:rgba(16,26,44,.55)}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}.dlg-head h2{margin:0;font-size:16px}.x{border:0;background:#eef2fa;border-radius:50%;width:34px;height:34px;font-weight:800;color:#45536b;flex:none}
 .dlg-body{padding:14px 18px 18px;font-size:13px;color:#45536b}.dlg-body h3{font-size:13px;color:var(--ink);margin:10px 0 4px}.dlg-body ul{margin:0;padding-left:18px;display:grid;gap:4px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:10px 16px;border-radius:99px;box-shadow:0 10px 24px rgba(16,26,44,.25);z-index:50;max-width:calc(100% - 32px);text-align:center}.toast[hidden]{display:none}
-.about{max-width:760px;margin:36px auto 0;padding:22px 4px 0;border-top:1px solid var(--line);color:#45536b;font-size:13px;line-height:1.8}.about h2{font-size:15px;color:var(--ink);margin:0 0 8px}.about p{margin:0 0 8px}
-
+.about p{margin:0 0 8px}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -210,13 +202,13 @@ dialog.help{border:0;border-radius:20px;padding:0;width:min(460px,calc(100% - 32
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="../shared/store.js?v=2026120904"></script>
-<script src="../shared/words.js?v=2026120904"></script>
-<script src="../shared/study.js?v=2026120904"></script>
-<script src="../shared/study-ui.js?v=2026120904"></script>
-<script src="../shared/speech.js?v=2026120904"></script>
-<script src="../shared/sfx.js?v=2026120904"></script>
-<script src="../shared/series-nav.js?v=2026120904" data-app="wordnexus"></script>
+<script src="../shared/store.js?v=2026120905"></script>
+<script src="../shared/words.js?v=2026120905"></script>
+<script src="../shared/study.js?v=2026120905"></script>
+<script src="../shared/study-ui.js?v=2026120905"></script>
+<script src="../shared/speech.js?v=2026120905"></script>
+<script src="../shared/sfx.js?v=2026120905"></script>
+<script src="../shared/series-nav.js?v=2026120905" data-app="wordnexus"></script>
 <script>
 const LEVELS = { all: "全部の級（5〜3級）", "5": "5級", "4": "4級", "3": "3級" };
 const MODES = { standard: { label: "4ラウンド", rounds: 4 }, endless: { label: "エンドレス", rounds: Infinity }, practice: { label: "1ラウンド", rounds: 1 } };

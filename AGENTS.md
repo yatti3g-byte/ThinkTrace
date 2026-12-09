@@ -1,9 +1,15 @@
-# AGENTS.md（ChatGPT・Codex など、Claude 以外の AI 向け）
+# AGENTS.md（AI でこのリポジトリを作業するときのルールの入口）
 
 このリポジトリは、子ども向けの英語学習アプリ集 **StudyDesk** です（リポジトリ名と公開アドレスの ThinkTrace は、アプリの名前の1つ）。
 
+## このファイルを読む AI
+- **Codex など、`AGENTS.md` に対応したコーディングエージェント**：作業を始めるときに、このファイルを自動で読みます。
+- **ふつうの ChatGPT（チャット）など、`AGENTS.md` を自動で読まない AI**：リポジトリの `AGENTS.md` をいつも自動で読むとは限りません。作業を頼む人が、作業を始めるときに「`AGENTS.md` を読んでから作業して」と指示してください。
+- **Claude**：`CLAUDE.md` を自動で読みます。
+- `CLAUDE.md` のルールは、AI の種類にかかわらず、すべての作業に当てはまります。
+
 ## 作業の前に、必ず読むこと
-1. **`CLAUDE.md`**：このリポジトリのルールのすべて。名前は Claude 向けですが、**どの AI も同じルールに従います**。
+1. **`CLAUDE.md`**：このリポジトリのルールのすべて。名前は Claude 向けですが、**AI の種類にかかわらず、同じルールに従います**。
 2. **`docs/BRAND.md`**：名前・ロゴ・表記のルール。
 3. `docs/ROADMAP.md`：決まったことと、いまの進み具合。
 
@@ -19,17 +25,27 @@
 - **事実と違う説明を書かない。** 単語数などの数は、実際のデータと合わせる。
 - **画面の文言は、子どもが分かるやさしい日本語にする。**
 
-## PR を出す前に、全部通す
+## PR を出す前に、手元で通すチェック（CLAUDE.md の「作業の流れ」と同じ）
+**毎回**、次の7つを通す。
+
 ```sh
-node tools/check-words.mjs
-node tools/test-study.mjs
-node tools/test-store.mjs
-node tools/test-rand.mjs
-node tools/check-brand.mjs
-node tools/check-questions.mjs
-node tools/check-version.mjs
-node tools/browser-check.mjs   # 画面や shared/ を変えたとき（はじめは npm install --no-save playwright@1.63.0 と npx playwright install chromium）
+node tools/check-words.mjs      # 共通の単語リスト
+node tools/test-study.mjs       # 連続記録・シールド・今日の目標
+node tools/test-store.mjs       # 保存と読み込み・保存のキー名
+node tools/test-rand.mjs        # 乱数とシャッフル
+node tools/check-brand.mjs      # StudyDesk の名前の書き方
+node tools/check-questions.mjs  # ThreeStep の問題データ
+node tools/check-version.mjs    # shared/ を変えたら版の番号が上がっているか
 ```
+
+**画面（4つのページ）や `shared/` を変えたとき**は、次も通す。はじめての1回だけ、先に `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る。
+
+```sh
+node tools/browser-check.mjs    # 4つのアプリをブラウザで開いて確かめる
+```
+
+- これとは別に、GitHub Actions が、ページ・`shared/`・`tools/`・ドキュメントなど関係するファイルを変えた PR で、上のチェック（`browser-check` もふくむ）とページの部品のチェックを自動で動かす。手元のチェックの代わりにはしない。結果は PR の画面で確かめる。
+- 手元で動かせなかったチェックは、「動かせなかった」と書く（GitHub Actions で通ったことと、手元で通したことは分けて書く）。
 
 ## PR とコミット
 - `main` には直接 push しない。ブランチを作って PR を出す。マージは持ち主がする。

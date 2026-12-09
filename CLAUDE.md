@@ -57,7 +57,8 @@
   - パソコンで確かめるときは、リポジトリのルートで `python3 -m http.server 8000` を動かし、http://localhost:8000/ を開く。
   - スマホで確かめるときは、同じ Wi-Fi から `http://<パソコンの IP アドレス>:8000/` を開く。音声の読み上げは、実機（iPhone の Safari、Android の Chrome）で確かめる。
 - PR の説明には、目的・変更内容・確認したことを日本語で書く（`.github/pull_request_template.md` の形）。
-- Claude 以外の AI（ChatGPT・Codex など）は `AGENTS.md` を読む。ルールを変えたら、`AGENTS.md` の「とくに大事なこと」と PR の確認項目も合わせて直す。
+- `AGENTS.md` は、Claude 以外の AI のためのルールの入口。Codex など `AGENTS.md` に対応したコーディングエージェントは自動で読む。ふつうの ChatGPT などに作業を頼むときは、はじめに「`AGENTS.md` を読んでから作業して」と指示する。ここ（`CLAUDE.md`）のルールは、AI の種類にかかわらず当てはまる。
+- ルールを変えたら、`AGENTS.md`（「とくに大事なこと」・チェック）と `.github/pull_request_template.md`（確認項目）も合わせて直す。
 
 ## データを変えるとき
 

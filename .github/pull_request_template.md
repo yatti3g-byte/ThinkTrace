@@ -8,7 +8,9 @@
 -
 
 ## 確かめたこと
-<!-- 実際にやったことだけを書く。できなかったことは「できなかった」と書く。 -->
+<!-- 実際にやったことだけを書く。できなかったことは「できなかった」と書く。
+     手元で通したものに ✓ を付ける。GitHub Actions の結果は、手元の結果とは分けて書く。 -->
+毎回（手元で）：
 - [ ] `node tools/check-words.mjs`
 - [ ] `node tools/test-study.mjs`
 - [ ] `node tools/test-store.mjs`
@@ -16,8 +18,13 @@
 - [ ] `node tools/check-brand.mjs`
 - [ ] `node tools/check-questions.mjs`
 - [ ] `node tools/check-version.mjs`
-- [ ] `node tools/browser-check.mjs`（画面や `shared/` を変えたとき）
+
+画面や `shared/` を変えたとき（手元で）：
+- [ ] `node tools/browser-check.mjs`
 - [ ] ブラウザで実際に動かした（スマホ幅 390px で、横にはみ出さない）
+
+GitHub Actions：
+- [ ] PR のチェックがすべて成功した
 
 ## ルールの確認
 - [ ] 保存のキー名・保存データの形・公開した問題の id を変えていない（変えたときは、古い形を直す処理とテストを入れた）

@@ -9,7 +9,7 @@
 | WordSphere | `sphere/` | https://yatti3g-byte.github.io/ThinkTrace/sphere/ | A〜Z の円環スペリングクイズ |
 | WordNexus | `nexus/` | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字で最長の単語を作るパズル |
 
-共通の部品は `shared/` にあります（共通の見た目 `base.css`、保存と読み込み `store.js`、短いお知らせとダイアログ `ui.js`、単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、ロゴ・アプリ名・フッターのアプリ一覧 `series-nav.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。4つのアプリはどれも、ヘッダーにアプリのロゴと名前（`<div id="seriesBrand">`）と🔥連続記録・🛡️シールドのボタン、フッター（`<footer id="seriesFoot">`）にアプリの一覧を置く。ほかのアプリへのリンクはフッターの一覧だけにする。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
+共通の部品は `shared/` にあります（共通の見た目 `base.css`、保存と読み込み `store.js`、短いお知らせとダイアログ `ui.js`、乱数とシャッフル `rand.js`、単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、ロゴ・アプリ名・フッターのアプリ一覧 `series-nav.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。4つのアプリはどれも、ヘッダーにアプリのロゴと名前（`<div id="seriesBrand">`）と🔥連続記録・🛡️シールドのボタン、フッター（`<footer id="seriesFoot">`）にアプリの一覧を置く。ほかのアプリへのリンクはフッターの一覧だけにする。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
 
 ## 作り方のルール
 
@@ -37,17 +37,18 @@
 ## 作業の流れ
 
 - `main` には直接 push しない。ブランチを作って PR を出し、マージは持ち主（yatti3g-byte）がする。
-- PR を出す前に、次の5つがすべて通ることを確かめる（GitHub Actions でも動く）。
+- PR を出す前に、次の6つがすべて通ることを確かめる（GitHub Actions でも動く）。
 
   ```sh
   node tools/check-words.mjs      # 共通の単語リスト
   node tools/test-study.mjs       # 連続記録・シールド・今日の目標
   node tools/test-store.mjs       # 保存と読み込み・保存のキー名
+  node tools/test-rand.mjs        # 乱数とシャッフル
   node tools/check-questions.mjs  # ThreeStep の問題データ
   node tools/check-version.mjs    # shared/ を変えたら版の番号が上がっているか（origin/main とくらべる）
   ```
 
-  GitHub Actions は、この5つに加えて、4つのページの部品も確かめる：`shared/` のファイルを版の番号つきで読み込んでいるか（番号が4ページでそろっているか）、`<div id="seriesBrand">`・`<footer id="seriesFoot">`・商標の文・ファビコンがあるか、ページの中にほかのアプリへのリンク（フッターの一覧と重なるもの）を書いていないか。
+  GitHub Actions は、この6つに加えて、4つのページの部品も確かめる：`shared/` のファイルを版の番号つきで読み込んでいるか（番号が4ページでそろっているか）、`<div id="seriesBrand">`・`<footer id="seriesFoot">`・商標の文・ファビコンがあるか、ページの中にほかのアプリへのリンク（フッターの一覧と重なるもの）を書いていないか。
 
 - 画面や `shared/` を変えたら、`node tools/browser-check.mjs` も通す（GitHub Actions でも動く）。4つのアプリをスマホ幅（390px）とパソコン幅（1280px）で開き、エラー・外への通信・ヘッダーとフッター・はみ出し・基本の操作（1問答える・ゲームを始める）・記録を保存できないときのお知らせを確かめる。はじめての1回だけ `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る（入っている Chrome を使うときは `CHROME=/path/to/chrome`）。
 - 新しい画面や操作を足したら、`tools/browser-check.mjs` の確かめる内容も足す。
@@ -60,8 +61,9 @@
 
 - **単語**：`shared/words.js` に1語1行で書く。2つ以上の級に出てくる語は、いちばんやさしい級にする。
 - **ThreeStep の問題**：`reading/questions.js` に書く。問題を増やす・減らすときは、`tools/check-questions.mjs` の `EXPECTED` と、ページ・README の「全◯問」「◯級（◯問）」も合わせる。
-- **`shared/` を変えたら版の番号を上げる。** ページは `shared/` のファイル（`base.css` も）を `?v=YYYYMMDD`（変えた日付。同じ日に2回目からは `YYYYMMDD02` のように2けたの番号を足す）を付けて読み込む。`store.js` はほかの `shared/` より先に読み込み、そのすぐあとに `ui.js` を読み込む。どれか1つでも変えたら、4つのページのすべての `?v=` を同じ新しい番号にする（古いキャッシュと新しいページが組み合わさると、ロゴやフッターが出なくなるため）。番号の付け忘れ・食い違い・上げ忘れは `tools/check-version.mjs` と GitHub Actions が止める。
+- **`shared/` を変えたら版の番号を上げる。** ページは `shared/` のファイル（`base.css` も）を `?v=YYYYMMDD`（変えた日付。同じ日に2回目からは `YYYYMMDD02` のように2けたの番号を足す）を付けて読み込む。`store.js` はほかの `shared/` より先に読み込み、そのすぐあとに `ui.js`・`rand.js` を読み込む。どれか1つでも変えたら、4つのページのすべての `?v=` を同じ新しい番号にする（古いキャッシュと新しいページが組み合わさると、ロゴやフッターが出なくなるため）。番号の付け忘れ・食い違い・上げ忘れは `tools/check-version.mjs` と GitHub Actions が止める。
 - **「今日」の日付は `Study.today()` で決める**（`"YYYY-MM-DD"`、昨日は `Study.today(-1)`）。ページで `new Date()` から日付の文字を作らない（連続記録とアプリごとの「今日解いた」がずれないように。`tools/test-study.mjs` が止める）。
+- **乱数とシャッフルは `Rand`**（`shared/rand.js`：`Rand.shuffle`・`Rand.pick`・`Rand.int`・`Rand.seeded`）。ページで `Math.random` を直接使わない（`tools/test-rand.mjs` が止める）。`Rand.seeded` の計算は WordSphere の「今日のチャレンジ」の問題を決めているので変えない。
 - **選んだ級は全アプリ共通**（`Store.grade()`・`Store.setGrade(g)`、保存先は `thinkTraceSharedGrade`）。ページを開いたときは共通の級を使い、子どもが級のボタンを押したときだけ `Store.setGrade` で書く（開いただけ・カードから別の級の問題を開いただけでは書かない）。WordNexus の「全部の級」はそのアプリだけの選び方で、共通の級には書かない。
 - 学習の記録は、`Study.record("アプリ名", 問題の id)` で残す。アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`。
 - **新しいアプリを足すとき**：次をすべて更新する。

@@ -160,7 +160,7 @@ const PLAY = {
     ok(await page.locator("[data-choice]").count() > 0, "ThreeStep：次の問題に進める");
   },
   async wordsphere(page) {
-    ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
+    ok(await page.evaluate(() => candidates("5", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     const w = await page.evaluate(() => cur().word);
     await page.evaluate(w => { document.getElementById("answer").value = w; }, w);
@@ -168,7 +168,7 @@ const PLAY = {
     ok((await page.textContent("#scoreNum")).trim() === "1", "WordSphere：今日のチャレンジで1問正解できる");
   },
   async wordnexus(page) {
-    ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：5級の共通単語も3級で正解候補になる");
+    ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");
     ok(await page.evaluate(() => solve("ABILITYX".split("")).some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も候補になる");
     ok(await page.locator("[data-level]").count() === 0, "WordNexus：級のボタンがない");
     const help = await page.locator("#helpDlg").textContent();

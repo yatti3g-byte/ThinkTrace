@@ -309,7 +309,7 @@ function pick(kind) {
   if (r.picked.length === 9) setTimeout(() => startPlay(r.picked), 350);
 }
 // 6〜9文字の単語を必ず1つ含め、候補が多くなる9枚を探す。
-// 級を選んだ場合はその級の語を優先し、追加辞書はどの級でも使える。
+// 級を選んだ場合はその級の語を優先して種にし、正解候補は共通辞書全体から探す。
 function autoDeal() {
   const long = [...DICT.values()].filter(w => w.word.length >= 6 && w.word.length <= 9
     && (s.level === "all" || !w.grade || w.grade === s.level));
@@ -402,7 +402,7 @@ function finishRound() {
 
   const best = solve(dealt, s.level).slice(0, 6);
   $("bestTitle").textContent = best.length ? `この9枚で作れる単語（級を問わず・最大 ${best[0].word.length}文字）` : "この9枚で作れる登録単語はありませんでした";
-  $("bestList").innerHTML = best.map(b => `<button class="bw" data-say="${b.word}"><div><b lang="en">${esc(display(b))}</b><span class="g">${b.grade ? `${b.grade}級` : "追加辞書"}・${b.word.length}文字</span>${b.ja ? `<p>${esc(b.pos)}・${esc(b.ja)}</p>` : ""}</div><span class="sp" aria-hidden="true">🔈</span></button>`).join("");
+  $("bestList").innerHTML = best.map(b => `<button class="bw" data-say="${b.word}"><div><b lang="en">${esc(display(b))}</b><span class="g">${b.grade}級・${b.word.length}文字</span>${b.ja ? `<p>${esc(b.pos)}・${esc(b.ja)}</p>` : ""}</div><span class="sp" aria-hidden="true">🔈</span></button>`).join("");
 
   // 今日の学習（シリーズ共通）：単語リストにある単語で答えたラウンドを1回分
   // 「自分で判定」でリストにない単語を答えたときは数えない（でたらめな文字の並びでも点になるため）

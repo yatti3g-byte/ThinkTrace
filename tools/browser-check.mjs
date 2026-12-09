@@ -234,7 +234,7 @@ for (const app of APPS) {
 {
   console.log("WordNexus の初回起動・旧保存データ");
   const f0 = failures;
-  for (const legacy of [null, { level: "4", gradeAt: 123, mode: "standard", time: 60, dict: "strict", best: {} }]) {
+  for (const legacy of [null, { level: "4", gradeAt: 123, mode: "standard", time: 60, dict: "strict", best: {} }, { mode: "standard", time: 60, dict: "strict", best: { "standard-all": 40, "standard-4": 55 } }]) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     await ctx.addInitScript(QUIET);
     if (legacy) await ctx.addInitScript(value => localStorage.setItem("wordNexusV1", JSON.stringify(value)), legacy);
@@ -243,6 +243,7 @@ for (const app of APPS) {
     await page.goto(`${ORIGIN}${BASE}nexus/`); await page.waitForTimeout(300);
     ok(await page.locator("#setup").isVisible(), legacy ? "WordNexus：旧保存データでも起動する" : "WordNexus：保存データなしで起動する");
     ok(await page.locator("[data-level]").count() === 0, "WordNexus：初回・旧保存データでも級ボタンがない");
+    if (legacy && legacy.best && legacy.best["standard-4"]) ok((await page.locator("#bestText").textContent()).includes("55点"), "WordNexus：旧形式の自己ベストの最高点55点を引き継ぐ");
     ok(errors.length === 0, `WordNexus：起動時にエラーが出ない${errors.length ? "\\n      " + errors.join("\\n      ") : ""}`);
     await ctx.close();
   }

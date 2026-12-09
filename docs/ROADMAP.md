@@ -23,6 +23,7 @@
 - 仕上げ：4つのアプリの上にアプリの切り替え（`shared/series-nav.js`）、ThinkTrace も連続記録に参加、ThreeStep の連続記録の画面を共通の `study-ui.js` に置きかえ、WordNexus の「自分で判定」で答えたラウンドは今日の学習に数えない
 - StudyDesk ブランド：ロゴ（机の上の4枚のカード）、1行のヘッダー、全アプリ同じフッター、重複していたアプリへのリンクを削除（PR #13）
 - shared/ の読み込みに版の番号（PR #14）
+- 名前の統一：検索エンジン・SNS・ホーム画面向けの情報も StudyDesk（シリーズ名）・各アプリ名にそろえる（`<title>`・説明・構造化データ・README の見出し）。`tools/check-brand.mjs`
 - PWA：`sw.js`（オフラインで開ける。ページはネットワークが先）、各アプリの `manifest.webmanifest` とアイコン（ホーム画面に追加）
 - 乱数とシャッフル：`shared/rand.js`（`Rand`）にまとめる。WordSphere の今日のチャレンジの問題は変えない
 - 別のタブとの同期：同じアプリを2つのタブで開いても進み具合を消さない（`Store.watch`。ThreeStep・ThinkTrace は読み直し、WordSphere・WordNexus は自己ベストの高いほうを残す）

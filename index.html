@@ -57,6 +57,7 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 .option{border:0;background:none;border-radius:0;padding:4px 0;font-size:14px;color:#3d4a60;cursor:default}.option b{color:#8a94a6;font-weight:700;margin-right:9px;font-size:12px}.option.correct{color:var(--green);font-weight:800;background:none;border:0}.option.correct b{color:var(--green)}.option.correct:after{content:" ✓"}
 .think{margin-top:20px;background:var(--blue2);border:1.5px solid #c8d6fb;border-radius:16px;padding:16px}.think-head{margin-bottom:6px}
 .think .method-title{font-size:16px;font-weight:800;margin:0 0 12px;color:var(--ink)}
+.method-hint{font-size:12px;color:var(--muted);margin:-6px 0 12px}
 .methods{gap:9px}.method{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #b8c9f3;border-radius:13px;padding:13px 14px;font-size:14px;font-weight:600;line-height:1.55;color:var(--ink);box-shadow:0 2px 0 #c8d6fb;min-height:56px;transition:transform .12s,border-color .12s,background .12s}
 .method:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}
 .method .num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--blue2);color:var(--blue);font-weight:800;display:grid;place-items:center;font-size:13px;margin-top:-1px}.method .mtext{flex:1}.method .badge{flex:none;font-size:10px;font-weight:800;border-radius:99px;padding:3px 8px;white-space:nowrap;align-self:center}.method .badge:empty{display:none}
@@ -165,7 +166,8 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
       <div class="think" id="think">
         <div class="think-head"><span class="q-step on"><b>2</b>考え方を選ぶ</span></div>
         <div class="method-title">どこに注目すれば、答えが分かりますか？</div>
-        <div class="methods" id="methodChoices" role="radiogroup" aria-label="考え方の選択肢"></div>
+        <p class="method-hint">押すと、答えが決まるよ</p>
+        <div class="methods" id="methodChoices" role="group" aria-label="考え方の選択肢"></div>
       </div>
       <div class="feedback" id="feedback" aria-live="polite" tabindex="-1"></div>
       <div class="next-row" id="nextRow"><button class="btn big" id="nextBtn">次の問題へ →</button></div>
@@ -784,7 +786,7 @@ function showQ(){
  $("qOptions").className="options"+(q.o.some(o=>o.length>22)?" wide":"");
  $("qOptions").innerHTML=q.o.map((o,i)=>`<div class="option" data-i="${i}"><b>${L[i]}</b>${esc(o)}</div>`).join("");
  perm=shuffle(pickMethods(q));
- $("methodChoices").innerHTML=perm.map((mi,pos)=>`<button class="method" role="radio" aria-checked="false" data-pos="${pos}"><span class="num">${pos+1}</span><span class="mtext">${esc(q.m[mi])}</span><span class="badge"></span></button>`).join("");
+ $("methodChoices").innerHTML=perm.map((mi,pos)=>`<button class="method" data-pos="${pos}"><span class="num">${pos+1}</span><span class="mtext">${esc(q.m[mi])}</span><span class="badge"></span></button>`).join("");
  $("feedback").className="feedback";$("feedback").innerHTML="";
  $("nextRow").className="next-row";
  $("nextBtn").textContent=sess.i===sess.list.length-1?"結果を見る →":"次の問題へ →";
@@ -806,7 +808,7 @@ function pickMethods(q){
 }
 function selectMethod(t){
  selected=+t.dataset.pos;
- document.querySelectorAll(".method").forEach(x=>{const on=x===t;x.classList.toggle("selected",on);x.setAttribute("aria-checked",on)});
+ document.querySelectorAll(".method").forEach(x=>{const on=x===t;x.classList.toggle("selected",on)});
  submit();
 }
 const QJA={"How much is a ticket for a student?": "学生のチケットはいくらですか？", "When can you NOT visit the museum?": "博物館に行けないのはいつですか？", "What should you do to join the club?": "部に入るには、何をすればよいですか？", "What time should Emma come to the park?": "エマは何時に公園に来ればよいですか？", "What did Taro do after lunch?": "タロウは昼食のあとに何をしましたか？", "What did Yuki do before breakfast?": "ユキは朝食の前に何をしましたか？", "What did Ken do last?": "ケンが最後にしたことは何ですか？", "Why didn't Mika go to the park?": "ミカはなぜ公園に行かなかったのですか？", "Why did Tom's team win the game?": "トムのチームはなぜ試合に勝ったのですか？", "Why is the new computer popular?": "新しいコンピュータはなぜ人気があるのですか？", "What time can people go into the hall?": "何時から会場に入れますか？", "What does Maki want Lisa to do by Friday?": "マキは金曜日までにリサに何をしてほしいのですか？", "What did Emi do first?": "エミが最初にしたことは何ですか？", "Why does the writer enjoy visiting Kyoto?": "書き手はなぜ京都を訪れるのを楽しんでいるのですか？", "When does the museum close?": "博物館は何時に閉まりますか？", "What does Lisa's brother play?": "リサの弟は何を演奏しますか？", "Where did Tom go last summer?": "トムは去年の夏にどこへ行きましたか？", "How much is the ticket?": "切符はいくらですか？", "How many books can you borrow at one time?": "一度に何冊の本を借りられますか？", "When should you arrive?": "何時に着けばよいですか？", "What is the writer's second reason?": "書き手の2つ目の理由は何ですか？", "When will the concert start?": "コンサートはいつ始まりますか？"};
@@ -853,6 +855,7 @@ function submit(){
  $("nextRow").className="next-row show";
  render();renderModes();renderSide(q,true);
  box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+ box.focus({preventScroll:true});
 }
 function trapHtml(q){
  const m=q.m[perm[selected]],tk=trapOf(m),T=TRAP[tk],bestPos=perm.indexOf(0);

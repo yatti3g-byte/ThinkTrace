@@ -219,9 +219,10 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
 <div class="tt-toast" id="ttToast" role="status" hidden></div>
-<script src="shared/study.js?v=20261209"></script>
-<script src="shared/study-ui.js?v=20261209"></script>
-<script src="shared/series-nav.js?v=20261209" data-app="thinktrace"></script>
+<script src="shared/store.js?v=2026120902"></script>
+<script src="shared/study.js?v=2026120902"></script>
+<script src="shared/study-ui.js?v=2026120902"></script>
+<script src="shared/series-nav.js?v=2026120902" data-app="thinktrace"></script>
 <script>
 const RAW5=[
 // ===== 文法を見抜く力 =====
@@ -616,9 +617,9 @@ const LABEL={mastered:"定着",candidate:"定着候補",learning:"学習中",rev
 
 /* ---- grade ---- */
 let grade="3";
-try{const gs=localStorage.getItem("thinkTraceGrade");if(GRADES[gs])grade=gs}catch(e){}
+{const gs=Store.readText("thinkTraceGrade");if(GRADES[gs])grade=gs}
 let groups,SK,QS;
-function setGrade(g){grade=g;groups=GRADES[g].groups;SK=groups.flatMap(x=>x.items);QS=ALLQ.filter(q=>q.g===g);try{localStorage.setItem("thinkTraceGrade",g)}catch(e){}}
+function setGrade(g){grade=g;groups=GRADES[g].groups;SK=groups.flatMap(x=>x.items);QS=ALLQ.filter(q=>q.g===g);Store.writeText("thinkTraceGrade",g)}
 setGrade(grade);
 const groupOf=s=>groups.find(g=>g.items.includes(s));
 const qCount=s=>QS.filter(q=>q.s===s).length;
@@ -657,15 +658,15 @@ const KEY="thinkTraceV4";
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 let st={skills:{},qs:{}};
 try{
- const raw=localStorage.getItem(KEY);
- if(raw)st=JSON.parse(raw);
+ const cur=Store.read(KEY,null);
+ if(cur)st=cur;
  else{
-  const v3=JSON.parse(localStorage.getItem("thinkTraceV3")||"null");
+  const v3=Store.read("thinkTraceV3",null);
   if(v3)st=v3;
   else{
-   const v2=JSON.parse(localStorage.getItem("thinkTraceV2")||"null");
+   const v2=Store.read("thinkTraceV2",null);
    if(v2){for(const k in v2.skills||{})st.skills["3:"+k]=v2.skills[k];st.qs=v2.qs||{}}
-   else{const old=JSON.parse(localStorage.getItem("thinkTraceProgress")||localStorage.getItem("thinkEnglishProgress")||"{}");
+   else{const old=Store.read("thinkTraceProgress",null)||Store.read("thinkEnglishProgress",null)||{};
     for(const k in old)st.skills["3:"+k]={status:old[k].status}}
   }
   /* 旧ルールの「定着」は「定着候補」に移し、すぐに確認問題を出す */
@@ -678,7 +679,7 @@ try{
  }
  st.skills=st.skills||{};st.qs=st.qs||{};st.traps=st.traps||{};
 }catch(e){st={skills:{},qs:{},traps:{}}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const save=()=>Store.write(KEY,st);
 const skey=s=>grade+":"+s;
 const statusOf=s=>st.skills[skey(s)]?.status||"new";
 const isDue=s=>{const k=st.skills[skey(s)];return !!k&&k.status==="candidate"&&(k.candDay||"")<today()};

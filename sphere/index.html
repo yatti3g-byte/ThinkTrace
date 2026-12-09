@@ -199,12 +199,13 @@ dialog.help{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="../shared/words.js?v=20261209"></script>
-<script src="../shared/study.js?v=20261209"></script>
-<script src="../shared/study-ui.js?v=20261209"></script>
-<script src="../shared/speech.js?v=20261209"></script>
-<script src="../shared/sfx.js?v=20261209"></script>
-<script src="../shared/series-nav.js?v=20261209" data-app="wordsphere"></script>
+<script src="../shared/store.js?v=2026120902"></script>
+<script src="../shared/words.js?v=2026120902"></script>
+<script src="../shared/study.js?v=2026120902"></script>
+<script src="../shared/study-ui.js?v=2026120902"></script>
+<script src="../shared/speech.js?v=2026120902"></script>
+<script src="../shared/sfx.js?v=2026120902"></script>
+<script src="../shared/series-nav.js?v=2026120902" data-app="wordsphere"></script>
 <script>
 const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");
@@ -219,11 +220,11 @@ const dayStr = Study._dayStr;
 
 // ---- 設定と最高記録 ----
 let pref = { grade: "5", time: 240, input: "panel", voice: true, best: {} };
-try { pref = Object.assign(pref, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+try { pref = Object.assign(pref, Store.read(KEY, {})); } catch (e) {}
 if (!GRADES[pref.grade]) pref.grade = "5";
 if (![0, 240].includes(+pref.time)) pref.time = 240;
 if (!pref.best || typeof pref.best !== "object") pref.best = {};
-const savePref = () => { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch (e) {} };
+const savePref = () => Store.write(KEY, pref);
 
 // ---- 出題 ----
 // その級の語のうち、文字 c で始まる語。Q・X・Y・Z は、c を含む語も候補にする

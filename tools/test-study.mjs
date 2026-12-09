@@ -142,4 +142,29 @@ test("120日より前の日ごとの記録は消す（連続記録・シール�
   assert.ok(Object.keys(saved.days).length <= 121); assert.equal(S.state().streak, 130);
 });
 
+test("保存に失敗している間も、画面を開いている間の進み具合は消えない。保存できるようになったら最新を保存する", () => {
+  const c = clock(), st = memStorage(), S = create({ storage: st, now: c.now });
+  S.record("threestep", "a");
+  const before = st.getItem("thinkTraceStudyV1");
+  let full = true; const real = st.setItem;
+  st.setItem = (k, v) => { if (full) throw new Error("QuotaExceededError"); real(k, v); };
+  S.record("threestep", "b"); S.record("wordnexus", "c");
+  assert.equal(S.state().today.n, 3); assert.equal(S.state().today.done, true);
+  assert.equal(S.record("threestep", "b").counted, false);
+  assert.equal(st.getItem("thinkTraceStudyV1"), before);
+  full = false;
+  S.record("wordsphere", "d");
+  const saved = JSON.parse(st.getItem("thinkTraceStudyV1"));
+  assert.equal(saved.days[ymd(c.now())].n, 4);
+  assert.equal(S.state().today.n, 4);
+});
+
+test("保存できたあとは、ほかのタブが保存した記録を読む（memory にしがみつかない）", () => {
+  const c = clock(), st = memStorage(), S = create({ storage: st, now: c.now });
+  S.record("threestep", "a");
+  const other = create({ storage: st, now: c.now });
+  other.record("wordnexus", "x"); other.record("wordnexus", "y");
+  assert.equal(S.state().today.n, 3);
+});
+
 console.log(process.exitCode ? "\n失敗したテストがあります" : `\n${passed}件のテストがすべて通りました ✓`);

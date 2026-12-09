@@ -8,7 +8,7 @@
   const KEY = "thinkTraceSfxMuted";
   let ctx = null;
   let muted = false;
-  try { muted = root.localStorage.getItem(KEY) === "1"; } catch (e) {}
+  try { muted = (root.Store ? root.Store.readText(KEY) : root.localStorage.getItem(KEY)) === "1"; } catch (e) {}
 
   function audio() {
     if (muted) return null;
@@ -43,7 +43,7 @@
 
   root.Sfx = {
     play(name) { try { (SOUNDS[name] || (() => {}))(); } catch (e) {} },
-    setMuted(m) { muted = !!m; try { root.localStorage.setItem(KEY, muted ? "1" : "0"); } catch (e) {} },
+    setMuted(m) { muted = !!m; try { if (root.Store) root.Store.writeText(KEY, muted ? "1" : "0"); else root.localStorage.setItem(KEY, muted ? "1" : "0"); } catch (e) {} },
     isMuted: () => muted,
   };
 })(window);

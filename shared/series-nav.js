@@ -1,4 +1,4 @@
-// StudyDesk 共通のブランド表示：ヘッダーのロゴ・アプリ名と、フッターのアプリ一覧
+// StudyDesk 共通のブランド表示：ヘッダーのロゴ・アプリ名と、フッターのアプリ一覧、記録を保存できないときのお知らせ
 //
 // 使い方：
 //   ヘッダーに <div id="seriesBrand"></div>
@@ -58,6 +58,7 @@
   .sd-foot .sd-support{color:var(--blue,#315fce);font-weight:750;text-decoration:none}
   .sd-foot .sd-support:hover{text-decoration:underline}
   .sd-foot .sd-legal{font-size:11px}
+  .sd-warn{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--amberbg,#fff4df);color:var(--amber,#a86a13);font-size:13px;font-weight:700;line-height:1.6}
   /* スマホ：1行目にアプリ名と連続記録、2行目にそのアプリの道具（級・音・遊び方など） */
   @media(max-width:600px){
     .sd-apps{grid-template-columns:1fr}
@@ -92,6 +93,19 @@
       foot.insertAdjacentHTML("afterbegin", head);
     }
   }
+  // 記録を保存できないとき（プライベートモードや、保存をとめる設定など）は、ヘッダーの下で知らせる
+  function showSaveNotice() {
+    if (document.getElementById("sdWarn")) return;
+    const p = document.createElement("p");
+    p.id = "sdWarn"; p.className = "sd-warn"; p.setAttribute("role", "status");
+    p.textContent = "このブラウザでは、学習の記録を保存できません。おうちの人に、ブラウザの設定（プライベートモードなど）を見てもらってね。";
+    const brand = document.getElementById("seriesBrand");
+    const head = brand && brand.closest("header");
+    if (head) head.after(p); else document.body.prepend(p);
+  }
+  function watchSave() { if (root.Store) root.Store.onFail(showSaveNotice); }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchSave); else watchSave();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
   root.SeriesNav = { series: SERIES, apps: APPS, logo, render };
 })(window);

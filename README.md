@@ -80,6 +80,7 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 
 | ファイル | 役割 |
 |---|---|
+| `shared/store.js` | 保存と読み込み（`Store`）。4つのアプリと `shared/` は localStorage をこれを通して使う。キー名の一覧（`KEYS`）もここ。こわれた記録は `キー名_broken` に残す |
 | `shared/words.js` | 共通の単語リスト（1語1行）。級と訳はここだけで決める |
 | `shared/study.js` | 連続記録・シールド・今日の目標（`Study`）。保存先は localStorage の `thinkTraceStudyV1` |
 | `shared/study-ui.js` | 連続記録とシールドの画面（`StudyUI`）。ボタン1つにつなぐだけで使える |
@@ -116,6 +117,7 @@ A〜Z の26文字それぞれについて、日本語の意味から英単語を
 ```sh
 node tools/check-words.mjs     # 単語リストのチェック
 node tools/test-study.mjs      # 連続記録・シールド・今日の目標のテスト
+node tools/test-store.mjs      # 保存と読み込み・保存のキー名のテスト
 node tools/check-questions.mjs # ThreeStep の問題データのチェック
 ```
 

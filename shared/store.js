@@ -7,6 +7,8 @@
 //   Store.writeText("thinkTraceGrade", "4") 文字のまま保存する
 //   Store.available                         この画面で保存できるか
 //   Store.onFail(fn)                        保存に失敗したら1回だけ知らせる（series-nav.js が画面にお知らせを出す）
+//   Store.grade()                           全アプリ共通の「選んだ級」{ grade: "5"|"4"|"3", at: 選んだ時刻 }（まだないときは null）
+//   Store.setGrade("4")                     級を選んだ（子どもが級のボタンを押した）ときだけ呼ぶ。ほかのアプリも次からこの級ではじまる
 //
 // 記録を消さないための決まり：
 // - 読んだ JSON がこわれていたら、元の文字を「キー名_broken」に残してから fallback を返す。
@@ -25,6 +27,7 @@
     wordSphereV1: "WordSphere の設定と自己ベスト",
     wordNexusV1: "WordNexus の設定と自己ベスト",
     thinkTraceSfxMuted: "効果音を消しているか（全アプリ共通）",
+    thinkTraceSharedGrade: "選んだ級（全アプリ共通）",
   };
   // 昔の ThinkTrace のキー。新しい形に引き継ぐために読むだけで、書かない
   const LEGACY_KEYS = {
@@ -73,8 +76,20 @@
       return writeText(key, text);
     }
 
+    // 全アプリ共通の「選んだ級」。級のボタンを押したときだけ書く（開いただけでは書かない）
+    const GRADE_KEY = "thinkTraceSharedGrade", GRADES = ["5", "4", "3"];
+    function grade() {
+      const g = read(GRADE_KEY, null);
+      if (!g || typeof g !== "object" || !GRADES.includes(g.grade)) return null;
+      return { grade: g.grade, at: Number.isFinite(+g.at) ? +g.at : 0 };
+    }
+    function setGrade(g, now = Date.now()) {
+      if (!GRADES.includes(String(g))) return false;
+      return write(GRADE_KEY, { grade: String(g), at: now });
+    }
+
     return {
-      KEYS, LEGACY_KEYS,
+      KEYS, LEGACY_KEYS, grade, setGrade,
       get available() { return available; },
       get failed() { return failed; },
       read, write, readText, writeText,

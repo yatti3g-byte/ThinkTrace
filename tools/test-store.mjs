@@ -81,6 +81,19 @@ test("shared/study.js も、こわれた連続記録を thinkTraceStudyV1_broken
   assert.equal(st._m.get("thinkTraceStudyV1_broken"), "not json");
 });
 
+test("選んだ級（全アプリ共通）：ボタンを押したときだけ書く。5・4・3級だけ", () => {
+  const st = memStorage(), S = create(st);
+  assert.equal(S.grade(), null);
+  assert.equal(S.setGrade("4", 1000), true);
+  assert.equal(JSON.stringify(S.grade()), '{"grade":"4","at":1000}');
+  assert.equal(S.setGrade("all"), false); assert.equal(S.setGrade("2"), false);
+  assert.equal(S.grade().grade, "4");
+  st._m.set("thinkTraceSharedGrade", JSON.stringify({ grade: "1", at: 5 }));
+  assert.equal(S.grade(), null);
+  st._m.set("thinkTraceSharedGrade", JSON.stringify({ grade: "3" }));
+  assert.equal(JSON.stringify(S.grade()), '{"grade":"3","at":0}');
+});
+
 console.log("保存のキー名");
 
 const S = create(memStorage());

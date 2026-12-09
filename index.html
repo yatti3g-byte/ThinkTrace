@@ -219,10 +219,10 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
 <div class="tt-toast" id="ttToast" role="status" hidden></div>
-<script src="shared/store.js?v=2026120903"></script>
-<script src="shared/study.js?v=2026120903"></script>
-<script src="shared/study-ui.js?v=2026120903"></script>
-<script src="shared/series-nav.js?v=2026120903" data-app="thinktrace"></script>
+<script src="shared/store.js?v=2026120904"></script>
+<script src="shared/study.js?v=2026120904"></script>
+<script src="shared/study-ui.js?v=2026120904"></script>
+<script src="shared/series-nav.js?v=2026120904" data-app="thinktrace"></script>
 <script>
 const RAW5=[
 // ===== 文法を見抜く力 =====
@@ -617,7 +617,7 @@ const LABEL={mastered:"定着",candidate:"定着候補",learning:"学習中",rev
 
 /* ---- grade ---- */
 let grade="3";
-{const gs=Store.readText("thinkTraceGrade");if(GRADES[gs])grade=gs}
+{const sg=Store.grade(),gs=Store.readText("thinkTraceGrade");if(sg)grade=sg.grade;else if(GRADES[gs])grade=gs} /* 選んだ級は全アプリ共通（Store.grade） */
 let groups,SK,QS;
 function setGrade(g){grade=g;groups=GRADES[g].groups;SK=groups.flatMap(x=>x.items);QS=ALLQ.filter(q=>q.g===g);Store.writeText("thinkTraceGrade",g)}
 setGrade(grade);
@@ -904,7 +904,7 @@ function switchTab(name){document.querySelectorAll(".tab").forEach(b=>b.classLis
 /* ---- events ---- */
 document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t||t.disabled)return;
- if(t.dataset.grade){if(t.dataset.grade!==grade){setGrade(t.dataset.grade);sess=null}const cur=document.querySelector(".tab.active").dataset.tab;return switchTab(t.closest("#emptyCard")?"lesson":cur)}
+ if(t.dataset.grade){if(t.dataset.grade!==grade){setGrade(t.dataset.grade);ttToast(Store.setGrade(grade)?`${GRADES[grade].label}にしました。ほかのアプリも${GRADES[grade].label}ではじまります`:`${GRADES[grade].label}にしました`);sess=null}const cur=document.querySelector(".tab.active").dataset.tab;return switchTab(t.closest("#emptyCard")?"lesson":cur)}
  if(t.dataset.tab)return switchTab(t.dataset.tab);
  if(t.dataset.go)return switchTab(t.dataset.go);
  if(t.dataset.mode)return startSession(t.dataset.mode);

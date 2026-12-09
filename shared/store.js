@@ -10,6 +10,9 @@
 //   Store.watch("threeStepV1", fn)         ほかのタブ（別のアプリ・同じアプリ）がこのキーを書きかえたら fn() を呼ぶ。
 //                                           タブにもどってきたとき（スマホで裏にあったタブなど）にも確かめる。
 //                                           ページは fn の中で記録を読み直す（古い記録で上書きして、ほかのタブの進み具合を消さないため）
+//   Store.exportAll()                      バックアップ：4つのアプリの記録を1つのオブジェクトにまとめる（ファイルに書き出す用）
+//   Store.importAll(バックアップ)            バックアップの記録に置きかえる。置きかえる前の記録は thinkTraceBeforeRestore に残す
+//   Store.undoImport()                     読み込む前の記録にもどす（Store.canUndoImport() で、もどせるか分かる）
 //   Store.grade()                           全アプリ共通の「選んだ級」{ grade: "5"|"4"|"3", at: 選んだ時刻 }（まだないときは null）
 //   Store.setGrade("4")                     級を選んだ（子どもが級のボタンを押した）ときだけ呼ぶ。ほかのアプリも次からこの級ではじまる
 //
@@ -31,6 +34,7 @@
     wordNexusV1: "WordNexus の設定と自己ベスト",
     thinkTraceSfxMuted: "効果音を消しているか（全アプリ共通）",
     thinkTraceSharedGrade: "選んだ級（全アプリ共通）",
+    thinkTraceBeforeRestore: "バックアップを読み込む前の記録（もとにもどす用。バックアップには入れない）",
   };
   // 昔の ThinkTrace のキー。新しい形に引き継ぐために読むだけで、書かない
   const LEGACY_KEYS = {
@@ -109,8 +113,87 @@
       }
     }
 
+    // ---- バックアップ（書き出し・読み込み） ----
+    // 中身は、保存されている文字をそのまま入れる（形を変えないので、どの版の記録でもそのままもどせる）
+    const FORMAT = "studydesk-backup", RESTORE_KEY = "thinkTraceBeforeRestore";
+    const backupKeys = () => [...Object.keys(KEYS), ...Object.keys(LEGACY_KEYS)].filter(k => k !== RESTORE_KEY);
+    function exportAll(now = Date.now()) {
+      const data = {};
+      for (const k of backupKeys()) { const raw = readText(k); if (raw != null) data[k] = raw; }
+      return { format: FORMAT, version: 1, exportedAt: new Date(now).toISOString(), data };
+    }
+    // キーごとの中身の形（読み込む前に確かめる。形がちがうものを保存すると、アプリが動かなくなるため）
+    const isObj = v => !!v && typeof v === "object" && !Array.isArray(v);
+    const json = test => raw => { try { return test(JSON.parse(raw)); } catch (e) { return false; } };
+    const SHAPES = {
+      thinkTraceStudyV1: json(v => isObj(v) && (v.days === undefined || isObj(v.days))),
+      thinkTraceV4: json(isObj), thinkTraceV3: json(isObj), thinkTraceV2: json(isObj),
+      thinkTraceProgress: json(isObj), thinkEnglishProgress: json(isObj),
+      threeStepV1: json(v => isObj(v) && (v.solved === undefined || Array.isArray(v.solved)) && (v.qs === undefined || isObj(v.qs))),
+      wordSphereV1: json(v => isObj(v) && (v.best === undefined || isObj(v.best))),
+      wordNexusV1: json(v => isObj(v) && (v.best === undefined || isObj(v.best))),
+      thinkTraceSharedGrade: json(v => isObj(v) && ["5", "4", "3"].includes(v.grade)),
+      thinkTraceGrade: raw => ["5", "4", "3"].includes(raw),
+      thinkTraceSfxMuted: raw => raw === "0" || raw === "1",
+    };
+    const MAX_BACKUP = 4 * 1024 * 1024; // 4MB（ブラウザの保存場所はふつう 5MB くらい）
+    // バックアップとして正しいかを確かめる。正しければ { ok: true, data, exportedAt }、ちがえば { ok: false, error: 子ども・おうちの人向けの文 }
+    function checkBackup(obj) {
+      const bad = error => ({ ok: false, error });
+      if (!obj || typeof obj !== "object" || obj.format !== FORMAT) return bad("StudyDesk の記録のファイルではありません。");
+      if (obj.version !== 1) return bad("このファイルは、新しい版の StudyDesk で書き出されたため読み込めません。ページを開き直してから、もう一度ためしてください。");
+      if (!obj.data || typeof obj.data !== "object") return bad("ファイルの中身がこわれています。");
+      const keys = backupKeys(), data = {};
+      for (const [k, v] of Object.entries(obj.data)) {
+        if (!keys.includes(k)) continue; // 知らない項目は読まない
+        if (typeof v !== "string") return bad("ファイルの中身がこわれています。");
+        const shape = SHAPES[k];
+        if (!shape || !shape(v)) {
+          if (k in LEGACY_KEYS) continue; // 昔のキーは引き継ぎに読むだけなので、形がちがえば読みとばす
+          return bad(`ファイルの中身がこわれています（${KEYS[k] || k}）。`);
+        }
+        data[k] = v;
+      }
+      if (!Object.keys(data).length) return bad("このファイルには記録が入っていません。");
+      if (Object.values(data).reduce((n, v) => n + v.length, 0) > MAX_BACKUP) return bad("ファイルが大きすぎて読み込めません。");
+      return { ok: true, data, exportedAt: typeof obj.exportedAt === "string" ? obj.exportedAt : null };
+    }
+    // 記録をそっくり置きかえる（ファイルにないキーは消す。まざらないように）
+    // 先に、ファイルにないキーを消して場所をあけてから書く（容量不足で失敗しにくくするため）
+    function replaceAll(data) {
+      for (const k of backupKeys()) {
+        if (k in data) continue;
+        try { storage.removeItem(k); seen[k] = null; } catch (e) { return false; }
+      }
+      for (const k of backupKeys()) if (k in data && !writeText(k, data[k])) return false;
+      return true;
+    }
+    function importAll(obj, now = Date.now()) {
+      if (!available) return { ok: false, error: "このブラウザでは、記録を保存できません。" };
+      const c = checkBackup(obj); if (!c.ok) return c;
+      // 置きかえる前の記録を残しておく（まちがえて読み込んでも、もどせるように）
+      if (!writeText(RESTORE_KEY, JSON.stringify(exportAll(now)))) return { ok: false, error: "保存する場所がいっぱいで、読み込めませんでした。" };
+      if (!replaceAll(c.data)) {
+        // もどせたかどうかを、そのまま伝える（もどせなかったのに「もどしました」と言わない）
+        if (undoImport()) return { ok: false, error: "保存する場所が足りず、途中で読み込めなくなりました。記録は読み込む前の状態にもどしました。" };
+        return { ok: false, partial: true, error: "保存する場所が足りず、途中で読み込めなくなりました。記録の一部だけが置きかわっているかもしれません。ほかのタブを閉じてから「読み込む前の記録にもどす」を押してください。" };
+      }
+      return { ok: true, count: Object.keys(c.data).length, exportedAt: c.exportedAt };
+    }
+    function canUndoImport() { return !!readText(RESTORE_KEY); }
+    // 読み込む前の記録は、この端末で書いたものなので、形の確かめはせずに、そのままもどす
+    function undoImport() {
+      const before = read(RESTORE_KEY, null);
+      if (!isObj(before) || before.format !== FORMAT || !isObj(before.data)) return false;
+      const data = {};
+      for (const k of backupKeys()) if (typeof before.data[k] === "string") data[k] = before.data[k];
+      if (!replaceAll(data)) return false; // もどす用の記録は消さずに残す（もう一度ためせるように）
+      try { storage.removeItem(RESTORE_KEY); seen[RESTORE_KEY] = null; } catch (e) {}
+      return true;
+    }
+
     return {
-      KEYS, LEGACY_KEYS, grade, setGrade, watch, check,
+      KEYS, LEGACY_KEYS, grade, setGrade, watch, check, exportAll, checkBackup, importAll, canUndoImport, undoImport,
       get available() { return available; },
       get failed() { return failed; },
       read, write, readText, writeText,

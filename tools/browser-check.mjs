@@ -345,6 +345,45 @@ for (const app of APPS) {
   console.log(`  4つのアプリ${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
+// 記録のバックアップ（🔥のボタンの画面）：書き出したファイルを読み込むと、同じ記録にもどる。読み込む前にももどせる
+{
+  console.log("記録のバックアップ");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, acceptDownloads: true });
+  await ctx.addInitScript(QUIET);
+  const page = await ctx.newPage(); page.setDefaultTimeout(8000);
+  const errors = []; page.on("pageerror", e => errors.push(e.message));
+  const go = async p => { await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(300); await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); };
+  const openStreak = async () => { await page.click("#streakBtn"); await page.waitForTimeout(150); };
+  // ThreeStep で1問正解してから書き出す
+  await go("reading/"); if (await page.isVisible("#introOk")) await page.click("#introOk");
+  const q = await page.evaluate(() => ({ id: cur().id, i: cur().answerIndex }));
+  await page.click(`[data-choice="${q.i}"]`); await page.waitForTimeout(300);
+  await openStreak();
+  const [download] = await Promise.all([page.waitForEvent("download"), page.click("[data-sui-export]")]);
+  ok(/^studydesk-kiroku-\d{4}-\d{2}-\d{2}\.json$/.test(download.suggestedFilename()), `書き出したファイルの名前（${download.suggestedFilename()}）`);
+  const file = await download.path();
+  const backup = JSON.parse(fs.readFileSync(file, "utf8"));
+  ok(backup.format === "studydesk-backup" && JSON.parse(backup.data.threeStepV1).solved.includes(q.id) && !!backup.data.thinkTraceStudyV1, "書き出したファイルに、ThreeStep の正解と連続記録が入っている");
+  // 記録を消してから読み込む（機種を変えたときと同じ）
+  await page.evaluate(() => localStorage.clear()); await go("sphere/"); await openStreak();
+  await page.setInputFiles("[data-sui-file]", file); await page.waitForTimeout(200);
+  ok(await page.isVisible("[data-sui-confirm]"), "読み込む前に「置きかえます」と確かめる");
+  await Promise.all([page.waitForNavigation(), page.click("[data-sui-go]")]); await page.waitForTimeout(300);
+  ok(await page.evaluate(id => (Store.read("threeStepV1", {}).solved || []).includes(id) && Study.state().today.n >= 1, q.id), "読み込むと、ThreeStep の正解と今日の学習がもどる（ほかのアプリの画面からでも）");
+  // まちがったファイルは読まない
+  await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); await openStreak();
+  const badFile = path.join(path.dirname(file), "not-studydesk.json"); fs.writeFileSync(badFile, '{"hello":1}');
+  await page.setInputFiles("[data-sui-file]", badFile); await page.waitForTimeout(200);
+  ok(((await page.textContent("[data-sui-msg]")) || "").includes("StudyDesk の記録のファイルではありません") && !(await page.isVisible("[data-sui-confirm]")), "StudyDesk の記録でないファイルは読まない");
+  // 読み込む前の記録（からっぽ）にもどす
+  ok(await page.isVisible("[data-sui-undo]"), "「読み込む前の記録にもどす」が出る");
+  await Promise.all([page.waitForNavigation(), page.click("[data-sui-undo]")]); await page.waitForTimeout(300);
+  ok(await page.evaluate(() => !(Store.read("threeStepV1", {}).solved || []).length && !Store.canUndoImport()), "読み込む前の記録にもどせる");
+  ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
+  console.log(`  書き出し・読み込み・もどす${failures > f0 ? "" : " ✓"}`);
+  await ctx.close();
+}
 // 保存できないときは、「ほかのアプリも」と言わない（共通の級を保存できていないため）
 {
   const f0 = failures;

@@ -160,6 +160,7 @@ const PLAY = {
     ok(await page.locator("[data-choice]").count() > 0, "ThreeStep：次の問題に進める");
   },
   async wordsphere(page) {
+    ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     const w = await page.evaluate(() => cur().word);
     await page.evaluate(w => { document.getElementById("answer").value = w; }, w);
@@ -167,8 +168,14 @@ const PLAY = {
     ok((await page.textContent("#scoreNum")).trim() === "1", "WordSphere：今日のチャレンジで1問正解できる");
   },
   async wordnexus(page) {
+    ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");
+    ok(await page.evaluate(() => solve("ABILITYX".split("")).some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も候補になる");
+    ok(await page.locator("[data-level]").count() === 0, "WordNexus：級のボタンがない");
+    const help = await page.locator("#helpDlg").textContent();
+    ok(!help.includes("WordNexus専用") && !help.includes("級を問わず"), "WordNexus：ヘルプに専用辞書・級選択の説明がない");
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
-    const word = await page.evaluate(() => { const best = solve(r.hand.map(t => t.ch), s.level)[0]; return best && best.word; });
+    ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");
+    const word = await page.evaluate(() => { const best = solve(r.hand.map(t => t.ch))[0]; return best && best.word; });
     ok(!!word, "WordNexus：配られた9枚で作れる単語がある");
     if (word) {
       await page.evaluate(w => { for (const c of w.toUpperCase()) { const t = r.hand.find(x => !x.used && x.ch === c); pickTile(t.id); } }, word);
@@ -216,15 +223,32 @@ for (const app of APPS) {
   ok(((await page.textContent("#sdToast")) || "").includes("ほかのアプリも4級"), "ThreeStep で4級を選ぶと「ほかのアプリも4級ではじまります」");
   await go(""); ok(await pressed('#grades [data-grade="4"]') === "true", "ThinkTrace も4級ではじまる");
   await go("sphere/"); ok(await pressed('[data-grade="4"]') === "true", "WordSphere も4級ではじまる");
-  await go("nexus/"); ok(await pressed('[data-level="4"]') === "true", "WordNexus も4級ではじまる");
-  await page.click('[data-level="all"]'); await go("nexus/");
-  ok(await pressed('[data-level="all"]') === "true", "WordNexus で「全部の級」にすると、次に開いてもそのまま");
   await go("sphere/"); await page.click('[data-grade="3"]'); await page.waitForTimeout(100);
-  await go("nexus/"); ok(await pressed('[data-level="3"]') === "true", "ほかのアプリで3級を選ぶと、WordNexus も3級になる");
+  await go("nexus/"); ok(await page.locator("[data-level]").count() === 0, "WordNexus は共通の級に影響されない");
   await go("reading/"); ok(await page.evaluate(() => document.querySelector('#grades [data-grade="3"]').getAttribute("aria-pressed")) === "true", "ThreeStep も3級になる");
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
-  console.log(`  ThreeStep → ThinkTrace・WordSphere・WordNexus${failures > f0 ? "" : " ✓"}`);
+  console.log(`  ThreeStep → ThinkTrace・WordSphere${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
+}
+// WordNexus：保存データがない場合と、level / gradeAt を含む旧データの起動確認。
+{
+  console.log("WordNexus の初回起動・旧保存データ");
+  const f0 = failures;
+  for (const legacy of [null, { level: "4", gradeAt: 123, mode: "standard", time: 60, dict: "strict", best: {} }, { mode: "standard", time: 60, dict: "strict", best: { "standard-all": 40, "standard-4": 55 } }]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(QUIET);
+    if (legacy) await ctx.addInitScript(value => localStorage.setItem("wordNexusV1", JSON.stringify(value)), legacy);
+    const page = await ctx.newPage(); page.setDefaultTimeout(5000);
+    const errors = []; page.on("pageerror", e => errors.push(e.message));
+    await page.goto(`${ORIGIN}${BASE}nexus/`); await page.waitForTimeout(300);
+    ok(await page.locator("#setup").isVisible(), legacy ? "WordNexus：旧保存データでも起動する" : "WordNexus：保存データなしで起動する");
+    ok(await page.locator("[data-level]").count() === 0, "WordNexus：初回・旧保存データでも級ボタンがない");
+    if (legacy && legacy.best && legacy.best["standard-4"]) ok((await page.locator("#bestText").textContent()).includes("55点"), "WordNexus：旧形式の自己ベストの最高点55点を引き継ぐ");
+    if (legacy && legacy.best && legacy.best["standard-4"]) ok(await page.evaluate(() => { const best = Store.read("wordNexusV1", {}).best; return best.standard === 55 && best["standard-all"] === 40 && best["standard-4"] === 55; }), "WordNexus：新しい自己ベストを保存し、旧キーも残す");
+    ok(errors.length === 0, `WordNexus：起動時にエラーが出ない${errors.length ? "\\n      " + errors.join("\\n      ") : ""}`);
+    await ctx.close();
+  }
+  console.log(`  初回起動・旧保存データ${failures > f0 ? "" : " ✓"}`);
 }
 // ダイアログ（shared/ui.js）：外側・Esc・閉じるボタンで閉じ、開く前のボタンにもどる
 {
@@ -332,9 +356,7 @@ for (const app of APPS) {
   const cases = [
     ["ThinkTrace", "", '#grades [data-grade="5"]', "#sdToast"],
     ["ThreeStep", "reading/", '#grades [data-grade="4"]', "#sdToast"],
-    ["WordSphere", "sphere/", '[data-grade="3"]', "#sdToast"],
-    ["WordNexus", "nexus/", '[data-level="4"]', "#sdToast"],
-  ];
+    ["WordSphere", "sphere/", '[data-grade="3"]', "#sdToast"],  ];
   for (const [name, p, sel, toastSel] of cases) {
     await go(p); if (await page.isVisible("#introOk")) await page.click("#introOk");
     await page.click(sel); await page.waitForTimeout(150);

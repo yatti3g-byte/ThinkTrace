@@ -89,14 +89,14 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 
 ## StudyDesk 共通の仕組み（`shared/`）
 
-4つのアプリは **StudyDesk** というシリーズにまとめています（名前・ロゴ・ヘッダーとフッターの形は `docs/BRAND.md`）。ThinkTrace・ThreeStep・WordSphere（`sphere/`、A〜Z の円環スペリング）・WordNexus（`nexus/`、9文字で最長の単語）は、同じアドレス（`yatti3g-byte.github.io`）で公開しているので、ブラウザの保存データを共有できます。共通の部分は `shared/` に1つずつ置き、各アプリが読み込みます。
+4つのアプリは **StudyDesk** というシリーズにまとめています（名前・ロゴ・ヘッダーとフッターの形は `docs/BRAND.md`）。ThinkTrace・ThreeStep・WordSphere（`sphere/`、A〜Z の円環スペリング）・WordNexus（`nexus/`、級を選ばず9文字で最長の単語）は、同じアドレス（`yatti3g-byte.github.io`）で公開しているので、ブラウザの保存データを共有できます。共通の部分は `shared/` に1つずつ置き、各アプリが読み込みます。
 
 | ファイル | 役割 |
 |---|---|
 | `shared/base.css` | 4つのアプリで同じ見た目（色の CSS 変数・土台・キーボード操作の枠・カード・動きを減らす設定）。アプリだけの形は各ページの `<style>` に書く |
 | `shared/ui.js` | 短いお知らせ（`UI.toast`）とダイアログ（`UI.open`・`UI.close`）。ダイアログは外側・Esc・閉じるボタンで閉じ、閉じたら開く前のボタンにもどる |
 | `shared/rand.js` | 乱数とシャッフル（`Rand.shuffle`・`Rand.pick`・`Rand.int`）と、同じ文字からいつも同じ乱数を出す `Rand.seeded`（WordSphere の今日のチャレンジ） |
-| `shared/store.js` | 保存と読み込み（`Store`）。全アプリ共通の「選んだ級」（`Store.grade()`・`Store.setGrade()`）もここ。ほかのタブが記録を変えたら知らせる `Store.watch()` もある。4つのアプリと `shared/` は localStorage をこれを通して使う。キー名の一覧（`KEYS`）もここ。こわれた記録は `キー名_broken` に残す |
+| `shared/store.js` | 保存と読み込み（`Store`）。全アプリ共通の「選んだ級」（`Store.grade()`・`Store.setGrade()`）もここ（WordNexusは使わない）。ほかのタブが記録を変えたら知らせる `Store.watch()` もある。4つのアプリと `shared/` は localStorage をこれを通して使う。キー名の一覧（`KEYS`）もここ。こわれた記録は `キー名_broken` に残す |
 | `shared/words.js` | 共通の単語リスト（1語1行）。級と訳はここだけで決める |
 | `shared/study.js` | 連続記録・シールド・今日の目標（`Study`）。保存先は localStorage の `thinkTraceStudyV1`。「今日」の日付（`Study.today()`）も全アプリでこれを使う |
 | `shared/study-ui.js` | 連続記録とシールドの画面（`StudyUI`）。ボタン1つにつなぐだけで使える |
@@ -113,8 +113,9 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 A〜Z の26文字それぞれについて、日本語の意味から英単語を思い出してつづるクイズです。単語は `shared/words.js` から、その級の「その文字で始まる語」を選びます（Q・X・Y・Z は「その文字を含む語」も候補）。「今日のチャレンジ」は、日付と級が同じならだれでも同じ26問です。10問以上答えて終えると、今日の学習3回分になります（今日のチャレンジは1日1回まで）。設定と自己ベストは localStorage の `wordSphereV1` に保存します。
 
 ### WordNexus（`nexus/`）
+- 級は選ばず、StudyDesk共通の単語リスト全体から答え合わせと候補一覧を出す。
 
-配られた9枚のアルファベットで、できるだけ長い英単語を作るパズルです。判定には `shared/words.js` の2〜9文字の語を使います。ラウンドのあとに、その9枚で作れるいちばん長い単語を意味・発音つきで見せます。「おまかせ」で配ると、選んだ級の6文字以上の単語が必ず作れます。単語リストにある単語で答えた1ラウンドが、今日の学習1回分です（「自分で判定」でリストにない単語を答えたラウンドは数えません）。設定と自己ベストは localStorage の `wordNexusV1` に保存します。
+配られた9枚のアルファベットで、できるだけ長い英単語を作るパズルです。級は選ばず、WordSphereと共有する `shared/words.js` の2〜9文字の語全体を使って答え合わせと候補一覧を表示します。ラウンドのあとに、その9枚で作れるいちばん長い単語を意味・発音つきで見せます。「おまかせ」は6〜9文字の単語を種にして、作れる単語が多い9枚を最大24回探します。単語リストにある単語で答えた1ラウンドが、今日の学習1回分です（「自分で判定」でリストにない単語を答えたラウンドは数えません）。設定と自己ベストは localStorage の `wordNexusV1` に保存します。
 
 ### 連続記録・シールド・今日の目標のルール
 

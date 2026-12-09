@@ -1,4 +1,4 @@
-// StudyDesk 共通の単語リスト（全396語）
+// StudyDesk 共通の単語リスト（全468語）
 // WordSphere・WordNexus・ThreeStep などが同じリストを使う。級と訳はここだけで決める。
 //
 // 1語の項目
@@ -6,6 +6,7 @@
 //   grade  "5" | "4" | "3"。2つ以上の級に出てくる語は、いちばんやさしい級にする
 //   pos    品詞（名詞・動詞・形容詞・副詞・前置詞・接続詞・数詞。2つ以上は「・」でつなぐ）
 //   ja     日本語の意味。円環クイズの問題文にもなるので、ほかの語と区別できる書き方にする
+//   cefr   追加語の CEFR-J レベル（A1 / A2 / B1）。既存396語には付けない
 //
 // 変更したら、リポジトリのルートで node tools/check-words.mjs を実行して確認する。
 const WORDS = [
@@ -175,7 +176,32 @@ const WORDS = [
   { word: "zero", grade: "5", pos: "数詞", ja: "数字の「0」" },
   { word: "zoo", grade: "5", pos: "名詞", ja: "動物園" },
 
-  // ==================== 英検4級（114語） ====================
+  // ==================== 英検4級（139語） ====================
+  { word: "bottle", grade: "4", pos: "名詞", ja: "びん、ボトル", cefr: "A1" },
+  { word: "button", grade: "4", pos: "名詞", ja: "ボタン", cefr: "A1" },
+  { word: "cheese", grade: "4", pos: "名詞", ja: "チーズ", cefr: "A1" },
+  { word: "chicken", grade: "4", pos: "名詞", ja: "鶏肉、ニワトリ", cefr: "A1" },
+  { word: "circle", grade: "4", pos: "名詞", ja: "円、丸", cefr: "A1" },
+  { word: "coffee", grade: "4", pos: "名詞", ja: "コーヒー", cefr: "A1" },
+  { word: "corner", grade: "4", pos: "名詞", ja: "角、すみ", cefr: "A1" },
+  { word: "pocket", grade: "4", pos: "名詞", ja: "ポケット", cefr: "A1" },
+  { word: "purple", grade: "4", pos: "形容詞・名詞", ja: "紫色の、紫色", cefr: "A1" },
+  { word: "address", grade: "4", pos: "名詞・動詞", ja: "住所、話しかける", cefr: "A1" },
+  { word: "bicycle", grade: "4", pos: "名詞", ja: "自転車", cefr: "A1" },
+  { word: "bright", grade: "4", pos: "形容詞", ja: "明るい、頭のよい", cefr: "A1" },
+  { word: "broken", grade: "4", pos: "形容詞", ja: "壊れた", cefr: "A1" },
+  { word: "college", grade: "4", pos: "名詞", ja: "大学", cefr: "A1" },
+  { word: "design", grade: "4", pos: "名詞・動詞", ja: "デザイン、設計する", cefr: "A1" },
+  { word: "leader", grade: "4", pos: "名詞", ja: "リーダー", cefr: "A1" },
+  { word: "lesson", grade: "4", pos: "名詞", ja: "授業、レッスン", cefr: "A1" },
+  { word: "moment", grade: "4", pos: "名詞", ja: "瞬間", cefr: "A1" },
+  { word: "office", grade: "4", pos: "名詞", ja: "事務所、会社", cefr: "A1" },
+  { word: "excellent", grade: "4", pos: "形容詞", ja: "すばらしい、優秀な", cefr: "A1" },
+  { word: "feeling", grade: "4", pos: "名詞", ja: "感情、気持ち", cefr: "A1" },
+  { word: "imagine", grade: "4", pos: "動詞", ja: "想像する", cefr: "A1" },
+  { word: "interview", grade: "4", pos: "名詞・動詞", ja: "面接、インタビューする", cefr: "A1" },
+  { word: "medicine", grade: "4", pos: "名詞", ja: "薬、医学", cefr: "A1" },
+  { word: "memory", grade: "4", pos: "名詞", ja: "記憶", cefr: "A1" },
   { word: "airport", grade: "4", pos: "名詞", ja: "空港" },
   { word: "answer", grade: "4", pos: "名詞・動詞", ja: "答え、答える" },
   { word: "arrive", grade: "4", pos: "動詞", ja: "到着する" },
@@ -291,7 +317,44 @@ const WORDS = [
   { word: "weekend", grade: "4", pos: "名詞", ja: "週末" },
   { word: "yesterday", grade: "4", pos: "副詞", ja: "昨日" },
 
-  // ==================== 英検3級（118語） ====================
+  // ==================== 英検3級（165語） ====================
+  { word: "ability", grade: "3", pos: "名詞", ja: "能力", cefr: "A2" },
+  { word: "across", grade: "3", pos: "前置詞・副詞", ja: "〜を横切って、向こう側に", cefr: "A2" },
+  { word: "common", grade: "3", pos: "形容詞", ja: "共通の、よくある", cefr: "A2" },
+  { word: "danger", grade: "3", pos: "名詞", ja: "危険", cefr: "A2" },
+  { word: "handle", grade: "3", pos: "動詞・名詞", ja: "扱う、取っ手", cefr: "A2" },
+  { word: "patient", grade: "3", pos: "名詞・形容詞", ja: "患者、忍耐強い", cefr: "A2" },
+  { word: "perfect", grade: "3", pos: "形容詞", ja: "完璧な", cefr: "A2" },
+  { word: "private", grade: "3", pos: "形容詞", ja: "個人的な、私立の", cefr: "A2" },
+  { word: "promise", grade: "3", pos: "名詞・動詞", ja: "約束、約束する", cefr: "A2" },
+  { word: "purpose", grade: "3", pos: "名詞", ja: "目的", cefr: "A2" },
+  { word: "repair", grade: "3", pos: "名詞・動詞", ja: "修理、修理する", cefr: "A2" },
+  { word: "report", grade: "3", pos: "名詞・動詞", ja: "報告、報告する", cefr: "A2" },
+  { word: "secret", grade: "3", pos: "名詞・形容詞", ja: "秘密、秘密の", cefr: "A2" },
+  { word: "simple", grade: "3", pos: "形容詞", ja: "簡単な、単純な", cefr: "A2" },
+  { word: "thought", grade: "3", pos: "名詞", ja: "考え、思考", cefr: "A2" },
+  { word: "wonder", grade: "3", pos: "動詞・名詞", ja: "不思議に思う、不思議", cefr: "A2" },
+  { word: "achieve", grade: "3", pos: "動詞", ja: "達成する", cefr: "A2" },
+  { word: "attention", grade: "3", pos: "名詞", ja: "注意、注目", cefr: "A2" },
+  { word: "audience", grade: "3", pos: "名詞", ja: "観客、聴衆", cefr: "A2" },
+  { word: "challenge", grade: "3", pos: "名詞・動詞", ja: "挑戦、挑戦する", cefr: "A2" },
+  { word: "condition", grade: "3", pos: "名詞", ja: "状態、条件", cefr: "A2" },
+  { word: "creative", grade: "3", pos: "形容詞", ja: "創造的な", cefr: "A2" },
+  { word: "direction", grade: "3", pos: "名詞", ja: "方向、道順", cefr: "A2" },
+  { word: "education", grade: "3", pos: "名詞", ja: "教育", cefr: "A2" },
+  { word: "feature", grade: "3", pos: "名詞", ja: "特徴", cefr: "A2" },
+  { word: "freedom", grade: "3", pos: "名詞", ja: "自由", cefr: "A2" },
+  { word: "negative", grade: "3", pos: "形容詞・名詞", ja: "否定的な、否定", cefr: "A2" },
+  { word: "original", grade: "3", pos: "形容詞・名詞", ja: "独創的な、原作", cefr: "A2" },
+  { word: "position", grade: "3", pos: "名詞", ja: "位置、立場", cefr: "A2" },
+  { word: "pressure", grade: "3", pos: "名詞", ja: "圧力、プレッシャー", cefr: "A2" },
+  { word: "product", grade: "3", pos: "名詞", ja: "製品、商品", cefr: "A2" },
+  { word: "quality", grade: "3", pos: "名詞", ja: "質、品質", cefr: "A2" },
+  { word: "research", grade: "3", pos: "名詞・動詞", ja: "研究、研究する", cefr: "A2" },
+  { word: "solution", grade: "3", pos: "名詞", ja: "解決策", cefr: "A2" },
+  { word: "strategy", grade: "3", pos: "名詞", ja: "戦略、作戦", cefr: "A2" },
+  { word: "structure", grade: "3", pos: "名詞", ja: "構造", cefr: "A2" },
+  { word: "youth", grade: "3", pos: "名詞", ja: "若さ、若者", cefr: "A2" },
   { word: "abroad", grade: "3", pos: "副詞", ja: "海外へ、海外で" },
   { word: "activity", grade: "3", pos: "名詞", ja: "活動" },
   { word: "afraid", grade: "3", pos: "形容詞", ja: "恐れて、心配して" },
@@ -409,5 +472,16 @@ const WORDS = [
   { word: "waste", grade: "3", pos: "動詞・名詞", ja: "むだにする、ごみ" },
   { word: "wonderful", grade: "3", pos: "形容詞", ja: "すばらしい" },
   { word: "worry", grade: "3", pos: "動詞", ja: "心配する" },
-  { word: "yet", grade: "3", pos: "副詞", ja: "まだ（否定文・疑問文）" }
+  { word: "yet", grade: "3", pos: "副詞", ja: "まだ（否定文・疑問文）" },
+  { word: "active", grade: "3", pos: "形容詞", ja: "活動的な", cefr: "B1" },
+  { word: "amount", grade: "3", pos: "名詞", ja: "量", cefr: "B1" },
+  { word: "engine", grade: "3", pos: "名詞", ja: "エンジン", cefr: "B1" },
+  { word: "serious", grade: "3", pos: "形容詞", ja: "深刻な、真剣な", cefr: "B1" },
+  { word: "announce", grade: "3", pos: "動詞", ja: "発表する", cefr: "B1" },
+  { word: "movement", grade: "3", pos: "名詞", ja: "動き、運動", cefr: "B1" },
+  { word: "progress", grade: "3", pos: "名詞・動詞", ja: "進歩、進歩する", cefr: "B1" },
+  { word: "resource", grade: "3", pos: "名詞", ja: "資源、資料", cefr: "B1" },
+  { word: "valuable", grade: "3", pos: "形容詞", ja: "価値のある", cefr: "B1" },
+  { word: "behavior", grade: "3", pos: "名詞", ja: "行動、ふるまい", cefr: "A2" },
+
 ];

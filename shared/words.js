@@ -9,7 +9,7 @@
 //
 // 変更したら、リポジトリのルートで node tools/check-words.mjs を実行して確認する。
 const WORDS = [
-  // ==================== 英検5級（164語） ====================
+  // ==================== 英検5級（173語） ====================
   { word: "always", grade: "5", pos: "副詞", ja: "いつも" },
   { word: "animal", grade: "5", pos: "名詞", ja: "動物" },
   { word: "apple", grade: "5", pos: "名詞", ja: "りんご" },
@@ -175,7 +175,7 @@ const WORDS = [
   { word: "zero", grade: "5", pos: "数詞", ja: "数字の「0」" },
   { word: "zoo", grade: "5", pos: "名詞", ja: "動物園" },
 
-  // ==================== 英検4級（114語） ====================
+  // ==================== 英検4級（145語） ====================
   { word: "airport", grade: "4", pos: "名詞", ja: "空港" },
   { word: "answer", grade: "4", pos: "名詞・動詞", ja: "答え、答える" },
   { word: "arrive", grade: "4", pos: "動詞", ja: "到着する" },
@@ -291,7 +291,7 @@ const WORDS = [
   { word: "weekend", grade: "4", pos: "名詞", ja: "週末" },
   { word: "yesterday", grade: "4", pos: "副詞", ja: "昨日" },
 
-  // ==================== 英検3級（118語） ====================
+  // ==================== 英検3級（151語） ====================
   { word: "abroad", grade: "3", pos: "副詞", ja: "海外へ、海外で" },
   { word: "activity", grade: "3", pos: "名詞", ja: "活動" },
   { word: "afraid", grade: "3", pos: "形容詞", ja: "恐れて、心配して" },
@@ -409,7 +409,7 @@ const WORDS = [
   { word: "waste", grade: "3", pos: "動詞・名詞", ja: "むだにする、ごみ" },
   { word: "wonderful", grade: "3", pos: "形容詞", ja: "すばらしい" },
   { word: "worry", grade: "3", pos: "動詞", ja: "心配する" },
-  { word: "yet", grade: "3", pos: "副詞", ja: "まだ（否定文・疑問文）" }
+  { word: "yet", grade: "3", pos: "副詞", ja: "まだ（否定文・疑問文）" },
 
   // ==================== 追加の基本英単語（73語） ====================
   { word: "bottle", grade: "5", pos: "名詞", ja: "びん、ボトル" },

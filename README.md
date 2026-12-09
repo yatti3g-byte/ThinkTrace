@@ -88,7 +88,7 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 | `shared/speech.js` | 英語の読み上げ（`Speech`）。端末にある英語の声を選んで読む |
 | `shared/sfx.js` | 効果音（`Sfx`）。Web Audio で作る。消音の設定は全アプリ共通 |
 
-**版の番号**：ページは `shared/` のファイルを `<script src="../shared/study.js?v=20261209">` のように、`?v=` に版の番号（変えた日付 `YYYYMMDD`）を付けて読み込みます。ブラウザに残った古いファイルが、新しいページと組み合わさって使われないようにするためです（古い `series-nav.js` が使われると、ヘッダーのロゴやフッターのアプリ一覧が出なくなります）。**`shared/` のどれかを変えたら、4つのページのすべての `?v=` を同じ新しい番号に上げてください。** 番号が付いていない・ページごとにちがうときは、GitHub Actions が止めます。
+**版の番号**：ページは `shared/` のファイルを `<script src="../shared/study.js?v=20261209">` のように、`?v=` に版の番号（変えた日付 `YYYYMMDD`）を付けて読み込みます。ブラウザに残った古いファイルが、新しいページと組み合わさって使われないようにするためです（古い `series-nav.js` が使われると、ヘッダーのロゴやフッターのアプリ一覧が出なくなります）。**`shared/` のどれかを変えたら、4つのページのすべての `?v=` を同じ新しい番号に上げてください。** 番号が付いていない・ページごとにちがう・`shared/` を変えたのに上がっていないときは、`tools/check-version.mjs` と GitHub Actions が止めます。同じ日に2回目からは `YYYYMMDD02` のように2けたを足します。
 
 ### WordSphere（`sphere/`）
 
@@ -118,6 +118,7 @@ A〜Z の26文字それぞれについて、日本語の意味から英単語を
 node tools/check-words.mjs     # 単語リストのチェック
 node tools/test-study.mjs      # 連続記録・シールド・今日の目標のテスト
 node tools/test-store.mjs      # 保存と読み込み・保存のキー名のテスト
+node tools/check-version.mjs   # shared/ を変えたら版の番号が上がっているか
 node tools/check-questions.mjs # ThreeStep の問題データのチェック
 ```
 

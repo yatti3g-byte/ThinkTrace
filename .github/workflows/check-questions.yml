@@ -32,6 +32,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 版の番号のチェックで、くらべる先（main や1つ前）の中身を読むため
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -43,6 +45,26 @@ jobs:
         run: node tools/test-store.mjs
       - name: ThreeStep の問題データをチェック
         run: node tools/check-questions.mjs
+      - name: shared/ を変えたら版の番号が上がっているか
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            node tools/check-version.mjs "origin/$BASE_REF"
+          else
+            # main への push は、push の前の main とくらべる。
+            # 前のコミットがない（ゼロの SHA・強制 push で消えた）ときは、1つ前（HEAD^）とくらべる
+            if [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -qE '^0+$' && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              node tools/check-version.mjs "$BEFORE"
+            elif git rev-parse -q --verify HEAD^ >/dev/null; then
+              echo "push の前のコミットが見つからないので、1つ前（HEAD^）とくらべます"
+              node tools/check-version.mjs HEAD^
+            else
+              echo "くらべる先がない（最初のコミット）ので、版の番号の上げ忘れはチェックしません"
+            fi
+          fi
       - name: ページが必要なファイルを読み込んでいるか
         run: |
           PAGES="index.html reading/index.html sphere/index.html nexus/index.html"

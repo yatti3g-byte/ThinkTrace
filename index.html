@@ -219,10 +219,10 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
 <div class="tt-toast" id="ttToast" role="status" hidden></div>
-<script src="shared/store.js?v=2026120902"></script>
-<script src="shared/study.js?v=2026120902"></script>
-<script src="shared/study-ui.js?v=2026120902"></script>
-<script src="shared/series-nav.js?v=2026120902" data-app="thinktrace"></script>
+<script src="shared/store.js?v=2026120903"></script>
+<script src="shared/study.js?v=2026120903"></script>
+<script src="shared/study-ui.js?v=2026120903"></script>
+<script src="shared/series-nav.js?v=2026120903" data-app="thinktrace"></script>
 <script>
 const RAW5=[
 // ===== 文法を見抜く力 =====
@@ -655,7 +655,7 @@ const cueOf=m=>{const x=m.match(/^(?:主語の? |前の |後ろの |文頭の |�
 
 /* ---- storage ---- */
 const KEY="thinkTraceV4";
-const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const today=()=>Study.today(); /* 「今日」は全アプリ共通（shared/study.js） */
 let st={skills:{},qs:{}};
 try{
  const cur=Store.read(KEY,null);

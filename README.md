@@ -122,7 +122,15 @@ node tools/check-version.mjs   # shared/ を変えたら版の番号が上がっ
 node tools/check-questions.mjs # ThreeStep の問題データのチェック
 ```
 
-PR を作ると、GitHub Actions で3つとも自動で動きます。単語リストのチェックでエラーになるのは、次のような場合です。
+4つのアプリをブラウザで実際に開いて確かめるチェックもあります（開発のときだけ使う道具 Playwright を使います。アプリのページからは読み込みません）。
+
+```sh
+npm install --no-save playwright@1.63.0   # はじめての1回だけ
+npx playwright install chromium            # はじめての1回だけ
+node tools/browser-check.mjs               # スマホ幅・パソコン幅で、エラー・ヘッダーとフッター・はみ出し・基本の操作などを確かめる
+```
+
+PR を作ると、GitHub Actions でこれらがすべて自動で動きます。単語リストのチェックでエラーになるのは、次のような場合です。
 
 | チェック | エラーになる条件 |
 |---|---|

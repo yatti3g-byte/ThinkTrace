@@ -95,3 +95,19 @@ jobs:
           # アプリの一覧はフッター（shared/series-nav.js）だけ。ページの中に、ほかのアプリへのリンクを書かない
           if grep -nE 'href="(\.\./)+"|href="(\.\./)?(reading|sphere|nexus)/"' $PAGES; then echo "ほかのアプリへのリンクはフッターのアプリ一覧だけにしてください"; exit 1; fi
           if grep -q 'const QUESTIONS = ' reading/index.html; then echo "reading/index.html に問題データが残っています（questions.js に移してください）"; exit 1; fi
+
+  browser:
+    # 4つのアプリをブラウザで実際に開いて確かめる（tools/browser-check.mjs）。
+    # Playwright は開発のときだけ使う道具で、アプリのページからは読み込まない
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Playwright を入れる
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: 4つのアプリをブラウザで確かめる
+        run: node tools/browser-check.mjs

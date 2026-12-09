@@ -148,8 +148,10 @@ const PLAY = {
     ok(await page.locator("#submitMethod").count() === 0, "ThinkTrace：決定ボタンが表示されない");
     ok(await page.locator("#methodChoices [role=\"radio\"]").count() === 0, "ThinkTrace：選択肢をラジオボタンとして扱わない");
     ok(await page.locator("#methodChoices[role=\"group\"]").count() === 1, "ThinkTrace：選択肢を通常のグループとしてまとめる");
+    ok(await page.locator(".method-hint").isVisible(), "ThinkTrace：選択肢を押すと答えが決まる案内が見える");
     await page.locator(".method").first().click(); await page.waitForTimeout(150);
     ok(((await page.textContent("#feedback")) || "").trim().length > 0, "ThinkTrace：考え方を1回タップすると、すぐに説明が出る");
+    ok(await page.evaluate(() => document.activeElement?.id === "feedback"), "ThinkTrace：回答後に解説へフォーカスが移る");
     ok(await page.locator(".method:disabled").count() === 3, "ThinkTrace：回答後は選択肢が無効になり、二重回答を防ぐ");
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     ok(await page.locator(".method").count() > 0, "ThinkTrace：次の問題に進める");

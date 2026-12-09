@@ -132,8 +132,8 @@ dialog.help{width:min(460px,calc(100% - 32px))}
     <p class="lead">「母音」と「子音」を1枚ずつ選ぶか、「おまかせ」で9枚まとめて配ります。</p>
     <div class="slots9" id="dealSlots" aria-label="配られた文字"></div>
     <div class="deal-btns">
-      <button class="btn secondary" id="vowelBtn">＋ 母音（A E I O U）</button>
-      <button class="btn secondary" id="consBtn">＋ 子音（B C D …）</button>
+      <button class="btn secondary" id="vowelBtn">＋ 母音（aeiou）</button>
+      <button class="btn secondary" id="consBtn">＋ 子音（bcd…）</button>
       <button class="btn auto" id="autoBtn">⚡ おまかせで9枚</button>
     </div>
     <p class="lead" style="margin:10px 0 0">「おまかせ」なら、選んだ級の単語で6文字以上の単語が必ず作れます。</p>
@@ -297,7 +297,7 @@ function show(id) {
 
 // ---- 配る ----
 function renderDeal() {
-  $("dealSlots").innerHTML = Array.from({ length: 9 }, (_, i) => r.picked[i] ? `<div class="slot filled" lang="en">${r.picked[i]}</div>` : `<div class="slot">${i + 1}</div>`).join("");
+  $("dealSlots").innerHTML = Array.from({ length: 9 }, (_, i) => r.picked[i] ? `<div class="slot filled" lang="en">${r.picked[i].toLowerCase()}</div>` : `<div class="slot">${i + 1}</div>`).join("");
   $("vowelBtn").disabled = $("consBtn").disabled = r.picked.length >= 9;
 }
 function pick(kind) {
@@ -339,7 +339,7 @@ function tick() {
 const builtWord = () => r.built.map(id => r.hand[id].ch).join("").toLowerCase();
 function renderPlay() {
   $("word").innerHTML = r.built.length
-    ? r.built.map((id, pos) => `<button class="tile picked" data-unpick="${pos}" lang="en" aria-label="${r.hand[id].ch} をもどす">${r.hand[id].ch}</button>`).join("")
+    ? r.built.map((id, pos) => `<button class="tile picked" data-unpick="${pos}" lang="en" aria-label="${r.hand[id].ch.toLowerCase()} をもどす">${r.hand[id].ch}</button>`).join("")
     : '<span class="ph">下の文字を押して、英単語を作ろう</span>';
   $("hand").innerHTML = r.hand.map(t => `<button class="tile" data-pick="${t.id}" ${t.used ? "disabled" : ""} lang="en">${t.ch}</button>`).join("");
   $("leftNum").textContent = `のこり ${r.hand.filter(t => !t.used).length}枚`;
@@ -389,7 +389,7 @@ function finishRound() {
   const parts = sc.valid ? `基本 ${sc.base}点${sc.length ? `＋長さ +${sc.length}点` : ""}${sc.grade ? `＋級 +${sc.grade}点` : ""}` : "";
   $("yours").innerHTML = `<div><span class="w" lang="en">${esc(w ? (sc.entry ? display(sc.entry) : w) : "なし")}</span>${badge}${w && /^[a-z]+$/.test(w) ? `<button class="say" data-say="${esc(w)}">🔊 発音</button>` : ""}</div>
     ${sc.entry ? `<p>${esc(sc.entry.pos)}・${esc(sc.entry.ja)}</p>` : ""}${parts ? `<p>${parts}</p>` : ""}
-    <p>配られた9枚：<b lang="en" style="letter-spacing:.2em">${dealt.join("")}</b></p>`;
+    <p>配られた9枚：<b lang="en" style="letter-spacing:.2em">${dealt.join("").toLowerCase()}</b></p>`;
 
   const best = solve(dealt, s.level).slice(0, 6);
   $("bestTitle").textContent = best.length ? `この9枚で作れた、いちばん長い単語（${LEVELS[s.level]}・最大 ${best[0].word.length}文字）` : `この9枚で作れる${LEVELS[s.level]}の単語はありませんでした`;

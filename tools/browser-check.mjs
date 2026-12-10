@@ -180,6 +180,15 @@ const PLAY = {
   },
   async threestep(page) {
     if (await page.isVisible("#introOk")) await page.click("#introOk");
+    ok(await page.locator('[data-mode="recommended"][aria-pressed="true"]').count() === 1, "ThreeStep：おすすめ10問が初期選択される");
+    ok(await page.evaluate(() => list.length === 10 && list.every(q => q.grade === st.grade)), "ThreeStep：おすすめは選択中の級から10問出る");
+    ok(await page.evaluate(() => {
+      const selector = document.querySelector(".selection-card"), layout = document.querySelector(".layout");
+      return !!selector && !!layout && selector.compareDocumentPosition(layout) & Node.DOCUMENT_POSITION_FOLLOWING;
+    }), "ThreeStep：出題モードが問題エリアより前にある");
+    await page.click('[data-mode="random10"]');
+    ok(await page.evaluate(() => list.length === 10), "ThreeStep：ランダム10問に切り替えられる");
+    await page.click('[data-mode="recommended"]');
     const before = await page.evaluate(() => Study.state().today.n);
     const i = await page.evaluate(() => cur().answerIndex);
     await page.click(`[data-choice="${i}"]`); await page.waitForTimeout(300);

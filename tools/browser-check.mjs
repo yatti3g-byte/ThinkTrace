@@ -58,6 +58,28 @@ const QUIET = `(() => { try {
   s.getVoices = () => [{ name: "Test English", lang: "en-US", localService: true, default: true }];
   s.speak = u => setTimeout(() => u.onend && u.onend(), 5); s.cancel = () => {};
 } catch (e) {} })();`;
+// Android の Chrome のような読み上げ：止めた（cancel）直後に読む（speak）と、何も読まない。声の言語が "en_US" の形
+const ANDROID_SPEECH = `(() => { try {
+  const s = window.speechSynthesis; if (!s) return;
+  let speaking = false, timers = [], dropUntil = 0; window.__spoken = [];
+  Object.defineProperty(s, "speaking", { get: () => speaking, configurable: true });
+  Object.defineProperty(s, "pending", { get: () => false, configurable: true });
+  Object.defineProperty(s, "paused", { get: () => false, configurable: true });
+  s.getVoices = () => [{ name: "Android English", lang: "en_US", localService: true, default: false }];
+  s.resume = () => {};
+  s.cancel = () => { speaking = false; timers.forEach(clearTimeout); timers = []; dropUntil = Date.now() + 50; };
+  s.speak = u => {
+    if (Date.now() < dropUntil) return; // 止めた直後は読まない
+    window.__spoken.push(u.text + "|" + u.lang); speaking = true;
+    if (u.onstart) u.onstart();
+    const timer = setTimeout(() => {
+      timers = timers.filter(t => t !== timer);
+      speaking = timers.length > 0;
+      if (u.onend) u.onend();
+    }, 400);
+    timers.push(timer);
+  };
+} catch (e) {} })();`;
 const BLOCK_STORAGE = `Object.defineProperty(window, "localStorage", { get() { throw new DOMException("blocked", "SecurityError"); } });`;
 
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
@@ -349,6 +371,46 @@ for (const app of APPS) {
   await ctx.setOffline(false);
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
   console.log(`  4つのアプリ${failures > f0 ? "" : " ✓"}`);
+  await ctx.close();
+}
+// 読み上げ（Android の Chrome のような端末）：止めた直後でも読み上げが消えない。言語は en-US の形
+{
+  console.log("読み上げ（Android の Chrome のような端末）");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(ANDROID_SPEECH);
+  const page = await ctx.newPage(); page.setDefaultTimeout(8000);
+  const errors = []; page.on("pageerror", e => errors.push(e.message));
+  await page.goto(`${ORIGIN}${BASE}reading/`); await page.waitForTimeout(300);
+  await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close()));
+  if (await page.isVisible("#introOk")) await page.click("#introOk");
+  const sents = await page.evaluate(() => cur().sentences);
+  await page.click("#playBtn"); await page.waitForTimeout(100);
+  const first = await page.evaluate(() => window.__spoken.slice());
+  ok(first.length >= 1 && first[0] === `${sents[0]}|en-US`, `ThreeStep：「まとめて聞く」で読み始める（言語は en-US）（いま: ${first.join(" / ") || "なし"}）`);
+  // 読んでいる途中で1文をタップ → いったん止めてから、その文を読む
+  await page.evaluate(() => { window.__spoken.length = 0; });
+  await page.locator(".sent").nth(1).click(); await page.waitForTimeout(400);
+  const second = await page.evaluate(() => window.__spoken.slice());
+  ok(second.some(t => t.startsWith(sents[1] + "|")), `ThreeStep：読んでいる途中で1文をタップすると、その文を読む（止めた直後でも消えない）（いま: ${second.join(" / ") || "なし"}）`);
+  // 読み終わってから、もう一度「まとめて聞く」
+  await page.waitForTimeout(600); await page.evaluate(() => { window.__spoken.length = 0; });
+  await page.click("#playBtn"); await page.waitForTimeout(100);
+  ok((await page.evaluate(() => window.__spoken.length)) >= 1, "ThreeStep：読み終わったあと、もう一度「まとめて聞く」で読む");
+
+  // 停止直後に複数の文を予約したとき、予約した順に読む
+  await page.evaluate(() => { window.__spoken.length = 0; Speech.cancel(); Speech.speak("予約1"); Speech.speak("予約2"); });
+  await page.waitForTimeout(180);
+  const ordered = await page.evaluate(() => window.__spoken.slice());
+  ok(ordered.join(",") === "予約1|en-US,予約2|en-US", `ThreeStep：待機中の読み上げは予約順に読む（いま: ${ordered.join(" / ") || "なし"}）`);
+
+  // 待機中にもう一度止めたら、古い予約は読まず、最後の予約だけ読む
+  await page.evaluate(() => { window.__spoken.length = 0; Speech.cancel(); Speech.speak("破棄する"); Speech.cancel(); Speech.speak("最後に読む"); });
+  await page.waitForTimeout(180);
+  const latest = await page.evaluate(() => window.__spoken.slice());
+  ok(latest.join(",") === "最後に読む|en-US", `ThreeStep：再停止したら古い予約を取り消す（いま: ${latest.join(" / ") || "なし"}）`);
+  ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
+  console.log(`  ThreeStep${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
 // 記録のバックアップ（🔥のボタンの画面）：書き出したファイルを読み込むと、同じ記録にもどる。読み込む前にももどせる

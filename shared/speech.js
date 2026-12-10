@@ -19,6 +19,8 @@
   let voice = null;
   let gen = 0;          // 止めるたびに増える。待っている間に止められた読み上げは読まない
   let readyAt = 0;      // この時刻までは読まずに待つ（止めた直後）
+  let waitTimer = null;
+  let delayed = [];     // 待機中の読み上げ。まとめて予約順に再生する
 
   const normLang = lang => String(lang || "").replace(/_/g, "-");
 
@@ -53,19 +55,38 @@
     synth.speak(u);
   }
 
+  function flushDelayed() {
+    waitTimer = null;
+    const wait = readyAt - Date.now();
+    if (wait > 0) {
+      waitTimer = setTimeout(flushDelayed, wait);
+      return;
+    }
+    const queue = delayed;
+    delayed = [];
+    queue.forEach(item => {
+      if (item.gen === gen) speakNow(item.text, item.rate, item.onstart, item.onend);
+    });
+  }
+
   function speak(text, { rate = 1, onstart = null, onend = null } = {}) {
     if (!supported) { if (onend) onend(); return false; }
-    const wait = readyAt - Date.now();
-    if (wait <= 0) { speakNow(text, rate, onstart, onend); return true; }
-    // 止めた直後：少し待ってから読む（同じ時間に予約したものは、予約した順に読む）
-    const g = gen;
-    setTimeout(() => { if (g === gen) speakNow(text, rate, onstart, onend); }, wait);
+    // 待機中の予約があれば、その後ろに追加して順番を保つ
+    if (delayed.length || readyAt > Date.now()) {
+      delayed.push({ gen, text, rate, onstart, onend });
+      if (waitTimer === null) waitTimer = setTimeout(flushDelayed, Math.max(0, readyAt - Date.now()));
+      return true;
+    }
+    speakNow(text, rate, onstart, onend);
     return true;
   }
 
   function cancel() {
     if (!supported) return;
     gen++;
+    // ブラウザに渡す前の予約も取り消す
+    delayed = [];
+    if (waitTimer !== null) { clearTimeout(waitTimer); waitTimer = null; }
     // 読んでいないときは止めない（Android の Chrome では、止めた直後の読み上げが消えることがあるため）
     let busy = false;
     try { busy = synth.speaking || synth.pending; } catch (e) { busy = true; }

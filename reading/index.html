@@ -333,7 +333,8 @@ function setMode(m) {
   stopSpeech();
   mode = m;
   const fb = buildList(); idx = 0;
-  if (fb === "unsolved") toast("この級はすべて正解済みです。全問表示に戻しました");
+  if (fb === "missed") toast("まちがえた問題はありません。おすすめ10問を出します");
+  else if (fb === "unsolved") toast("この級はすべて正解済みです。全問表示に戻しました");
   else if (m === "recommended") toast("間違えた問題・未クリアの問題を優先して10問出します");
   else if (m === "random10") toast("この級からランダムに10問出します");
   else if (m === "unsolved") toast(`まだ正解していない${list.length}問を出します`);

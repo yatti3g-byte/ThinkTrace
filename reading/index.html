@@ -307,12 +307,13 @@ function buildList() {
   let qs, fallback = null;
   const gradeQs = QUESTIONS.filter(q => q.grade === st.grade);
   if (mode === "recommended") {
-    // 間違えた問題 → 未クリア → 正解済みの順に候補を集め、
-    // 各グループをシャッフルして同じ10問に固定されにくくする。
+    // まちがえた問題 → 未クリア → 正解済みの順に候補を集める。
     const missedQs = shuffled(gradeQs.filter(q => isMissed(q.id)));
     const unsolvedQs = shuffled(gradeQs.filter(q => !isSolved(q.id) && !isMissed(q.id)));
-    const solvedQs = shuffled(gradeQs.filter(q => isSolved(q.id)));
-    qs = shuffled([...missedQs, ...unsolvedQs, ...solvedQs].slice(0, 10));
+    const solvedQs = shuffled(gradeQs.filter(q => isSolved(q.id) && !isMissed(q.id)));
+    // 念のため id の重複を取り除いてから10問にする。
+    const unique = [...new Map([...missedQs, ...unsolvedQs, ...solvedQs].map(q => [q.id, q])).values()];
+    qs = shuffled(unique.slice(0, 10));
   } else if (mode === "random10") {
     qs = shuffled(gradeQs).slice(0, 10);
   } else if (mode === "missed") {
@@ -323,7 +324,7 @@ function buildList() {
     if (mode === "unsolved") {
       const rest = qs.filter(q => !isSolved(q.id));
       if (rest.length) qs = rest;
-      else { fallback = "unsolved"; mode = "all"; }
+      else { fallback = "unsolved"; mode = "recommended"; return buildList() || fallback; }
     }
   }
   list = qs;
@@ -334,8 +335,8 @@ function setMode(m) {
   mode = m;
   const fb = buildList(); idx = 0;
   if (fb === "missed") toast("まちがえた問題はありません。おすすめ10問を出します");
-  else if (fb === "unsolved") toast("この級はすべて正解済みです。全問表示に戻しました");
-  else if (m === "recommended") toast("間違えた問題・未クリアの問題を優先して10問出します");
+  else if (fb === "unsolved") toast("この級はすべて正解済みです。おすすめ10問に戻します");
+  else if (m === "recommended") toast("まちがえた問題と、まだ正解していない問題を先に、10問出します");
   else if (m === "random10") toast("この級からランダムに10問出します");
   else if (m === "unsolved") toast(`まだ正解していない${list.length}問を出します`);
   else if (m === "missed") toast(`まちがえた${list.length}問を、最近まちがえた順に出します`);
@@ -465,7 +466,7 @@ function next() {
     const fb = buildList();
     idx = 0;
     if (wasMode === "missed" && mode !== "missed") toast("🎉 まちがえた問題を、すべて正解しました");
-    else if (wasMode === "unsolved" && mode !== "unsolved") toast("🎉 この級の問題を、すべて正解しました");
+    else if (wasMode === "unsolved" && mode !== "unsolved") toast("🎉 この級の問題を、すべて正解しました。おすすめ10問に戻します");
     if (mode === wasMode && list.length > 1) {
       for (let k = 1; k <= before.length; k++) {
         const at = list.findIndex(q => q.id === before[(from + k) % before.length].id);
@@ -608,7 +609,7 @@ $("playBtn").onclick = () => sayAll(cur(), highlight);
 $("cardPlay").onclick = () => sayAll(byId(cardId), i => document.querySelectorAll("[data-card-sent]").forEach((el, j) => el.style.background = j === i ? "#fff8e6" : ""));
 $("cardTrans").onclick = () => { cardTransAll = !cardTransAll; renderCard(); };
 $("cardRetry").onclick = retryCard;
-$("missTag").onclick = () => setMode(mode === "missed" ? "all" : "missed");
+$("missTag").onclick = () => setMode(mode === "missed" ? "recommended" : "missed");
 $("speedBtn").onclick = () => { st.slow = !st.slow; save(); renderStatus(); };
 $("slashBtn").onclick = () => { st.slash = !st.slash; save(); renderStatus(); renderChunks(); };
 $("transBtn").onclick = () => { st.transAlways = !st.transAlways; save(); renderStatus(); renderChunks(); };

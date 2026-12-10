@@ -189,6 +189,31 @@ const PLAY = {
     await page.click('[data-mode="random10"]');
     ok(await page.evaluate(() => list.length === 10), "ThreeStep：ランダム10問に切り替えられる");
     await page.click('[data-mode="recommended"]');
+    // 5級をすべて正解済みにし、1問だけ最後の答えを不正解にする。
+    // その問題は missed と solved の両方に当たるため、重複を検出できる。
+    await page.evaluate(() => {
+      const ids = QUESTIONS.filter(q => q.grade === "5").map(q => q.id);
+      const missedId = ids[0];
+      localStorage.setItem("threeStepV1", JSON.stringify({
+        grade: "5", solved: ids, qs: { [missedId]: { n: 2, ok: false, at: 2 } },
+        slash: true, transAlways: false, slow: false, introSeen: true
+      }));
+    });
+    await page.reload(); await page.waitForTimeout(200);
+    const uniqueRecommendations = await page.evaluate(() => {
+      const sets = [];
+      for (let i = 0; i < 8; i++) {
+        buildList();
+        sets.push({ ids: list.map(q => q.id), unique: new Set(list.map(q => q.id)).size === list.length });
+      }
+      return sets;
+    });
+    ok(uniqueRecommendations.every(s => s.unique), "ThreeStep：おすすめ10問に同じ問題が2回入らない（8回作り直して確認）");
+    ok(uniqueRecommendations.every(s => s.ids.length === 10), "ThreeStep：全問正解済みで1問だけまちがえた状態でも10問になる");
+    // 通常の初期状態にもどして、以降の学習操作テストを行う。
+    await page.evaluate(() => localStorage.removeItem("threeStepV1"));
+    await page.reload(); await page.waitForTimeout(200);
+    if (await page.isVisible("#introOk")) await page.click("#introOk");
     const before = await page.evaluate(() => Study.state().today.n);
     const i = await page.evaluate(() => cur().answerIndex);
     await page.click(`[data-choice="${i}"]`); await page.waitForTimeout(300);

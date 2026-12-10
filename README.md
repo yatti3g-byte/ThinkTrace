@@ -101,7 +101,7 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 | `shared/study.js` | 連続記録・シールド・今日の目標（`Study`）。保存先は localStorage の `thinkTraceStudyV1`。「今日」の日付（`Study.today()`）も全アプリでこれを使う |
 | `shared/study-ui.js` | 連続記録とシールドの画面（`StudyUI`）。ボタン1つにつなぐだけで使える。いちばん下の「記録のバックアップ」で、4つのアプリの記録をファイルに書き出し・読み込みできる（読み込みはそっくり置きかえ。読み込む前の記録にもどせる） |
 | `shared/series-nav.js` | StudyDesk のロゴとアプリ名（ヘッダーの `<div id="seriesBrand">`）と、アプリの一覧・応援リンク（`<footer id="seriesFoot">`）。表記は `docs/BRAND.md` |
-| `shared/speech.js` | 英語の読み上げ（`Speech`）。端末にある英語の声を選んで読む |
+| `shared/speech.js` | 英語の読み上げ（`Speech`）。端末にある英語の声を選んで読む Android の Chrome で、読み上げを止めた直後の読み上げが消えないよう、止めたあと少し待ってから読む |
 | `shared/sfx.js` | 効果音（`Sfx`）。Web Audio で作る。消音の設定は全アプリ共通 |
 
 **オフラインとホーム画面**：トップの `sw.js`（サービスワーカー）が、一度開いた端末では、インターネットにつながっていなくても4つのアプリを開けるようにします。ページはつながっていればいつも最新を読み込み（ネットワークが先）、`shared/` の `?v=` つきのファイルだけ保存したものを先に使います。学習の記録（localStorage）にはさわりません。各アプリのフォルダの `manifest.webmanifest` とトップの `icons/` は、ホーム画面に追加したときの名前とアイコンです。

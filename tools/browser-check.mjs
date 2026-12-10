@@ -210,6 +210,21 @@ const PLAY = {
     });
     ok(uniqueRecommendations.every(s => s.unique), "ThreeStep：おすすめ10問に同じ問題が2回入らない（8回作り直して確認）");
     ok(uniqueRecommendations.every(s => s.ids.length === 10), "ThreeStep：全問正解済みで1問だけまちがえた状態でも10問になる");
+    await page.click("#missTag");
+    ok(await page.locator('[data-mode="missed"][aria-pressed="true"]').count() === 1, "ThreeStep：復習中に「復習をやめる」を押すとおすすめ10問ではなく復習から戻る");
+    await page.click("#missTag");
+    ok(await page.locator('[data-mode="recommended"][aria-pressed="true"]').count() === 1, "ThreeStep：復習をやめるとおすすめ10問に戻る");
+    // 未クリアだけの問題がなくなった場合も、おすすめ10問へ戻す。
+    await page.evaluate(() => {
+      const ids = QUESTIONS.filter(q => q.grade === "5").map(q => q.id);
+      localStorage.setItem("threeStepV1", JSON.stringify({
+        grade: "5", solved: ids, qs: {}, slash: true, transAlways: false, slow: false, introSeen: true
+      }));
+    });
+    await page.reload(); await page.waitForTimeout(200);
+    await page.click('[data-mode="unsolved"]');
+    ok(await page.locator('[data-mode="recommended"][aria-pressed="true"]').count() === 1, "ThreeStep：未クリアだけが0問ならおすすめ10問に戻る");
+    ok((await page.locator("#sdToast").textContent()).includes("おすすめ10問に戻します"), "ThreeStep：未クリアが0問のときのお知らせも合っている");
     // 通常の初期状態にもどして、以降の学習操作テストを行う。
     await page.evaluate(() => localStorage.removeItem("threeStepV1"));
     await page.reload(); await page.waitForTimeout(200);

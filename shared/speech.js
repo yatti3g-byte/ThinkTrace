@@ -90,6 +90,8 @@
     gen++;
     // ブラウザに渡す前の予約も取り消す
     delayed = [];
+    // 持っておいた文も手放す（止めたときに「終わった」の知らせが来ない端末でも、残り続けないように）
+    live.clear();
     if (waitTimer !== null) { clearTimeout(waitTimer); waitTimer = null; }
     // 読んでいないときは止めない（Android の Chrome では、止めた直後の読み上げが消えることがあるため）
     let busy = false;

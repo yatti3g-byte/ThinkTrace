@@ -61,18 +61,23 @@ const QUIET = `(() => { try {
 // Android の Chrome のような読み上げ：止めた（cancel）直後に読む（speak）と、何も読まない。声の言語が "en_US" の形
 const ANDROID_SPEECH = `(() => { try {
   const s = window.speechSynthesis; if (!s) return;
-  let speaking = false, timer = null, dropUntil = 0; window.__spoken = [];
+  let speaking = false, timers = [], dropUntil = 0; window.__spoken = [];
   Object.defineProperty(s, "speaking", { get: () => speaking, configurable: true });
   Object.defineProperty(s, "pending", { get: () => false, configurable: true });
   Object.defineProperty(s, "paused", { get: () => false, configurable: true });
   s.getVoices = () => [{ name: "Android English", lang: "en_US", localService: true, default: false }];
   s.resume = () => {};
-  s.cancel = () => { speaking = false; clearTimeout(timer); dropUntil = Date.now() + 50; };
+  s.cancel = () => { speaking = false; timers.forEach(clearTimeout); timers = []; dropUntil = Date.now() + 50; };
   s.speak = u => {
     if (Date.now() < dropUntil) return; // 止めた直後は読まない
     window.__spoken.push(u.text + "|" + u.lang); speaking = true;
     if (u.onstart) u.onstart();
-    timer = setTimeout(() => { speaking = false; if (u.onend) u.onend(); }, 400);
+    const timer = setTimeout(() => {
+      timers = timers.filter(t => t !== timer);
+      speaking = timers.length > 0;
+      if (u.onend) u.onend();
+    }, 400);
+    timers.push(timer);
   };
 } catch (e) {} })();`;
 const BLOCK_STORAGE = `Object.defineProperty(window, "localStorage", { get() { throw new DOMException("blocked", "SecurityError"); } });`;

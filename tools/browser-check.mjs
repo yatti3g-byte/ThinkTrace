@@ -167,7 +167,7 @@ async function checkLayout(app, page, view) {
 const PLAY = {
   async thinktrace(page) {
     await page.click("#startBtn"); await page.waitForTimeout(200);
-    ok(await page.evaluate(() => sess.list.length === 3), "ThinkTrace：1回の出題は3問");
+    ok(await page.locator("#dots i").count() === 3, "ThinkTrace：1回の出題は3問");
     ok(await page.locator("#submitMethod").count() === 0, "ThinkTrace：決定ボタンが表示されない");
     ok(await page.locator("#methodChoices [role=\"radio\"]").count() === 0, "ThinkTrace：選択肢をラジオボタンとして扱わない");
     ok(await page.locator("#methodChoices[role=\"group\"]").count() === 1, "ThinkTrace：選択肢を通常のグループとしてまとめる");

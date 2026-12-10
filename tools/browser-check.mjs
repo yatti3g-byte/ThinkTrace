@@ -167,6 +167,7 @@ async function checkLayout(app, page, view) {
 const PLAY = {
   async thinktrace(page) {
     await page.click("#startBtn"); await page.waitForTimeout(200);
+    ok(await page.evaluate(() => sess.list.length === 3), "ThinkTrace：1回の出題は3問");
     ok(await page.locator("#submitMethod").count() === 0, "ThinkTrace：決定ボタンが表示されない");
     ok(await page.locator("#methodChoices [role=\"radio\"]").count() === 0, "ThinkTrace：選択肢をラジオボタンとして扱わない");
     ok(await page.locator("#methodChoices[role=\"group\"]").count() === 1, "ThinkTrace：選択肢を通常のグループとしてまとめる");
@@ -248,14 +249,31 @@ const PLAY = {
     ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");
     ok(await page.evaluate(() => solve("ABILITYX".split("")).some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も候補になる");
     ok(await page.locator("[data-level]").count() === 0, "WordNexus：級のボタンがない");
+    ok(await page.locator("[data-dict]").count() === 0, "WordNexus：自分で判定するモードがない");
     const help = await page.locator("#helpDlg").textContent();
-    ok(!help.includes("WordNexus専用") && !help.includes("級を問わず"), "WordNexus：ヘルプに専用辞書・級選択の説明がない");
+    ok(!help.includes("WordNexus専用") && !help.includes("級を問わず") && !help.includes("自分で判定"), "WordNexus：ヘルプに廃止した判定モードの説明がない");
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
     ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");
+    const invalid = await page.evaluate(() => {
+      const tiles = r.hand.map((t, i) => ({ ch: t.ch, i }));
+      for (const a of tiles) for (const b of tiles) {
+        const candidate = (a.ch + b.ch).toLowerCase();
+        if (a.i !== b.i && !DICT.has(candidate)) { pickTile(a.i); pickTile(b.i); return candidate; }
+      }
+      return null;
+    });
+    ok(!!invalid && await page.locator("#hintBtn").isVisible(), "WordNexus：リスト外の単語を作ると、候補を見る案内が出る");
+    if (invalid) {
+      await page.click("#hintBtn");
+      ok(await page.locator("#suggestions [data-suggest]").count() > 0, "WordNexus：この9枚で作れる候補を表示できる");
+      const suggestion = await page.locator("#suggestions [data-suggest]").first().getAttribute("data-suggest");
+      await page.click("#suggestions [data-suggest]");
+      ok(await page.evaluate(w => builtWord() === w && !!score(w, "strict").entry, suggestion), "WordNexus：候補を押すと文字が自動で並び、辞書で判定できる");
+    }
     const word = await page.evaluate(() => { const best = solve(r.hand.map(t => t.ch))[0]; return best && best.word; });
     ok(!!word, "WordNexus：配られた9枚で作れる単語がある");
     if (word) {
-      await page.evaluate(w => { for (const c of w.toUpperCase()) { const t = r.hand.find(x => !x.used && x.ch === c); pickTile(t.id); } }, word);
+      await page.evaluate(w => { clearWord(); for (const c of w.toUpperCase()) { const t = r.hand.find(x => !x.used && x.ch === c); pickTile(t.id); } }, word);
       await page.click("#submitBtn"); await page.waitForTimeout(200);
       ok(await page.evaluate(() => Study.state().today.n) >= 1, "WordNexus：リストの単語で答えると今日の学習が1回分ふえる");
     }

@@ -211,7 +211,7 @@ const PLAY = {
     ok(uniqueRecommendations.every(s => s.unique), "ThreeStep：おすすめ10問に同じ問題が2回入らない（8回作り直して確認）");
     ok(uniqueRecommendations.every(s => s.ids.length === 10), "ThreeStep：全問正解済みで1問だけまちがえた状態でも10問になる");
     await page.click("#missTag");
-    ok(await page.locator('[data-mode="missed"][aria-pressed="true"]').count() === 1, "ThreeStep：復習中に「復習をやめる」を押すとおすすめ10問ではなく復習から戻る");
+    ok(await page.locator('[data-mode="missed"][aria-pressed="true"]').count() === 1, "ThreeStep：復習中に「復習をやめる」を押すと復習モードから抜ける");
     await page.click("#missTag");
     ok(await page.locator('[data-mode="recommended"][aria-pressed="true"]').count() === 1, "ThreeStep：復習をやめるとおすすめ10問に戻る");
     // 未クリアだけの問題がなくなった場合も、おすすめ10問へ戻す。

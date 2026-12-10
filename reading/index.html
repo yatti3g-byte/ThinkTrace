@@ -302,7 +302,7 @@ function starHint(id) {
 }
 
 // ---- 一覧 ----
-// 戻り値：選んだモードの問題がなくて「全問」に戻したとき、そのモード名
+// 戻り値：未クリア・まちがえた問題がなく、別の出題モードへ切り替えたときの案内
 function buildList() {
   let qs, fallback = null;
   const gradeQs = QUESTIONS.filter(q => q.grade === st.grade);
@@ -454,7 +454,11 @@ function answer(choice) {
 
 function next() {
   stopSpeech();
-  if (mode === "missed" || mode === "unsolved") {
+  if (mode === "recommended" || mode === "random10") {
+    // 10問を解き終えたら、新しい10問を選び直す。
+    if (idx >= list.length - 1) { buildList(); idx = 0; }
+    else idx++;
+  } else if (mode === "missed" || mode === "unsolved") {
     // 復習・未クリアモードは、正解して対象から外れた問題を次回から除く。
     const before = list, from = idx, wasMode = mode;
     const fb = buildList();

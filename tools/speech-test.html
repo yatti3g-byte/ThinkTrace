@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>読み上げのしらべ（開発用）｜StudyDesk</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+.app{max-width:640px;margin:auto;padding:18px 16px 60px}
+h1{font-size:18px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+.grid{display:grid;gap:8px}
+.grid button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;min-height:48px;text-align:left;font-weight:700;font-size:14px}
+.grid button small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;margin-top:2px}
+pre{white-space:pre-wrap;word-break:break-all;background:#101a2c;color:#e7ecf7;border-radius:12px;padding:12px;font-size:11.5px;min-height:160px}
+.grid button:disabled{opacity:.45}
+.now{font-size:12px;font-weight:700;color:var(--blue);margin:10px 0 0;min-height:18px}
+.row{display:flex;gap:8px;margin:12px 0}.row button{flex:1;border:0;border-radius:10px;padding:10px;min-height:44px;font-weight:750;background:#eef2fa}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>読み上げのしらべ（開発用）</h1>
+  <p class="sub">Android などで読み上げの音が出ないときに、原因をしらべるページです。上から順にボタンを押して、音が出たかどうかを見てください。1つのテストが終わるまで、ほかのボタンは押せません（音が出ないまま終わらないときは「止める」を押すと、次のテストに進めます）。最後に「結果をコピー」を押して、送ってください。</p>
+  <div class="grid">
+    <button data-t="app">1. StudyDesk のいまの読み上げ<small>Speech.speak（アプリと同じ）</small></button>
+    <button data-t="nolang">2. 声を指定しない（lang だけ en-US）<small>端末にまかせる</small></button>
+    <button data-t="voice">3. 声を指定する（lang は声のまま）<small>選んだ英語の声で読む</small></button>
+    <button data-t="voicefix">4. 声を指定する（lang を en-US の形に直す）<small>PR #31 の読み方</small></button>
+    <button data-t="resume">5. resume() してから読む<small>PR #31 で足した処理</small></button>
+    <button data-t="cancel">6. 止めてすぐ読む（cancel → speak）<small>ThreeStep の前の読み方</small></button>
+    <button data-t="nothing">7. 何も指定しない<small>lang も声も指定しない</small></button>
+  </div>
+  <p class="now" id="now" role="status"></p>
+  <div class="row"><button id="copy">結果をコピー</button><button id="stop">止める</button></div>
+  <pre id="log"></pre>
+</div>
+<script src="../shared/speech.js"></script>
+<script>
+const synth = window.speechSynthesis, log = [];
+const out = document.getElementById("log");
+const t0 = Date.now();
+function add(msg) { log.push(`${((Date.now() - t0) / 1000).toFixed(2)}s ${msg}`); out.textContent = log.join("\n"); }
+function state() { try { return `speaking=${synth.speaking} pending=${synth.pending} paused=${synth.paused}`; } catch (e) { return "state=?"; } }
+function enVoices() { try { return synth.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)); } catch (e) { return []; } }
+function info() {
+  add(`端末：${navigator.userAgent}`);
+  add(`読み上げに対応：${!!synth && typeof SpeechSynthesisUtterance === "function"}　声の数：${synth ? synth.getVoices().length : 0}　英語の声：${enVoices().length}`);
+  enVoices().slice(0, 8).forEach(v => add(`  声：${v.name} / ${v.lang} / local=${v.localService} / default=${v.default}`));
+  add(`StudyDesk が選んだ声：${window.Speech && Speech.voiceName ? Speech.voiceName() : "なし"}　${state()}`);
+}
+if (synth) {
+  info();
+  synth.addEventListener && synth.addEventListener("voiceschanged", () => { add("（声の一覧が変わりました）"); info(); });
+}
+// テストは1つずつ。読み終わる・エラー・「止める」のどれかまで、ほかのテストのボタンは押せない
+// （読み上げが重なると、どのテストの音か分からなくなるため）
+const keep = [];
+let running = null, noReply = null;
+function lock(name) {
+  running = name;
+  document.querySelectorAll("[data-t]").forEach(b => { b.disabled = true; });
+  document.getElementById("now").textContent = `テスト ${name} の音を聞いています…`;
+  clearTimeout(noReply);
+  // 10秒たっても読み始めた・終わった・エラーの知らせがないときは、それも記録する（大事な手がかり）
+  noReply = setTimeout(() => { if (running === name) add(`${name}：10秒たっても知らせがない（読み始めた・終わった・エラーのどれも来ない）。「止める」を押して次へ`); }, 10000);
+}
+function unlock(name) {
+  if (name && running !== name) return;
+  running = null; clearTimeout(noReply);
+  document.querySelectorAll("[data-t]").forEach(b => { b.disabled = false; });
+  document.getElementById("now").textContent = "";
+}
+function watch(u, name) {
+  keep.push(u);
+  u.onstart = () => { if (running === name) clearTimeout(noReply); add(`${name}：読み始めた`); };
+  u.onend = () => { add(`${name}：読み終わった`); unlock(name); };
+  u.onerror = e => { add(`${name}：エラー ${e.error || ""}`); unlock(name); };
+  return u;
+}
+function make(text, name) { return watch(new SpeechSynthesisUtterance(text), name); }
+const TEXT = "Hello. This is a test.";
+const TESTS = {
+  app() { add(`1：${state()}`); Speech.speak(TEXT, { rate: 0.9, onstart: () => { if (running === "1") clearTimeout(noReply); add("1：読み始めた"); }, onend: () => { add("1：読み終わった（またはエラー）"); unlock("1"); } }); },
+  nolang() { const u = make(TEXT, "2"); u.lang = "en-US"; add(`2：${state()}`); synth.speak(u); },
+  voice() { const v = enVoices()[0]; const u = make(TEXT, "3"); if (v) { u.lang = v.lang; u.voice = v; } add(`3：声=${v ? v.name + " / " + v.lang : "なし"} ${state()}`); synth.speak(u); },
+  voicefix() { const v = enVoices()[0]; const u = make(TEXT, "4"); if (v) { u.lang = v.lang.replace(/_/g, "-"); u.voice = v; } add(`4：lang=${u.lang} ${state()}`); synth.speak(u); },
+  resume() { const u = make(TEXT, "5"); u.lang = "en-US"; add(`5：${state()}`); try { if (synth.paused) synth.resume(); } catch (e) { add("5：resume でエラー"); } synth.speak(u); },
+  cancel() { const u = make(TEXT, "6"); u.lang = "en-US"; add(`6：${state()}`); synth.cancel(); synth.speak(u); },
+  nothing() { const u = make(TEXT, "7"); add(`7：${state()}`); synth.speak(u); },
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-t]");
+  if (b && !b.disabled) {
+    if (!synth) return add("この端末は読み上げに対応していません");
+    const name = b.textContent.trim().split(".")[0];
+    lock(name);
+    try { TESTS[b.dataset.t](); } catch (err) { add(`エラー：${err.message}`); unlock(name); }
+  }
+  if (e.target.id === "stop") { if (window.Speech) Speech.cancel(); if (synth) synth.cancel(); add(`止めました${running ? `（テスト ${running}）` : ""}`); unlock(); }
+  if (e.target.id === "copy") {
+    const text = log.join("\n");
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => add("（コピーしました）"), () => add("（コピーできませんでした。上の文を長押しして選んでください）"));
+  }
+});
+</script>
+</body>
+</html>

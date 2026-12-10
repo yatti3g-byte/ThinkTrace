@@ -66,7 +66,7 @@ const ANDROID_SPEECH = `(() => { try {
   Object.defineProperty(s, "pending", { get: () => false, configurable: true });
   Object.defineProperty(s, "paused", { get: () => false, configurable: true });
   s.getVoices = () => [{ name: "Android English", lang: "en_US", localService: true, default: false }];
-  s.resume = () => {};
+  s.resume = () => { window.__resumed = (window.__resumed || 0) + 1; };
   s.cancel = () => { speaking = false; timers.forEach(clearTimeout); timers = []; dropUntil = Date.now() + 50; };
   s.speak = u => {
     if (Date.now() < dropUntil) return; // 止めた直後は読まない
@@ -373,7 +373,7 @@ for (const app of APPS) {
   console.log(`  4つのアプリ${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
-// 読み上げ（Android の Chrome のような端末）：止めた直後でも読み上げが消えない。言語は en-US の形
+// 読み上げ（Android の Chrome のような端末）：止めた直後でも読み上げが消えない。言語は選んだ声の lang のまま（en_US）
 {
   console.log("読み上げ（Android の Chrome のような端末）");
   const f0 = failures;
@@ -387,7 +387,7 @@ for (const app of APPS) {
   const sents = await page.evaluate(() => cur().sentences);
   await page.click("#playBtn"); await page.waitForTimeout(100);
   const first = await page.evaluate(() => window.__spoken.slice());
-  ok(first.length >= 1 && first[0] === `${sents[0]}|en-US`, `ThreeStep：「まとめて聞く」で読み始める（言語は en-US）（いま: ${first.join(" / ") || "なし"}）`);
+  ok(first.length >= 1 && first[0] === `${sents[0]}|en_US`, `ThreeStep：「まとめて聞く」で読み始める（言語は選んだ声の lang のまま）（いま: ${first.join(" / ") || "なし"}）`);
   // 読んでいる途中で1文をタップ → いったん止めてから、その文を読む
   await page.evaluate(() => { window.__spoken.length = 0; });
   await page.locator(".sent").nth(1).click(); await page.waitForTimeout(400);
@@ -402,13 +402,14 @@ for (const app of APPS) {
   await page.evaluate(() => { window.__spoken.length = 0; Speech.cancel(); Speech.speak("予約1"); Speech.speak("予約2"); });
   await page.waitForTimeout(180);
   const ordered = await page.evaluate(() => window.__spoken.slice());
-  ok(ordered.join(",") === "予約1|en-US,予約2|en-US", `ThreeStep：待機中の読み上げは予約順に読む（いま: ${ordered.join(" / ") || "なし"}）`);
+  ok(ordered.join(",") === "予約1|en_US,予約2|en_US", `ThreeStep：待機中の読み上げは予約順に読む（いま: ${ordered.join(" / ") || "なし"}）`);
 
   // 待機中にもう一度止めたら、古い予約は読まず、最後の予約だけ読む
   await page.evaluate(() => { window.__spoken.length = 0; Speech.cancel(); Speech.speak("破棄する"); Speech.cancel(); Speech.speak("最後に読む"); });
   await page.waitForTimeout(180);
   const latest = await page.evaluate(() => window.__spoken.slice());
-  ok(latest.join(",") === "最後に読む|en-US", `ThreeStep：再停止したら古い予約を取り消す（いま: ${latest.join(" / ") || "なし"}）`);
+  ok(latest.join(",") === "最後に読む|en_US", `ThreeStep：再停止したら古い予約を取り消す（いま: ${latest.join(" / ") || "なし"}）`);
+  ok(!(await page.evaluate(() => window.__resumed)), "読む前に resume() を呼ばない（Android の Chrome で音が出なくなったため）");
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
   console.log(`  ThreeStep${failures > f0 ? "" : " ✓"}`);
   await ctx.close();

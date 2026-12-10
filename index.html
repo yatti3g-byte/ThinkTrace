@@ -103,7 +103,7 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
   <div id="seriesBrand"></div>
   <div class="header-right"><button class="pill" id="streakBtn" aria-label="連続記録とシールド">🔥 <b data-streak>0</b>日 <span aria-hidden="true">·</span> 🛡️ <b data-shields>1</b></button><div class="grades" id="grades" role="group" aria-label="級を選ぶ"></div></div>
 </header>
-<section class="hero">
+<section class="hero sd-hero">
   <div><div class="eyebrow">DON'T JUST CHOOSE THE ANSWER.</div><h1>答えではなく、<br>考え方を身につける。</h1><p>英検5級・4級・3級の問題で、答えにたどり着くための考え方を選ぼう。</p></div>
   <div class="hero-stat"><b id="heroPercent">0%</b><span>定着した考え方の割合</span></div>
 </section>
@@ -151,7 +151,7 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 </section>
 
 <section class="view" id="lesson">
-  <div class="section-head"><div><h2>学習チャレンジ</h2><p>答えそのものではなく、答えを見つけるための考え方を選びます。</p></div><span class="tag" id="qCounter">第1問 / 10問</span></div>
+  <div class="section-head"><div><h2>学習チャレンジ</h2><p>答えそのものではなく、答えを見つけるための考え方を選びます。</p></div><span class="tag" id="qCounter">第1問 / 3問</span></div>
   <div class="modes" id="modes"></div>
   <div class="lesson-layout">
     <div class="card question-card" id="qCard">
@@ -205,7 +205,7 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
   <h2 id="aboutTitle">ThinkTraceについて</h2>
   <p>ThinkTrace（シンクトレース）は、英検5級・4級・3級の対策ができる無料の英語学習アプリです。問題の答えを当てるのではなく、「どこに注目すれば答えが分かるか」という考え方を選んで練習します。文法・単語と熟語・長めの英文の読み取り・会話・英作文の5つの力を、全329問で確かめられます。まちがえたときは、どんなところでひっかかったのかと、次に気をつけることが表示されます。</p>
   <h3>こんな人におすすめ</h3>
-  <p>はじめて英検を受ける小学生・中学生や、文法問題をなんとなくで解いてしまう人、まちがえた理由が分からないまま次に進んでしまう人に向いています。1回10問なので、家での勉強や授業の復習、スキマ時間のスマホ学習にも使えます。</p>
+  <p>はじめて英検を受ける小学生・中学生や、文法問題をなんとなくで解いてしまう人、まちがえた理由が分からないまま次に進んでしまう人に向いています。1回3問なので、家での勉強や授業の復習、スキマ時間のスマホ学習にも使えます。</p>
   <h3>よくある質問</h3>
   <dl class="faq">
     <dt>無料ですか？ 登録は必要ですか？</dt><dd>無料で、会員登録もいりません。ページを開けばすぐに始められます。</dd>
@@ -719,19 +719,19 @@ function buildSession(mode){
   title="おすすめ";
   const order=SK.map((s,i)=>({s,i})).sort((x,y)=>pri(x.s)-pri(y.s)||x.i-y.i);
   list=[];
-  for(const {s} of order){if(list.length>=10)break;const okIds=st.skills[skey(s)]?.ok||[];
+  for(const {s} of order){if(list.length>=3)break;const okIds=st.skills[skey(s)]?.ok||[];
    const qs=sortQ(QS.filter(q=>q.s===s));
    list.push(...(isDue(s)?qs.filter(q=>!okIds.includes(q.id)).slice(0,1):qs.slice(0,2)))}
-  list=list.slice(0,10);
+  list=list.slice(0,3);
  }else if(mode==="rand"){
-  title="ランダム";list=shuffle(QS).slice(0,10);
+  title="ランダム";list=shuffle(QS).slice(0,3);
  }else if(mode==="miss"){
-  title="まちがえた問題";list=missed().slice(0,10);
+  title="まちがえた問題";list=missed().slice(0,3);
  }else if(mode.startsWith("g:")){
   const g=groups[+mode.slice(2)];title=g.name;
-  list=sortQ(QS.filter(q=>g.items.includes(q.s))).slice(0,10);
+  list=sortQ(QS.filter(q=>g.items.includes(q.s))).slice(0,3);
  }else{
-  const s=mode.slice(2);title=s;list=sortQ(QS.filter(q=>q.s===s));
+  const s=mode.slice(2);title=s;list=sortQ(QS.filter(q=>q.s===s)).slice(0,3);
  }
  return {mode,title,list,i:0,res:[],traps:[]};
 }
@@ -741,7 +741,7 @@ function startSession(mode){sess=buildSession(mode);switchTab("lesson")}
 
 function renderModes(){
  const nm=missed().length;
- const ms=[["rec","おすすめ10問"],["rand","ランダム10問"],["miss",`まちがえた問題（${nm}）`],...groups.map((g,i)=>["g:"+i,g.name])];
+ const ms=[["rec","おすすめ3問"],["rand","ランダム3問"],["miss",`まちがえた問題（${nm}）`],...groups.map((g,i)=>["g:"+i,g.name])];
  $("modes").innerHTML=ms.map(([k,n])=>`<button class="mode ${sess&&sess.mode===k?"active":""}" data-mode="${k}">${esc(n)}</button>`).join("")+(sess&&sess.mode.startsWith("s:")?`<button class="mode active" data-mode="${esc(sess.mode)}">${esc(sess.title)}</button>`:"");
 }
 const shuffle=a=>Rand.shuffle(a); /* 乱数は全アプリ共通（shared/rand.js） */
@@ -754,7 +754,7 @@ function showLesson(){
  if(empty&&sess.mode==="miss"&&QS.length){
   $("qCard").hidden=true;$("sumCard").hidden=true;
   $("qCounter").textContent="まちがえた問題";
-  $("emptyCard").innerHTML=`<h3>まちがえた問題はありません</h3><p>${GRADES[grade].label}で、いちばん良い考え方を選べなかった問題がここに集まります。解き直して選べたら、この一覧から外れます。</p><div class="sum-actions"><button class="btn" data-mode="rec">おすすめ問題を解く</button><button class="btn secondary" data-mode="rand">ランダム10問を解く</button></div>`;
+  $("emptyCard").innerHTML=`<h3>まちがえた問題はありません</h3><p>${GRADES[grade].label}で、いちばん良い考え方を選べなかった問題がここに集まります。解き直して選べたら、この一覧から外れます。</p><div class="sum-actions"><button class="btn" data-mode="rec">おすすめ問題を解く</button><button class="btn secondary" data-mode="rand">ランダム3問を解く</button></div>`;
   $("pointBox").hidden=true;$("sideHidden").hidden=true;$("sessTitle").textContent="まちがえた問題";$("sessCount").textContent="";$("dots").innerHTML="";
   return;
  }

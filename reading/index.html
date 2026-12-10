@@ -64,6 +64,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);background:#fafbfc;border-radius:99px;padding:4px 10px;font-size:11px;color:#45536b}.kw{background:#f7f9ff;border-color:#e4eaff}.kw b{color:var(--blue);margin-right:6px}
 .fb-foot{padding:12px 16px;background:#f7f8fb;border-top:1px solid var(--line)}
 .side{display:grid;gap:16px}.side .card{padding:18px}
+.selection-card{padding:15px 18px;margin-bottom:14px}
+.selection-card .mode-label{margin:0 0 8px}
+.selection-card .modes{margin-top:0}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.row strong{font-size:20px}
 .bar{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:var(--blue);border-radius:20px;transition:width .25s}.bar.green span{background:var(--green)}
 .subtle{font-size:11px;color:var(--muted)}
@@ -113,6 +116,17 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 </section>
 
 <div class="section-head"><div><h2 id="gradeTitle">5級のリーディング練習</h2><p id="gradeDesc"></p></div><div class="head-tags"><button class="tag-btn" id="missTag" hidden></button><span class="tag" id="progressTag">1 / 30</span></div></div>
+
+<section class="card selection-card" aria-label="出題モード">
+  <p class="mode-label">出す問題</p>
+  <div class="modes" role="group" aria-label="出す問題">
+    <button class="mode" data-mode="recommended">おすすめ10問</button>
+    <button class="mode" data-mode="random10">ランダム10問</button>
+    <button class="mode" data-mode="all">全問</button>
+    <button class="mode" data-mode="unsolved">未クリアだけ</button>
+    <button class="mode" data-mode="missed" id="missBtn">まちがえた問題（0）</button>
+  </div>
+</section>
 
 <main class="layout">
   <section class="card main-card" aria-label="英文と質問">
@@ -168,13 +182,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
       <h3 id="masteryTitle">5級の進み具合</h3>
       <div class="row"><span class="subtle">正解した問題</span><strong id="masteryNum">0 / 30</strong></div>
       <div class="bar green" id="masteryBar"><span style="width:0%"></span></div>
-      <p class="mode-label">出す問題</p>
-      <div class="modes" role="group" aria-label="出す問題">
-        <button class="mode" data-mode="all">全問</button>
-        <button class="mode" data-mode="unsolved">未クリアだけ</button>
-        <button class="mode" data-mode="missed" id="missBtn">まちがえた問題（0）</button>
-      </div>
-      <div class="modes"><button class="mode" id="shuffleBtn" aria-pressed="false">ランダムな順番</button></div>
       <div class="side-note">学習の記録はこのブラウザの中だけに保存され、外には送られません。</div>
     </div>
   </aside>
@@ -265,7 +272,7 @@ Store.watch(KEY, () => {
 
 // ---- 画面の状態 ----
 let list = [], idx = 0, answered = false, order = [0, 1, 2];
-let mode = "all", isShuffled = false, colFilter = "all", colTab = "cards";
+let mode = "recommended", colFilter = "all", colTab = "cards";
 let speaking = false, speechId = 0, revealed = new Set();
 let cardId = null, cardRevealed = new Set(), cardTransAll = false;
 
@@ -298,26 +305,37 @@ function starHint(id) {
 // 戻り値：選んだモードの問題がなくて「全問」に戻したとき、そのモード名
 function buildList() {
   let qs, fallback = null;
-  if (mode === "missed") {
+  const gradeQs = QUESTIONS.filter(q => q.grade === st.grade);
+  if (mode === "recommended") {
+    // 間違えた問題 → 未クリア → 正解済みの順に候補を集め、
+    // 各グループをシャッフルして同じ10問に固定されにくくする。
+    const missedQs = shuffled(gradeQs.filter(q => isMissed(q.id)));
+    const unsolvedQs = shuffled(gradeQs.filter(q => !isSolved(q.id) && !isMissed(q.id)));
+    const solvedQs = shuffled(gradeQs.filter(q => isSolved(q.id)));
+    qs = shuffled([...missedQs, ...unsolvedQs, ...solvedQs].slice(0, 10));
+  } else if (mode === "random10") {
+    qs = shuffled(gradeQs).slice(0, 10);
+  } else if (mode === "missed") {
     qs = missed();
-    if (!qs.length) { fallback = "missed"; mode = "all"; }
-  }
-  if (mode !== "missed") {
-    qs = QUESTIONS.filter(q => q.grade === st.grade);
+    if (!qs.length) { fallback = "missed"; mode = "recommended"; return buildList(); }
+  } else {
+    qs = gradeQs;
     if (mode === "unsolved") {
       const rest = qs.filter(q => !isSolved(q.id));
-      if (rest.length) qs = rest; else { fallback = "unsolved"; mode = "all"; }
+      if (rest.length) qs = rest;
+      else { fallback = "unsolved"; mode = "all"; }
     }
   }
-  list = isShuffled ? shuffled(qs) : qs;
+  list = mode === "all" ? qs : qs;
   return fallback;
 }
 function setMode(m) {
   stopSpeech();
   mode = m;
   const fb = buildList(); idx = 0;
-  if (fb === "missed") toast("まちがえた問題はありません");
-  else if (fb === "unsolved") toast("この級はすべて正解済みです。全問表示に戻しました");
+  if (fb === "unsolved") toast("この級はすべて正解済みです。全問表示に戻しました");
+  else if (m === "recommended") toast("間違えた問題・未クリアの問題を優先して10問出します");
+  else if (m === "random10") toast("この級からランダムに10問出します");
   else if (m === "unsolved") toast(`まだ正解していない${list.length}問を出します`);
   else if (m === "missed") toast(`まちがえた${list.length}問を、最近まちがえた順に出します`);
   renderGrades(); renderQuestion(); renderStatus();
@@ -345,7 +363,6 @@ function renderStatus() {
   $("missBtn").disabled = !nm && mode !== "missed";
   $("missTag").hidden = !nm && mode !== "missed";
   $("missTag").textContent = mode === "missed" ? "✕ 復習をやめる" : `🔁 まちがえた問題を復習（${nm}）`;
-  $("shuffleBtn").setAttribute("aria-pressed", isShuffled);
   $("speedBtn").setAttribute("aria-pressed", st.slow); $("speedBtn").textContent = st.slow ? "ゆっくり" : "ふつう";
   $("slashBtn").setAttribute("aria-pressed", st.slash); $("transBtn").setAttribute("aria-pressed", st.transAlways);
 }
@@ -437,13 +454,13 @@ function answer(choice) {
 
 function next() {
   stopSpeech();
-  if (mode !== "all") {
-    // 前の並びで次にあたる問題のうち、まだ残っているものへ進む（まちがえた問題がすぐ出直さないように）
+  if (mode === "missed" || mode === "unsolved") {
+    // 復習・未クリアモードは、正解して対象から外れた問題を次回から除く。
     const before = list, from = idx, wasMode = mode;
     const fb = buildList();
     idx = 0;
-    if (fb === "missed") toast("🎉 まちがえた問題を、すべて正解しました");
-    else if (fb === "unsolved") toast("🎉 この級の問題を、すべて正解しました");
+    if (wasMode === "missed" && mode !== "missed") toast("🎉 まちがえた問題を、すべて正解しました");
+    else if (wasMode === "unsolved" && mode !== "unsolved") toast("🎉 この級の問題を、すべて正解しました");
     if (mode === wasMode && list.length > 1) {
       for (let k = 1; k <= before.length; k++) {
         const at = list.findIndex(q => q.id === before[(from + k) % before.length].id);
@@ -460,7 +477,7 @@ function selectGrade(g) {
   const changed = g !== st.grade;
   stopSpeech(); st.grade = g; save();
   if (changed) toast(Store.setGrade(g) ? `${GRADES[g].label}にしました。ほかのアプリも${GRADES[g].label}ではじまります` : `${GRADES[g].label}にしました`); // 保存できなかったら、ほかのアプリのことは言わない
-  if (mode === "missed") mode = "all";
+  if (mode === "missed") mode = "recommended";
   const fb = buildList(); idx = 0;
   if (fb === "unsolved") toast("この級はすべて正解済みです。全問表示に戻しました");
   renderGrades(); renderQuestion(); renderStatus();
@@ -593,7 +610,6 @@ $("transBtn").onclick = () => { st.transAlways = !st.transAlways; save(); render
 $("introOk").onclick = () => { st.introSeen = true; save(); $("intro").hidden = true; $("sents").querySelector(".sent").focus(); };
 $("introShow").onclick = () => { $("intro").hidden = false; $("intro").scrollIntoView({ behavior: "smooth", block: "center" }); };
 $("nextBtn").onclick = next;
-$("shuffleBtn").onclick = () => { stopSpeech(); isShuffled = !isShuffled; buildList(); idx = 0; renderQuestion(); renderStatus(); };
 $("colBtn").onclick = () => openDlg("colDlg");
 addEventListener("pagehide", stopSpeech);
 

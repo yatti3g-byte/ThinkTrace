@@ -485,7 +485,7 @@ function selectGrade(g) {
   if (changed) toast(Store.setGrade(g) ? `${GRADES[g].label}にしました。ほかのアプリも${GRADES[g].label}ではじまります` : `${GRADES[g].label}にしました`); // 保存できなかったら、ほかのアプリのことは言わない
   if (mode === "missed") mode = "recommended";
   const fb = buildList(); idx = 0;
-  if (fb === "unsolved") toast("この級はすべて正解済みです。全問表示に戻しました");
+  if (fb === "unsolved") toast("この級はすべて正解済みです。おすすめ10問に戻します");
   renderGrades(); renderQuestion(); renderStatus();
 }
 

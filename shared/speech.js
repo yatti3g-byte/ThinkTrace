@@ -6,8 +6,10 @@
 // Android の Chrome への対策（ここで変えると、全アプリに効く）：
 // - 読み上げを止めた（cancel）すぐあとに読み上げる（speak）と、何も読まないことがある。
 //   止めたあとは、少し待ってから読む。読んでいないときは、止める処理（cancel）を呼ばない。
-// - 読み上げが「一時停止」のまま残ることがあるので、読む前に resume() する。
-// - 声の言語が "en_US" のように "_" で返る端末があるので、"en-US" の形に直してから使う。
+// - 読む前の resume() と、声の言語（lang）の書きかえはしない。
+//   PR #31 で入れたあと、Android の Chrome で3つのアプリとも音が出なくなったため、もとにもどした。
+//   lang は、選んだ声の lang をそのまま使う（声と lang がちがうと読まない端末がある）。
+// - 読み上げ中の SpeechSynthesisUtterance を手元に持っておく（Chrome では、持っていないと途中で消えることがある）。
 //
 // 使い方：Speech.speak("Hello", { rate: 0.9, onstart, onend }) / Speech.cancel() / Speech.supported
 (function (root) {
@@ -44,14 +46,16 @@
     else synth.onvoiceschanged = pickVoice;
   }
 
+  const live = new Set(); // 読み上げ中・読み上げ待ちの文（Chrome で途中で消えないように持っておく）
   function speakNow(text, rate, onstart, onend) {
     const u = new root.SpeechSynthesisUtterance(text);
-    u.lang = voice ? normLang(voice.lang) : "en-US";
+    u.lang = voice ? voice.lang : "en-US";
     // 声を指定できないブラウザでも、lang の指定だけで読めるようにする
     if (voice) { try { u.voice = voice; } catch (e) {} }
     u.rate = rate;
-    u.onstart = onstart; u.onend = onend; u.onerror = onend;
-    try { if (synth.paused) synth.resume(); } catch (e) {}
+    const done = () => { live.delete(u); if (onend) onend(); };
+    u.onstart = onstart; u.onend = done; u.onerror = done;
+    live.add(u);
     synth.speak(u);
   }
 
@@ -95,5 +99,5 @@
     readyAt = Date.now() + AFTER_CANCEL_MS;
   }
 
-  root.Speech = { supported, speak, cancel, voiceName: () => (voice ? `${voice.name} (${normLang(voice.lang)})` : null) };
+  root.Speech = { supported, speak, cancel, voiceName: () => (voice ? `${voice.name} (${voice.lang})` : null) };
 })(window);

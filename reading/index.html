@@ -317,7 +317,7 @@ function buildList() {
     qs = shuffled(gradeQs).slice(0, 10);
   } else if (mode === "missed") {
     qs = missed();
-    if (!qs.length) { fallback = "missed"; mode = "recommended"; return buildList(); }
+    if (!qs.length) { mode = "recommended"; buildList(); return "missed"; }
   } else {
     qs = gradeQs;
     if (mode === "unsolved") {

@@ -392,6 +392,18 @@ for (const app of APPS) {
   await page.waitForTimeout(600); await page.evaluate(() => { window.__spoken.length = 0; });
   await page.click("#playBtn"); await page.waitForTimeout(100);
   ok((await page.evaluate(() => window.__spoken.length)) >= 1, "ThreeStep：読み終わったあと、もう一度「まとめて聞く」で読む");
+
+  // 停止直後に複数の文を予約したとき、予約した順に読む
+  await page.evaluate(() => { window.__spoken.length = 0; Speech.cancel(); Speech.speak("予約1"); Speech.speak("予約2"); });
+  await page.waitForTimeout(180);
+  const ordered = await page.evaluate(() => window.__spoken.slice());
+  ok(ordered.join(",") === "予約1|en-US,予約2|en-US", `ThreeStep：待機中の読み上げは予約順に読む（いま: ${ordered.join(" / ") || "なし"}）`);
+
+  // 待機中にもう一度止めたら、古い予約は読まず、最後の予約だけ読む
+  await page.evaluate(() => { window.__spoken.length = 0; Speech.cancel(); Speech.speak("破棄する"); Speech.cancel(); Speech.speak("最後に読む"); });
+  await page.waitForTimeout(180);
+  const latest = await page.evaluate(() => window.__spoken.slice());
+  ok(latest.join(",") === "最後に読む|en-US", `ThreeStep：再停止したら古い予約を取り消す（いま: ${latest.join(" / ") || "なし"}）`);
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
   console.log(`  ThreeStep${failures > f0 ? "" : " ✓"}`);
   await ctx.close();

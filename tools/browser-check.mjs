@@ -175,16 +175,32 @@ const PLAY = {
     ok(await page.locator("#methodChoices[role=\"group\"]").count() === 1, "ThinkTrace：選択肢を通常のグループとしてまとめる");
     ok(await page.locator(".method-hint").isVisible(), "ThinkTrace：選択肢を押すと答えが決まる案内が見える");
     const before = await page.evaluate(() => Study.state().today.n);
-    const methodTexts = await page.locator(".method .mtext").allTextContents();
-    const badness = text => /どれでも|決め手がない|最低限の条件/.test(text) ? 5
-      : /同じ語|同じ単語|含む|一番長い|一番短い|よく見る|語尾|大文字|共通する|という語|という単語|数字|聞いたことがある/.test(text) ? 4
-      : /意味から|意味だけ|意味が合|想像|連想|知識|自分の|自分なら|経験|感覚|イメージ|気持ち/.test(text) ? 3
-      : /あいさつ|別れ|ていねい|お礼|自己紹介|明るい|場面だと考え|会話の(最後|終わり|始まり)|話題/.test(text) ? 2
-      : /条件を1つ|一つだけ/.test(text) ? 1 : 0;
-    const worst = methodTexts.map((text, pos) => ({ pos, score: badness(text) })).filter(x => x.pos > 0).sort((a, b) => b.score - a.score)[0].pos;
-    await page.locator(".method").nth(worst).click(); await page.waitForTimeout(150);
+    let wrongAttempt = false;
+    for (let question = 0; question < 3 && !wrongAttempt; question++) {
+      const methodCount = await page.locator(".method").count();
+      for (let pos = 0; pos < methodCount; pos++) {
+        await page.locator(".method").nth(pos).click(); await page.waitForTimeout(100);
+        if (await page.locator(".method.mine").count() > 0) {
+          wrongAttempt = true;
+          ok(await page.evaluate(() => Study.state().today.n) === before + 1,
+            "ThinkTrace：まちがえた回答（.method.mine）で今日の学習が1回分ふえる");
+          break;
+        }
+        if (pos < methodCount - 1) {
+          // 正解の考え方を選んだ場合は、次の位置を試すため次の問題へ進む。
+          await page.click("#nextBtn"); await page.waitForTimeout(120);
+          break;
+        }
+      }
+      if (!wrongAttempt && question < 2) {
+        // その問題で選んだのが正解の考え方だった場合、次の問題へ進む。
+        if (await page.locator(".method:disabled").count() === 0) {
+          await page.click("#nextBtn"); await page.waitForTimeout(120);
+        }
+      }
+    }
+    ok(wrongAttempt, "ThinkTrace：3問以内に、まちがえた考え方（.method.mine）を選べる");
     ok(((await page.textContent("#feedback")) || "").trim().length > 0, "ThinkTrace：考え方を1回タップすると、すぐに説明が出る");
-    ok(await page.evaluate(() => Study.state().today.n) === before + 1, "ThinkTrace：いちばん良くない考え方を選んでも今日の学習が1回分ふえる");
     ok(await page.evaluate(() => document.activeElement?.id === "feedback"), "ThinkTrace：回答後に解説へフォーカスが移る");
     ok(await page.locator(".method:disabled").count() === 3, "ThinkTrace：回答後は選択肢が無効になり、二重回答を防ぐ");
     await page.click("#nextBtn"); await page.waitForTimeout(150);
@@ -242,8 +258,9 @@ const PLAY = {
     await page.reload(); await page.waitForTimeout(200);
     if (await page.isVisible("#introOk")) await page.click("#introOk");
     const before = await page.evaluate(() => Study.state().today.n);
-    const i = await page.evaluate(() => (cur().answerIndex + 1) % 4);
+    const i = await page.evaluate(() => (cur().answerIndex + 1) % cur().choices.length);
     await page.click(`[data-choice="${i}"]`); await page.waitForTimeout(300);
+    ok(await page.locator(".choice.wrong").count() === 1, "ThreeStep：選んだ答えがまちがいとして表示される");
     ok(await page.evaluate(() => Study.state().today.n) === before + 1, "ThreeStep：わざとまちがえた答えでも今日の学習が1回分ふえる");
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     ok(await page.locator("[data-choice]").count() > 0, "ThreeStep：次の問題に進める");

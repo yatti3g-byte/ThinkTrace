@@ -130,6 +130,7 @@ async function checkLayout(app, page, view) {
       overflow: document.documentElement.scrollWidth - innerWidth,
       layoutWidth: innerWidth,
       baseCss: getComputedStyle(document.documentElement).getPropertyValue("--navy").trim(),
+      heroTitleRatio: (() => { const hero = document.querySelector(".sd-hero"), title = hero && hero.querySelector("h1"); return hero && title ? title.getBoundingClientRect().width / hero.getBoundingClientRect().width : 0; })(),
       // body は横にはみ出した分を切って見せない（overflow-x:clip）ので、画面の右からはみ出して切れている部品をさがす
       cut: (() => {
         const out = [];
@@ -161,6 +162,7 @@ async function checkLayout(app, page, view) {
   ok(r.layoutWidth <= view.width, `画面全体が縮んで表示されていない（画面の幅 ${view.width}px・ページの幅 ${r.layoutWidth}px）`);
   ok(r.cut.length === 0, `画面の右からはみ出して切れている部品がない${r.cut.length ? "：" + r.cut.join("、") : ""}`);
   ok(r.baseCss === "#101a2c", `共通の CSS（shared/base.css）が効いている（--navy: ${r.baseCss || "なし"}）`);
+  ok(r.heroTitleRatio >= 0.5, `${app.name}：ヒーローの見出し幅がヒーロー全体の半分以上（${Math.round(r.heroTitleRatio * 100)}%・${view.width}px）`);
 }
 
 // それぞれのアプリで、いちばん基本の操作をする
@@ -262,14 +264,9 @@ const PLAY = {
       }
       return null;
     });
-    ok(!!invalid && await page.locator("#hintBtn").isVisible(), "WordNexus：リスト外の単語を作ると、候補を見る案内が出る");
-    if (invalid) {
-      await page.click("#hintBtn");
-      ok(await page.locator("#suggestions [data-suggest]").count() > 0, "WordNexus：この9枚で作れる候補を表示できる");
-      const suggestion = await page.locator("#suggestions [data-suggest]").first().getAttribute("data-suggest");
-      await page.click("#suggestions [data-suggest]");
-      ok(await page.evaluate(w => builtWord() === w && !!score(w, "strict").entry, suggestion), "WordNexus：候補を押すと文字が自動で並び、辞書で判定できる");
-    }
+    ok(!!invalid, "WordNexus：配られた9枚からリスト外の文字の並びを作れるテスト状態になった");
+    ok(await page.locator("#hintBtn, [data-suggest]").count() === 0, "WordNexus：リスト外の単語を作っても候補ボタンは出ない");
+    ok((await page.locator("#liveStatus").textContent()).includes("ほかの並べ方もためしてみよう"), "WordNexus：リスト外の単語には、やさしい案内を表示する");
     const word = await page.evaluate(() => { const best = solve(r.hand.map(t => t.ch))[0]; return best && best.word; });
     ok(!!word, "WordNexus：配られた9枚で作れる単語がある");
     if (word) {

@@ -178,25 +178,15 @@ const PLAY = {
     let wrongAttempt = false;
     for (let question = 0; question < 3 && !wrongAttempt; question++) {
       const methodCount = await page.locator(".method").count();
-      for (let pos = 0; pos < methodCount; pos++) {
-        await page.locator(".method").nth(pos).click(); await page.waitForTimeout(100);
-        if (await page.locator(".method.mine").count() > 0) {
-          wrongAttempt = true;
-          ok(await page.evaluate(() => Study.state().today.n) === before + 1,
-            "ThinkTrace：まちがえた回答（.method.mine）で今日の学習が1回分ふえる");
-          break;
-        }
-        if (pos < methodCount - 1) {
-          // 正解の考え方を選んだ場合は、次の位置を試すため次の問題へ進む。
-          await page.click("#nextBtn"); await page.waitForTimeout(120);
-          break;
-        }
-      }
-      if (!wrongAttempt && question < 2) {
-        // その問題で選んだのが正解の考え方だった場合、次の問題へ進む。
-        if (await page.locator(".method:disabled").count() === 0) {
-          await page.click("#nextBtn"); await page.waitForTimeout(120);
-        }
+      const pos = question % methodCount;
+      await page.locator(".method").nth(pos).click(); await page.waitForTimeout(120);
+      if (await page.locator(".method.mine").count() > 0) {
+        wrongAttempt = true;
+        ok(await page.evaluate(() => Study.state().today.n) === before + 1,
+          "ThinkTrace：まちがえた回答（.method.mine）で今日の学習が1回分ふえる");
+      } else if (question < 2) {
+        // いちばん良い考え方を選んだ場合は、次の位置を選ぶため次の問題へ進む。
+        await page.click("#nextBtn"); await page.waitForTimeout(120);
       }
     }
     ok(wrongAttempt, "ThinkTrace：3問以内に、まちがえた考え方（.method.mine）を選べる");

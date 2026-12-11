@@ -175,7 +175,11 @@ const PLAY = {
     ok(await page.locator("#methodChoices[role=\"group\"]").count() === 1, "ThinkTrace：選択肢を通常のグループとしてまとめる");
     ok(await page.locator(".method-hint").isVisible(), "ThinkTrace：選択肢を押すと答えが決まる案内が見える");
     const before = await page.evaluate(() => Study.state().today.n);
-    const worst = await page.evaluate(() => perm.indexOf(perm.filter(i => i !== 0).sort((a, b) => (OBVIOUS[trapOf(q.m[b])] || 0) - (OBVIOUS[trapOf(q.m[a])] || 0))[0]));
+    const worst = await page.evaluate(() => {
+      const choices = [...document.querySelectorAll(".method")].map((el, pos) => ({ pos, trap: trapOf(el.querySelector(".mtext").textContent) })).filter(x => x.pos > 0);
+      choices.sort((a, b) => (OBVIOUS[b.trap] || 0) - (OBVIOUS[a.trap] || 0));
+      return choices[0].pos;
+    });
     await page.locator(".method").nth(worst).click(); await page.waitForTimeout(150);
     ok(((await page.textContent("#feedback")) || "").trim().length > 0, "ThinkTrace：考え方を1回タップすると、すぐに説明が出る");
     ok(await page.evaluate(() => Study.state().today.n) === before + 1, "ThinkTrace：いちばん良くない考え方を選んでも今日の学習が1回分ふえる");

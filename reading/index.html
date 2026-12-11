@@ -181,7 +181,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
       <div class="row"><span class="subtle">どのアプリでも合計3回分</span><strong id="dailyNum">0 / 3</strong></div>
       <p class="subtle">ThreeStepは、正解・不正解に関係なく答えた1問を1回分として数えます。</p>
       <div class="bar" id="dailyBar"><span style="width:0%"></span></div>
-      <p class="subtle" style="margin:8px 0 0">ThreeStep は1問正解で1回分。ThinkTrace のほかのアプリの学習も合わせて数えます。</p>
+      <p class="subtle" style="margin:8px 0 0">ThreeStep は、答えた1問で1回分（まちがえても数えます）。ほかのアプリの学習も合わせて数えます。</p>
     </div>
     <div class="card">
       <h3 id="masteryTitle">5級の進み具合</h3>
@@ -316,7 +316,7 @@ function buildList() {
     const missedQs = shuffled(gradeQs.filter(q => isMissed(q.id)));
     const unsolvedQs = shuffled(gradeQs.filter(q => !isSolved(q.id) && !isMissed(q.id)));
     const solvedQs = shuffled(gradeQs.filter(q => isSolved(q.id) && !isMissed(q.id)));
-    // 念のため id の重複を取り除いてから10問にする。
+    // 念のため id の重複を取り除いてから3問にする。
     const unique = [...new Map([...missedQs, ...unsolvedQs, ...solvedQs].map(q => [q.id, q])).values()];
     qs = shuffled(unique.slice(0, 3));
   } else if (mode === "random10") {
@@ -339,10 +339,10 @@ function setMode(m) {
   stopSpeech();
   mode = m;
   const fb = buildList(); idx = 0;
-  if (fb === "missed") toast("まちがえた問題はありません。おすすめ10問を出します");
-  else if (fb === "unsolved") toast("この級はすべて正解済みです。おすすめ10問に戻します");
-  else if (m === "recommended") toast("まちがえた問題と、まだ正解していない問題を先に、10問出します");
-  else if (m === "random10") toast("この級からランダムに10問出します");
+  if (fb === "missed") toast("まちがえた問題はありません。おすすめ3問を出します");
+  else if (fb === "unsolved") toast("この級はすべて正解済みです。おすすめ3問に戻します");
+  else if (m === "recommended") toast("まちがえた問題と、まだ正解していない問題を先に、3問出します");
+  else if (m === "random10") toast("この級からランダムに3問出します");
   else if (m === "unsolved") toast(`まだ正解していない${list.length}問を出します`);
   else if (m === "missed") toast(`まちがえた${list.length}問を、最近まちがえた順に出します`);
   renderGrades(); renderQuestion(); renderStatus();
@@ -463,7 +463,7 @@ function answer(choice) {
 function next() {
   stopSpeech();
   if (mode === "recommended" || mode === "random10") {
-    // 10問を解き終えたら、新しい10問を選び直す。
+    // 3問を解き終えたら、新しい3問を選び直す。
     if (idx >= list.length - 1) { buildList(); idx = 0; }
     else idx++;
   } else if (mode === "missed" || mode === "unsolved") {
@@ -472,7 +472,7 @@ function next() {
     const fb = buildList();
     idx = 0;
     if (wasMode === "missed" && mode !== "missed") toast("🎉 まちがえた問題を、すべて正解しました");
-    else if (wasMode === "unsolved" && mode !== "unsolved") toast("🎉 この級の問題を、すべて正解しました。おすすめ10問に戻します");
+    else if (wasMode === "unsolved" && mode !== "unsolved") toast("🎉 この級の問題を、すべて正解しました。おすすめ3問に戻します");
     if (mode === wasMode && list.length > 1) {
       for (let k = 1; k <= before.length; k++) {
         const at = list.findIndex(q => q.id === before[(from + k) % before.length].id);
@@ -491,7 +491,7 @@ function selectGrade(g) {
   if (changed) toast(Store.setGrade(g) ? `${GRADES[g].label}にしました。ほかのアプリも${GRADES[g].label}ではじまります` : `${GRADES[g].label}にしました`); // 保存できなかったら、ほかのアプリのことは言わない
   if (mode === "missed") mode = "recommended";
   const fb = buildList(); idx = 0;
-  if (fb === "unsolved") toast("この級はすべて正解済みです。おすすめ10問に戻します");
+  if (fb === "unsolved") toast("この級はすべて正解済みです。おすすめ3問に戻します");
   renderGrades(); renderQuestion(); renderStatus();
 }
 

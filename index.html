@@ -833,7 +833,7 @@ function submit(){
  if(selected===null||answered)return;answered=true;
  const q=sess.list[sess.i],good=perm[selected]===0,bestPos=perm.indexOf(0);
  const ev=record(q,good);sess.res.push(good);
- if(good)StudyUI.notify(Study.record("thinktrace",q.id),ttToast,studyUI); // 連続記録・今日の目標（シリーズ共通）
+ StudyUI.notify(Study.record("thinktrace",q.id),ttToast,studyUI); // 正解・不正解に関係なく、回答した1問を学習回数に加える
  if(!good){const tk=trapOf(q.m[perm[selected]]);st.traps[tk]=(st.traps[tk]||0)+1;sess.traps.push(tk);save()}
  $("qCard").classList.add("done");
  document.querySelectorAll(".method").forEach(b=>{const p=+b.dataset.pos;b.disabled=true;b.classList.remove("selected");

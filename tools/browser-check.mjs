@@ -130,6 +130,7 @@ async function checkLayout(app, page, view) {
       overflow: document.documentElement.scrollWidth - innerWidth,
       layoutWidth: innerWidth,
       baseCss: getComputedStyle(document.documentElement).getPropertyValue("--navy").trim(),
+      heroTitleRatio: (() => { const hero = document.querySelector(".sd-hero"), title = hero && hero.querySelector("h1"); return hero && title ? title.getBoundingClientRect().width / hero.getBoundingClientRect().width : 0; })(),
       // body は横にはみ出した分を切って見せない（overflow-x:clip）ので、画面の右からはみ出して切れている部品をさがす
       cut: (() => {
         const out = [];
@@ -161,12 +162,14 @@ async function checkLayout(app, page, view) {
   ok(r.layoutWidth <= view.width, `画面全体が縮んで表示されていない（画面の幅 ${view.width}px・ページの幅 ${r.layoutWidth}px）`);
   ok(r.cut.length === 0, `画面の右からはみ出して切れている部品がない${r.cut.length ? "：" + r.cut.join("、") : ""}`);
   ok(r.baseCss === "#101a2c", `共通の CSS（shared/base.css）が効いている（--navy: ${r.baseCss || "なし"}）`);
+  ok(r.heroTitleRatio >= 0.5, `${app.name}：ヒーローの見出し幅がヒーロー全体の半分以上（${Math.round(r.heroTitleRatio * 100)}%・${view.width}px）`);
 }
 
 // それぞれのアプリで、いちばん基本の操作をする
 const PLAY = {
   async thinktrace(page) {
     await page.click("#startBtn"); await page.waitForTimeout(200);
+    ok(await page.locator("#dots i").count() === 3, "ThinkTrace：1回の出題は3問");
     ok(await page.locator("#submitMethod").count() === 0, "ThinkTrace：決定ボタンが表示されない");
     ok(await page.locator("#methodChoices [role=\"radio\"]").count() === 0, "ThinkTrace：選択肢をラジオボタンとして扱わない");
     ok(await page.locator("#methodChoices[role=\"group\"]").count() === 1, "ThinkTrace：選択肢を通常のグループとしてまとめる");
@@ -248,14 +251,26 @@ const PLAY = {
     ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");
     ok(await page.evaluate(() => solve("ABILITYX".split("")).some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も候補になる");
     ok(await page.locator("[data-level]").count() === 0, "WordNexus：級のボタンがない");
+    ok(await page.locator("[data-dict]").count() === 0, "WordNexus：自分で判定するモードがない");
     const help = await page.locator("#helpDlg").textContent();
-    ok(!help.includes("WordNexus専用") && !help.includes("級を問わず"), "WordNexus：ヘルプに専用辞書・級選択の説明がない");
+    ok(!help.includes("WordNexus専用") && !help.includes("級を問わず") && !help.includes("自分で判定"), "WordNexus：ヘルプに廃止した判定モードの説明がない");
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
     ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");
+    const invalid = await page.evaluate(() => {
+      const tiles = r.hand.map((t, i) => ({ ch: t.ch, i }));
+      for (const a of tiles) for (const b of tiles) {
+        const candidate = (a.ch + b.ch).toLowerCase();
+        if (a.i !== b.i && !DICT.has(candidate)) { pickTile(a.i); pickTile(b.i); return candidate; }
+      }
+      return null;
+    });
+    ok(!!invalid, "WordNexus：配られた9枚からリスト外の文字の並びを作れるテスト状態になった");
+    ok(await page.locator("#hintBtn, [data-suggest]").count() === 0, "WordNexus：リスト外の単語を作っても候補ボタンは出ない");
+    ok((await page.locator("#liveStatus").textContent()).includes("ほかの並べ方もためしてみよう"), "WordNexus：リスト外の単語には、やさしい案内を表示する");
     const word = await page.evaluate(() => { const best = solve(r.hand.map(t => t.ch))[0]; return best && best.word; });
     ok(!!word, "WordNexus：配られた9枚で作れる単語がある");
     if (word) {
-      await page.evaluate(w => { for (const c of w.toUpperCase()) { const t = r.hand.find(x => !x.used && x.ch === c); pickTile(t.id); } }, word);
+      await page.evaluate(w => { clearWord(); for (const c of w.toUpperCase()) { const t = r.hand.find(x => !x.used && x.ch === c); pickTile(t.id); } }, word);
       await page.click("#submitBtn"); await page.waitForTimeout(200);
       ok(await page.evaluate(() => Study.state().today.n) >= 1, "WordNexus：リストの単語で答えると今日の学習が1回分ふえる");
     }

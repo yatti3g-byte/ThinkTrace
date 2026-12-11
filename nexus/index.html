@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../icons/wordnexus-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="WordNexus">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026121003">
+<link rel="stylesheet" href="../shared/base.css?v=2026121102">
 <style>
 
 a{color:var(--blue)}
@@ -90,7 +90,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 
 <!-- 1. 設定 -->
 <section id="setup">
-  <div class="hero">
+  <div class="hero sd-hero">
     <div class="eyebrow">9 LETTERS, ONE LONG WORD.</div>
     <h1>9枚の文字で、<br>いちばん長い英単語を。</h1>
     <p>配られた9枚のアルファベットを1回ずつ使って、できるだけ長い英単語を作ろう。長いほど高得点です。</p>
@@ -106,11 +106,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
     <div class="choice-row" id="timeOpts" role="group" aria-label="時間">
       <button class="opt" data-time="45">45秒</button><button class="opt" data-time="60">60秒</button><button class="opt" data-time="0">時間なし</button>
     </div>
-    <div class="label">単語の判定</div>
-    <div class="choice-row" role="group" aria-label="単語の判定">
-      <button class="opt" data-dict="strict">📖 単語リストで判定</button><button class="opt" data-dict="honor">🙋 リストにない単語も自分で判定</button>
-    </div>
-    <p class="subtle" id="dictDesc" style="margin:6px 0 0"></p>
+    <p class="subtle" style="margin:12px 0 0">StudyDesk共通の単語リストにある単語だけが点になります。</p>
     <div class="score-rule">
       <b>点数</b>：文字数 × 1点（2文字から）<br>
       <b>長さボーナス</b>：5文字以上 +2点・7文字以上 +4点・9文字ぜんぶ +8点<br>
@@ -189,7 +185,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
       <li>配られた9枚のアルファベットを1回ずつ使って、英単語を1つ作ります。</li>
       <li>「母音」「子音」を1枚ずつ選ぶか、「おまかせ」で9枚まとめて配ります。「おまかせ」なら、6〜9文字の単語を必ず1つ含み、作れる単語が多い組み合わせを探します。</li>
       <li>WordSphereと共通のStudyDesk単語リストにある単語が点になります。</li>
-      <li>「リストにない単語も自分で判定」では、リストにない英単語でも点になります（正しい英単語かどうかは自分で確かめよう）。</li>
+      <li>単語リストにない文字の並びは点になりません。</li>
     </ul>
     <h3>点数</h3>
     <ul>
@@ -198,20 +194,20 @@ dialog.help{width:min(460px,calc(100% - 32px))}
       <li>級ボーナス：3級の単語 +2点・4級の単語 +1点</li>
     </ul>
     <h3>今日の学習</h3>
-    <ul><li>単語リストにある単語で答えた1ラウンドが、今日の学習1回分になります（StudyDesk の連続記録・今日の目標に入ります）。</li><li>「自分で判定」でリストにない単語を答えたラウンドは、点にはなりますが、今日の学習には入りません。</li></ul>
+    <ul><li>単語リストにある単語で答えた1ラウンドが、今日の学習1回分になります（StudyDesk の連続記録・今日の目標に入ります）。</li></ul>
   </div>
 </dialog>
 
 
-<script src="../shared/store.js?v=2026121003"></script>
-<script src="../shared/ui.js?v=2026121003"></script>
-<script src="../shared/rand.js?v=2026121003"></script>
-<script src="../shared/words.js?v=2026121003"></script>
-<script src="../shared/study.js?v=2026121003"></script>
-<script src="../shared/study-ui.js?v=2026121003"></script>
-<script src="../shared/speech.js?v=2026121003"></script>
-<script src="../shared/sfx.js?v=2026121003"></script>
-<script src="../shared/series-nav.js?v=2026121003" data-app="wordnexus"></script>
+<script src="../shared/store.js?v=2026121102"></script>
+<script src="../shared/ui.js?v=2026121102"></script>
+<script src="../shared/rand.js?v=2026121102"></script>
+<script src="../shared/words.js?v=2026121102"></script>
+<script src="../shared/study.js?v=2026121102"></script>
+<script src="../shared/study-ui.js?v=2026121102"></script>
+<script src="../shared/speech.js?v=2026121102"></script>
+<script src="../shared/sfx.js?v=2026121102"></script>
+<script src="../shared/series-nav.js?v=2026121102" data-app="wordnexus"></script>
 <script>
 const MODES = { standard: { label: "4ラウンド", rounds: 4 }, endless: { label: "エンドレス", rounds: Infinity }, practice: { label: "1ラウンド", rounds: 1 } };
 const VOWELS = "AEIOUAEIOEA".split("");
@@ -230,7 +226,7 @@ let pref = { mode: "standard", time: 60, dict: "strict", best: {} };
 try { pref = Object.assign(pref, Store.read(KEY, {})); } catch (e) {}
 if (!MODES[pref.mode]) pref.mode = "standard";
 if (![0, 45, 60].includes(+pref.time)) pref.time = 60;
-if (!["strict", "honor"].includes(pref.dict)) pref.dict = "strict";
+pref.dict = "strict";
 if (!pref.best || typeof pref.best !== "object") pref.best = {};
 // 遊び方ごとの自己ベストへ移行。旧キーは残し、新旧の高い点を採用する。
 function migrateBest(best) {
@@ -284,7 +280,7 @@ let r = null;   // ラウンド：{ picked: [], hand: [{id, ch, used}], built: [
 
 function startSession() {
   Sfx.play("fanfare");
-  s = { id: `s${Date.now()}`, mode: pref.mode, time: +pref.time, dict: pref.dict, round: 0, total: 0, history: [], counted: 0 };
+  s = { id: `s${Date.now()}`, mode: pref.mode, time: +pref.time, dict: "strict", round: 0, total: 0, history: [], counted: 0 };
   newRound();
 }
 function newRound() {
@@ -360,8 +356,7 @@ function renderPlay() {
   const st = $("liveStatus");
   if (w.length < 2) { st.textContent = "2文字以上の英単語を作ろう"; st.className = "st"; }
   else if (sc.entry) { st.textContent = `✅ 「${sc.entry.ja}」（${sc.entry.grade}級）`; st.className = "st ok"; }
-  else if (s.dict === "honor") { st.textContent = "🙋 リストにない単語（正しい英単語なら点になります）"; st.className = "st warn"; }
-  else { st.textContent = "単語リストにない単語です。ほかの単語をさがそう"; st.className = "st warn"; }
+  else { st.textContent = "この単語はリストにないよ。ほかの並べ方もためしてみよう"; st.className = "st warn"; }
 }
 function pickTile(id) {
   const t = r.hand[id]; if (!r.active || !t || t.used) return;
@@ -397,7 +392,7 @@ function finishRound() {
     : w.length === 9 ? "🎊 9文字ぜんぶ使えた！ パーフェクト！"
     : w.length >= 7 ? `🔥 ${w.length}文字の長い単語！`
     : `✨ ${w.length}文字の単語ができた！`;
-  const badge = sc.valid ? (sc.entry ? `<span class="badge ok">${sc.entry.grade}級の単語</span>` : '<span class="badge self">自分で判定</span>') : '<span class="badge ng">点なし</span>';
+  const badge = sc.valid ? `<span class="badge ok">${sc.entry.grade}級の単語</span>` : '<span class="badge ng">点なし</span>';
   const parts = sc.valid ? `基本 ${sc.base}点${sc.length ? `＋長さ +${sc.length}点` : ""}${sc.grade ? `＋級 +${sc.grade}点` : ""}` : "";
   $("yours").innerHTML = `<div><span class="w" lang="en">${esc(w ? (sc.entry ? display(sc.entry) : w) : "なし")}</span>${badge}${w && /^[a-z]+$/.test(w) ? `<button class="say" data-say="${esc(w)}">🔊 発音</button>` : ""}</div>
     ${sc.entry ? `<p>${esc(sc.entry.pos)}・${esc(sc.entry.ja)}</p>` : ""}${parts ? `<p>${parts}</p>` : ""}
@@ -408,15 +403,13 @@ function finishRound() {
   $("bestList").innerHTML = best.map(b => `<button class="bw" data-say="${b.word}"><div><b lang="en">${esc(display(b))}</b><span class="g">${b.grade}級・${b.word.length}文字</span><p>${esc(b.pos)}・${esc(b.ja)}</p></div><span class="sp" aria-hidden="true">🔈</span></button>`).join("");
 
   // 今日の学習（シリーズ共通）：単語リストにある単語で答えたラウンドを1回分
-  // 「自分で判定」でリストにない単語を答えたときは数えない（でたらめな文字の並びでも点になるため）
   const note = $("studyNote");
   if (sc.valid && sc.entry) {
     const res = Study.record("wordnexus", `${s.id}-r${s.round}`, 1);
     s.counted += 1;
     note.className = "study-note ok"; note.textContent = "✅ 今日の学習1回分になりました";
     StudyUI.notify(res, toast, studyUI);
-  } else if (sc.valid) { note.className = "study-note"; note.textContent = "自分で判定した単語は、今日の学習には入りません（単語リストにある単語で答えると1回分）"; }
-  else { note.className = "study-note"; note.textContent = "単語リストにある単語で答えると、今日の学習1回分になります"; }
+  } else { note.className = "study-note"; note.textContent = "単語リストにある単語で答えると、今日の学習1回分になります"; }
 
   $("resTotal").textContent = s.total;
   const last = s.round >= MODES[s.mode].rounds;
@@ -437,7 +430,7 @@ function showFinal() {
   const avg = s.history.length ? s.total / s.history.length : 0;
   $("finalComment").textContent = avg >= 12 ? "👑 すごい！ 長い単語をどんどん作れています" : avg >= 8 ? "🌟 いい調子！ 7文字以上の単語もねらってみよう" : avg >= 4 ? "👍 ナイス！ 次は5文字以上をねらおう" : "🙌 ナイスチャレンジ！ くり返すと単語が見つけやすくなるよ";
   $("finalBest").textContent = s.mode === "endless" ? `${s.history.length}ラウンド遊びました` : s.total > prev && prev ? `自己ベスト更新！（前は${prev}点）` : prev ? `自己ベスト：${Math.max(prev, s.total)}点（${MODES[s.mode].label}）` : "";
-  $("history").innerHTML = s.history.map(h => `<div class="hist"><div><small>ラウンド ${h.round}</small><br><b lang="en">${esc(h.word ? (h.entry ? display(h.entry) : h.word) : "（なし）")}</b> <small>${h.entry ? esc(h.entry.ja) : h.valid ? "自分で判定" : "点なし"}</small></div><b>+${h.points}点</b></div>`).join("");
+  $("history").innerHTML = s.history.map(h => `<div class="hist"><div><small>ラウンド ${h.round}</small><br><b lang="en">${esc(h.word ? (h.entry ? display(h.entry) : h.word) : "（なし）")}</b> <small>${h.entry ? esc(h.entry.ja) : "点なし"}</small></div><b>+${h.points}点</b></div>`).join("");
 }
 async function copyResult() {
   const lines = [`WordNexus・${MODES[s.mode].label}`, `合計 ${s.total}点（${s.history.length}ラウンド）`,
@@ -457,8 +450,7 @@ async function copyResult() {
 function renderSetup() {
   document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === pref.mode));
   document.querySelectorAll("[data-time]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.time === +pref.time));
-  document.querySelectorAll("[data-dict]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dict === pref.dict));
-  $("dictDesc").textContent = pref.dict === "strict" ? `StudyDesk共通の単語リスト（2〜9文字の${DICT.size}語）にある単語だけが点になります。` : "リストにない英単語でも点になります。正しい英単語かどうかは自分で確かめよう。";
+
   const best = pref.best[pref.mode];
   $("bestText").textContent = pref.mode !== "endless" && best ? `自己ベスト（${MODES[pref.mode].label}）：${best}点` : "";
 }
@@ -471,7 +463,6 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.mode) { pref.mode = t.dataset.mode; savePref(); renderSetup(); }
   else if (t.dataset.time) { pref.time = +t.dataset.time; savePref(); renderSetup(); }
-  else if (t.dataset.dict) { pref.dict = t.dataset.dict; savePref(); renderSetup(); }
   else if (t.dataset.pick) pickTile(+t.dataset.pick);
   else if (t.dataset.unpick) unpick(+t.dataset.unpick);
   else if (t.dataset.say) Speech.speak(t.dataset.say, { rate: 0.9 });

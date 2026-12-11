@@ -175,11 +175,13 @@ const PLAY = {
     ok(await page.locator("#methodChoices[role=\"group\"]").count() === 1, "ThinkTrace：選択肢を通常のグループとしてまとめる");
     ok(await page.locator(".method-hint").isVisible(), "ThinkTrace：選択肢を押すと答えが決まる案内が見える");
     const before = await page.evaluate(() => Study.state().today.n);
-    const worst = await page.evaluate(() => {
-      const choices = [...document.querySelectorAll(".method")].map((el, pos) => ({ pos, trap: trapOf(el.querySelector(".mtext").textContent) })).filter(x => x.pos > 0);
-      choices.sort((a, b) => (OBVIOUS[b.trap] || 0) - (OBVIOUS[a.trap] || 0));
-      return choices[0].pos;
-    });
+    const methodTexts = await page.locator(".method .mtext").allTextContents();
+    const badness = text => /どれでも|決め手がない|最低限の条件/.test(text) ? 5
+      : /同じ語|同じ単語|含む|一番長い|一番短い|よく見る|語尾|大文字|共通する|という語|という単語|数字|聞いたことがある/.test(text) ? 4
+      : /意味から|意味だけ|意味が合|想像|連想|知識|自分の|自分なら|経験|感覚|イメージ|気持ち/.test(text) ? 3
+      : /あいさつ|別れ|ていねい|お礼|自己紹介|明るい|場面だと考え|会話の(最後|終わり|始まり)|話題/.test(text) ? 2
+      : /条件を1つ|一つだけ/.test(text) ? 1 : 0;
+    const worst = methodTexts.map((text, pos) => ({ pos, score: badness(text) })).filter(x => x.pos > 0).sort((a, b) => b.score - a.score)[0].pos;
     await page.locator(".method").nth(worst).click(); await page.waitForTimeout(150);
     ok(((await page.textContent("#feedback")) || "").trim().length > 0, "ThinkTrace：考え方を1回タップすると、すぐに説明が出る");
     ok(await page.evaluate(() => Study.state().today.n) === before + 1, "ThinkTrace：いちばん良くない考え方を選んでも今日の学習が1回分ふえる");

@@ -174,11 +174,11 @@ const PLAY = {
     ok(await page.locator("#methodChoices [role=\"radio\"]").count() === 0, "ThinkTrace：選択肢をラジオボタンとして扱わない");
     ok(await page.locator("#methodChoices[role=\"group\"]").count() === 1, "ThinkTrace：選択肢を通常のグループとしてまとめる");
     ok(await page.locator(".method-hint").isVisible(), "ThinkTrace：選択肢を押すと答えが決まる案内が見える");
-    const before = await page.evaluate(() => Study.state().today.n);
     let wrongAttempt = false;
     for (let question = 0; question < 3 && !wrongAttempt; question++) {
       const methodCount = await page.locator(".method").count();
       const pos = question % methodCount;
+      const before = await page.evaluate(() => Study.state().today.n);
       await page.locator(".method").nth(pos).click(); await page.waitForTimeout(120);
       if (await page.locator(".method.mine").count() > 0) {
         wrongAttempt = true;

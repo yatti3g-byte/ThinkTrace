@@ -21,7 +21,7 @@
 - PR #9：CLAUDE.md と ROADMAP
 - WordSphere（`sphere/`）：移植。1ゲームで今日の学習3回分（10問以上答えたゲームだけ。今日のチャレンジは1日1回まで）。共通の効果音 `shared/sfx.js` と連続記録の画面 `shared/study-ui.js` を追加（PR #10）
 - WordNexus（`nexus/`）：移植。単語リストにある単語で答えた1ラウンドで今日の学習1回分（PR #11）
-- 仕上げ：4つのアプリの上にアプリの切り替え（`shared/series-nav.js`）、ThinkTrace も連続記録に参加、ThreeStep の連続記録の画面を共通の `study-ui.js` に置きかえ、WordNexus の「自分で判定」で答えたラウンドは今日の学習に数えない
+- 仕上げ：4つのアプリの上にアプリの切り替え（`shared/series-nav.js`）、ThinkTrace も連続記録に参加、ThreeStep の連続記録の画面を共通の `study-ui.js` に置きかえ、WordNexus は共通単語リストで答え合わせをする
 - StudyDesk ブランド：ロゴ（机の上の4枚のカード）、1行のヘッダー、全アプリ同じフッター、重複していたアプリへのリンクを削除（PR #13）
 - shared/ の読み込みに版の番号（PR #14）
 - 読み上げ（Android・その2）：PR #31 のあと3つのアプリとも音が出なくなったので、読む前の resume() と lang の書きかえをもどす。原因をしらべる開発用ページ `tools/speech-test.html`

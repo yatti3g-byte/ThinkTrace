@@ -124,8 +124,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 <section class="card selection-card" aria-label="出題モード">
   <p class="mode-label">出す問題</p>
   <div class="modes" role="group" aria-label="出す問題">
-    <button class="mode" data-mode="recommended">おすすめ10問</button>
-    <button class="mode" data-mode="random10">ランダム10問</button>
+    <button class="mode" data-mode="recommended">おすすめ3問</button>
+    <button class="mode" data-mode="random10">ランダム3問</button>
     <button class="mode" data-mode="all">全問</button>
     <button class="mode" data-mode="unsolved">未クリアだけ</button>
     <button class="mode" data-mode="missed" id="missBtn">まちがえた問題（0）</button>
@@ -317,9 +317,9 @@ function buildList() {
     const solvedQs = shuffled(gradeQs.filter(q => isSolved(q.id) && !isMissed(q.id)));
     // 念のため id の重複を取り除いてから10問にする。
     const unique = [...new Map([...missedQs, ...unsolvedQs, ...solvedQs].map(q => [q.id, q])).values()];
-    qs = shuffled(unique.slice(0, 10));
+    qs = shuffled(unique.slice(0, 3));
   } else if (mode === "random10") {
-    qs = shuffled(gradeQs).slice(0, 10);
+    qs = shuffled(gradeQs).slice(0, 3);
   } else if (mode === "missed") {
     qs = missed();
     if (!qs.length) { mode = "recommended"; buildList(); return "missed"; }
@@ -431,9 +431,10 @@ function answer(choice) {
   $("fbMark").textContent = ok ? "✓" : "!";
   record(q, ok);
   const note = $("missNote"); note.hidden = true;
+  // 正解・不正解に関係なく、回答した問題を今日の学習1回分として数える。
+  StudyUI.notify(Study.record("threestep", q.id), toast, studyUI);
   if (ok) {
     const first = !isSolved(q.id);
-    StudyUI.notify(Study.record("threestep", q.id), toast, studyUI);
     if (first) st.solved.push(q.id);
     save();
     const after = stars(q.id);

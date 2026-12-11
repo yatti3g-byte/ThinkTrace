@@ -51,9 +51,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .tile.picked{background:#ffd86b;box-shadow:0 4px 0 #c99a1d}
 .word{min-height:66px;border-radius:14px;background:#0b1424;border:1.5px solid #2e4470;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding:8px}.word .tile{width:44px;font-size:22px}.word .ph{font-size:12px;color:#8ea0c5;font-weight:700}
 .live{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 2px 0;font-size:12.5px;font-weight:750}.live .st{color:#c5cede}.live .st.ok{color:#7fe0b7}.live .st.warn{color:#ffd86b}.live .len{font-size:11.5px;color:#a9bee9}
-.hint-btn{display:block;margin:10px auto 0;border:1px solid #8ea0c5;background:#162443;color:#fff;border-radius:99px;padding:7px 14px;font-size:12px;font-weight:750;min-height:36px}
-.suggestions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:8px;color:#c5cede;font-size:11px}
-.suggestion{border:1px solid #8ea0c5;background:#fff;color:var(--navy);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:800}
 .word-acts{display:flex;gap:6px;justify-content:center;margin-top:10px}.word-acts button{border:1px solid #3c5383;background:#162443;color:#dfe7f7;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;min-height:34px}
 .hand-head{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 8px;font-size:12px;color:#c5cede;font-weight:750}
 .hand{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
@@ -139,8 +136,6 @@ dialog.help{width:min(460px,calc(100% - 32px))}
   <div class="stage" id="playPanel" hidden>
     <div class="word" id="word" aria-live="polite"></div>
     <div class="live"><span class="st" id="liveStatus"></span><span class="len" id="liveLen"></span></div>
-    <button class="hint-btn" id="hintBtn" hidden>この9枚で作れる単語を見る</button>
-    <div class="suggestions" id="suggestions" hidden></div>
     <div class="word-acts"><button id="backBtn">⌫ 1文字もどす</button><button id="clearBtn">すべてもどす</button><button id="shuffleBtn">🔀 ならべかえ</button></div>
     <div class="hand-head"><span>手もちの9枚（押すと上にならぶ）</span><span id="leftNum">のこり 9枚</span></div>
     <div class="hand" id="hand"></div>
@@ -190,7 +185,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
       <li>配られた9枚のアルファベットを1回ずつ使って、英単語を1つ作ります。</li>
       <li>「母音」「子音」を1枚ずつ選ぶか、「おまかせ」で9枚まとめて配ります。「おまかせ」なら、6〜9文字の単語を必ず1つ含み、作れる単語が多い組み合わせを探します。</li>
       <li>WordSphereと共通のStudyDesk単語リストにある単語が点になります。</li>
-      <li>単語リストにない文字の並びは点になりません。候補を見ると、この9枚で作れる単語を確かめられます。</li>
+      <li>単語リストにない文字の並びは点になりません。</li>
     </ul>
     <h3>点数</h3>
     <ul>
@@ -361,27 +356,11 @@ function renderPlay() {
   const st = $("liveStatus");
   if (w.length < 2) { st.textContent = "2文字以上の英単語を作ろう"; st.className = "st"; }
   else if (sc.entry) { st.textContent = `✅ 「${sc.entry.ja}」（${sc.entry.grade}級）`; st.className = "st ok"; }
-  else { st.textContent = "この単語はリストにないよ。文字を適当に選ばず、候補を見てみよう。"; st.className = "st warn"; }
-  const candidates = solve(r.hand.map(t => t.ch)).slice(0, 3);
-  $("hintBtn").hidden = w.length < 2 || !!sc.entry || !candidates.length;
-  $("suggestions").hidden = true;
-  $("suggestions").innerHTML = candidates.length
-    ? `<span>この9枚で作れる単語：</span>${candidates.map(x => `<button class="suggestion" data-suggest="${x.word}">${esc(display(x))}</button>`).join("")}`
-    : "";
+  else { st.textContent = "この単語はリストにないよ。ほかの並べ方もためしてみよう"; st.className = "st warn"; }
 }
 function pickTile(id) {
   const t = r.hand[id]; if (!r.active || !t || t.used) return;
   t.used = true; r.built.push(id); Sfx.play("tap"); renderPlay();
-}
-function buildSuggestion(word) {
-  if (!r || !r.active) return;
-  r.built = []; r.hand.forEach(t => (t.used = false));
-  for (const ch of word.toUpperCase()) {
-    const t = r.hand.find(x => !x.used && x.ch === ch);
-    if (!t) { clearWord(); return; }
-    t.used = true; r.built.push(t.id);
-  }
-  Sfx.play("tap"); renderPlay();
 }
 function unpick(pos) {
   if (!r.active) return;
@@ -484,8 +463,6 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.mode) { pref.mode = t.dataset.mode; savePref(); renderSetup(); }
   else if (t.dataset.time) { pref.time = +t.dataset.time; savePref(); renderSetup(); }
-  else if (t.id === "hintBtn") { $("suggestions").hidden = false; }
-  else if (t.dataset.suggest) buildSuggestion(t.dataset.suggest);
   else if (t.dataset.pick) pickTile(+t.dataset.pick);
   else if (t.dataset.unpick) unpick(+t.dataset.unpick);
   else if (t.dataset.say) Speech.speak(t.dataset.say, { rate: 0.9 });

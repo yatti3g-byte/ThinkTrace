@@ -38,6 +38,17 @@ test("どのアプリでも合計3回分で今日の目標を達成。同じ問�
   assert.equal(S.record("thinktrace", "q2").goalReached, false, "2回目は達成にならない");
 });
 
+test("正解・不正解を問わず、回答した別々の問題3問で今日の目標を達成する", () => {
+  const c = clock(), S = create({ storage: memStorage(), now: c.now });
+  assert.equal(S.record("thinktrace", "wrong-q").counted, true);
+  assert.equal(S.record("threestep", "correct-q").counted, true);
+  const r = S.record("threestep", "another-wrong-q");
+  assert.equal(r.counted, true); assert.equal(r.goalReached, true);
+  assert.equal(r.state.today.n, 3); assert.equal(r.state.today.done, true);
+  assert.equal(S.record("threestep", "wrong-q").counted, true, "別アプリの同じ問題IDは別の問題として扱う");
+  assert.equal(S.record("thinktrace", "wrong-q").counted, false, "同じアプリ・同じ問題は同じ日に1回まで");
+});
+
 test("毎日学習すると連続記録がのびる。1日あくと途切れかけになり、学習しても本人が選ぶまで変わらない", () => {
   const c = clock(), S = create({ storage: memStorage(), now: c.now });
   for (let i = 0; i < 3; i++) { S.record("threestep", `d${i}`); c.next(); }

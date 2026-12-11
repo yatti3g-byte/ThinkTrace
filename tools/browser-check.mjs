@@ -174,7 +174,22 @@ const PLAY = {
     ok(await page.locator("#methodChoices [role=\"radio\"]").count() === 0, "ThinkTrace：選択肢をラジオボタンとして扱わない");
     ok(await page.locator("#methodChoices[role=\"group\"]").count() === 1, "ThinkTrace：選択肢を通常のグループとしてまとめる");
     ok(await page.locator(".method-hint").isVisible(), "ThinkTrace：選択肢を押すと答えが決まる案内が見える");
-    await page.locator(".method").first().click(); await page.waitForTimeout(150);
+    let wrongAttempt = false;
+    for (let question = 0; question < 3 && !wrongAttempt; question++) {
+      const methodCount = await page.locator(".method").count();
+      const pos = question % methodCount;
+      const before = await page.evaluate(() => Study.state().today.n);
+      await page.locator(".method").nth(pos).click(); await page.waitForTimeout(120);
+      if (await page.locator(".method.mine").count() > 0) {
+        wrongAttempt = true;
+        ok(await page.evaluate(() => Study.state().today.n) === before + 1,
+          "ThinkTrace：まちがえた回答（.method.mine）で今日の学習が1回分ふえる");
+      } else if (question < 2) {
+        // いちばん良い考え方を選んだ場合は、次の位置を選ぶため次の問題へ進む。
+        await page.click("#nextBtn"); await page.waitForTimeout(120);
+      }
+    }
+    ok(wrongAttempt, "ThinkTrace：3問以内に、まちがえた考え方（.method.mine）を選べる");
     ok(((await page.textContent("#feedback")) || "").trim().length > 0, "ThinkTrace：考え方を1回タップすると、すぐに説明が出る");
     ok(await page.evaluate(() => document.activeElement?.id === "feedback"), "ThinkTrace：回答後に解説へフォーカスが移る");
     ok(await page.locator(".method:disabled").count() === 3, "ThinkTrace：回答後は選択肢が無効になり、二重回答を防ぐ");
@@ -183,14 +198,14 @@ const PLAY = {
   },
   async threestep(page) {
     if (await page.isVisible("#introOk")) await page.click("#introOk");
-    ok(await page.locator('[data-mode="recommended"][aria-pressed="true"]').count() === 1, "ThreeStep：おすすめ10問が初期選択される");
-    ok(await page.evaluate(() => list.length === 10 && list.every(q => q.grade === st.grade)), "ThreeStep：おすすめは選択中の級から10問出る");
+    ok(await page.locator('[data-mode="recommended"][aria-pressed="true"]').count() === 1, "ThreeStep：おすすめ3問が初期選択される");
+    ok(await page.evaluate(() => list.length === 3 && list.every(q => q.grade === st.grade)), "ThreeStep：おすすめは選択中の級から3問出る");
     ok(await page.evaluate(() => {
       const selector = document.querySelector(".selection-card"), layout = document.querySelector(".layout");
       return !!selector && !!layout && selector.compareDocumentPosition(layout) & Node.DOCUMENT_POSITION_FOLLOWING;
     }), "ThreeStep：出題モードが問題エリアより前にある");
     await page.click('[data-mode="random10"]');
-    ok(await page.evaluate(() => list.length === 10), "ThreeStep：ランダム10問に切り替えられる");
+    ok(await page.evaluate(() => list.length === 3), "ThreeStep：ランダム3問に切り替えられる");
     await page.click('[data-mode="recommended"]');
     // 5級をすべて正解済みにし、1問だけ最後の答えを不正解にする。
     // その問題は missed と solved の両方に当たるため、重複を検出できる。
@@ -211,13 +226,13 @@ const PLAY = {
       }
       return sets;
     });
-    ok(uniqueRecommendations.every(s => s.unique), "ThreeStep：おすすめ10問に同じ問題が2回入らない（8回作り直して確認）");
-    ok(uniqueRecommendations.every(s => s.ids.length === 10), "ThreeStep：全問正解済みで1問だけまちがえた状態でも10問になる");
+    ok(uniqueRecommendations.every(s => s.unique), "ThreeStep：おすすめ3問に同じ問題が2回入らない（8回作り直して確認）");
+    ok(uniqueRecommendations.every(s => s.ids.length === 3), "ThreeStep：全問正解済みで1問だけまちがえた状態でも3問になる");
     await page.click("#missTag");
     ok(await page.locator('[data-mode="missed"][aria-pressed="true"]').count() === 1, "ThreeStep：復習中に「復習をやめる」を押すと復習モードから抜ける");
     await page.click("#missTag");
-    ok(await page.locator('[data-mode="recommended"][aria-pressed="true"]').count() === 1, "ThreeStep：復習をやめるとおすすめ10問に戻る");
-    // 未クリアだけの問題がなくなった場合も、おすすめ10問へ戻す。
+    ok(await page.locator('[data-mode="recommended"][aria-pressed="true"]').count() === 1, "ThreeStep：復習をやめるとおすすめ3問に戻る");
+    // 未クリアだけの問題がなくなった場合も、おすすめ3問へ戻す。
     await page.evaluate(() => {
       const ids = QUESTIONS.filter(q => q.grade === "5").map(q => q.id);
       localStorage.setItem("threeStepV1", JSON.stringify({
@@ -226,16 +241,17 @@ const PLAY = {
     });
     await page.reload(); await page.waitForTimeout(200);
     await page.click('[data-mode="unsolved"]');
-    ok(await page.locator('[data-mode="recommended"][aria-pressed="true"]').count() === 1, "ThreeStep：未クリアだけが0問ならおすすめ10問に戻る");
-    ok((await page.locator("#sdToast").textContent()).includes("おすすめ10問に戻します"), "ThreeStep：未クリアが0問のときのお知らせも合っている");
+    ok(await page.locator('[data-mode="recommended"][aria-pressed="true"]').count() === 1, "ThreeStep：未クリアだけが0問ならおすすめ3問に戻る");
+    ok((await page.locator("#sdToast").textContent()).includes("おすすめ3問に戻します"), "ThreeStep：未クリアが0問のときのお知らせも合っている");
     // 通常の初期状態にもどして、以降の学習操作テストを行う。
     await page.evaluate(() => localStorage.removeItem("threeStepV1"));
     await page.reload(); await page.waitForTimeout(200);
     if (await page.isVisible("#introOk")) await page.click("#introOk");
     const before = await page.evaluate(() => Study.state().today.n);
-    const i = await page.evaluate(() => cur().answerIndex);
+    const i = await page.evaluate(() => (cur().answerIndex + 1) % cur().choices.length);
     await page.click(`[data-choice="${i}"]`); await page.waitForTimeout(300);
-    ok(await page.evaluate(() => Study.state().today.n) === before + 1, "ThreeStep：正解すると今日の学習が1回分ふえる");
+    ok(await page.locator(".choice.wrong").count() === 1, "ThreeStep：選んだ答えがまちがいとして表示される");
+    ok(await page.evaluate(() => Study.state().today.n) === before + 1, "ThreeStep：わざとまちがえた答えでも今日の学習が1回分ふえる");
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     ok(await page.locator("[data-choice]").count() > 0, "ThreeStep：次の問題に進める");
   },

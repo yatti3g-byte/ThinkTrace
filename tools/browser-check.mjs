@@ -271,6 +271,10 @@ const PLAY = {
   async wordnexus(page) {
     ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");
     ok(await page.evaluate(() => solve("ABILITYX".split("")).some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も候補になる");
+    ok(await page.evaluate(() => NEXUS_EXTRA_WORDS.length === 24 && NEXUS_EXTRA_WORDS.every(w => w.word.length === 2 && DICT.has(w.word))), "WordNexus：専用の2文字単語24語が判定辞書に入る");
+    ok(await page.evaluate(() => ["am", "an", "at", "be", "do", "go", "he", "in", "is", "it", "me", "my", "no", "of", "on", "or", "to", "up", "us", "we"].every(w => score(w, "strict").valid)), "WordNexus：基本的な2文字単語を正解として判定する");
+    ok(await page.evaluate(() => solve("ATXXXXXXX".split("")).some(w => w.word === "at")), "WordNexus：2文字単語も9枚から作れる候補に表示する");
+    ok((await page.textContent("#wordCount")).includes(String(DICT.size)), "WordNexus：画面の単語数が追加後の辞書数と一致する");
     ok(await page.locator("[data-level]").count() === 0, "WordNexus：級のボタンがない");
     ok(await page.locator("[data-dict]").count() === 0, "WordNexus：自分で判定するモードがない");
     const help = await page.locator("#helpDlg").textContent();

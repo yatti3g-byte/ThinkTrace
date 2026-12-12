@@ -275,7 +275,7 @@ const PLAY = {
     ok(await page.evaluate(() => ["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"].every(w => solve(w.toUpperCase().split("")).some(entry => entry.word === w))), "WordNexus：共通辞書の2文字単語24語を正解として判定する");
     ok(await page.evaluate(() => ["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"].every(w => score(w, "strict").valid)), "WordNexus：共通辞書の基本的な2文字単語を正解として判定する");
     ok(await page.evaluate(() => solve("ATXXXXXXX".split("")).some(w => w.word === "at")), "WordNexus：2文字単語も9枚から作れる候補に表示する");
-    ok((await page.textContent("#wordCount")).includes("492語"), "WordNexus：画面の単語数が追加後の辞書数と一致する");
+    ok((await page.textContent("#wordCount")).includes("478語"), "WordNexus：画面の2〜9文字の単語数が辞書と一致する");
     ok(await page.locator("[data-level]").count() === 0, "WordNexus：級のボタンがない");
     ok(await page.locator("[data-dict]").count() === 0, "WordNexus：自分で判定するモードがない");
     const help = await page.locator("#helpDlg").textContent();

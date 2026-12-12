@@ -266,7 +266,7 @@ const PLAY = {
     const before = await page.evaluate(() => Study.state().today.n);
     await page.evaluate(() => { document.getElementById("answer").value = "wronganswer"; });
     await page.click("#answerBtn"); await page.waitForTimeout(150);
-    ok(await page.evaluate(() => cur().status) === "wrong", "WordSphere：わざとまちがえた答えが不正解として扱われる");
+    ok(await page.evaluate(() => game.deck.some(d => d.typed === "wronganswer" && d.status === "wrong")), "WordSphere：わざとまちがえた答えが不正解として扱われる");
     ok(await page.evaluate(() => Study.state().today.n) === before + 1, "WordSphere：まちがえても答えを確定した1文字が今日の学習1回分になる");
   },
   async wordnexus(page) {

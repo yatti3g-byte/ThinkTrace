@@ -194,7 +194,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
       <li>級ボーナス：3級の単語 +2点・4級の単語 +1点</li>
     </ul>
     <h3>今日の学習</h3>
-    <ul><li>ラウンドを終えて答えを確定すると、正解・不正解に関係なく今日の学習1回分になります。</li></ul>
+    <ul><li>文字を選んでラウンドを終えると、正解・不正解に関係なく今日の学習1回分になります。</li></ul>
   </div>
 </dialog>
 
@@ -285,7 +285,7 @@ function startSession() {
 }
 function newRound() {
   s.round += 1;
-  r = { picked: [], hand: [], built: [], left: s.time, timer: null, active: false };
+  r = { picked: [], hand: [], built: [], left: s.time, timer: null, active: false, attempted: false };
   show("round");
   $("roundLabel").textContent = s.mode === "endless" ? `ラウンド ${s.round}（エンドレス）` : `ラウンド ${s.round} / ${MODES[s.mode].rounds}`;
   $("endlessEnd").hidden = !(s.mode === "endless" && s.history.length);
@@ -360,7 +360,7 @@ function renderPlay() {
 }
 function pickTile(id) {
   const t = r.hand[id]; if (!r.active || !t || t.used) return;
-  t.used = true; r.built.push(id); Sfx.play("tap"); renderPlay();
+  t.used = true; r.attempted = true; r.built.push(id); Sfx.play("tap"); renderPlay();
 }
 function unpick(pos) {
   if (!r.active) return;
@@ -379,6 +379,7 @@ function shuffleHand() {
 // ---- ラウンドのおわり ----
 function finishRound() {
   if (!r || !r.active) return;
+  const attempted = r.attempted;
   r.active = false; clearInterval(r.timer); Sfx.play("finish");
   const w = builtWord(), sc = score(w, s.dict), dealt = r.hand.map(t => t.ch);
   s.total += sc.total;
@@ -402,13 +403,18 @@ function finishRound() {
   $("bestTitle").textContent = best.length ? `この9枚で作れる単語（最大 ${best[0].word.length}文字）` : "この9枚で作れる登録単語はありませんでした";
   $("bestList").innerHTML = best.map(b => `<button class="bw" data-say="${b.word}"><div><b lang="en">${esc(display(b))}</b><span class="g">${b.grade}級・${b.word.length}文字</span><p>${esc(b.pos)}・${esc(b.ja)}</p></div><span class="sp" aria-hidden="true">🔈</span></button>`).join("");
 
-  // ラウンドを終えて答えを確定したら、正解・不正解に関係なく1回分を記録する
+  // 文字を選んでラウンドを終えたら、正解・不正解に関係なく1回分を記録する
   const note = $("studyNote");
-  const res = Study.record("wordnexus", `${s.id}-r${s.round}`, 1);
-  if (res.counted) s.counted += 1;
-  note.className = "study-note ok";
-  note.textContent = res.counted ? "✅ このラウンドで今日の学習1回分になりました" : "このラウンドは今日の学習に数え済みです";
-  StudyUI.notify(res, toast, studyUI);
+  if (attempted) {
+    const res = Study.record("wordnexus", `${s.id}-r${s.round}`, 1);
+    if (res.counted) s.counted += 1;
+    note.className = "study-note ok";
+    note.textContent = res.counted ? "✅ このラウンドで今日の学習1回分になりました" : "このラウンドは今日の学習に数え済みです";
+    StudyUI.notify(res, toast, studyUI);
+  } else {
+    note.className = "study-note";
+    note.textContent = "文字を選んでから答えると、今日の学習1回分になります";
+  }
 
   $("resTotal").textContent = s.total;
   const last = s.round >= MODES[s.mode].rounds;

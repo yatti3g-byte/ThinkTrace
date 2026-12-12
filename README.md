@@ -1,6 +1,6 @@
 # StudyDesk
 
-英検5級・4級・3級を目指す子ども向けの、無料・登録なしの英語学習アプリ集です。5つのアプリで連続記録・シールド・選んだ級を共有し、WordSphere・WordNexus・GroupBundle は共通の単語リストを使っています。
+英検5級・4級・3級を目指す中学生向けの、無料・登録なしの英語学習アプリ集です。5つのアプリで連続記録・シールド・選んだ級を共有し、WordSphere・WordNexus・GroupBundle は共通の単語リストを使っています。
 
 公開ページ：https://yatti3g-byte.github.io/ThinkTrace/
 

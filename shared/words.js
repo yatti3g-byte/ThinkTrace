@@ -1,4 +1,4 @@
-// StudyDesk 共通の単語リスト（全468語）
+// StudyDesk 共通の単語リスト（全492語）
 // WordSphere・WordNexus・ThreeStep などが同じリストを使う。級と訳はここだけで決める。
 //
 // 1語の項目
@@ -10,7 +10,31 @@
 //
 // 変更したら、リポジトリのルートで node tools/check-words.mjs を実行して確認する。
 const WORDS = [
-  // ==================== 英検5級（164語） ====================
+  // ==================== 英検5級（188語） ====================
+  { word: "am", grade: "5", pos: "動詞", ja: "〜です、〜にいます（I am）" },
+  { word: "an", grade: "5", pos: "冠詞", ja: "1つの（母音で始まる語の前に使う）" },
+  { word: "as", grade: "5", pos: "接続詞・前置詞", ja: "〜として、〜のように" },
+  { word: "at", grade: "5", pos: "前置詞", ja: "〜で、〜に" },
+  { word: "be", grade: "5", pos: "動詞", ja: "〜である、いる" },
+  { word: "by", grade: "5", pos: "前置詞", ja: "〜のそばに、〜によって" },
+  { word: "do", grade: "5", pos: "動詞", ja: "する" },
+  { word: "go", grade: "5", pos: "動詞", ja: "行く" },
+  { word: "he", grade: "5", pos: "代名詞", ja: "彼は、彼が" },
+  { word: "if", grade: "5", pos: "接続詞", ja: "もし〜なら" },
+  { word: "in", grade: "5", pos: "前置詞・副詞", ja: "〜の中に、中へ" },
+  { word: "is", grade: "5", pos: "動詞", ja: "〜です、〜にいます（be動詞）" },
+  { word: "it", grade: "5", pos: "代名詞", ja: "それは、それを" },
+  { word: "me", grade: "5", pos: "代名詞", ja: "私を、私に" },
+  { word: "my", grade: "5", pos: "限定詞", ja: "私の" },
+  { word: "no", grade: "5", pos: "形容詞・副詞", ja: "いいえ、1つも〜ない" },
+  { word: "of", grade: "5", pos: "前置詞", ja: "〜の" },
+  { word: "on", grade: "5", pos: "前置詞・副詞", ja: "〜の上に、接して" },
+  { word: "or", grade: "5", pos: "接続詞", ja: "または、〜か" },
+  { word: "so", grade: "5", pos: "副詞・接続詞", ja: "とても、それで" },
+  { word: "to", grade: "5", pos: "前置詞", ja: "〜へ、〜に" },
+  { word: "up", grade: "5", pos: "副詞・前置詞", ja: "上へ、上に" },
+  { word: "us", grade: "5", pos: "代名詞", ja: "私たちを、私たちに" },
+  { word: "we", grade: "5", pos: "代名詞", ja: "私たちは、私たちが" },
   { word: "always", grade: "5", pos: "副詞", ja: "いつも" },
   { word: "animal", grade: "5", pos: "名詞", ja: "動物" },
   { word: "apple", grade: "5", pos: "名詞", ja: "りんご" },

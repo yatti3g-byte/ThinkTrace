@@ -201,7 +201,7 @@ function startGame(daily) {
   puzzle.groups.forEach((g, gi) => g.words.forEach(w => tiles.push({ w, g: gi })));
   game = {
     level, daily, date, id: daily ? `daily-${level}-${date}` : seed, groups: puzzle.groups,
-    tiles: Rand.shuffle(tiles), selected: [], solved: [], mistakes: 0, tried: new Set(), submits: 0, over: false,
+    tiles: Rand.shuffle(tiles), selected: [], solved: [], mistakes: 0, tried: new Set(), submits: 0, studyResult: null, over: false,
   };
   $("setup").hidden = true; $("play").hidden = false; $("result").hidden = true; $("acts").hidden = false; $("lead").hidden = false;
   $("playLabel").textContent = `${GRADES[level]}・${daily ? `今日のパズル（${date.slice(5).replace("-", "/")}）` : "新しいパズル"}`;
@@ -246,6 +246,11 @@ function submit() {
   const key = picked.map(t => t.w.word).sort().join("|");
   if (game.tried.has(key)) { toast("その4つは、もうためしたよ"); return; }
   game.tried.add(key); game.submits += 1;
+  // 最初の「これで決定」で学習を記録する。途中でやめても連続記録に残し、同じパズルでは重ねて数えない。
+  if (!game.studyResult) {
+    game.studyResult = Study.record("groupbundle", game.id);
+    StudyUI.notify(game.studyResult, toast, studyUI);
+  }
   const count = {};
   picked.forEach(t => { count[t.g] = (count[t.g] || 0) + 1; });
   const hit = Object.keys(count).find(g => count[g] === 4);
@@ -281,13 +286,11 @@ function finish(cleared) {
   $("acts").hidden = true; $("lead").hidden = true; $("result").hidden = false;
   $("resTitle").textContent = perfect ? "🎉 ノーミスでクリア！" : cleared ? "🎉 4つのなかまを全部見つけた！" : "🙌 ナイスチャレンジ！ 答えを見てみよう";
   $("resSub").textContent = cleared ? `まちがえた回数：${game.mistakes}回。上の単語を押すと、もう一度発音が聞けます。` : "上の色のわくが、4つのなかまの答えです。単語を押すと発音が聞けます。";
-  // 1回でも「これで決定」を押したパズルを、クリアしてもしなくても1回分として記録する
+  // 学習記録は最初の「これで決定」で済んでいる。ここでは結果だけを表示する。
   const note = $("studyNote");
-  if (game.submits > 0) {
-    const res = Study.record("groupbundle", game.id);
+  if (game.studyResult) {
     note.className = "study-note ok";
-    note.textContent = res.counted ? "✅ このパズルで今日の学習1回分になりました" : "このパズルは今日の学習に数え済みです";
-    StudyUI.notify(res, toast, studyUI);
+    note.textContent = game.studyResult.counted ? "✅ このパズルで今日の学習1回分になりました" : "このパズルは今日の学習に数え済みです";
   } else { note.className = "study-note"; note.textContent = ""; }
   $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }

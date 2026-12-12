@@ -261,6 +261,7 @@ const PLAY = {
   },
   async wordsphere(page) {
     ok(await page.evaluate(() => ["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"].every(w => WORDS.some(entry => entry.word === w && entry.grade === "5"))), "WordSphere：追加した2文字単語も共通辞書に含まれる");
+    ok(await page.evaluate(() => candidates("5", "a").some(w => w.word === "am")), "WordSphere：共通辞書に追加した2文字単語が出題候補に入る");
     ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     const before = await page.evaluate(() => Study.state().today.n);
@@ -273,7 +274,7 @@ const PLAY = {
     ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");
     ok(await page.evaluate(() => solve("ABILITYX".split("")).some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も候補になる");
     ok(await page.evaluate(() => ["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"].every(w => WORDS.some(entry => entry.word === w && entry.grade === "5") && DICT.has(w))), "WordNexus：共通辞書の2文字単語24語が判定辞書に入る");
-    ok(await page.evaluate(() => ["am", "an", "at", "be", "do", "go", "he", "in", "is", "it", "me", "my", "no", "of", "on", "or", "to", "up", "us", "we"].every(w => score(w, "strict").valid)), "WordNexus：共通辞書の基本的な2文字単語を正解として判定する");
+    ok(await page.evaluate(() => ["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"].every(w => score(w, "strict").valid)), "WordNexus：共通辞書の基本的な2文字単語を正解として判定する");
     ok(await page.evaluate(() => solve("ATXXXXXXX".split("")).some(w => w.word === "at")), "WordNexus：2文字単語も9枚から作れる候補に表示する");
     ok((await page.textContent("#wordCount")).includes(String(DICT.size)), "WordNexus：画面の単語数が追加後の辞書数と一致する");
     ok(await page.locator("[data-level]").count() === 0, "WordNexus：級のボタンがない");

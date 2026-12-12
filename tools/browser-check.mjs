@@ -302,7 +302,7 @@ const PLAY = {
       const tiles = r.hand.map((t, i) => ({ ch: t.ch, i }));
       for (const a of tiles) for (const b of tiles) {
         const candidate = (a.ch + b.ch).toLowerCase();
-        if (a.i !== b.i && !DICT.has(candidate)) { pickTile(a.i); pickTile(b.i); return candidate; }
+        if (a.i !== b.i && !score(candidate, "strict").valid) { pickTile(a.i); pickTile(b.i); return candidate; }
       }
       return null;
     });

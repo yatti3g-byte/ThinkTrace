@@ -313,7 +313,7 @@ function renderSetup() {
       : grade === "5" ? "5級の単語だけで作ります。" : `${GRADES[grade]}の単語を中心に、やさしい級の単語もまぜて作ります。`;
   const s = readStats(), n = k => (Number.isFinite(+s[k][grade]) ? +s[k][grade] : 0);
   const done = s.daily[grade] === today();
-  $("stats").innerHTML = `${GRADES[grade]}：クリア <b>${n("cleared")}</b>回（ノーミス ${n("perfect")}回・遊んだ ${n("played")}回）${done ? "　✓ 今日のパズルはクリアずみ" : ""}`;
+  $("stats").innerHTML = `${GRADES[grade]}：クリア <b>${n("cleared")}</b>回（ノーミス ${n("perfect")}回・遊んだ ${n("played")}回）${done ? "　✓ 今日のパズルを1つクリアずみ" : ""}`;
 }
 function showSetup() {
   Speech.cancel(); game = null;

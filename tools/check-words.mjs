@@ -105,6 +105,20 @@ for (const g of GRADES) {
     }
     if (variety.size < TRIES * 0.9) err(`GroupBundle ${level}級`, `${TRIES}問のうち、ちがうパズルが${variety.size}問しかありません`);
   }
+  // 全級ミックス：選んだ級に関係なく、3つの級すべてから出題できる
+  for (let i = 0; i < TRIES; i++) {
+    const p = BUNDLE.make("5", Rand.seeded(`check-mix-${i}`), WORDS, Rand.shuffle, "mix");
+    if (!p) { err("GroupBundle 全級ミックス", `パズルを作れませんでした（${i}問目）`); break; }
+    const all = p.groups.flatMap(g => g.words);
+    if (p.groups.length !== 4 || all.length !== 16 || new Set(all.map(w => w.word)).size !== 16) err("GroupBundle 全級ミックス", "4つのなかま×4語（16語ちがう単語）になっていません");
+    if (new Set(all.map(w => w.grade)).size !== 3) err("GroupBundle 全級ミックス", "5級・4級・3級の単語がそろっていません");
+    const themes = p.groups.map(g => BUNDLE.THEMES.find(t => t.id === g.id));
+    for (const g of p.groups) for (const w of g.words) {
+      if (!GRADES.includes(w.grade)) err("GroupBundle 全級ミックス", `${w.word} の級が正しくありません`);
+      if (themes.filter(t => BUNDLE.fits(t, w.word)).length !== 1) err("GroupBundle 全級ミックス", `${w.word} の答えが1つに決まりません`);
+    }
+  }
+
 }
 
 // 級をまたいで同じ意味の語（間違いではないが、確かめてほしい）

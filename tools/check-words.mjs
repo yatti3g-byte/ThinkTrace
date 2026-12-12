@@ -12,7 +12,7 @@ const file = process.argv[2] || path.join(root, "shared/words.js");
 const WORDS = vm.runInNewContext(fs.readFileSync(file, "utf8") + "\n;WORDS", {}, { filename: file });
 
 const GRADES = ["5", "4", "3"];
-const POS = new Set(["名詞", "動詞", "形容詞", "副詞", "前置詞", "接続詞", "数詞", "代名詞", "助動詞", "間投詞"]);
+const POS = new Set(["名詞", "動詞", "形容詞", "副詞", "前置詞", "接続詞", "数詞", "代名詞", "助動詞", "間投詞", "冠詞", "限定詞"]);
 // WordSphere（A〜Z の円環）：各級・各文字に必要な語の数。Q・X・Y・Z は「その文字を含む語」でもよい
 const SPHERE_MIN = 2, CONTAINS_OK = "qxyz";
 // WordNexus（9文字で最長の単語）：各級に必要な 6〜9 文字の語の数

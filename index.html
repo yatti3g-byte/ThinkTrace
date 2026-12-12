@@ -187,7 +187,7 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
       </div>
       <p class="side-hidden" id="sideHidden">この問題で練習する考え方は、答えたあとに表示されます。</p>
       <details class="side-more"><summary>考え方の選び方について</summary><p>どの考え方も、英文を読むヒントにはなります。その中から、この問題の答えを<b>いちばん早く確実に</b>決められるものを選びましょう。</p></details>
-      <button class="btn secondary" style="width:100%;margin-top:14px" data-go="map">学習マップを見る</button>
+      <button class="btn secondary" style="width:100%;margin-top:14px" data-go="home">今日はここまで</button>
     </aside>
   </div>
 </section>
@@ -874,10 +874,10 @@ function showSummary(){
  $("qCard").hidden=true;$("emptyCard").hidden=true;const c=$("sumCard");c.hidden=false;
  const n=sess.res.filter(Boolean).length,skills=[...new Set(sess.list.map(q=>q.s))];
  $("qCounter").textContent="おつかれさま！";
- c.innerHTML=`<h3>${esc(sess.title)}の結果</h3><p class="subtle">いちばん良い考え方を選べた問題の数です。</p><div class="big">${n} / ${sess.list.length}</div>
+ c.innerHTML=`<h3>${esc(sess.title)}${sess.mode==="rec"?"の3問が終わりました":"の結果"}</h3><p class="subtle">1セットは3問です。いちばん良い考え方を選べた問題の数です。</p><div class="big">${n} / ${sess.list.length}</div>
  <div class="sum-list">${skills.map(s=>`<div class="sum-item"><span>${esc(s)}</span><span class="status ${statusOf(s)}">${LABEL[statusOf(s)]}</span></div>`).join("")}</div>
  ${sess.traps.length?`<div class="sum-traps"><h4>今回ひっかかったパターン</h4>${habitList(sess.traps.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{}))}</div>`:""}
- <div class="sum-actions">${missed().length?`<button class="btn" data-mode="miss">まちがえた問題を復習する（${missed().length}）</button>`:""}<button class="btn${missed().length?" secondary":""}" data-mode="rec">おすすめ問題を続ける</button><button class="btn secondary" data-mode="${esc(sess.mode)}">同じ範囲をもう一度</button><button class="btn ghost" data-go="map">学習マップを見る</button></div>`;
+ <div class="sum-actions">${missed().length?`<button class="btn" data-mode="miss">まちがえた問題を復習する（${missed().length}）</button>`:""}<button class="btn${missed().length?" secondary":""}" data-mode="rec">次のおすすめ3問へ</button><button class="btn secondary" data-mode="${esc(sess.mode)}">同じ範囲の3問をもう一度</button><button class="btn ghost" data-go="map">学習マップを見る</button></div>`;
  renderSide(sess.list[sess.list.length-1],false);$("sideHidden").hidden=true;$("dots").innerHTML=sess.res.map(g=>`<i class="${g?"good":"neutral"}"></i>`).join("");
 }
 

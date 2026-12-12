@@ -189,7 +189,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
       <li><span class="dot" style="background:var(--red)"></span>まちがい（答えは結果の画面で確かめられます）</li>
     </ul>
     <p>26文字すべてに答えるか、時間が0になるとおわりです。結果の画面で、全部の単語の意味と発音を確かめられます。</p>
-    <p>10問以上答えておわると、今日の学習3回分になります（StudyDesk の連続記録・今日の目標に入ります）。</p>
+    <p>答えを入力して「答える」を押すと、1文字につき今日の学習1回分になります。正解・不正解は関係なく、同じ級・文字は1日1回までです。</p>
   </div>
 </dialog>
 
@@ -207,8 +207,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");
 const CONTAINS_OK = "qxyz";       // その文字で始まる語が少ないので「含む語」も出す（tools/check-words.mjs と合わせる）
-const MIN_ATTEMPTS = 10;          // 今日の学習に数えるのに必要な、答えた数
-const STUDY_WEIGHT = 3;           // 1ゲームで今日の学習3回分
 const KEY = "wordSphereV1";       // このアプリの設定と最高記録
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -254,7 +252,7 @@ const cur = () => game.deck[game.idx];
 
 function startGame(daily) {
   Sfx.play("fanfare"); Speech.cancel();
-  game = { grade: pref.grade, daily, deck: buildDeck(pref.grade, daily), idx: 0, lap: 1, time: +pref.time, left: +pref.time, timer: null, playing: true, attempts: 0, date: dayStr(), id: daily ? `daily-${pref.grade}-${dayStr()}` : `random-${Date.now()}` };
+  game = { grade: pref.grade, daily, deck: buildDeck(pref.grade, daily), idx: 0, lap: 1, time: +pref.time, left: +pref.time, timer: null, playing: true, studyAdded: 0, date: dayStr() };
   $("start").hidden = true; $("result").hidden = true; $("game").hidden = false;
   $("answer").value = ""; $("feedback").textContent = "";
   renderRing(); renderQuestion(); renderStatus();
@@ -338,7 +336,9 @@ function answer() {
   const v = $("answer").value.trim().toLowerCase();
   if (!v) { feedback("英単語を入れてから「答える」を押そう", "pass"); return; }
   const d = cur(), node = $(`node-${game.idx}`);
-  d.typed = v; game.attempts += 1;
+  d.typed = v;
+  const study = Study.record("wordsphere", `${game.grade}-${d.char}`);
+  if (study.counted) { game.studyAdded += 1; StudyUI.notify(study, toast, studyUI); }
   if (pref.voice) Speech.speak(d.word, { rate: 0.9 });
   if (v === d.word) {
     d.status = "correct"; Sfx.play("correct"); feedback(`⭕ 正解！ ${display(d)}`, "good");
@@ -389,17 +389,12 @@ function endGame(reason) {
   $("resGrade").textContent = `英検${GRADES[game.grade]}`;
   $("resEmoji").textContent = emojiRow();
 
-  // 今日の学習（シリーズ共通）
+  // 答えを確定した文字ごとに、今日の学習へ1回分を追加する（同じ級・文字は1日1回まで）
   const note = $("studyNote");
-  if (game.attempts >= MIN_ATTEMPTS) {
-    const r = Study.record("wordsphere", game.id, STUDY_WEIGHT);
-    note.className = "study-note ok";
-    note.textContent = r.counted ? "✅ 今日の学習3回分になりました" : "✅ このチャレンジは今日の学習に入っています";
-    StudyUI.notify(r, toast, studyUI);
-  } else {
-    note.className = "study-note";
-    note.textContent = `${MIN_ATTEMPTS}問以上答えておわると、今日の学習3回分になります（今回は${game.attempts}問）`;
-  }
+  note.className = game.studyAdded ? "study-note ok" : "study-note";
+  note.textContent = game.studyAdded
+    ? `今日の学習に${game.studyAdded}回分追加しました`
+    : "今回、新しく数えた文字はありません（同じ級・文字は1日1回まで）";
 
   $("review").innerHTML = deck.map(d => {
     const ic = d.status === "correct" ? (d.passed ? "🟡" : "🟢") : d.status === "wrong" ? "🔴" : "⚪";

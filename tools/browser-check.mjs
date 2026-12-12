@@ -150,6 +150,10 @@ async function checkLayout(app, page, view) {
   ok(r.brandName === app.name, `ヘッダーのアプリ名が「${app.name}」（いま: ${r.brandName}）`);
   ok(r.logo, "ヘッダーにロゴがある");
   ok(r.streak, "🔥連続記録のボタンが見える");
+  await page.click("#streakBtn");
+  const goalDialog = page.locator("dialog.sui-dlg");
+  ok(await goalDialog.isVisible() && (await goalDialog.textContent()).includes("今日の目標"), `${app.name}：今日の目標を共通の🔥ボタンから確認できる`);
+  await goalDialog.locator("[data-sui-close]").click();
   ok(r.footVisible, "フッターが見える");
   ok(r.apps === 4 && r.links === 3, `フッターのアプリ一覧が4つ（リンクは今のアプリ以外の3つ）（いま: ${r.apps}・${r.links}）`);
   ok(r.current.includes(app.name) && r.current.includes("いまここ"), "フッターで今のアプリに「いまここ」");
@@ -258,10 +262,11 @@ const PLAY = {
   async wordsphere(page) {
     ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
-    const w = await page.evaluate(() => cur().word);
-    await page.evaluate(w => { document.getElementById("answer").value = w; }, w);
+    const before = await page.evaluate(() => Study.state().today.n);
+    await page.evaluate(() => { document.getElementById("answer").value = "wronganswer"; });
     await page.click("#answerBtn"); await page.waitForTimeout(150);
-    ok((await page.textContent("#scoreNum")).trim() === "1", "WordSphere：今日のチャレンジで1問正解できる");
+    ok(await page.evaluate(() => game.deck.some(d => d.typed === "wronganswer" && d.status === "wrong")), "WordSphere：わざとまちがえた答えが不正解として扱われる");
+    ok(await page.evaluate(() => Study.state().today.n) === before + 1, "WordSphere：まちがえても答えを確定した1文字が今日の学習1回分になる");
   },
   async wordnexus(page) {
     ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");
@@ -270,8 +275,24 @@ const PLAY = {
     ok(await page.locator("[data-dict]").count() === 0, "WordNexus：自分で判定するモードがない");
     const help = await page.locator("#helpDlg").textContent();
     ok(!help.includes("WordNexus専用") && !help.includes("級を問わず") && !help.includes("自分で判定"), "WordNexus：ヘルプに廃止した判定モードの説明がない");
+    await page.click('[data-mode="endless"]');
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
     ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");
+    await page.click("#submitBtn"); await page.waitForTimeout(150);
+    ok(await page.evaluate(() => Study.state().today.n) === 0, "WordNexus：文字を選ばずに終えたラウンドは学習回数に入らない");
+    await page.click("#nextBtn"); await page.waitForTimeout(150);
+    await page.click("#autoBtn"); await page.waitForTimeout(200);
+    await page.locator("#hand .tile").first().click();
+    await page.click("#clearBtn");
+    await page.click("#submitBtn"); await page.waitForTimeout(150);
+    ok(await page.evaluate(() => Study.state().today.n) === 0, "WordNexus：1文字選んで「すべてもどす」で消したラウンドは学習回数に入らない");
+    await page.click("#nextBtn"); await page.waitForTimeout(150);
+    await page.click("#autoBtn"); await page.waitForTimeout(200);
+    await page.locator("#hand .tile").first().click();
+    await page.click("#submitBtn"); await page.waitForTimeout(150);
+    ok(await page.evaluate(() => Study.state().today.n) === 0, "WordNexus：1文字だけ置いて答えたラウンドは学習回数に入らない");
+    await page.click("#nextBtn"); await page.waitForTimeout(150);
+    await page.click("#autoBtn"); await page.waitForTimeout(200);
     const invalid = await page.evaluate(() => {
       const tiles = r.hand.map((t, i) => ({ ch: t.ch, i }));
       for (const a of tiles) for (const b of tiles) {
@@ -283,12 +304,16 @@ const PLAY = {
     ok(!!invalid, "WordNexus：配られた9枚からリスト外の文字の並びを作れるテスト状態になった");
     ok(await page.locator("#hintBtn, [data-suggest]").count() === 0, "WordNexus：リスト外の単語を作っても候補ボタンは出ない");
     ok((await page.locator("#liveStatus").textContent()).includes("ほかの並べ方もためしてみよう"), "WordNexus：リスト外の単語には、やさしい案内を表示する");
+    await page.click("#submitBtn"); await page.waitForTimeout(200);
+    ok(await page.evaluate(() => Study.state().today.n) === 1, "WordNexus：リストにない単語でもラウンドの回答確定で今日の学習1回分になる");
+    await page.click("#nextBtn"); await page.waitForTimeout(150);
+    await page.click("#autoBtn"); await page.waitForTimeout(200);
     const word = await page.evaluate(() => { const best = solve(r.hand.map(t => t.ch))[0]; return best && best.word; });
-    ok(!!word, "WordNexus：配られた9枚で作れる単語がある");
+    ok(!!word, "WordNexus：次のラウンドでも配られた9枚から作れる単語がある");
     if (word) {
       await page.evaluate(w => { clearWord(); for (const c of w.toUpperCase()) { const t = r.hand.find(x => !x.used && x.ch === c); pickTile(t.id); } }, word);
       await page.click("#submitBtn"); await page.waitForTimeout(200);
-      ok(await page.evaluate(() => Study.state().today.n) >= 1, "WordNexus：リストの単語で答えると今日の学習が1回分ふえる");
+      ok(await page.evaluate(() => Study.state().today.n) === 2, "WordNexus：正解のラウンドも今日の学習1回分になる");
     }
   },
 };

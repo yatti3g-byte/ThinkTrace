@@ -177,12 +177,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 
   <aside class="side">
     <div class="card">
-      <h3>🎯 今日の目標</h3>
-      <div class="row"><span class="subtle">どのアプリでも合計3回分</span><strong id="dailyNum">0 / 3</strong></div>
-      <div class="bar" id="dailyBar"><span style="width:0%"></span></div>
-      <p class="subtle" style="margin:8px 0 0">ThreeStep は、答えた1問で1回分（まちがえても数えます）。ほかのアプリの学習も合わせて数えます。</p>
-    </div>
-    <div class="card">
       <h3 id="masteryTitle">5級の進み具合</h3>
       <div class="row"><span class="subtle">正解した問題</span><strong id="masteryNum">0 / 30</strong></div>
       <div class="bar green" id="masteryBar"><span style="width:0%"></span></div>
@@ -350,13 +344,7 @@ function setMode(m) {
 
 // ---- 表示 ----
 function renderStatus() {
-  const s = Study.state();
   $("colNum").textContent = st.solved.length; $("heroNum").textContent = st.solved.length; $("heroTotal").textContent = QUESTIONS.length;
-
-  const d = s.today.n, goal = s.today.goal;
-  $("dailyNum").textContent = s.today.done ? `達成 ${d} / ${goal}` : `${d} / ${goal}`;
-  $("dailyBar").firstElementChild.style.width = `${Math.min(100, d / goal * 100)}%`;
-  $("dailyBar").classList.toggle("green", s.today.done);
 
   const gq = QUESTIONS.filter(q => q.grade === st.grade), done = gq.filter(q => isSolved(q.id)).length;
   $("masteryTitle").textContent = `${GRADES[st.grade].label}の進み具合`;
@@ -627,7 +615,6 @@ addEventListener("pagehide", stopSpeech);
 // ---- 起動 ----
 const studyUI = StudyUI.mount({ button: $("streakBtn") }); // 連続記録とシールドの画面（シリーズ共通）
 studyUI.setToast(toast);
-Study.subscribe(renderStatus); // ほかのタブ（別のアプリ）で学習したら、今日の目標の表示も変える
 buildList(); renderGrades(); renderQuestion(); renderStatus();
 $("intro").hidden = st.introSeen;
 </script>

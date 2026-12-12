@@ -275,6 +275,7 @@ const PLAY = {
     ok(await page.locator("[data-dict]").count() === 0, "WordNexus：自分で判定するモードがない");
     const help = await page.locator("#helpDlg").textContent();
     ok(!help.includes("WordNexus専用") && !help.includes("級を問わず") && !help.includes("自分で判定"), "WordNexus：ヘルプに廃止した判定モードの説明がない");
+    await page.click('[data-mode="endless"]');
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
     ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");
     await page.click("#submitBtn"); await page.waitForTimeout(150);

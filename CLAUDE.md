@@ -63,7 +63,7 @@
 
 ## データを変えるとき
 
-- **共通の単語**：4つのアプリで使う単語は `shared/words.js` に1語1行で書く。2つ以上の級に出てくる語は、いちばんやさしい級にする。WordNexusで使う単語も例外にせず、共通辞書に追加する。
+- **共通の単語**：WordSphere と WordNexus で使う単語は `shared/words.js` に1語1行で書く。2つ以上の級に出てくる語は、いちばんやさしい級にする。WordNexusで使う単語も例外にせず、共通辞書に追加する。
 - **ThreeStep の問題**：`reading/questions.js` に書く。問題を増やす・減らすときは、`tools/check-questions.mjs` の `EXPECTED` と、ページ・README の「全◯問」「◯級（◯問）」も合わせる。
 - **オフライン（PWA）**：トップの `sw.js`（サービスワーカー）が、4つのアプリをつながっていなくても開けるようにする。ページと版の番号がないファイルは「ネットワークが先」（つながっていればいつも最新）、`shared/` の `?v=` つきのファイルは「保存したものが先」。`sw.js` の `VERSION` は `shared/` の版の番号と同じにする（`tools/check-version.mjs` が止める）。各アプリのフォルダに `manifest.webmanifest`（ホーム画面に追加するための情報）、アイコンは `icons/`。
 - **`shared/` を変えたら版の番号を上げる。** ページは `shared/` のファイル（`base.css` も）を `?v=YYYYMMDD`（変えた日付。同じ日に2回目からは `YYYYMMDD02` のように2けたの番号を足す）を付けて読み込む。`store.js` はほかの `shared/` より先に読み込み、そのすぐあとに `ui.js`・`rand.js` を読み込む。どれか1つでも変えたら、4つのページのすべての `?v=` と `sw.js` の `VERSION` を同じ新しい番号にする（古いキャッシュと新しいページが組み合わさると、ロゴやフッターが出なくなるため）。番号の付け忘れ・食い違い・上げ忘れは `tools/check-version.mjs` と GitHub Actions が止める。

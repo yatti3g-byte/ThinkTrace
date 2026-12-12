@@ -1,6 +1,6 @@
 # StudyDesk
 
-英検5級・4級・3級を目指す子ども向けの、無料・登録なしの英語学習アプリ集です。4つのアプリで、単語リスト・連続記録・シールド・選んだ級を共有しています。
+英検5級・4級・3級を目指す子ども向けの、無料・登録なしの英語学習アプリ集です。4つのアプリで連続記録・シールド・選んだ級を共有し、WordSphere と WordNexus は共通の単語リストを使っています。
 
 公開ページ：https://yatti3g-byte.github.io/ThinkTrace/
 
@@ -97,7 +97,7 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 | `shared/ui.js` | 短いお知らせ（`UI.toast`）とダイアログ（`UI.open`・`UI.close`）。ダイアログは外側・Esc・閉じるボタンで閉じ、閉じたら開く前のボタンにもどる |
 | `shared/rand.js` | 乱数とシャッフル（`Rand.shuffle`・`Rand.pick`・`Rand.int`）と、同じ文字からいつも同じ乱数を出す `Rand.seeded`（WordSphere の今日のチャレンジ） |
 | `shared/store.js` | 保存と読み込み（`Store`）。全アプリ共通の「選んだ級」（`Store.grade()`・`Store.setGrade()`）もここ（WordNexusは使わない）。ほかのタブが記録を変えたら知らせる `Store.watch()` と、記録のバックアップ（`Store.exportAll()`・`Store.importAll()`・`Store.undoImport()`）もある。4つのアプリと `shared/` は localStorage をこれを通して使う。キー名の一覧（`KEYS`）もここ。こわれた記録は `キー名_broken` に残す |
-| `shared/words.js` | 4つのアプリで共有する単語リスト（1語1行）。級と訳はここで決める |
+| `shared/words.js` | WordSphere と WordNexus が共有する単語リスト（1語1行）。級と訳はここで決める |
 | `shared/study.js` | 連続記録・シールド・今日の目標（`Study`）。保存先は localStorage の `thinkTraceStudyV1`。「今日」の日付（`Study.today()`）も全アプリでこれを使う |
 | `shared/study-ui.js` | 連続記録とシールドの画面（`StudyUI`）。ボタン1つにつなぐだけで使える。いちばん下の「記録のバックアップ」で、4つのアプリの記録をファイルに書き出し・読み込みできる（読み込みはそっくり置きかえ。読み込む前の記録にもどせる） |
 | `shared/series-nav.js` | StudyDesk のロゴとアプリ名（ヘッダーの `<div id="seriesBrand">`）と、アプリの一覧・応援リンク（`<footer id="seriesFoot">`）。表記は `docs/BRAND.md` |

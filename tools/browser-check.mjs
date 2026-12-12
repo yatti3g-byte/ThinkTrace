@@ -260,7 +260,17 @@ const PLAY = {
     ok(await page.locator("[data-choice]").count() > 0, "ThreeStep：次の問題に進める");
   },
   async wordsphere(page) {
-    ok(await page.evaluate(() => candidates("5", "a").some(w => w.word === "am")), "WordSphere：共通辞書に追加した2文字単語が出題候補に入る");
+    ok(await page.evaluate(() => {
+      const shortWords = ["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"];
+      return shortWords.every(word => {
+        const entry = candidates("5", word[0]).find(w => w.word === word);
+        if (!entry || !entry.ja.includes("___") || new RegExp(`\\\\b${word}\\\\b`, "i").test(entry.ja)) return false;
+        game = { grade: "5", daily: false, deck: [{ ...entry, char: word[0], type: "starts", status: "new", passed: false, typed: "" }], idx: 0, lap: 1, time: 0, left: 0, timer: null, playing: true, studyAdded: 0, date: "" };
+        renderQuestion();
+        const clue = document.getElementById("clueText").textContent;
+        return clue === entry.ja && clue.includes("___") && !new RegExp(`\\\\b${word}\\\\b`, "i").test(clue);
+      });
+    }), "WordSphere：2文字の24語は空らんつきの意味で出題され、答えの単語を含まない");
     ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     const before = await page.evaluate(() => Study.state().today.n);

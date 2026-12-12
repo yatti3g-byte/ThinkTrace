@@ -33,10 +33,11 @@ for (const [i, w] of WORDS.entries()) {
   if (!GRADES.includes(w.grade)) err(id, `grade が "5" "4" "3" のどれでもありません（${w.grade}）`);
   if (typeof w.pos !== "string" || !w.pos.split("・").every(p => POS.has(p))) err(id, `pos が決まった品詞ではありません（${w.pos}）`);
   if (typeof w.ja !== "string" || !w.ja.trim()) err(id, "ja がありません");
+  else if (new RegExp(`\\b${w.word}\\b`, "i").test(w.ja)) err(id, `ja に答えの単語「${w.word}」が含まれています`);
   if ("cefr" in w) {
-    const gradeForCefr = { A1: "4", A2: "3", B1: "3" };
+    const gradeForCefr = { A1: ["5", "4"], A2: ["3"], B1: ["3"] };
     if (!Object.prototype.hasOwnProperty.call(gradeForCefr, w.cefr)) err(id, `cefr は A1・A2・B1 のどれかにしてください（${w.cefr}）`);
-    else if (w.grade !== gradeForCefr[w.cefr]) err(id, `cefr ${w.cefr} は ${gradeForCefr[w.cefr]}級でなければなりません（grade: ${w.grade}）`);
+    else if (!gradeForCefr[w.cefr].includes(w.grade)) err(id, `cefr ${w.cefr} は ${gradeForCefr[w.cefr].join("・")}級でなければなりません（grade: ${w.grade}）`);
   }
   if ("proper" in w && w.proper !== true) err(id, "proper は true か、書かないかのどちらかにしてください");
   for (const k of Object.keys(w)) if (!["word", "grade", "pos", "ja", "proper", "cefr"].includes(k)) err(id, `知らない項目です: ${k}`);
@@ -52,7 +53,11 @@ for (const g of GRADES) {
   }
   // ---- WordSphere：同じ文字で始まる語の意味が同じだと、問題文から1語に決まらない ----
   const byKey = new Map();
+  const sameJa = new Map();
   for (const w of ws) {
+    const meaning = w.ja.trim();
+    if (sameJa.has(meaning)) err(`${g}級`, `ja が同じ ${sameJa.get(meaning)} と ${w.word} があります（${meaning}）`);
+    else sameJa.set(meaning, w.word);
     const key = `${w.word[0]}|${w.ja.trim()}`;
     if (byKey.has(key)) err(`${g}級`, `「${w.word[0].toUpperCase()}」で始まる ${byKey.get(key)} と ${w.word} の意味が同じ「${w.ja}」です（円環クイズで答えが決まりません）`);
     else byKey.set(key, w.word);

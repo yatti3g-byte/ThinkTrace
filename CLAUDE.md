@@ -8,14 +8,15 @@
 | ThreeStep | `reading/` | https://yatti3g-byte.github.io/ThinkTrace/reading/ | 1回3文のリーディング練習 |
 | WordSphere | `sphere/` | https://yatti3g-byte.github.io/ThinkTrace/sphere/ | A〜Z の円環スペリングクイズ |
 | WordNexus | `nexus/` | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字で最長の単語を作るパズル |
+| GroupBundle | `bundle/` | https://yatti3g-byte.github.io/ThinkTrace/bundle/ | 16個の英単語を4つのなかまに分けるパズル |
 
-共通の部品は `shared/` にあります（共通の見た目 `base.css`、保存と読み込み `store.js`、短いお知らせとダイアログ `ui.js`、乱数とシャッフル `rand.js`、単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、ロゴ・アプリ名・フッターのアプリ一覧 `series-nav.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。4つのアプリはどれも、ヘッダーにアプリのロゴと名前（`<div id="seriesBrand">`）と🔥連続記録・🛡️シールドのボタン、フッター（`<footer id="seriesFoot">`）にアプリの一覧を置く。ほかのアプリへのリンクはフッターの一覧だけにする。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
+共通の部品は `shared/` にあります（共通の見た目 `base.css`、保存と読み込み `store.js`、短いお知らせとダイアログ `ui.js`、乱数とシャッフル `rand.js`、単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、ロゴ・アプリ名・フッターのアプリ一覧 `series-nav.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。5つのアプリはどれも、ヘッダーにアプリのロゴと名前（`<div id="seriesBrand">`）と🔥連続記録・🛡️シールドのボタン、フッター（`<footer id="seriesFoot">`）にアプリの一覧を置く。ほかのアプリへのリンクはフッターの一覧だけにする。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
 
 ## 作り方のルール
 
 - **ビルドも外部ライブラリも使わない。** 各アプリは HTML・CSS・JavaScript だけで動かす。Tailwind・Tone.js・Google Fonts などの CDN は読み込まない。例外は、開発のときだけ使うテストの道具 Playwright（`tools/browser-check.mjs`）。アプリのページからは読み込まず、`package.json` や `node_modules/` もリポジトリに入れない。
 - **シリーズ名は StudyDesk、ThinkTrace はアプリ名。** 表記は `docs/BRAND.md` のとおり（「ThinkTrace シリーズ」とは書かない）。検索エンジン・SNS・ホーム画面向けの情報（`<title>`・`og:title`・`description`・`og:site_name`・構造化データの `isPartOf`・`manifest.webmanifest`）も `docs/BRAND.md` の 7 の形にする（`tools/check-brand.mjs` が止める）。
-- **見た目は ThinkTrace にそろえる。** 色の CSS 変数（`--navy`・`--blue` など）は `shared/base.css` の `:root` にあり、4つのアプリが読み込む。名前と値は変えない（足すのはよい）。4つのアプリで同じ見た目（土台・キーボード操作の枠・カード・動きを減らす設定など）は `shared/base.css` に、そのアプリだけの形は各ページの `<style>` に書く（ページの `<style>` があとに読まれるので、同じものを書けばページが勝つ）。
+- **見た目は ThinkTrace にそろえる。** 色の CSS 変数（`--navy`・`--blue` など）は `shared/base.css` の `:root` にあり、5つのアプリが読み込む。名前と値は変えない（足すのはよい）。5つのアプリで同じ見た目（土台・キーボード操作の枠・カード・動きを減らす設定など）は `shared/base.css` に、そのアプリだけの形は各ページの `<style>` に書く（ページの `<style>` があとに読まれるので、同じものを書けばページが勝つ）。
 - **利用者は子ども。** 画面の文言はやさしい日本語で、何をすればよいか迷わないようにする。
 - **短いお知らせは `UI.toast(文)`、ダイアログは `<dialog class="sd-dialog">` と `UI.open(id)`**（`shared/ui.js`）。ページで自分のトーストを作らない。ダイアログは外側・Esc・`data-close` のボタンで閉じ、閉じたら開く前のボタンにもどる（自動で設定される）。
 - **英文は学習用に作ったものにする。** 実在の人物と分かる語り手や、有名人の言葉に近い文は使わない。
@@ -28,7 +29,7 @@
 記録はブラウザの localStorage にあり、全アプリが同じアドレス（`yatti3g-byte.github.io`）なので共有されています。
 
 - **保存と読み込みは `shared/store.js` の `Store` を通す。** ページで `localStorage` を直接さわらない（`Store.read`・`Store.write`・`Store.readText`・`Store.writeText`）。こわれた記録は `キー名_broken` に残り、保存できないブラウザではヘッダーの下にお知らせが出る。
-- **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）、`thinkTraceGrade`（ThinkTrace で選んだ級）、`wordSphereV1`（WordSphere の設定と自己ベスト）、`wordNexusV1`（WordNexus の設定と自己ベスト）、`thinkTraceSfxMuted`（効果音の消音）、`thinkTraceSharedGrade`（全アプリ共通の選んだ級）、`thinkTraceBeforeRestore`（バックアップを読み込む前の記録。もとにもどす用）。シリーズ名が StudyDesk に変わっても、`thinkTrace…` で始まるキー名はそのまま使う（`studyDesk…` に変えない）。昔の ThinkTrace のキー（`thinkTraceV3`・`thinkTraceV2`・`thinkTraceProgress`・`thinkEnglishProgress`）は引き継ぎのために読むだけ。新しいキーを足すときは `shared/store.js` の `KEYS` とこの一覧に書く（`tools/test-store.mjs` が食い違いを止める）。
+- **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）、`thinkTraceGrade`（ThinkTrace で選んだ級）、`wordSphereV1`（WordSphere の設定と自己ベスト）、`wordNexusV1`（WordNexus の設定と自己ベスト）、`groupBundleV1`（GroupBundle の級ごとのクリア数など）、`thinkTraceSfxMuted`（効果音の消音）、`thinkTraceSharedGrade`（全アプリ共通の選んだ級）、`thinkTraceBeforeRestore`（バックアップを読み込む前の記録。もとにもどす用）。シリーズ名が StudyDesk に変わっても、`thinkTrace…` で始まるキー名はそのまま使う（`studyDesk…` に変えない）。昔の ThinkTrace のキー（`thinkTraceV3`・`thinkTraceV2`・`thinkTraceProgress`・`thinkEnglishProgress`）は引き継ぎのために読むだけ。新しいキーを足すときは `shared/store.js` の `KEYS` とこの一覧に書く（`tools/test-store.mjs` が食い違いを止める）。
 - **ほかのタブが記録を変えたら読み直す。** 同じアプリを2つのタブで開くと、古い記録のまま保存してほかのタブの進み具合を消してしまう。記録を画面の中に持っているページは `Store.watch(キー名, 読み直す関数)` を使う（ほかのタブが書いたとき・タブにもどってきたときに呼ばれる）。自己ベストのように「高いほうを残す」ものは、保存の前に保存済みの値と合わせる。
 - **バックアップ**（🔥のボタンの画面の「記録のバックアップ」）は、`Store.exportAll()`・`Store.importAll()`・`Store.undoImport()` を使う。`Store.KEYS`・`Store.LEGACY_KEYS` のキーを、保存されている文字のまま書き出す。新しいキーは `KEYS` に足せば、自動でバックアップに入る。読み込みはそっくり置きかえで、読み込む前の記録は `thinkTraceBeforeRestore` に残して「読み込む前の記録にもどす」でもどせる。読み込む前に、キーごとの中身の形を `Store.checkBackup()` で確かめる（`KEYS` にキーを足したら、`SHAPES` にも形を足す）。
 - **保存データの形を変えるとき** は、読み込むときに古い形を新しい形に直す処理を入れ、テストを書く。
@@ -41,7 +42,7 @@
 - PR を出す前に、次の7つがすべて通ることを確かめる（GitHub Actions でも動く）。
 
   ```sh
-  node tools/check-words.mjs      # 共通の単語リスト
+  node tools/check-words.mjs      # 共通の単語リスト・GroupBundle のなかま
   node tools/test-study.mjs       # 連続記録・シールド・今日の目標
   node tools/test-store.mjs       # 保存と読み込み・保存のキー名
   node tools/test-rand.mjs        # 乱数とシャッフル
@@ -50,9 +51,9 @@
   node tools/check-version.mjs    # shared/ を変えたら版の番号が上がっているか（origin/main とくらべる）
   ```
 
-  GitHub Actions は、この7つに加えて、4つのページの部品も確かめる：`shared/` のファイルを版の番号つきで読み込んでいるか（番号が4ページでそろっているか）、`<div id="seriesBrand">`・`<footer id="seriesFoot">`・商標の文・ファビコンがあるか、ページの中にほかのアプリへのリンク（フッターの一覧と重なるもの）を書いていないか。
+  GitHub Actions は、この7つに加えて、5つのページの部品も確かめる：`shared/` のファイルを版の番号つきで読み込んでいるか（番号が5ページでそろっているか）、`<div id="seriesBrand">`・`<footer id="seriesFoot">`・商標の文・ファビコンがあるか、ページの中にほかのアプリへのリンク（フッターの一覧と重なるもの）を書いていないか。
 
-- 画面や `shared/` を変えたら、`node tools/browser-check.mjs` も通す（GitHub Actions でも動く）。4つのアプリをスマホ幅（390px）とパソコン幅（1280px）で開き、エラー・外への通信・ヘッダーとフッター・はみ出し・基本の操作（1問答える・ゲームを始める）・記録を保存できないときのお知らせを確かめる。はじめての1回だけ `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る（入っている Chrome を使うときは `CHROME=/path/to/chrome`）。
+- 画面や `shared/` を変えたら、`node tools/browser-check.mjs` も通す（GitHub Actions でも動く）。5つのアプリをスマホ幅（390px）とパソコン幅（1280px）で開き、エラー・外への通信・ヘッダーとフッター・はみ出し・基本の操作（1問答える・ゲームを始める）・記録を保存できないときのお知らせを確かめる。はじめての1回だけ `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る（入っている Chrome を使うときは `CHROME=/path/to/chrome`）。
 - 新しい画面や操作を足したら、`tools/browser-check.mjs` の確かめる内容も足す。
 - 自動チェックに加えて、ブラウザで実際に動かして確かめる。スマホ幅（390px）で、横にはみ出さないかも見る。
   - パソコンで確かめるときは、リポジトリのルートで `python3 -m http.server 8000` を動かし、http://localhost:8000/ を開く。
@@ -63,15 +64,16 @@
 
 ## データを変えるとき
 
-- **共通の単語**：WordSphere と WordNexus で使う単語は `shared/words.js` に1語1行で書く。2つ以上の級に出てくる語は、いちばんやさしい級にする。WordNexusで使う単語も例外にせず、共通辞書に追加する。
+- **共通の単語**：WordSphere・WordNexus・GroupBundle で使う単語は `shared/words.js` に1語1行で書く。2つ以上の級に出てくる語は、いちばんやさしい級にする。WordNexusで使う単語も例外にせず、共通辞書に追加する。
+- **GroupBundle のなかま**：`bundle/themes.js` に書く。単語は共通の単語リストから選ぶ（ここには書き足さない）。意味のなかまは、当てはまる単語を `core`（出してよい）と `maybe`（そう思う子もいる）にもれなく書く（書きもらすと答えが2つになる）。`tools/check-words.mjs` が、単語がリストにあるか・どの級でもパズルが作れて答えが1つに決まるかを確かめる。
 - **ThreeStep の問題**：`reading/questions.js` に書く。問題を増やす・減らすときは、`tools/check-questions.mjs` の `EXPECTED` と、ページ・README の「全◯問」「◯級（◯問）」も合わせる。
-- **オフライン（PWA）**：トップの `sw.js`（サービスワーカー）が、4つのアプリをつながっていなくても開けるようにする。ページと版の番号がないファイルは「ネットワークが先」（つながっていればいつも最新）、`shared/` の `?v=` つきのファイルは「保存したものが先」。`sw.js` の `VERSION` は `shared/` の版の番号と同じにする（`tools/check-version.mjs` が止める）。各アプリのフォルダに `manifest.webmanifest`（ホーム画面に追加するための情報）、アイコンは `icons/`。
-- **`shared/` を変えたら版の番号を上げる。** ページは `shared/` のファイル（`base.css` も）を `?v=YYYYMMDD`（変えた日付。同じ日に2回目からは `YYYYMMDD02` のように2けたの番号を足す）を付けて読み込む。`store.js` はほかの `shared/` より先に読み込み、そのすぐあとに `ui.js`・`rand.js` を読み込む。どれか1つでも変えたら、4つのページのすべての `?v=` と `sw.js` の `VERSION` を同じ新しい番号にする（古いキャッシュと新しいページが組み合わさると、ロゴやフッターが出なくなるため）。番号の付け忘れ・食い違い・上げ忘れは `tools/check-version.mjs` と GitHub Actions が止める。
+- **オフライン（PWA）**：トップの `sw.js`（サービスワーカー）が、5つのアプリをつながっていなくても開けるようにする。ページと版の番号がないファイルは「ネットワークが先」（つながっていればいつも最新）、`shared/` の `?v=` つきのファイルは「保存したものが先」。`sw.js` の `VERSION` は `shared/` の版の番号と同じにする（`tools/check-version.mjs` が止める）。各アプリのフォルダに `manifest.webmanifest`（ホーム画面に追加するための情報）、アイコンは `icons/`。
+- **`shared/` を変えたら版の番号を上げる。** ページは `shared/` のファイル（`base.css` も）を `?v=YYYYMMDD`（変えた日付。同じ日に2回目からは `YYYYMMDD02` のように2けたの番号を足す）を付けて読み込む。`store.js` はほかの `shared/` より先に読み込み、そのすぐあとに `ui.js`・`rand.js` を読み込む。どれか1つでも変えたら、すべてのページの `?v=` と `sw.js` の `VERSION` を同じ新しい番号にする（古いキャッシュと新しいページが組み合わさると、ロゴやフッターが出なくなるため）。番号の付け忘れ・食い違い・上げ忘れは `tools/check-version.mjs` と GitHub Actions が止める。
 - **「今日」の日付は `Study.today()` で決める**（`"YYYY-MM-DD"`、昨日は `Study.today(-1)`）。ページで `new Date()` から日付の文字を作らない（連続記録とアプリごとの「今日解いた」がずれないように。`tools/test-study.mjs` が止める）。
 - **乱数とシャッフルは `Rand`**（`shared/rand.js`：`Rand.shuffle`・`Rand.pick`・`Rand.int`・`Rand.seeded`）。ページで `Math.random` を直接使わない（`tools/test-rand.mjs` が止める）。`Rand.seeded` の計算は WordSphere の「今日のチャレンジ」の問題を決めているので変えない。
-- **選んだ級は全アプリ共通**（`Store.grade()`・`Store.setGrade(g)`、保存先は `thinkTraceSharedGrade`）。ページを開いたときは共通の級を使い、子どもが級のボタンを押したときだけ `Store.setGrade` で書く（開いただけ・カードから別の級の問題を開いただけでは書かない）。WordNexus は級を選ばない（共通の級を使わない）。
-- 学習の記録は、`Study.record("アプリ名", 問題の id)` で残す。アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`。
-- 日次目標は正解数ではなく学習への取り組みを数える。ThinkTrace・ThreeStepは回答が確定した問題ごとに `Study.record` を呼び、同じアプリ・同じ問題は1日1回分まで。WordSphereは空でない答えを確定した文字ごとに呼び、同じ級・文字は1日1回分まで（「あとで」は数えない）。WordNexusは2文字以上ならべて答えを確定したときに `Study.record` を呼び、単語リストにあるかどうかは問わない。2文字未満なら数えない。
+- **選んだ級は全アプリ共通**（`Store.grade()`・`Store.setGrade(g)`、保存先は `thinkTraceSharedGrade`）。ページを開いたときは共通の級を使い、子どもが級のボタンを押したときだけ `Store.setGrade` で書く（開いただけ・カードから別の級の問題を開いただけでは書かない）。WordNexus は級を選ばない（共通の級を使わない）。GroupBundle は共通の級を使う。
+- 学習の記録は、`Study.record("アプリ名", 問題の id)` で残す。アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`・`groupbundle`。
+- 日次目標は正解数ではなく学習への取り組みを数える。ThinkTrace・ThreeStepは回答が確定した問題ごとに `Study.record` を呼び、同じアプリ・同じ問題は1日1回分まで。WordSphereは空でない答えを確定した文字ごとに呼び、同じ級・文字は1日1回分まで（「あとで」は数えない）。WordNexusは2文字以上ならべて答えを確定したときに `Study.record` を呼び、単語リストにあるかどうかは問わない。2文字未満なら数えない。GroupBundleは1回でも「これで決定」を押したパズルをおえたとき（クリアしてもしなくても）に、パズルの id で呼ぶ（今日のパズルは同じ級・同じ日なら1回分まで）。
 - **新しいアプリを足すとき**：次をすべて更新する。
   - `shared/study.js` の `APPS` と `shared/series-nav.js` の `APPS`（`shared/` を変えるので、全ページの版の番号も上げる）
   - `docs/BRAND.md` の一言説明の表（一覧の順番）。アプリ名は `docs/BRAND.md` の形にする

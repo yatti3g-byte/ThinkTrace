@@ -188,7 +188,7 @@ test("today()：今日の日付（端末の時計の日付）。today(-1) は昨
 
 test("ページは「今日」の日付を自分で作らない（Study.today を使う）", () => {
   const own = [];
-  for (const f of ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html"]) {
+  for (const f of ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html"]) {
     const src = fs.readFileSync(path.join(root, f), "utf8");
     for (const pat of [/getFullYear\(/, /toISOString\(\)\.slice\(0, ?10\)/, /toLocaleDateString\(/, /Study\._dayStr/]) if (pat.test(src)) own.push(`${f}: ${pat}`);
   }

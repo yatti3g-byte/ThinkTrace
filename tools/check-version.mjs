@@ -4,13 +4,13 @@
 //   node tools/check-version.mjs              # origin/main とくらべる（PR を出す前に）
 //   node tools/check-version.mjs <くらべる先>  # 例：HEAD~1、コミットの id
 //
-// 決まり（CLAUDE.md）：shared/ のどれかを変えたら、4つのページのすべての ?v= を同じ新しい番号に上げる。
+// 決まり（CLAUDE.md）：shared/ のどれかを変えたら、すべてのページの ?v= を同じ新しい番号に上げる。
 // 番号は YYYYMMDD（変えた日付）。同じ日の2回目からは YYYYMMDD02 のように2けたを足す。
 // 古いキャッシュの shared/ と新しいページが組み合わさると、ロゴやフッターが出なくなるため。
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
-const PAGES = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html"];
+const PAGES = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html"];
 // sw.js（サービスワーカー）の VERSION も、ページの版の番号と同じにする
 const SW = "sw.js";
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -57,7 +57,7 @@ const cur = [...now][0], old = [...before].sort().pop();
 if (changed.length) {
   if (!old) console.log(`（くらべる先に版の番号がないので、上がっているかはチェックしません）`);
   else if (!(cur && norm(cur) > norm(old))) {
-    fail(`shared/ が変わっています（${changed.join("、")}）が、版の番号が上がっていません：${old} → ${cur || "なし"}\n  4つのページのすべての ?v= を、新しい番号（今日の日付 YYYYMMDD。同じ日の2回目からは YYYYMMDD02 など）にしてください。`);
+    fail(`shared/ が変わっています（${changed.join("、")}）が、版の番号が上がっていません：${old} → ${cur || "なし"}\n  すべてのページの ?v= を、新しい番号（今日の日付 YYYYMMDD。同じ日の2回目からは YYYYMMDD02 など）にしてください。`);
   }
 }
 

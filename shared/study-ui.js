@@ -66,7 +66,7 @@
     </div>
     <div class="sui-backup">
       <div class="sui-row"><b>記録のバックアップ</b><span class="sui-sub">おうちの人といっしょに</span></div>
-      <p class="sui-note">機種を変えるときや、ブラウザのデータを消す前に、記録をファイルに書き出しておけます。StudyDesk の4つのアプリの記録が、まとめて入ります。</p>
+      <p class="sui-note">機種を変えるときや、ブラウザのデータを消す前に、記録をファイルに書き出しておけます。StudyDesk の5つのアプリの記録が、まとめて入ります。</p>
       <div class="sui-acts"><button data-sui-export>記録を書き出す</button><button data-sui-import>ファイルから読み込む</button></div>
       <input type="file" accept=".json,application/json" data-sui-file hidden>
       <div class="sui-confirm" data-sui-confirm hidden>
@@ -153,7 +153,7 @@
       q("[data-sui-confirm]").hidden = true;
       if (!r.ok) { render(); return msg(r.error); } // 途中で失敗したときは「読み込む前の記録にもどす」を出す
       msg("✅ 記録を読み込みました。ページを開き直します…", true);
-      setTimeout(() => root.location.reload(), 600); // 4つのアプリの画面に、読み込んだ記録を出すため
+      setTimeout(() => root.location.reload(), 600); // 5つのアプリの画面に、読み込んだ記録を出すため
     }
     function doUndo() {
       if (!root.Store.undoImport()) return msg("もどせませんでした。ほかのタブを閉じてから、もう一度押してください。");

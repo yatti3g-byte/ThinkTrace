@@ -7,6 +7,7 @@ on:
       - "reading/**"
       - "sphere/**"
       - "nexus/**"
+      - "bundle/**"
       - "shared/**"
       - "README.md"
       - "CLAUDE.md"
@@ -24,6 +25,7 @@ on:
       - "reading/**"
       - "sphere/**"
       - "nexus/**"
+      - "bundle/**"
       - "shared/**"
       - "README.md"
       - "CLAUDE.md"
@@ -81,8 +83,8 @@ jobs:
           fi
       - name: ページが必要なファイルを読み込んでいるか
         run: |
-          PAGES="index.html reading/index.html sphere/index.html nexus/index.html"
-          # shared/ のファイルは必ず ?v=<版の番号> を付けて読み込む（古いキャッシュを使わせないため）。番号は4つのページで同じにする
+          PAGES="index.html reading/index.html sphere/index.html nexus/index.html bundle/index.html"
+          # shared/ のファイルは必ず ?v=<版の番号> を付けて読み込む（古いキャッシュを使わせないため）。番号はすべてのページで同じにする
           if grep -nE '(src|href)="(\.\./)?shared/[a-z-]+\.(js|css)"' $PAGES; then echo "shared/ のファイルに版の番号（?v=）が付いていません"; exit 1; fi
           V=$(grep -ohE 'shared/[a-z-]+\.(js|css)\?v=[0-9]+' $PAGES | sed 's/.*?v=//' | sort -u)
           if [ -z "$V" ] || [ "$(echo "$V" | wc -l)" -ne 1 ]; then echo "shared/ の版の番号がそろっていません: $(echo $V)"; exit 1; fi
@@ -94,12 +96,13 @@ jobs:
           done
           need() { grep -qF "$2" "$1" || { echo "$1 に必要なものがありません: $2"; exit 1; }; }
           need reading/index.html '<script src="questions.js"></script>'
-          for page in reading/index.html sphere/index.html nexus/index.html; do
+          for page in reading/index.html sphere/index.html nexus/index.html bundle/index.html; do
             for f in store.js ui.js rand.js study.js study-ui.js speech.js; do need "$page" "<script src=\"../shared/$f?v=$V\"></script>"; done
             need "$page" "<link rel=\"stylesheet\" href=\"../shared/base.css?v=$V\">"
             need "$page" "<script src=\"../shared/series-nav.js?v=$V\" data-app="
           done
-          for page in sphere/index.html nexus/index.html; do
+          need bundle/index.html '<script src="themes.js"></script>'
+          for page in sphere/index.html nexus/index.html bundle/index.html; do
             for f in words.js sfx.js; do need "$page" "<script src=\"../shared/$f?v=$V\"></script>"; done
           done
           for f in store.js ui.js rand.js study.js study-ui.js; do need index.html "<script src=\"shared/$f?v=$V\"></script>"; done
@@ -109,11 +112,11 @@ jobs:
             for f in '<div id="seriesBrand"></div>' 'id="seriesFoot"' '日本英語検定協会の登録商標です' 'rel="icon"' 'rel="manifest"' 'rel="apple-touch-icon"'; do need "$page" "$f"; done
           done
           # アプリの一覧はフッター（shared/series-nav.js）だけ。ページの中に、ほかのアプリへのリンクを書かない
-          if grep -nE 'href="(\.\./)+"|href="(\.\./)?(reading|sphere|nexus)/"' $PAGES; then echo "ほかのアプリへのリンクはフッターのアプリ一覧だけにしてください"; exit 1; fi
+          if grep -nE 'href="(\.\./)+"|href="(\.\./)?(reading|sphere|nexus|bundle)/"' $PAGES; then echo "ほかのアプリへのリンクはフッターのアプリ一覧だけにしてください"; exit 1; fi
           if grep -q 'const QUESTIONS = ' reading/index.html; then echo "reading/index.html に問題データが残っています（questions.js に移してください）"; exit 1; fi
 
   browser:
-    # 4つのアプリをブラウザで実際に開いて確かめる（tools/browser-check.mjs）。
+    # 5つのアプリをブラウザで実際に開いて確かめる（tools/browser-check.mjs）。
     # Playwright は開発のときだけ使う道具で、アプリのページからは読み込まない
     runs-on: ubuntu-latest
     steps:
@@ -125,5 +128,5 @@ jobs:
         run: |
           npm install --no-save playwright@1.63.0
           npx playwright install --with-deps chromium
-      - name: 4つのアプリをブラウザで確かめる
+      - name: 5つのアプリをブラウザで確かめる
         run: node tools/browser-check.mjs

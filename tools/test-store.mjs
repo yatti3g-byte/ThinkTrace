@@ -206,13 +206,13 @@ console.log("保存のキー名");
 
 const S = create(memStorage());
 const known = new Set([...Object.keys(S.KEYS), ...Object.keys(S.LEGACY_KEYS)]);
-const sources = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html",
+const sources = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html", "bundle/themes.js",
   ...fs.readdirSync(path.join(root, "shared")).filter(f => f.endsWith(".js")).map(f => `shared/${f}`)];
 
 test("ページと shared/ で使っているキーは、すべて Store.KEYS か LEGACY_KEYS にある", () => {
   const unknown = [];
   for (const f of sources) {
-    for (const m of read(f).matchAll(/["'`]((?:thinkTrace|thinkEnglish|threeStep|wordSphere|wordNexus)[A-Za-z0-9]*)["'`]/g)) {
+    for (const m of read(f).matchAll(/["'`]((?:thinkTrace|thinkEnglish|threeStep|wordSphere|wordNexus|groupBundle)[A-Za-z0-9]*)["'`]/g)) {
       if (!known.has(m[1])) unknown.push(`${f}: ${m[1]}`);
     }
   }
@@ -220,7 +220,7 @@ test("ページと shared/ で使っているキーは、すべて Store.KEYS �
 });
 
 test("ページは localStorage を直接さわらない（Store を通す）", () => {
-  const direct = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html"].filter(f => /localStorage/.test(read(f)));
+  const direct = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html"].filter(f => /localStorage/.test(read(f)));
   assert.deepEqual(direct, []);
 });
 

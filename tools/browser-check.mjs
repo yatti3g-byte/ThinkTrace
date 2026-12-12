@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 4つのアプリをブラウザで実際に開いて確かめる（Playwright）。
+// 5つのアプリをブラウザで実際に開いて確かめる（Playwright）。
 //
 // 使い方（リポジトリのルートで）:
 //   npm install --no-save playwright@1.63.0   # はじめての1回だけ（開発のときだけ使う道具。アプリには入らない）
@@ -7,10 +7,10 @@
 //   node tools/browser-check.mjs
 //   CHROME=/usr/bin/google-chrome node tools/browser-check.mjs   # 入っている Chrome を使うとき
 //
-// 確かめること（4つのページ × スマホ幅 390px・パソコン幅 1280px）：
+// 確かめること（5つのページ × スマホ幅 390px・パソコン幅 1280px）：
 // - JavaScript のエラー・コンソールのエラーが出ない。読み込めないファイル（404）がない
 // - 外のサイトに通信しない（CDN などを使わない決まり）
-// - ヘッダーにアプリのロゴと名前、🔥連続記録のボタン。フッターにアプリ一覧（4つ・今のアプリは「いまここ」）と商標の文
+// - ヘッダーにアプリのロゴと名前、🔥連続記録のボタン。フッターにアプリ一覧（5つ・今のアプリは「いまここ」）と商標の文
 // - 横にはみ出さない
 // それぞれのアプリで、いちばん基本の操作（1問答える・ゲームを始める）をしてもエラーが出ないこと、
 // 記録を保存できないブラウザでもエラーにならず、お知らせが出ることも確かめる。
@@ -49,6 +49,7 @@ const APPS = [
   { id: "threestep", name: "ThreeStep", path: "reading/" },
   { id: "wordsphere", name: "WordSphere", path: "sphere/" },
   { id: "wordnexus", name: "WordNexus", path: "nexus/" },
+  { id: "groupbundle", name: "GroupBundle", path: "bundle/" },
 ];
 const VIEWS = [{ name: "スマホ", width: 390, height: 844, isMobile: true, hasTouch: true }, { name: "パソコン", width: 1280, height: 800 }];
 
@@ -155,7 +156,7 @@ async function checkLayout(app, page, view) {
   ok(await goalDialog.isVisible() && (await goalDialog.textContent()).includes("今日の目標"), `${app.name}：今日の目標を共通の🔥ボタンから確認できる`);
   await goalDialog.locator("[data-sui-close]").click();
   ok(r.footVisible, "フッターが見える");
-  ok(r.apps === 4 && r.links === 3, `フッターのアプリ一覧が4つ（リンクは今のアプリ以外の3つ）（いま: ${r.apps}・${r.links}）`);
+  ok(r.apps === APPS.length && r.links === APPS.length - 1, `フッターのアプリ一覧が${APPS.length}つ（リンクは今のアプリ以外の${APPS.length - 1}つ）（いま: ${r.apps}・${r.links}）`);
   ok(r.current.includes(app.name) && r.current.includes("いまここ"), "フッターで今のアプリに「いまここ」");
   ok(r.legal, "フッターに商標の文がある");
   ok(r.support, "フッターに応援リンクがある");
@@ -279,6 +280,43 @@ const PLAY = {
     ok(await page.evaluate(() => game.deck.some(d => d.typed === "wronganswer" && d.status === "wrong")), "WordSphere：わざとまちがえた答えが不正解として扱われる");
     ok(await page.evaluate(() => Study.state().today.n) === before + 1, "WordSphere：まちがえても答えを確定した1文字が今日の学習1回分になる");
   },
+  async groupbundle(page) {
+    ok(await page.evaluate(() => { const a = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle), b = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle); return JSON.stringify(a) === JSON.stringify(b); }), "GroupBundle：同じ乱数の種からは同じパズルができる（今日のパズル）");
+    await page.click("#dailyBtn"); await page.waitForTimeout(200);
+    ok(await page.locator("#grid .tile").count() === 16, "GroupBundle：今日のパズルで16個の単語が出る");
+    ok((await page.textContent("#playLabel")).includes("今日のパズル"), "GroupBundle：今日のパズルと表示される");
+    ok(await page.evaluate(() => { const themes = game.groups.map(g => BUNDLE.THEMES.find(t => t.id === g.id)); return game.tiles.every(t => themes.filter(th => BUNDLE.fits(th, t.w.word)).length === 1); }), "GroupBundle：16語のどれも、4つのなかまのうち1つだけに当てはまる");
+    const tap = async idx => { for (const i of idx) await page.click(`#grid [data-tile="${i}"]`); };
+    const groupIdx = g => page.evaluate(g => game.tiles.map((t, i) => (t.g === g ? i : -1)).filter(i => i >= 0), g);
+    ok(await page.isDisabled("#submitBtn"), "GroupBundle：4つ選ぶまでは決定できない");
+    // 3つ合っている（あと1つ）
+    const g0 = await groupIdx(0), other = (await groupIdx(1))[0];
+    await tap([...g0.slice(0, 3), other]);
+    await page.click("#submitBtn"); await page.waitForTimeout(150);
+    ok(await page.evaluate(() => game.mistakes) === 1 && ((await page.textContent("#sdToast")) || "").includes("おしい"), "GroupBundle：3つ合っているときは「おしい」と出て、まちがいが1回ふえる");
+    await page.click("#submitBtn"); await page.waitForTimeout(150);
+    ok(await page.evaluate(() => game.mistakes) === 1 && ((await page.textContent("#sdToast")) || "").includes("もうためした"), "GroupBundle：同じ組み合わせは、まちがいに数えない");
+    await page.click("#deselectBtn");
+    ok(await page.locator('#grid .tile[aria-pressed="true"]').count() === 0, "GroupBundle：「全部はずす」で選んだ単語がもどる");
+    // 4つのなかまを全部見つける
+    for (let g = 0; g < 4; g++) { await tap(await groupIdx(g)); await page.click("#submitBtn"); await page.waitForTimeout(150); }
+    ok(await page.locator("#solved .group").count() === 4 && await page.locator("#result").isVisible(), "GroupBundle：4つのなかまを見つけるとクリアになる");
+    ok(await page.evaluate(() => Study.state().today.n) === 1, "GroupBundle：パズルをおえると今日の学習1回分になる");
+    ok(await page.evaluate(() => { const v = Store.read("groupBundleV1", {}); return v.cleared["5"] === 1 && v.played["5"] === 1 && v.daily["5"] === Study.today(); }), "GroupBundle：クリアした数を記録する");
+    // 新しいパズルで4回まちがえる → 答えが出ておわる
+    await page.click("#againBtn"); await page.waitForTimeout(200);
+    ok(await page.locator("#grid .tile").count() === 16 && (await page.textContent("#playLabel")).includes("新しいパズル"), "GroupBundle：新しいパズルを始められる");
+    for (let k = 0; k < 4; k++) {
+      const pick = await page.evaluate(k => { const by = g => game.tiles.map((t, i) => (t.g === g ? i : -1)).filter(i => i >= 0); return [by(0)[0], by(1)[0], by(2)[0], by(3)[k]]; }, k);
+      await tap(pick); await page.click("#submitBtn"); await page.waitForTimeout(150);
+      if (k < 3) await page.click("#deselectBtn").catch(() => {});
+    }
+    await page.waitForTimeout(600);
+    ok(await page.locator("#result").isVisible() && await page.locator("#solved .group").count() === 4, "GroupBundle：4回まちがえると、答えが全部出ておわる");
+    ok(await page.evaluate(() => Study.state().today.n) === 2, "GroupBundle：クリアしなくても、決定を押したパズルは今日の学習1回分になる");
+    await page.click("#backBtn");
+    ok((await page.textContent("#stats")).includes("クリア 1回") && (await page.textContent("#stats")).includes("遊んだ 2回"), "GroupBundle：はじめの画面に級ごとの記録が出る");
+  },
   async wordnexus(page) {
     ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");
     ok(await page.evaluate(() => solve("ABILITYX".split("")).some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も候補になる");
@@ -372,6 +410,7 @@ for (const app of APPS) {
   await go(""); ok(await pressed('#grades [data-grade="4"]') === "true", "ThinkTrace も4級ではじまる");
   await go("sphere/"); ok(await pressed('[data-grade="4"]') === "true", "WordSphere も4級ではじまる");
   await go("sphere/"); await page.click('[data-grade="3"]'); await page.waitForTimeout(100);
+  await go("bundle/"); ok(await pressed('#gradeOpts [data-grade="3"]') === "true", "GroupBundle も3級ではじまる");
   await go("nexus/"); ok(await page.locator("[data-level]").count() === 0, "WordNexus は共通の級に影響されない");
   await go("reading/"); ok(await page.evaluate(() => document.querySelector('#grades [data-grade="3"]').getAttribute("aria-pressed")) === "true", "ThreeStep も3級になる");
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
@@ -409,7 +448,7 @@ for (const app of APPS) {
   const go = async p => { await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(300); await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); };
   const isOpen = id => page.evaluate(id => document.getElementById(id).open, id);
   const focused = () => page.evaluate(() => document.activeElement && document.activeElement.id);
-  for (const [name, p, btn, dlg] of [["WordSphere", "sphere/", "helpBtn", "helpDlg"], ["WordNexus", "nexus/", "helpBtn", "helpDlg"], ["ThreeStep", "reading/", "colBtn", "colDlg"]]) {
+  for (const [name, p, btn, dlg] of [["WordSphere", "sphere/", "helpBtn", "helpDlg"], ["WordNexus", "nexus/", "helpBtn", "helpDlg"], ["GroupBundle", "bundle/", "helpBtn", "helpDlg"], ["ThreeStep", "reading/", "colBtn", "colDlg"]]) {
     await go(p); if (await page.isVisible("#introOk")) await page.click("#introOk");
     await page.focus(`#${btn}`); await page.keyboard.press("Enter"); await page.waitForTimeout(100);
     ok(await isOpen(dlg), `${name}：ボタンでダイアログが開く`);
@@ -423,7 +462,7 @@ for (const app of APPS) {
     if (await closeBtn.count()) { await closeBtn.click(); await page.waitForTimeout(100); ok(!(await isOpen(dlg)), `${name}：閉じるボタンで閉じる`); }
   }
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
-  console.log(`  WordSphere・WordNexus のヘルプ、ThreeStep のカード${failures > f0 ? "" : " ✓"}`);
+  console.log(`  WordSphere・WordNexus・GroupBundle のヘルプ、ThreeStep のカード${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
 // 同じアプリを2つのタブで開いても、片方の進み具合を消さない（shared/store.js の Store.watch）
@@ -455,7 +494,7 @@ for (const app of APPS) {
   console.log(`  ThreeStep の正解・WordSphere の自己ベスト${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
-// オフライン（PWA）：一度開けば、つながっていなくても4つのアプリを開ける。ホーム画面に追加するための情報がある
+// オフライン（PWA）：一度開けば、つながっていなくても全部のアプリを開ける。ホーム画面に追加するための情報がある
 {
   console.log("オフライン・ホーム画面に追加（PWA）");
   const f0 = failures;
@@ -490,7 +529,7 @@ for (const app of APPS) {
   }
   await ctx.setOffline(false);
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
-  console.log(`  4つのアプリ${failures > f0 ? "" : " ✓"}`);
+  console.log(`  ${APPS.length}つのアプリ${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
 // 読み上げ（Android の Chrome のような端末）：止めた直後でも読み上げが消えない。言語は選んだ声の lang のまま（en_US）

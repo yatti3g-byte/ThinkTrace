@@ -1,0 +1,94 @@
+// GroupBundle のなかま（テーマ）と、パズルの作り方
+//
+// 単語は shared/words.js（StudyDesk 共通の単語リスト）から取る。ここには単語の「なかま分け」だけを書く。
+// 変えたら、リポジトリのルートで node tools/check-words.mjs を実行して確かめる
+// （単語が共通の単語リストにあるか、どの級でもパズルが作れて答えが1つに決まるか）。
+//
+// テーマの書き方
+//   id     テーマの名前（英小文字。変えない）
+//   name   解けたときに見せる、なかまの名前（子ども向けのやさしい日本語）
+//   core   このなかまとして出してよい単語
+//   maybe  このなかまとは言い切れないが、そう思う子もいる単語。出題はしないが、
+//          ほかのなかまの単語として出すと答えが2つになるので、同じパズルには入れない
+//   test   つづりで決まるなかま（word を受け取って true / false）。core と maybe は書かない
+//
+// 答えが1つに決まるように、パズルの16語は、どれも「選んだ4つのなかまのうち1つだけ」に当てはまる語にする。
+// 意味のなかまで、そうとも言える単語を思いついたら core か maybe に足す（入れ忘れると、答えが2つになる）。
+const BUNDLE = (function () {
+  "use strict";
+
+  const THEMES = [
+    // ---- 意味のなかま ----
+    { id: "animal", name: "動物", core: ["bear", "bird", "cat", "dog", "fish", "horse", "lion", "monkey", "rabbit", "tiger", "chicken"], maybe: ["animal", "zoo"] },
+    { id: "fruit", name: "くだもの", core: ["apple", "banana", "grape", "lemon", "peach"], maybe: ["orange", "juice"] },
+    { id: "food", name: "食べ物", core: ["bread", "cake", "egg", "meat", "rice", "cheese", "cookie", "candy", "salad", "soup", "vegetable"], maybe: ["chicken", "fish", "apple", "banana", "grape", "lemon", "peach", "orange", "ice", "breakfast", "lunch", "dinner"] },
+    { id: "drink", name: "飲み物", core: ["milk", "juice", "water", "coffee"], maybe: ["drink", "soup", "ice"] },
+    { id: "color", name: "色", core: ["black", "blue", "brown", "green", "pink", "white", "yellow", "purple"], maybe: ["orange", "peach", "lemon"] },
+    { id: "family", name: "家族", core: ["brother", "father", "mother", "sister", "uncle", "cousin"], maybe: ["family", "child"] },
+    { id: "job", name: "仕事（職業）", core: ["teacher", "doctor", "nurse", "singer", "artist", "author", "scientist", "judge"], maybe: ["player", "leader", "guide", "volunteer", "king", "queen", "job", "student"] },
+    { id: "guest", name: "お客さん・見に来た人", core: ["customer", "guest", "visitor", "passenger", "audience"], maybe: ["member", "citizen", "neighbor", "people", "friend", "volunteer"] },
+    { id: "season", name: "季節", core: ["spring", "summer", "autumn", "winter"], maybe: ["season", "january", "month", "year"] },
+    { id: "daytime", name: "1日の時間帯", core: ["morning", "evening", "night", "day"], maybe: ["today", "yesterday", "time", "week", "breakfast", "lunch", "dinner", "moment"] },
+    { id: "weather", name: "天気", core: ["rain", "snow", "wind", "sunny", "cloudy", "rainy"], maybe: ["sun", "sky", "cold", "hot", "warm", "weather"] },
+    { id: "play", name: "play のあとに来ることば（〜をする・〜をひく）", core: ["baseball", "soccer", "tennis", "guitar", "piano", "violin"], maybe: ["game", "music", "sport"] },
+    { id: "subject", name: "学校の教科", core: ["english", "science", "history", "music"], maybe: ["subject", "language"] },
+    { id: "house", name: "家の部分", core: ["door", "window", "kitchen", "room"], maybe: ["house", "garden", "table", "chair", "desk", "corner"] },
+    { id: "place", name: "町にある場所（建物・しせつ）", core: ["library", "hospital", "museum", "station", "airport", "restaurant", "theater", "office", "school", "zoo", "market", "store"], maybe: ["park", "shop", "college", "bridge", "house", "garden", "beach", "city", "town", "village", "country", "place", "room", "kitchen"] },
+    { id: "nature", name: "自然の地形（山・川・海など）", core: ["mountain", "river", "ocean", "forest", "island", "beach"], maybe: ["nature", "tree", "park", "garden", "sky", "environment"] },
+    { id: "feeling", name: "気持ち・体のようす", core: ["happy", "hungry", "thirsty", "tired", "excited", "surprised", "nervous", "proud", "afraid", "interested"], maybe: ["kind", "busy", "alone", "good", "great", "nice", "quiet", "love", "feeling", "worry", "sleep", "healthy", "cold", "hot", "warm"] },
+    { id: "size", name: "大きさ・長さ・高さ", core: ["large", "small", "long", "short", "tall"], maybe: ["size", "great"] },
+    { id: "move", name: "体を動かす動作", core: ["run", "swim", "jump", "walk"], maybe: ["go", "come", "play", "travel", "carry", "exercise", "sport", "arrive", "movement"] },
+    { id: "word", name: "ことばを使う動作（話す・聞く・読む・書く）", core: ["speak", "listen", "read", "write"], maybe: ["study", "learn", "teach", "explain", "describe", "answer", "introduce", "announce", "report", "send"] },
+    { id: "mind", name: "頭や心でする動作（知る・思う）", core: ["believe", "forget", "remember", "know", "imagine", "understand", "decide", "wonder"], maybe: ["worry", "learn", "choose", "dream", "like", "love", "compare", "study", "idea", "memory", "thought"] },
+    { id: "reading", name: "読むもの", core: ["book", "magazine", "newspaper", "letter", "dictionary"], maybe: ["story", "article", "message", "notebook", "report", "picture"] },
+    { id: "safety", name: "安全と危険", core: ["danger", "dangerous", "safe", "safety"], maybe: ["protect", "trouble", "problem"] },
+    // ---- つづりのなかま（1つのパズルに1つまで） ----
+    { id: "two", name: "2文字の単語", test: w => w.length === 2 },
+    { id: "double", name: "同じ文字が2つ続く単語", test: w => /(.)\1/.test(w) },
+    { id: "tion", name: "tion で終わる単語", test: w => /tion$/.test(w) },
+    { id: "ly", name: "ly で終わる単語", test: w => /ly$/.test(w) },
+  ];
+
+  // 級ごとに使う単語（その級までの単語。むずかしい級の単語を先に選ぶ）
+  const LEVELS = { "5": ["5"], "4": ["5", "4"], "3": ["5", "4", "3"] };
+  // その級の単語を、16語のうち少なくともこれだけ入れる
+  const MIN_OWN = { "5": 16, "4": 5, "3": 4 };
+
+  const sets = new Map(THEMES.filter(t => !t.test).map(t => [t.id, { core: new Set(t.core), maybe: new Set(t.maybe || []) }]));
+  const fits = (t, word) => (t.test ? t.test(word) : sets.get(t.id).core.has(word) || sets.get(t.id).maybe.has(word));
+
+  // パズルを1つ作る。level は "5" | "4" | "3"、rnd は乱数（Rand.seeded など）、words は共通の単語リスト
+  // 作れなかったら null（データがおかしいとき。tools/check-words.mjs が止める）
+  function make(level, rnd, words, shuffle) {
+    const grades = LEVELS[level];
+    if (!grades) return null;
+    const pool = words.filter(w => grades.includes(w.grade));
+    const byWord = new Map(pool.map(w => [w.word, w]));
+    const members = t => (t.test ? pool.filter(w => t.test(w.word)) : t.core.filter(x => byWord.has(x)).map(x => byWord.get(x)));
+    // ほかのなかまにも当てはまる単語は使わない（答えが2つにならないように）
+    const eligible = (t, chosen) => members(t).filter(w => chosen.every(o => o === t || !fits(o, w.word)));
+
+    for (let attempt = 0; attempt < 60; attempt++) {
+      const chosen = [];
+      for (const t of shuffle(THEMES, rnd)) {
+        if (t.test && chosen.some(c => c.test)) continue;
+        const next = [...chosen, t];
+        if (next.every(c => eligible(c, next).length >= 4)) chosen.push(t);
+        if (chosen.length === 4) break;
+      }
+      if (chosen.length < 4) continue;
+      const groups = chosen.map(t => {
+        const list = shuffle(eligible(t, chosen), rnd);
+        // その級の単語を先に。同じ級の中では順番は乱数のまま
+        list.sort((a, b) => (a.grade === level ? 0 : 1) - (b.grade === level ? 0 : 1));
+        return { id: t.id, name: t.name, spelling: !!t.test, words: list.slice(0, 4) };
+      });
+      const own = groups.reduce((n, g) => n + g.words.filter(w => w.grade === level).length, 0);
+      if (own < MIN_OWN[level]) continue;
+      return { level, groups };
+    }
+    return null;
+  }
+
+  return { THEMES, LEVELS, fits, make };
+})();

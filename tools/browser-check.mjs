@@ -173,6 +173,8 @@ async function checkLayout(app, page, view) {
 // それぞれのアプリで、いちばん基本の操作をする
 const PLAY = {
   async thinktrace(page) {
+    // pickMethods は [0, ...] を返すため、正しい考え方が先頭になるよう固定する。
+    await page.evaluate(() => { window.__shuffle = Rand.shuffle; Rand.shuffle = a => [...a]; });
     await page.click("#startBtn"); await page.waitForTimeout(200);
     ok(await page.locator("#dots i").count() === 3, "ThinkTrace：1回の出題は3問");
     ok(await page.locator("#submitMethod").count() === 0, "ThinkTrace：決定ボタンが表示されない");
@@ -180,7 +182,7 @@ const PLAY = {
     ok(await page.locator("#methodChoices[role=\"group\"]").count() === 1, "ThinkTrace：選択肢を通常のグループとしてまとめる");
     ok(await page.locator(".method-hint").isVisible(), "ThinkTrace：選択肢を押すと答えが決まる案内が見える");
     const before = await page.evaluate(() => Study.state().today.n);
-    const wrongPos = await page.evaluate(() => perm.findIndex(i => i !== 0));
+    const wrongPos = 1;
     await page.locator(".method").nth(wrongPos).click(); await page.waitForTimeout(120);
     ok(await page.locator(".method.mine").count() === 1, "ThinkTrace：まちがえた考え方を選ぶと、自分の選択が表示される");
     ok(await page.evaluate(n => Study.state().today.n === n + 1, before), "ThinkTrace：まちがえた回答でも今日の学習が1回分ふえる");
@@ -190,16 +192,19 @@ const PLAY = {
     // 2問目・3問目は正しい考え方を選び、3問目のあとに結果画面へ進む。
     for (let q = 1; q < 3; q++) {
       await page.click("#nextBtn"); await page.waitForTimeout(120);
-      const correctPos = await page.evaluate(() => perm.indexOf(0));
+      const correctPos = 0;
       await page.locator(".method").nth(correctPos).click(); await page.waitForTimeout(120);
     }
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     ok(await page.locator("#sumCard").isVisible(), "ThinkTrace：3問目のあとに結果画面が出る");
     ok((await page.locator("#sumCard").textContent()).includes("おすすめの3問が終わりました"), "ThinkTrace：おすすめ3問のセット終了が明確に表示される");
+    ok(await page.locator('#sumCard button[data-mode="rec"]').count() === 1 && await page.locator('#sumCard button[data-mode="rec"]').textContent() === "次のおすすめ3問へ", "ThinkTrace：おすすめ結果に同じ動きのボタンを重ねて出さない");
+    ok(await page.locator('#sumCard button[data-mode="rand"]').count() === 0, "ThinkTrace：おすすめ結果に「同じ範囲」のボタンを出さない");
     ok(await page.locator('#sumCard [data-mode="rec"]').textContent() === "次のおすすめ3問へ", "ThinkTrace：続ける操作は次の3問だと分かる");
     ok(await page.locator('#sumCard [data-go="home"]').textContent() === "今日はここまで", "ThinkTrace：今日は終わる操作が表示される");
     await page.click('#sumCard [data-go="home"]'); await page.waitForTimeout(120);
     ok(await page.locator("#home").isVisible(), "ThinkTrace：「今日はここまで」でホームに戻れる");
+    await page.evaluate(() => { Rand.shuffle = window.__shuffle; });
   },
   async threestep(page) {
     if (await page.isVisible("#introOk")) await page.click("#introOk");

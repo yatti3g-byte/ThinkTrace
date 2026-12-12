@@ -262,7 +262,6 @@ const PLAY = {
   async wordsphere(page) {
     ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
-    const w = await page.evaluate(() => cur().word);
     const before = await page.evaluate(() => Study.state().today.n);
     await page.evaluate(() => { document.getElementById("answer").value = "wronganswer"; });
     await page.click("#answerBtn"); await page.waitForTimeout(150);
@@ -278,6 +277,10 @@ const PLAY = {
     ok(!help.includes("WordNexus専用") && !help.includes("級を問わず") && !help.includes("自分で判定"), "WordNexus：ヘルプに廃止した判定モードの説明がない");
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
     ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");
+    await page.click("#submitBtn"); await page.waitForTimeout(150);
+    ok(await page.evaluate(() => Study.state().today.n) === 0, "WordNexus：文字を選ばずに終えたラウンドは学習回数に入らない");
+    await page.click("#nextBtn"); await page.waitForTimeout(150);
+    await page.click("#autoBtn"); await page.waitForTimeout(200);
     const invalid = await page.evaluate(() => {
       const tiles = r.hand.map((t, i) => ({ ch: t.ch, i }));
       for (const a of tiles) for (const b of tiles) {

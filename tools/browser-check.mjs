@@ -287,7 +287,7 @@ const PLAY = {
     ok(await page.evaluate(() => Study.state().today.n) === 0, "WordNexus：1文字選んで「すべてもどす」で消したラウンドは学習回数に入らない");
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     await page.click("#autoBtn"); await page.waitForTimeout(200);
-    await page.evaluate(() => pickTile(r.hand[0].id));
+    await page.locator("#hand .tile").first().click();
     await page.click("#submitBtn"); await page.waitForTimeout(150);
     ok(await page.evaluate(() => Study.state().today.n) === 0, "WordNexus：1文字だけ置いて答えたラウンドは学習回数に入らない");
     await page.click("#nextBtn"); await page.waitForTimeout(150);

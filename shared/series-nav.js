@@ -24,6 +24,7 @@
     { id: "threestep", name: "ThreeStep", desc: "1回3文ずつ、英文を読む練習", path: "reading/", tile: 1 },
     { id: "wordsphere", name: "WordSphere", desc: "A〜Zの26文字で英単語をつづるクイズ", path: "sphere/", tile: 2 },
     { id: "wordnexus", name: "WordNexus", desc: "9枚の文字でいちばん長い英単語を作るパズル", path: "nexus/", tile: 3 },
+    { id: "groupbundle", name: "GroupBundle", desc: "16個の英単語を4つのなかまに分けるパズル", path: "bundle/" }, // 5つ目からは tile なし（StudyDesk のロゴ）
   ];
   const BLUE = "#315fce", LIGHT = "#cdd9f6", NAVY = "#101a2c";
 

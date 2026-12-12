@@ -1,5 +1,5 @@
 // StudyDesk 共通の単語リスト（全492語）
-// WordSphere と WordNexus が使う単語リスト。級と訳はここだけで決める。
+// WordSphere・WordNexus・GroupBundle が使う単語リスト。級と訳はここだけで決める。
 // ja には答えの単語を書かない。区別しにくい語は、空らん（___）つきの短い英語の例文を添える。
 //
 // 1語の項目

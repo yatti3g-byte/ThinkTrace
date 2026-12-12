@@ -20,7 +20,7 @@
   - 保存のキー名は変えない。
   - 保存データの形を変えるときは、古い形を新しい形に直す処理とテストを入れる。
   - 公開した問題の id を消さない・変えない。
-- **`shared/` を変えたら、版の番号を上げる。** 4つのページのすべての `?v=` と `sw.js` の `VERSION` を、同じ新しい番号にする。
+- **`shared/` を変えたら、版の番号を上げる。** すべてのページの `?v=` と `sw.js` の `VERSION` を、同じ新しい番号にする。
 - **ビルドも外部ライブラリも使わない**（CDN も使わない）。`package.json` や `node_modules/` はコミットしない。
 - **事実と違う説明を書かない。** 単語数などの数は、実際のデータと合わせる。
 - **画面の文言は、子どもが分かるやさしい日本語にする。**
@@ -29,7 +29,7 @@
 **毎回**、次の7つを通す。
 
 ```sh
-node tools/check-words.mjs      # 共通の単語リスト
+node tools/check-words.mjs      # 共通の単語リスト・GroupBundle のなかま
 node tools/test-study.mjs       # 連続記録・シールド・今日の目標
 node tools/test-store.mjs       # 保存と読み込み・保存のキー名
 node tools/test-rand.mjs        # 乱数とシャッフル
@@ -38,10 +38,10 @@ node tools/check-questions.mjs  # ThreeStep の問題データ
 node tools/check-version.mjs    # shared/ を変えたら版の番号が上がっているか
 ```
 
-**画面（4つのページ）や `shared/` を変えたとき**は、次も通す。はじめての1回だけ、先に `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る。
+**画面（5つのページ）や `shared/` を変えたとき**は、次も通す。はじめての1回だけ、先に `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る。
 
 ```sh
-node tools/browser-check.mjs    # 4つのアプリをブラウザで開いて確かめる
+node tools/browser-check.mjs    # 5つのアプリをブラウザで開いて確かめる
 ```
 
 - これとは別に、GitHub Actions が、ページ・`shared/`・`tools/`・ドキュメントなど関係するファイルを変えた PR で、上のチェック（`browser-check` もふくむ）とページの部品のチェックを自動で動かす。手元のチェックの代わりにはしない。結果は PR の画面で確かめる。

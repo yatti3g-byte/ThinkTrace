@@ -1,6 +1,6 @@
 # StudyDesk の表記ルール
 
-4つのアプリをまとめるシリーズ名は **StudyDesk** です。表示は `shared/series-nav.js` がまとめて出すので、各ページには書かない。
+5つのアプリをまとめるシリーズ名は **StudyDesk** です。表示は `shared/series-nav.js` がまとめて出すので、各ページには書かない。
 
 ## 1. シリーズ名
 
@@ -11,7 +11,7 @@
 
 ## 2. アプリ名
 
-ThinkTrace　ThreeStep　WordSphere　WordNexus
+ThinkTrace　ThreeStep　WordSphere　WordNexus　GroupBundle
 
 大文字で始まる2語を、スペースなしでつなぐ。カタカナにしない。新しいアプリも同じ形にする。
 
@@ -23,6 +23,7 @@ ThinkTrace　ThreeStep　WordSphere　WordNexus
 | ThreeStep | 1回3文ずつ、英文を読む練習 |
 | WordSphere | A〜Zの26文字で英単語をつづるクイズ |
 | WordNexus | 9枚の文字でいちばん長い英単語を作るパズル |
+| GroupBundle | 16個の英単語を4つのなかまに分けるパズル |
 
 一覧はいつもこの順番。表示しているアプリ自身はリンクを付けず「いまここ」と書く。
 
@@ -33,7 +34,7 @@ ThinkTrace　ThreeStep　WordSphere　WordNexus
 - StudyDesk のロゴ：4枚とも濃い青（`#315fce`）、机は紺（`#101a2c`）。
 - 各アプリのロゴ：自分のカード1枚だけ濃い青、ほかの3枚は薄い青（`#cdd9f6`）。
   ThinkTrace 左上・ThreeStep 右上・WordSphere 左下・WordNexus 右下。
-- 5つ目以降のアプリ：カードの割り当てはない。StudyDesk のロゴ（4枚とも濃い青）を使い、アプリ名で区別する。`shared/series-nav.js` の `APPS` には `tile` を書かない。ファビコンも StudyDesk のロゴにする。
+- 5つ目以降のアプリ（GroupBundle など）：カードの割り当てはない。StudyDesk のロゴ（4枚とも濃い青）を使い、アプリ名で区別する。`shared/series-nav.js` の `APPS` には `tile` を書かない。ファビコンも StudyDesk のロゴにする。
 - ファビコンも各アプリのロゴにする。ロゴを傾けない・色を変えない・影や縁取りを付けない。
 - 絵文字をロゴの代わりにしない。
 
@@ -47,7 +48,7 @@ ThinkTrace　ThreeStep　WordSphere　WordNexus
 ## 6. フッター（全アプリ同じ形）
 
 1. 「ThinkTrace · StudyDesk」（今のアプリ · シリーズ名）
-2. StudyDeskのアプリ（上の表の4つ。説明つき）
+2. StudyDeskのアプリ（上の表の5つ。説明つき）
 3. ☕ StudyDeskを応援する（https://buymeacoffee.com/formnote）
 4. 「英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。」（英文があるアプリは「英文はすべて学習用に作成したものです。」も）
 

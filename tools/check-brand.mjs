@@ -10,6 +10,7 @@ const APPS = [
   { name: "ThreeStep", dir: "reading/" },
   { name: "WordSphere", dir: "sphere/" },
   { name: "WordNexus", dir: "nexus/" },
+  { name: "GroupBundle", dir: "bundle/" },
 ];
 let errors = 0;
 const fail = msg => { console.error(`✗ ${msg}`); errors++; };

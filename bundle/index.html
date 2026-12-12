@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a2c">
+<title>16個の英単語を4つのなかまに分けるパズル（英検5級・4級・3級）｜GroupBundle（StudyDesk）</title>
+<meta name="description" content="16個の英単語を、共通点のある4つのなかまに分ける無料の単語パズル。英検5級・4級・3級の単語で、毎日の「今日のパズル」と新しいパズルが遊べます。登録不要・スマホ対応。StudyDeskのアプリです。">
+<link rel="canonical" href="https://yatti3g-byte.github.io/ThinkTrace/bundle/">
+<meta property="og:title" content="16個の英単語を4つのなかまに分けるパズル（英検5級・4級・3級）｜GroupBundle（StudyDesk）">
+<meta property="og:description" content="16個の英単語を、共通点のある4つのなかまに分けよう。英検5級・4級・3級の単語、無料・登録不要。StudyDeskのアプリです。">
+<meta property="og:site_name" content="StudyDesk">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yatti3g-byte.github.io/ThinkTrace/bundle/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GroupBundle", "url": "https://yatti3g-byte.github.io/ThinkTrace/bundle/", "description": "16個の英単語を、共通点のある4つのなかまに分ける無料の単語パズル。英検5級・4級・3級の単語で遊べます。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "educationalLevel": ["英検5級", "英検4級", "英検3級"], "isPartOf": {"@type": "WebSite", "name": "StudyDesk", "url": "https://yatti3g-byte.github.io/ThinkTrace/"}}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/groupbundle-apple-180.png">
+<meta name="apple-mobile-web-app-title" content="GroupBundle">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/base.css?v=2026121203">
+<style>
+a{color:var(--blue)}
+.app{max-width:760px;margin:auto;padding:22px 24px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:34px}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:750;font-size:13px;box-shadow:0 5px 12px #315fce22;min-height:42px}.btn.big{width:100%;padding:14px;font-size:15px;min-height:52px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.subtle{font-size:11.5px;color:var(--muted)}
+.choice-row{display:flex;gap:6px;flex-wrap:wrap}.opt{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:750;color:#4a566c;min-height:38px}.opt[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.label{font-size:11px;font-weight:800;color:var(--muted);margin:16px 0 6px;letter-spacing:.04em}.label:first-child{margin-top:0}
+/* スタート */
+.hero{background:var(--navy);color:#fff;border-radius:22px;padding:26px 26px 22px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff15;border-radius:50%;right:-60px;top:-110px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
+.hero h1{font-size:clamp(24px,4.4vw,34px);line-height:1.25;margin:8px 0 8px;letter-spacing:-.03em}.hero p{color:#c5cede;margin:0;font-size:13px;position:relative;z-index:1}
+.setup{margin-top:16px}
+.start-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.start-btns .btn{min-height:64px;font-size:14px}.start-btns .btn small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.stats{margin:12px 0 0;font-size:12px;color:var(--muted)}.stats b{color:var(--ink)}
+@media(max-width:600px){.app{padding:14px 12px 50px}.start-btns{grid-template-columns:1fr}}
+/* パズル */
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.status .tag{font-size:11px;font-weight:800;color:var(--blue);background:var(--blue2);border-radius:99px;padding:5px 11px}
+.lives{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:750;color:#45536b}.lives .dot{width:11px;height:11px;border-radius:50%;background:var(--navy)}.lives .dot.lost{background:#d4dae5}
+.lead{font-size:12.5px;color:#45536b;margin:0 0 10px}
+.solved{display:grid;gap:8px;margin-bottom:8px}
+.group{border-radius:14px;padding:10px 12px;text-align:center;animation:pop .28s ease}
+.group h3{margin:0 0 6px;font-size:13.5px;line-height:1.4}.group h3 small{font-weight:700;opacity:.8}
+.group .ws{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.group .w{border:0;background:#ffffffb3;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;color:var(--ink);min-height:32px}.group .w b{font-family:Georgia,serif;font-size:14px;margin-right:4px}
+.c0{background:var(--blue2);color:var(--blue)}.c1{background:var(--greenbg);color:var(--green)}.c2{background:var(--amberbg);color:var(--amber)}.c3{background:var(--redbg);color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:66px;padding:6px 4px;font-family:Georgia,serif;font-weight:800;font-size:16px;color:var(--navy);box-shadow:0 3px 0 #d9e0ec;line-height:1.15;overflow-wrap:anywhere;text-align:center}
+.tile.mid{font-size:13.5px}.tile.long{font-size:12px}
+.tile[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 3px 0 #000}
+.tile:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #d9e0ec}
+.tile.shake{animation:shake .4s ease}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes pop{0%{opacity:0;transform:scale(.95)}100%{opacity:1;transform:scale(1)}}
+.acts{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:14px}.acts .btn{padding:10px 6px}
+@media(max-width:600px){.tile{min-height:60px}}
+/* 結果 */
+.result{margin-top:14px;text-align:center}.result h2{margin:0 0 4px;font-size:19px}
+.study-note{font-size:12px;margin:10px 0 0;color:var(--muted)}.study-note.ok{color:var(--green);font-weight:750}
+.res-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+dialog.help{width:min(460px,calc(100% - 32px))}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}.dlg-head h2{margin:0;font-size:16px}.x{border:0;background:#eef2fa;border-radius:50%;width:34px;height:34px;font-weight:800;color:#45536b;flex:none}
+.dlg-body{padding:14px 18px 18px;font-size:13px;color:#45536b}.dlg-body h3{font-size:13px;color:var(--ink);margin:10px 0 4px}.dlg-body ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.about p{margin:0 0 8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div id="seriesBrand"></div>
+  <div class="header-right">
+    <button class="pill" id="streakBtn">🔥 <b data-streak>0</b>日 <span aria-hidden="true">·</span> 🛡️ <b data-shields>1</b></button>
+    <button class="pill" id="soundBtn" aria-pressed="true" aria-label="効果音">🔊</button>
+    <button class="pill" id="helpBtn">遊び方</button>
+  </div>
+</header>
+
+<!-- 1. はじめる -->
+<section id="setup">
+  <div class="hero sd-hero">
+    <div class="eyebrow">16 WORDS, 4 GROUPS.</div>
+    <h1>16個の英単語を、<br>4つのなかまに。</h1>
+    <p>共通点のある4つの単語を見つけて、なかまにまとめよう。4つのなかまを全部見つけたらクリアです。</p>
+  </div>
+  <div class="card setup">
+    <div class="label">級</div>
+    <div class="choice-row" id="gradeOpts" role="group" aria-label="級"></div>
+    <p class="subtle" style="margin:8px 0 0" id="gradeNote"></p>
+    <div class="start-btns">
+      <button class="btn" id="dailyBtn">📅 今日のパズル<small>今日はみんな同じ問題</small></button>
+      <button class="btn secondary" id="newBtn">🔀 新しいパズル<small>何回でも遊べる</small></button>
+    </div>
+    <p class="stats" id="stats"></p>
+  </div>
+</section>
+
+<!-- 2. パズル -->
+<section id="play" hidden>
+  <div class="status"><span class="tag" id="playLabel">5級・今日のパズル</span><span class="lives" id="lives" aria-live="polite"></span></div>
+  <p class="lead" id="lead">なかまだと思う4つの単語を選んで、「これで決定」を押そう。単語を押すと発音が聞けます。</p>
+  <div class="solved" id="solved"></div>
+  <div class="grid" id="grid" role="group" aria-label="16個の単語"></div>
+  <div class="acts" id="acts">
+    <button class="btn secondary" id="deselectBtn">全部はずす</button>
+    <button class="btn secondary" id="shuffleBtn">🔀 ならべかえ</button>
+    <button class="btn" id="submitBtn">これで決定 ✓</button>
+  </div>
+  <div class="card result" id="result" hidden>
+    <h2 id="resTitle"></h2>
+    <p class="subtle" id="resSub"></p>
+    <p class="study-note" id="studyNote"></p>
+    <div class="res-acts"><button class="btn secondary" id="backBtn">級を選ぶ</button><button class="btn" id="againBtn">新しいパズル ▶</button></div>
+  </div>
+</section>
+
+<section class="about">
+  <h2>GroupBundleについて</h2>
+  <p>GroupBundle（グループバンドル）は、16個の英単語を、共通点のある4つのなかまに分ける無料の単語パズルです。意味のなかま（動物・色・天気など）のほかに、つづりのなかま（2文字の単語・同じ文字が2つ続く単語など）も出てきます。</p>
+  <p>単語は、WordSphere・WordNexus と共通の単語リストから選びます。答えが1つに決まるように、どのパズルも、16個の単語がそれぞれ1つのなかまにだけ当てはまるように作っています。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
+</section>
+<footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
+</div>
+
+<dialog class="help sd-dialog" id="helpDlg" aria-labelledby="helpTitle">
+  <div class="dlg-head"><h2 id="helpTitle">📖 GroupBundleの遊び方</h2><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div class="dlg-body">
+    <h3>ルール</h3>
+    <ul>
+      <li>16個の英単語は、4つのなかま（4語ずつ）に分けられます。</li>
+      <li>なかまだと思う4つの単語を選んで、「これで決定」を押します。合っていれば、なかまの名前と意味が出ます。</li>
+      <li>4つのうち3つが合っているときは「おしい！ あと1つだけちがうよ」と出ます。</li>
+      <li>まちがえられるのは4回までです。4回まちがえると、答えが全部出ておわります。</li>
+      <li>なかまには、意味のなかま（動物・色など）と、つづりのなかま（2文字の単語など）があります。</li>
+    </ul>
+    <h3>パズルの選び方</h3>
+    <ul>
+      <li>今日のパズル：同じ日・同じ級なら、だれでも同じ問題です。</li>
+      <li>新しいパズル：押すたびに、ちがう問題ができます。</li>
+      <li>4級・3級のパズルには、その級までのやさしい級の単語もまざります。</li>
+    </ul>
+    <h3>今日の学習</h3>
+    <ul><li>1回でも「これで決定」を押して、パズルをおえると、今日の学習1回分になります（クリアしてもしなくても数えます）。同じパズルは1日1回分までです。</li></ul>
+  </div>
+</dialog>
+
+<script src="../shared/store.js?v=2026121203"></script>
+<script src="../shared/ui.js?v=2026121203"></script>
+<script src="../shared/rand.js?v=2026121203"></script>
+<script src="../shared/words.js?v=2026121203"></script>
+<script src="../shared/study.js?v=2026121203"></script>
+<script src="../shared/study-ui.js?v=2026121203"></script>
+<script src="../shared/speech.js?v=2026121203"></script>
+<script src="../shared/sfx.js?v=2026121203"></script>
+<script src="../shared/series-nav.js?v=2026121203" data-app="groupbundle"></script>
+<script src="themes.js"></script>
+<script>
+const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
+const KEY = "groupBundleV1";  // このアプリの記録（級ごとのクリア数など）
+const LIVES = 4;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const display = w => (w.proper ? w.word[0].toUpperCase() + w.word.slice(1) : w.word);
+const today = Study.today; // 「今日」は全アプリ共通（shared/study.js）
+function toast(msg) { UI.toast(msg); } // 短いお知らせは全アプリ共通（shared/ui.js）
+
+// ---- 級（全アプリ共通） ----
+let grade = "5";
+{ const sg = Store.grade(); if (sg && GRADES[sg.grade]) grade = sg.grade; }
+
+// ---- 記録：{ played: {級: 回数}, cleared: {級: 回数}, perfect: {級: 回数}, daily: {級: クリアした日} } ----
+function readStats() {
+  const v = Store.read(KEY, {});
+  const obj = x => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
+  return { played: obj(v && v.played), cleared: obj(v && v.cleared), perfect: obj(v && v.perfect), daily: obj(v && v.daily) };
+}
+// 保存の直前に読み直して足す（ほかのタブの記録を古い値で消さないため）
+function addStats(level, cleared, perfect, daily) {
+  const s = readStats(), n = k => (Number.isFinite(+s[k][level]) ? +s[k][level] : 0);
+  s.played[level] = n("played") + 1;
+  if (cleared) s.cleared[level] = n("cleared") + 1;
+  if (perfect) s.perfect[level] = n("perfect") + 1;
+  if (cleared && daily) s.daily[level] = today();
+  return Store.write(KEY, s);
+}
+
+// ---- パズル ----
+let game = null; // { level, daily, id, groups, tiles: [{ word, g }], selected: [], solved: [], mistakes, tried, submits, over }
+
+function startGame(daily) {
+  Speech.cancel(); Sfx.play("fanfare");
+  const level = grade, date = today();
+  const seed = daily ? `groupbundle-${level}-${date}` : `groupbundle-${level}-${Date.now()}-${Rand.int(1e9)}`;
+  const puzzle = BUNDLE.make(level, Rand.seeded(seed), WORDS, Rand.shuffle);
+  if (!puzzle) { toast("パズルを作れませんでした。もう一度押してください"); return; }
+  const tiles = [];
+  puzzle.groups.forEach((g, gi) => g.words.forEach(w => tiles.push({ w, g: gi })));
+  game = {
+    level, daily, date, id: daily ? `daily-${level}-${date}` : seed, groups: puzzle.groups,
+    tiles: Rand.shuffle(tiles), selected: [], solved: [], mistakes: 0, tried: new Set(), submits: 0, over: false,
+  };
+  $("setup").hidden = true; $("play").hidden = false; $("result").hidden = true; $("acts").hidden = false; $("lead").hidden = false;
+  $("playLabel").textContent = `${GRADES[level]}・${daily ? `今日のパズル（${date.slice(5).replace("-", "/")}）` : "新しいパズル"}`;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function render() {
+  const left = LIVES - game.mistakes;
+  $("lives").innerHTML = `まちがえられるのは あと${left}回 ${Array.from({ length: LIVES }, (_, i) => `<span class="dot${i < left ? "" : " lost"}" aria-hidden="true"></span>`).join("")}`;
+  $("solved").innerHTML = game.solved.map((gi, k) => {
+    const g = game.groups[gi];
+    return `<div class="group c${k % 4}"><h3>${esc(g.name)}${g.spelling ? " <small>（つづりのなかま）</small>" : ""}</h3><div class="ws">${g.words.map(w => `<button class="w" data-say="${w.word}" aria-label="${esc(display(w))}（${esc(w.ja)}）を読み上げる"><b lang="en">${esc(display(w))}</b>${esc(w.ja.replace(/：.*/, ""))}</button>`).join("")}</div></div>`;
+  }).join("");
+  $("grid").innerHTML = game.tiles.map((t, i) => {
+    const text = display(t.w), size = text.length >= 10 ? " long" : text.length >= 8 ? " mid" : "";
+    return `<button class="tile${size}" data-tile="${i}" lang="en" aria-pressed="${game.selected.includes(i)}">${esc(text)}</button>`;
+  }).join("");
+  $("grid").hidden = !game.tiles.length;
+  const n = game.selected.length;
+  $("submitBtn").disabled = n !== 4 || game.over;
+  $("deselectBtn").disabled = !n || game.over;
+  $("shuffleBtn").disabled = game.tiles.length < 2 || game.over;
+  $("submitBtn").textContent = n === 4 ? "これで決定 ✓" : `あと${4 - n}つ選ぶ`;
+}
+
+function tapTile(i) {
+  if (!game || game.over || !game.tiles[i]) return;
+  const at = game.selected.indexOf(i);
+  if (at >= 0) game.selected.splice(at, 1);
+  else {
+    if (game.selected.length >= 4) { toast("選べるのは4つまでです"); return; }
+    game.selected.push(i);
+    Speech.speak(game.tiles[i].w.word, { rate: 0.9 });
+  }
+  Sfx.play("tap"); render();
+}
+
+function submit() {
+  if (!game || game.over || game.selected.length !== 4) return;
+  const picked = game.selected.map(i => game.tiles[i]);
+  const key = picked.map(t => t.w.word).sort().join("|");
+  if (game.tried.has(key)) { toast("その4つは、もうためしたよ"); return; }
+  game.tried.add(key); game.submits += 1;
+  const count = {};
+  picked.forEach(t => { count[t.g] = (count[t.g] || 0) + 1; });
+  const hit = Object.keys(count).find(g => count[g] === 4);
+  if (hit !== undefined) {
+    const gi = +hit;
+    game.solved.push(gi);
+    game.tiles = game.tiles.filter(t => t.g !== gi);
+    game.selected = [];
+    Sfx.play("correct"); toast(`⭕ 正解！「${game.groups[gi].name}」`);
+    Speech.speak(game.groups[gi].words.map(w => w.word).join(", "), { rate: 0.9 });
+    render();
+    if (game.solved.length === 4) finish(true);
+    return;
+  }
+  game.mistakes += 1;
+  Sfx.play("wrong");
+  toast(Object.values(count).includes(3) ? "おしい！ あと1つだけちがうよ" : "その4つは、なかまではないよ");
+  render();
+  document.querySelectorAll('.tile[aria-pressed="true"]').forEach(b => b.classList.add("shake"));
+  if (game.mistakes >= LIVES) setTimeout(() => finish(false), 450);
+}
+
+function finish(cleared) {
+  if (game.over) return;
+  game.over = true;
+  // 見つけられなかったなかまも、答えとして出す
+  game.groups.forEach((g, gi) => { if (!game.solved.includes(gi)) game.solved.push(gi); });
+  game.tiles = []; game.selected = [];
+  render();
+  Sfx.play(cleared ? "fanfare" : "finish");
+  const perfect = cleared && game.mistakes === 0;
+  addStats(game.level, cleared, perfect, game.daily);
+  $("acts").hidden = true; $("lead").hidden = true; $("result").hidden = false;
+  $("resTitle").textContent = perfect ? "🎉 ノーミスでクリア！" : cleared ? "🎉 4つのなかまを全部見つけた！" : "🙌 ナイスチャレンジ！ 答えを見てみよう";
+  $("resSub").textContent = cleared ? `まちがえた回数：${game.mistakes}回。上の単語を押すと、もう一度発音が聞けます。` : "上の色のわくが、4つのなかまの答えです。単語を押すと発音が聞けます。";
+  // 1回でも「これで決定」を押したパズルを、クリアしてもしなくても1回分として記録する
+  const note = $("studyNote");
+  if (game.submits > 0) {
+    const res = Study.record("groupbundle", game.id);
+    note.className = "study-note ok";
+    note.textContent = res.counted ? "✅ このパズルで今日の学習1回分になりました" : "このパズルは今日の学習に数え済みです";
+    StudyUI.notify(res, toast, studyUI);
+  } else { note.className = "study-note"; note.textContent = ""; }
+  $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// ---- はじめる画面 ----
+function renderSetup() {
+  $("gradeOpts").innerHTML = ["5", "4", "3"].map(g => `<button class="opt" data-grade="${g}" aria-pressed="${g === grade}">${GRADES[g]}</button>`).join("");
+  $("gradeNote").textContent = grade === "5" ? "5級の単語だけで作ります。" : `${GRADES[grade]}の単語を中心に、やさしい級の単語もまぜて作ります。`;
+  const s = readStats(), n = k => (Number.isFinite(+s[k][grade]) ? +s[k][grade] : 0);
+  const done = s.daily[grade] === today();
+  $("stats").innerHTML = `${GRADES[grade]}：クリア <b>${n("cleared")}</b>回（ノーミス ${n("perfect")}回・遊んだ ${n("played")}回）${done ? "　✓ 今日のパズルはクリアずみ" : ""}`;
+}
+function showSetup() {
+  Speech.cancel(); game = null;
+  $("play").hidden = true; $("setup").hidden = false;
+  renderSetup(); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderSound() { $("soundBtn").textContent = Sfx.isMuted() ? "🔇" : "🔊"; $("soundBtn").setAttribute("aria-pressed", !Sfx.isMuted()); }
+
+// ---- イベント ----
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.tile) tapTile(+t.dataset.tile);
+  else if (t.dataset.say) Speech.speak(t.dataset.say, { rate: 0.9 });
+  else if (t.dataset.grade) {
+    if (t.dataset.grade !== grade) { const g = GRADES[t.dataset.grade]; toast(Store.setGrade(t.dataset.grade) ? `${g}にしました。ほかのアプリも${g}ではじまります` : `${g}にしました`); } // 保存できなかったら、ほかのアプリのことは言わない
+    grade = t.dataset.grade; renderSetup();
+  }
+});
+$("dailyBtn").onclick = () => startGame(true);
+$("newBtn").onclick = () => startGame(false);
+$("againBtn").onclick = () => startGame(false);
+$("backBtn").onclick = showSetup;
+$("submitBtn").onclick = submit;
+$("deselectBtn").onclick = () => { if (game && !game.over) { game.selected = []; render(); } };
+$("shuffleBtn").onclick = () => {
+  if (!game || game.over) return;
+  const sel = new Set(game.selected.map(i => game.tiles[i]));
+  game.tiles = Rand.shuffle(game.tiles);
+  game.selected = game.tiles.map((t, i) => (sel.has(t) ? i : -1)).filter(i => i >= 0);
+  Sfx.play("tap"); render();
+};
+$("helpBtn").onclick = () => UI.open("helpDlg");
+$("soundBtn").onclick = () => { Sfx.setMuted(!Sfx.isMuted()); renderSound(); Sfx.play("tap"); };
+Store.watch(KEY, () => { if (!$("setup").hidden) renderSetup(); }); // ほかのタブで遊んだら、記録の表示を読み直す
+addEventListener("pagehide", () => Speech.cancel());
+
+// ---- 起動 ----
+const studyUI = StudyUI.mount({ button: $("streakBtn") }); // 連続記録とシールドの画面（全アプリ共通）
+studyUI.setToast(toast);
+renderSetup(); renderSound();
+</script>
+</body>
+</html>

@@ -1,19 +1,19 @@
-// StudyDesk のサービスワーカー：インターネットにつながっていないときも、4つのアプリを開けるようにする
+// StudyDesk のサービスワーカー：インターネットにつながっていないときも、5つのアプリを開けるようにする
 //
 // 決まり（古いファイルが残って更新が届かない、ということを起こさないため）：
-// - ページ（HTML）と、版の番号がないファイル（questions.js・アイコンなど）は「ネットワークが先」。
+// - ページ（HTML）と、版の番号がないファイル（questions.js・themes.js・アイコンなど）は「ネットワークが先」。
 //   つながっていれば、いつも最新を使う。つながらないときだけ、前に保存したものを使う。
 // - shared/ のファイルは ?v=版の番号 つきなので「保存したものが先」。番号が変われば別のファイルになる。
-// - VERSION は shared/ の版の番号と同じにする（tools/check-version.mjs が4つのページとの食い違いを止める）。
+// - VERSION は shared/ の版の番号と同じにする（tools/check-version.mjs が5つのページとの食い違いを止める）。
 //   番号を上げるとこのファイルも変わるので、ブラウザが新しいサービスワーカーに入れかえ、古い保存は消す。
 // - 学習の記録（localStorage）には、さわらない。
-const VERSION = "2026121202";
+const VERSION = "2026121203";
 const CACHE = `studydesk-${VERSION}`;
 const SHARED = ["base.css", "store.js", "ui.js", "rand.js", "words.js", "study.js", "study-ui.js", "speech.js", "sfx.js", "series-nav.js"];
 const PRECACHE = [
-  "./", "reading/", "sphere/", "nexus/", "reading/questions.js",
-  "manifest.webmanifest", "reading/manifest.webmanifest", "sphere/manifest.webmanifest", "nexus/manifest.webmanifest",
-  ...["thinktrace", "threestep", "wordsphere", "wordnexus"].map(a => `icons/${a}-192.png`),
+  "./", "reading/", "sphere/", "nexus/", "bundle/", "reading/questions.js", "bundle/themes.js",
+  "manifest.webmanifest", "reading/manifest.webmanifest", "sphere/manifest.webmanifest", "nexus/manifest.webmanifest", "bundle/manifest.webmanifest",
+  ...["thinktrace", "threestep", "wordsphere", "wordnexus", "groupbundle"].map(a => `icons/${a}-192.png`),
   ...SHARED.map(f => `shared/${f}?v=${VERSION}`),
 ];
 

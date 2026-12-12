@@ -260,6 +260,17 @@ const PLAY = {
     ok(await page.locator("[data-choice]").count() > 0, "ThreeStep：次の問題に進める");
   },
   async wordsphere(page) {
+    ok(await page.evaluate(() => {
+      const shortWords = ["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"];
+      return shortWords.every(word => {
+        const entry = candidates("5", word[0]).find(w => w.word === word);
+        if (!entry || !entry.ja.includes("___") || new RegExp(`\\\\b${word}\\\\b`, "i").test(entry.ja)) return false;
+        game = { grade: "5", daily: false, deck: [{ ...entry, char: word[0], type: "starts", status: "new", passed: false, typed: "" }], idx: 0, lap: 1, time: 0, left: 0, timer: null, playing: true, studyAdded: 0, date: "" };
+        renderQuestion();
+        const clue = document.getElementById("clueText").textContent;
+        return clue === entry.ja && clue.includes("___") && !new RegExp(`\\\\b${word}\\\\b`, "i").test(clue);
+      });
+    }), "WordSphere：2文字の24語は空らんつきの意味で出題され、答えの単語を含まない");
     ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     const before = await page.evaluate(() => Study.state().today.n);
@@ -271,6 +282,10 @@ const PLAY = {
   async wordnexus(page) {
     ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");
     ok(await page.evaluate(() => solve("ABILITYX".split("")).some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も候補になる");
+    ok(await page.evaluate(() => ["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"].every(w => solve(w.toUpperCase().split("")).some(entry => entry.word === w))), "WordNexus：共通辞書の2文字単語24語を正解として判定する");
+    ok(await page.evaluate(() => ["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"].every(w => score(w, "strict").valid)), "WordNexus：共通辞書の基本的な2文字単語を正解として判定する");
+    ok(await page.evaluate(() => solve("ATXXXXXXX".split("")).some(w => w.word === "at")), "WordNexus：2文字単語も9枚から作れる候補に表示する");
+    ok((await page.textContent("#wordCount")).includes("478語"), "WordNexus：画面の2〜9文字の単語数が辞書と一致する");
     ok(await page.locator("[data-level]").count() === 0, "WordNexus：級のボタンがない");
     ok(await page.locator("[data-dict]").count() === 0, "WordNexus：自分で判定するモードがない");
     const help = await page.locator("#helpDlg").textContent();
@@ -297,7 +312,7 @@ const PLAY = {
       const tiles = r.hand.map((t, i) => ({ ch: t.ch, i }));
       for (const a of tiles) for (const b of tiles) {
         const candidate = (a.ch + b.ch).toLowerCase();
-        if (a.i !== b.i && !DICT.has(candidate)) { pickTile(a.i); pickTile(b.i); return candidate; }
+        if (a.i !== b.i && !solve(candidate.toUpperCase().split("")).some(entry => entry.word === candidate)) { pickTile(a.i); pickTile(b.i); return candidate; }
       }
       return null;
     });

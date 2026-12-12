@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../icons/wordnexus-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="WordNexus">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026121103">
+<link rel="stylesheet" href="../shared/base.css?v=2026121202">
 <style>
 
 a{color:var(--blue)}
@@ -106,7 +106,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
     <div class="choice-row" id="timeOpts" role="group" aria-label="時間">
       <button class="opt" data-time="45">45秒</button><button class="opt" data-time="60">60秒</button><button class="opt" data-time="0">時間なし</button>
     </div>
-    <p class="subtle" style="margin:12px 0 0">StudyDesk共通の単語リストにある単語だけが点になります。</p>
+    <p class="subtle" style="margin:12px 0 0">WordSphere と共通の単語リストにある単語が点になります。</p>
     <div class="score-rule">
       <b>点数</b>：文字数 × 1点（2文字から）<br>
       <b>長さボーナス</b>：5文字以上 +2点・7文字以上 +4点・9文字ぜんぶ +8点<br>
@@ -171,8 +171,8 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 
 <section class="about">
   <h2>WordNexusについて</h2>
-  <p>WordNexus（ワードネクサス）は、配られた9枚のアルファベットで、できるだけ長い英単語を作る無料の単語パズルです。共通の単語リストにある単語で判定し、ラウンドのあとには、その9枚で作れたいちばん長い単語を、意味と発音つきで確かめられます。</p>
-  <p>判定に使う単語は、StudyDesk共通の単語リストのうち2〜9文字の<span id="wordCount"></span>です。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
+  <p>WordNexus（ワードネクサス）は、配られた9枚のアルファベットで、できるだけ長い英単語を作る無料の単語パズルです。WordSphere と共通の単語リストで判定し、ラウンドのあとには、その9枚で作れたいちばん長い単語を、意味と発音つきで確かめられます。</p>
+  <p>判定に使う単語は、WordSphere と共通の単語リストにある2〜9文字の<span id="wordCount"></span>です。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
@@ -184,7 +184,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
     <ul>
       <li>配られた9枚のアルファベットを1回ずつ使って、英単語を1つ作ります。</li>
       <li>「母音」「子音」を1枚ずつ選ぶか、「おまかせ」で9枚まとめて配ります。「おまかせ」なら、6〜9文字の単語を必ず1つ含み、作れる単語が多い組み合わせを探します。</li>
-      <li>WordSphereと共通のStudyDesk単語リストにある単語が点になります。</li>
+      <li>WordSphere と共通の単語リストにある単語が点になります。</li>
       <li>単語リストにない文字の並びは点になりません。</li>
     </ul>
     <h3>点数</h3>
@@ -199,15 +199,15 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 </dialog>
 
 
-<script src="../shared/store.js?v=2026121103"></script>
-<script src="../shared/ui.js?v=2026121103"></script>
-<script src="../shared/rand.js?v=2026121103"></script>
-<script src="../shared/words.js?v=2026121103"></script>
-<script src="../shared/study.js?v=2026121103"></script>
-<script src="../shared/study-ui.js?v=2026121103"></script>
-<script src="../shared/speech.js?v=2026121103"></script>
-<script src="../shared/sfx.js?v=2026121103"></script>
-<script src="../shared/series-nav.js?v=2026121103" data-app="wordnexus"></script>
+<script src="../shared/store.js?v=2026121202"></script>
+<script src="../shared/ui.js?v=2026121202"></script>
+<script src="../shared/rand.js?v=2026121202"></script>
+<script src="../shared/words.js?v=2026121202"></script>
+<script src="../shared/study.js?v=2026121202"></script>
+<script src="../shared/study-ui.js?v=2026121202"></script>
+<script src="../shared/speech.js?v=2026121202"></script>
+<script src="../shared/sfx.js?v=2026121202"></script>
+<script src="../shared/series-nav.js?v=2026121202" data-app="wordnexus"></script>
 <script>
 const MODES = { standard: { label: "4ラウンド", rounds: 4 }, endless: { label: "エンドレス", rounds: Infinity }, practice: { label: "1ラウンド", rounds: 1 } };
 const VOWELS = "AEIOUAEIOEA".split("");

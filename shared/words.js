@@ -1,16 +1,41 @@
-// StudyDesk 共通の単語リスト（全468語）
-// WordSphere・WordNexus・ThreeStep などが同じリストを使う。級と訳はここだけで決める。
+// StudyDesk 共通の単語リスト（全492語）
+// WordSphere と WordNexus が使う単語リスト。級と訳はここだけで決める。
+// ja には答えの単語を書かない。区別しにくい語は、空らん（___）つきの短い英語の例文を添える。
 //
 // 1語の項目
 //   word   小文字の英単語（a〜z のみ）。固有名詞も小文字で書き、proper: true を付ける（表示のときに大文字で始める）
 //   grade  "5" | "4" | "3"。2つ以上の級に出てくる語は、いちばんやさしい級にする
-//   pos    品詞（名詞・動詞・形容詞・副詞・前置詞・接続詞・数詞。2つ以上は「・」でつなぐ）
-//   ja     日本語の意味。円環クイズの問題文にもなるので、ほかの語と区別できる書き方にする
+//   pos    品詞（名詞・動詞・形容詞・副詞・前置詞・接続詞・数詞・代名詞・助動詞・間投詞・冠詞・限定詞。2つ以上は「・」でつなぐ）
+//   ja     日本語の意味。WordSphere の問題文にもなるので、答えの単語は書かず、区別しにくい語には空らん（___）つきの短い英語の例文を添える
 //   cefr   追加語の CEFR-J レベル（A1 / A2 / B1）。既存396語には付けない
 //
 // 変更したら、リポジトリのルートで node tools/check-words.mjs を実行して確認する。
 const WORDS = [
-  // ==================== 英検5級（164語） ====================
+  // ==================== 英検5級（188語） ====================
+  { word: "am", grade: "5", pos: "動詞", ja: "（I と使う）〜です：I ___ Ken.", cefr: "A1" },
+  { word: "an", grade: "5", pos: "冠詞", ja: "1つの（母音で始まる語の前）：___ apple", cefr: "A1" },
+  { word: "as", grade: "5", pos: "接続詞・前置詞", ja: "〜と同じくらい：___ tall ___ Tom", cefr: "A1" },
+  { word: "at", grade: "5", pos: "前置詞", ja: "（時刻・場所の1点）〜に、〜で：___ seven o'clock", cefr: "A1" },
+  { word: "be", grade: "5", pos: "動詞", ja: "（will・can のあとで）〜である、いる：I will ___ ten.", cefr: "A1" },
+  { word: "by", grade: "5", pos: "前置詞", ja: "〜のそばに、〜で（乗り物）：___ bus", cefr: "A1" },
+  { word: "do", grade: "5", pos: "動詞", ja: "する：___ my homework", cefr: "A1" },
+  { word: "go", grade: "5", pos: "動詞", ja: "行く：Let's ___.", cefr: "A1" },
+  { word: "he", grade: "5", pos: "代名詞", ja: "彼は、彼が：___ is my brother.", cefr: "A1" },
+  { word: "if", grade: "5", pos: "接続詞", ja: "もし〜なら：___ it rains", cefr: "A1" },
+  { word: "in", grade: "5", pos: "前置詞・副詞", ja: "〜の中に：___ the box", cefr: "A1" },
+  { word: "is", grade: "5", pos: "動詞", ja: "（he・she・it と使う）〜です：She ___ kind.", cefr: "A1" },
+  { word: "it", grade: "5", pos: "代名詞", ja: "それは、それを：___ is cold today.", cefr: "A1" },
+  { word: "me", grade: "5", pos: "代名詞", ja: "私を、私に：Please call ___.", cefr: "A1" },
+  { word: "my", grade: "5", pos: "限定詞", ja: "私の：___ bag", cefr: "A1" },
+  { word: "no", grade: "5", pos: "形容詞・副詞", ja: "いいえ、1つも〜ない：___, thank you.", cefr: "A1" },
+  { word: "of", grade: "5", pos: "前置詞", ja: "〜の：a cup ___ tea", cefr: "A1" },
+  { word: "on", grade: "5", pos: "前置詞・副詞", ja: "〜の上に：___ the desk", cefr: "A1" },
+  { word: "or", grade: "5", pos: "接続詞", ja: "または：tea ___ coffee", cefr: "A1" },
+  { word: "so", grade: "5", pos: "副詞・接続詞", ja: "とても、それで：I'm ___ happy.", cefr: "A1" },
+  { word: "to", grade: "5", pos: "前置詞", ja: "〜へ、〜まで：from Monday ___ Friday", cefr: "A1" },
+  { word: "up", grade: "5", pos: "副詞・前置詞", ja: "上へ：Stand ___, please.", cefr: "A1" },
+  { word: "us", grade: "5", pos: "代名詞", ja: "私たちを、私たちに：Please help ___.", cefr: "A1" },
+  { word: "we", grade: "5", pos: "代名詞", ja: "私たちは、私たちが：___ are friends.", cefr: "A1" },
   { word: "always", grade: "5", pos: "副詞", ja: "いつも" },
   { word: "animal", grade: "5", pos: "名詞", ja: "動物" },
   { word: "apple", grade: "5", pos: "名詞", ja: "りんご" },

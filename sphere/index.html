@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../icons/wordsphere-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="WordSphere">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026121204">
+<link rel="stylesheet" href="../shared/base.css?v=2026121301">
 <style>
 
 a{color:var(--blue)}
@@ -82,6 +82,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
   <div id="seriesBrand"></div>
   <div class="header-right">
     <button class="pill" id="streakBtn">🔥 <b data-streak>0</b>日 <span aria-hidden="true">·</span> 🛡️ <b data-shields>1</b></button>
+    <button class="pill" id="cardsBtn" aria-label="単語カード">📖 <b data-cards>0</b></button>
     <button class="pill" id="soundBtn" aria-pressed="true" aria-label="効果音">🔊</button>
     <button class="pill" id="voiceBtn" aria-pressed="true" aria-label="答えの英単語を読み上げる">🗣️</button>
     <button class="pill" id="helpBtn">遊び方</button>
@@ -194,15 +195,16 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 </dialog>
 
 
-<script src="../shared/store.js?v=2026121204"></script>
-<script src="../shared/ui.js?v=2026121204"></script>
-<script src="../shared/rand.js?v=2026121204"></script>
-<script src="../shared/words.js?v=2026121204"></script>
-<script src="../shared/study.js?v=2026121204"></script>
-<script src="../shared/study-ui.js?v=2026121204"></script>
-<script src="../shared/speech.js?v=2026121204"></script>
-<script src="../shared/sfx.js?v=2026121204"></script>
-<script src="../shared/series-nav.js?v=2026121204" data-app="wordsphere"></script>
+<script src="../shared/store.js?v=2026121301"></script>
+<script src="../shared/ui.js?v=2026121301"></script>
+<script src="../shared/rand.js?v=2026121301"></script>
+<script src="../shared/words.js?v=2026121301"></script>
+<script src="../shared/study.js?v=2026121301"></script>
+<script src="../shared/study-ui.js?v=2026121301"></script>
+<script src="../shared/speech.js?v=2026121301"></script>
+<script src="../shared/sfx.js?v=2026121301"></script>
+<script src="../shared/word-cards.js?v=2026121301"></script>
+<script src="../shared/series-nav.js?v=2026121301" data-app="wordsphere"></script>
 <script>
 const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");
@@ -340,6 +342,7 @@ function answer() {
   const study = Study.record("wordsphere", `${game.grade}-${d.char}`);
   if (study.counted) { game.studyAdded += 1; StudyUI.notify(study, toast, studyUI); }
   if (pref.voice) Speech.speak(d.word, { rate: 0.9 });
+  WordCards.record({ word: d.word, result: v === d.word ? "ok" : "miss", app: "wordsphere" }); // 単語カード：正解は★、まちがいは要復習
   if (v === d.word) {
     d.status = "correct"; Sfx.play("correct"); feedback(`⭕ 正解！ ${display(d)}`, "good");
     if (node) { node.classList.remove("pop"); void node.offsetWidth; node.classList.add("pop"); }
@@ -377,6 +380,8 @@ function endGame(reason) {
   game.playing = false; clearInterval(game.timer);
   Sfx.play("finish");
   const deck = game.deck, score = deck.filter(d => d.status === "correct").length;
+  // 単語カード：「あとで」のまま答えなかった単語は要復習、たどりつかなかった単語は「見た」だけ
+  WordCards.record(deck.filter(d => d.status === "passed" || d.status === "new").map(d => ({ word: d.word, result: d.status === "passed" ? "miss" : "seen", app: "wordsphere" })));
   const k = `${game.grade}`, prev = pref.best[k] || 0;
   if (score > prev) { pref.best[k] = score; savePref(); }
 
@@ -477,6 +482,7 @@ addEventListener("pagehide", () => Speech.cancel());
 // ---- 起動 ----
 const studyUI = StudyUI.mount({ button: $("streakBtn") });
 studyUI.setToast(toast);
+WordCards.mount({ button: $("cardsBtn") }); // 単語カード（WordSphere・WordNexus・GroupBundle で共通）
 $("wordCount").textContent = `${WORDS.length}語。5級 ${WORDS.filter(w => w.grade === "5").length}語・4級 ${WORDS.filter(w => w.grade === "4").length}語・3級 ${WORDS.filter(w => w.grade === "3").length}語`;
 renderSetup(); renderInputMode(); renderToggles();
 </script>

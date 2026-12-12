@@ -485,6 +485,71 @@ for (const app of APPS) {
   console.log(`  WordSphere・WordNexus・GroupBundle のヘルプ、ThreeStep のカード${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
+// 単語カード（shared/word-cards.js）：★は正解した日の数（最大3）、まちがえると要復習。3つの単語アプリで共通
+{
+  console.log("単語カード（WordSphere・WordNexus・GroupBundle）");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(QUIET);
+  const page = await ctx.newPage(); page.setDefaultTimeout(5000);
+  const errors = []; page.on("pageerror", e => errors.push(e.message));
+  const go = async p => { await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(300); await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); };
+  await go("sphere/");
+  // ★と要復習の決まり（保存先と日付をさしかえて確かめる）
+  const rules = await page.evaluate(() => {
+    let saved = null, day = "2026-01-01";
+    const W = WordCards.create({ store: { read: () => saved && JSON.parse(saved), write: (k, v) => { saved = JSON.stringify(v); return true; } }, today: () => day });
+    const st = w => W.stars(W.read().words[w]);
+    const out = {};
+    W.record({ word: "apple", result: "ok" }); out.first = st("apple");
+    W.record({ word: "apple", result: "ok" }); out.sameDay = st("apple");
+    day = "2026-01-02"; W.record({ word: "apple", result: "ok" }); out.nextDay = st("apple");
+    day = "2026-01-03"; W.record({ word: "apple", result: "ok" }); day = "2026-01-04"; W.record({ word: "apple", result: "ok" }); out.max = st("apple");
+    W.record({ word: "book", result: "miss" }); out.review = W.read().words.book.review === true && st("book") === 0;
+    W.record({ word: "book", result: "ok" }); out.reviewOff = W.read().words.book.review === false && st("book") === 1;
+    W.record({ word: "cat", result: "seen" }); out.seen = !!W.read().words.cat && st("cat") === 0;
+    saved = JSON.stringify({ words: "broken" }); out.broken = Object.keys(W.read().words).length === 0;
+    saved = JSON.stringify({ words: { dog: { okDays: ["2026-01-01", "x"], ok: "2", apps: ["wordsphere", "other"] } } });
+    const d = W.read().words.dog; out.clean = d.okDays.length === 1 && d.ok === 2 && d.apps.join() === "wordsphere";
+    return out;
+  });
+  ok(rules.first === 1 && rules.sameDay === 1 && rules.nextDay === 2 && rules.max === 3, `単語カード：はじめての正解で★1、同じ日は増えず、別の日に増える（最大3）（${JSON.stringify(rules)}）`);
+  ok(rules.review && rules.reviewOff, "単語カード：まちがえると要復習、次に正解すると要復習が外れて★1");
+  ok(rules.seen, "単語カード：見ただけの単語は★0で残る");
+  ok(rules.broken && rules.clean, "単語カード：こわれた記録・知らない値があっても読める");
+  // WordSphere：1問まちがえ、1問正解 → カード1枚・要復習1語
+  await page.click("#dailyBtn"); await page.waitForTimeout(200);
+  const w1 = await page.evaluate(() => cur().word);
+  await page.evaluate(() => { document.getElementById("answer").value = "zzzz"; }); await page.click("#answerBtn"); await page.waitForTimeout(150);
+  const w2 = await page.evaluate(() => cur().word);
+  await page.evaluate(w => { document.getElementById("answer").value = w; }, w2); await page.click("#answerBtn"); await page.waitForTimeout(150);
+  const saved = await page.evaluate(() => Store.read("wordCardsV1", {}).words || {});
+  ok(saved[w1] && saved[w1].review && saved[w2] && saved[w2].okDays.length === 1, `WordSphere：まちがえた単語は要復習、正解した単語は★1（${w1}・${w2}）`);
+  ok((await page.textContent("#cardsBtn [data-cards]")).trim() === "1", "WordSphere：ヘッダーの 📖 にカードの枚数が出る");
+  // ほかのアプリでも同じカード
+  await go("bundle/");
+  ok((await page.textContent("#cardsBtn [data-cards]")).trim() === "1", "GroupBundle：WordSphere で手に入れたカードが数に入っている");
+  await page.click("#cardsBtn"); await page.waitForTimeout(150);
+  ok(await page.locator("#wcDlg").isVisible() && await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1, "GroupBundle：📖 で単語カードが開き、正解した単語が出る");
+  await page.click('#wcDlg [data-wc-tab="review"]');
+  ok(await page.locator("#wcDlg .wc-item").count() >= 1 && await page.locator(`#wcDlg .wc-item[data-wc-say="${w1}"]`).count() === 1, "単語カード：「要復習」で、まちがえた単語だけにしぼれる");
+  await page.keyboard.press("Escape"); await page.waitForTimeout(100);
+  ok(!(await page.locator("#wcDlg").isVisible()) && await page.evaluate(() => document.activeElement && document.activeElement.id) === "cardsBtn", "単語カード：Esc で閉じ、📖 ボタンにもどる");
+  // GroupBundle：なかまを1つ見つけると4枚ふえる
+  await page.click("#newBtn"); await page.waitForTimeout(200);
+  const idx = await page.evaluate(() => game.tiles.map((t, i) => (t.g === 0 ? i : -1)).filter(i => i >= 0));
+  for (const i of idx) await page.click(`#grid [data-tile="${i}"]`);
+  await page.click("#submitBtn"); await page.waitForTimeout(200);
+  const n = +(await page.textContent("#cardsBtn [data-cards]"));
+  ok(n >= 4, `GroupBundle：見つけたなかまの単語がカードになる（いま ${n}枚）`);
+  // WordNexus：同じカードの数が出る
+  await go("nexus/");
+  ok(+(await page.textContent("#cardsBtn [data-cards]")) === n, "WordNexus：ほかのアプリで手に入れたカードの数が出る");
+  ok((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "単語カードのボタンを足しても横にはみ出さない");
+  ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
+  console.log(`  ★・要復習・3つのアプリで共通${failures > f0 ? "" : " ✓"}`);
+  await ctx.close();
+}
 // 同じアプリを2つのタブで開いても、片方の進み具合を消さない（shared/store.js の Store.watch）
 {
   console.log("2つのタブで同時に使う");

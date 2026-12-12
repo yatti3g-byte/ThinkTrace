@@ -877,7 +877,7 @@ function showSummary(){
  c.innerHTML=`<h3>${esc(sess.title)}${sess.mode==="rec"?"の3問が終わりました":"の結果"}</h3><p class="subtle">1セットは3問です。いちばん良い考え方を選べた問題の数です。</p><div class="big">${n} / ${sess.list.length}</div>
  <div class="sum-list">${skills.map(s=>`<div class="sum-item"><span>${esc(s)}</span><span class="status ${statusOf(s)}">${LABEL[statusOf(s)]}</span></div>`).join("")}</div>
  ${sess.traps.length?`<div class="sum-traps"><h4>今回ひっかかったパターン</h4>${habitList(sess.traps.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{}))}</div>`:""}
- <div class="sum-actions">${missed().length?`<button class="btn" data-mode="miss">まちがえた問題を復習する（${missed().length}）</button>`:""}<button class="btn${missed().length?" secondary":""}" data-mode="rec">次のおすすめ3問へ</button><button class="btn secondary" data-mode="${esc(sess.mode)}">同じ範囲の3問をもう一度</button><button class="btn ghost" data-go="map">学習マップを見る</button></div>`;
+ <div class="sum-actions">${missed().length?`<button class="btn" data-mode="miss">まちがえた問題を復習する（${missed().length}）</button>`:""}<button class="btn${missed().length?" secondary":""}" data-mode="rec">次のおすすめ3問へ</button><button class="btn secondary" data-mode="${esc(sess.mode)}">同じ範囲の3問をもう一度</button><button class="btn ghost" data-go="home">今日はここまで</button></div>`;
  renderSide(sess.list[sess.list.length-1],false);$("sideHidden").hidden=true;$("dots").innerHTML=sess.res.map(g=>`<i class="${g?"good":"neutral"}"></i>`).join("");
 }
 

@@ -59,8 +59,8 @@ const BUNDLE = (function () {
 
   // パズルを1つ作る。level は "5" | "4" | "3"、rnd は乱数（Rand.seeded など）、words は共通の単語リスト
   // 作れなかったら null（データがおかしいとき。tools/check-words.mjs が止める）
-  function make(level, rnd, words, shuffle) {
-    const grades = LEVELS[level];
+  function make(level, rnd, words, shuffle, mode = "standard") {
+    const grades = mode === "mix" ? ["5", "4", "3"] : LEVELS[level];
     if (!grades) return null;
     const pool = words.filter(w => grades.includes(w.grade));
     const byWord = new Map(pool.map(w => [w.word, w]));
@@ -79,13 +79,13 @@ const BUNDLE = (function () {
       if (chosen.length < 4) continue;
       const groups = chosen.map(t => {
         const list = shuffle(eligible(t, chosen), rnd);
-        // その級の単語を先に。同じ級の中では順番は乱数のまま
-        list.sort((a, b) => (a.grade === level ? 0 : 1) - (b.grade === level ? 0 : 1));
+        // 標準・チャレンジは選んだ級の単語を先に。全級ミックスは級を混ぜたままにする
+        if (mode !== "mix") list.sort((a, b) => (a.grade === level ? 0 : 1) - (b.grade === level ? 0 : 1));
         return { id: t.id, name: t.name, spelling: !!t.test, words: list.slice(0, 4) };
       });
       const own = groups.reduce((n, g) => n + g.words.filter(w => w.grade === level).length, 0);
-      if (own < MIN_OWN[level]) continue;
-      return { level, groups };
+      if (mode !== "mix" && own < MIN_OWN[level]) continue;
+      return { level, mode, groups };
     }
     return null;
   }

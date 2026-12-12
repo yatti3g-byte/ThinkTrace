@@ -90,6 +90,8 @@ dialog.help{width:min(460px,calc(100% - 32px))}
   <div class="card setup">
     <div class="label">級</div>
     <div class="choice-row" id="gradeOpts" role="group" aria-label="級"></div>
+    <div class="label">出題モード</div>
+    <div class="choice-row" id="modeOpts" role="group" aria-label="出題モード"></div>
     <p class="subtle" style="margin:8px 0 0" id="gradeNote"></p>
     <div class="start-btns">
       <button class="btn" id="dailyBtn">📅 今日のパズル<small>今日はみんな同じ問題</small></button>
@@ -121,7 +123,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 <section class="about">
   <h2>GroupBundleについて</h2>
   <p>GroupBundle（グループバンドル）は、16個の英単語を、共通点のある4つのなかまに分ける無料の単語パズルです。意味のなかま（動物・色・天気など）のほかに、つづりのなかま（2文字の単語・同じ文字が2つ続く単語など）も出てきます。</p>
-  <p>単語は、WordSphere・WordNexus と共通の単語リストから選びます。答えが1つに決まるように、どのパズルも、16個の単語がそれぞれ1つのなかまにだけ当てはまるように作っています。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
+  <p>出題モードは「選んだ級中心」「全級ミックス」「チャレンジ」から選べます。チャレンジは、まちがえられるのが3回までです。単語は、WordSphere・WordNexus と共通の単語リストから選び、答えが1つに決まるように作っています。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
@@ -170,6 +172,7 @@ function toast(msg) { UI.toast(msg); } // 短いお知らせは全アプリ共�
 
 // ---- 級（全アプリ共通） ----
 let grade = "5";
+let mode = "standard"; // standard: 選んだ級中心 / mix: 全級 / challenge: まちがい3回まで
 { const sg = Store.grade(); if (sg && GRADES[sg.grade]) grade = sg.grade; }
 
 // ---- 記録：{ played: {級: 回数}, cleared: {級: 回数}, perfect: {級: 回数}, daily: {級: クリアした日} } ----
@@ -193,25 +196,27 @@ let game = null; // { level, daily, id, groups, tiles: [{ word, g }], selected: 
 
 function startGame(daily) {
   Speech.cancel(); Sfx.play("fanfare");
-  const level = grade, date = today();
-  const seed = daily ? `groupbundle-${level}-${date}` : `groupbundle-${level}-${Date.now()}-${Rand.int(1e9)}`;
-  const puzzle = BUNDLE.make(level, Rand.seeded(seed), WORDS, Rand.shuffle);
+  const level = grade, gameMode = mode, date = today();
+  const modeKey = gameMode === "mix" ? "all" : level;
+  const seed = daily ? `groupbundle-${gameMode}-${modeKey}-${date}` : `groupbundle-${gameMode}-${modeKey}-${Date.now()}-${Rand.int(1e9)}`;
+  const puzzle = BUNDLE.make(level, Rand.seeded(seed), WORDS, Rand.shuffle, gameMode);
   if (!puzzle) { toast("パズルを作れませんでした。もう一度押してください"); return; }
   const tiles = [];
   puzzle.groups.forEach((g, gi) => g.words.forEach(w => tiles.push({ w, g: gi })));
   game = {
-    level, daily, date, id: daily ? `daily-${level}-${date}` : seed, groups: puzzle.groups,
+    level, mode: gameMode, lives: gameMode === "challenge" ? 3 : LIVES, daily, date,
+    id: daily ? `daily-${gameMode}-${modeKey}-${date}` : seed, groups: puzzle.groups,
     tiles: Rand.shuffle(tiles), selected: [], solved: [], mistakes: 0, tried: new Set(), submits: 0, studyResult: null, over: false,
   };
   $("setup").hidden = true; $("play").hidden = false; $("result").hidden = true; $("acts").hidden = false; $("lead").hidden = false;
-  $("playLabel").textContent = `${GRADES[level]}・${daily ? `今日のパズル（${date.slice(5).replace("-", "/")}）` : "新しいパズル"}`;
+  $("playLabel").textContent = `${gameMode === "mix" ? "全級ミックス" : GRADES[level] + (gameMode === "challenge" ? "・チャレンジ" : "")}・${daily ? `今日のパズル（${date.slice(5).replace("-", "/")}）` : "新しいパズル"}`;
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function render() {
-  const left = LIVES - game.mistakes;
-  $("lives").innerHTML = `まちがえられるのは あと${left}回 ${Array.from({ length: LIVES }, (_, i) => `<span class="dot${i < left ? "" : " lost"}" aria-hidden="true"></span>`).join("")}`;
+  const lives = game.lives || LIVES, left = lives - game.mistakes;
+  $("lives").innerHTML = `まちがえられるのは あと${left}回 ${Array.from({ length: lives }, (_, i) => `<span class="dot${i < left ? "" : " lost"}" aria-hidden="true"></span>`).join("")}`;
   $("solved").innerHTML = game.solved.map((gi, k) => {
     const g = game.groups[gi];
     return `<div class="group c${k % 4}"><h3>${esc(g.name)}${g.spelling ? " <small>（つづりのなかま）</small>" : ""}</h3><div class="ws">${g.words.map(w => `<button class="w" data-say="${w.word}" aria-label="${esc(display(w))}（${esc(w.ja)}）を読み上げる"><b lang="en">${esc(display(w))}</b>${esc(w.ja.replace(/：.*/, ""))}</button>`).join("")}</div></div>`;
@@ -270,7 +275,7 @@ function submit() {
   toast(Object.values(count).includes(3) ? "おしい！ あと1つだけちがうよ" : "その4つは、なかまではないよ");
   render();
   document.querySelectorAll('.tile[aria-pressed="true"]').forEach(b => b.classList.add("shake"));
-  if (game.mistakes >= LIVES) setTimeout(() => finish(false), 450);
+  if (game.mistakes >= game.lives) setTimeout(() => finish(false), 450);
 }
 
 function finish(cleared) {
@@ -298,7 +303,14 @@ function finish(cleared) {
 // ---- はじめる画面 ----
 function renderSetup() {
   $("gradeOpts").innerHTML = ["5", "4", "3"].map(g => `<button class="opt" data-grade="${g}" aria-pressed="${g === grade}">${GRADES[g]}</button>`).join("");
-  $("gradeNote").textContent = grade === "5" ? "5級の単語だけで作ります。" : `${GRADES[grade]}の単語を中心に、やさしい級の単語もまぜて作ります。`;
+  $("modeOpts").innerHTML = [
+    ["standard", "選んだ級中心"], ["mix", "全級ミックス"], ["challenge", "チャレンジ"]
+  ].map(([id, name]) => `<button class="opt" data-mode="${id}" aria-pressed="${id === mode}">${name}</button>`).join("");
+  $("gradeNote").textContent = mode === "mix"
+    ? "5級・4級・3級の単語をまぜて作ります。"
+    : mode === "challenge"
+      ? `${GRADES[grade]}の単語を中心に、まちがえられるのは3回までです。`
+      : grade === "5" ? "5級の単語だけで作ります。" : `${GRADES[grade]}の単語を中心に、やさしい級の単語もまぜて作ります。`;
   const s = readStats(), n = k => (Number.isFinite(+s[k][grade]) ? +s[k][grade] : 0);
   const done = s.daily[grade] === today();
   $("stats").innerHTML = `${GRADES[grade]}：クリア <b>${n("cleared")}</b>回（ノーミス ${n("perfect")}回・遊んだ ${n("played")}回）${done ? "　✓ 今日のパズルはクリアずみ" : ""}`;
@@ -315,6 +327,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.tile) tapTile(+t.dataset.tile);
   else if (t.dataset.say) Speech.speak(t.dataset.say, { rate: 0.9 });
+  else if (t.dataset.mode) { mode = t.dataset.mode; renderSetup(); }
   else if (t.dataset.grade) {
     if (t.dataset.grade !== grade) { const g = GRADES[t.dataset.grade]; toast(Store.setGrade(t.dataset.grade) ? `${g}にしました。ほかのアプリも${g}ではじまります` : `${g}にしました`); } // 保存できなかったら、ほかのアプリのことは言わない
     grade = t.dataset.grade; renderSetup();

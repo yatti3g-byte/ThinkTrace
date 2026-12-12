@@ -84,6 +84,7 @@ const BUNDLE = (function () {
         return { id: t.id, name: t.name, spelling: !!t.test, words: list.slice(0, 4) };
       });
       const own = groups.reduce((n, g) => n + g.words.filter(w => w.grade === level).length, 0);
+      if (mode === "mix" && new Set(groups.flatMap(g => g.words.map(w => w.grade))).size !== 3) continue;
       if (mode !== "mix" && own < MIN_OWN[level]) continue;
       return { level, mode, groups };
     }

@@ -179,27 +179,27 @@ const PLAY = {
     ok(await page.locator("#methodChoices [role=\"radio\"]").count() === 0, "ThinkTrace：選択肢をラジオボタンとして扱わない");
     ok(await page.locator("#methodChoices[role=\"group\"]").count() === 1, "ThinkTrace：選択肢を通常のグループとしてまとめる");
     ok(await page.locator(".method-hint").isVisible(), "ThinkTrace：選択肢を押すと答えが決まる案内が見える");
-    let wrongAttempt = false;
-    for (let question = 0; question < 3 && !wrongAttempt; question++) {
-      const methodCount = await page.locator(".method").count();
-      const pos = question % methodCount;
-      const before = await page.evaluate(() => Study.state().today.n);
-      await page.locator(".method").nth(pos).click(); await page.waitForTimeout(120);
-      if (await page.locator(".method.mine").count() > 0) {
-        wrongAttempt = true;
-        ok(await page.evaluate(() => Study.state().today.n) === before + 1,
-          "ThinkTrace：まちがえた回答（.method.mine）で今日の学習が1回分ふえる");
-      } else if (question < 2) {
-        // いちばん良い考え方を選んだ場合は、次の位置を選ぶため次の問題へ進む。
-        await page.click("#nextBtn"); await page.waitForTimeout(120);
-      }
-    }
-    ok(wrongAttempt, "ThinkTrace：3問以内に、まちがえた考え方（.method.mine）を選べる");
+    const before = await page.evaluate(() => Study.state().today.n);
+    const wrongPos = await page.evaluate(() => perm.findIndex(i => i !== 0));
+    await page.locator(".method").nth(wrongPos).click(); await page.waitForTimeout(120);
+    ok(await page.locator(".method.mine").count() === 1, "ThinkTrace：まちがえた考え方を選ぶと、自分の選択が表示される");
+    ok(await page.evaluate(n => Study.state().today.n === n + 1, before), "ThinkTrace：まちがえた回答でも今日の学習が1回分ふえる");
     ok(((await page.textContent("#feedback")) || "").trim().length > 0, "ThinkTrace：考え方を1回タップすると、すぐに説明が出る");
     ok(await page.evaluate(() => document.activeElement?.id === "feedback"), "ThinkTrace：回答後に解説へフォーカスが移る");
     ok(await page.locator(".method:disabled").count() === 3, "ThinkTrace：回答後は選択肢が無効になり、二重回答を防ぐ");
+    // 2問目・3問目は正しい考え方を選び、3問目のあとに結果画面へ進む。
+    for (let q = 1; q < 3; q++) {
+      await page.click("#nextBtn"); await page.waitForTimeout(120);
+      const correctPos = await page.evaluate(() => perm.indexOf(0));
+      await page.locator(".method").nth(correctPos).click(); await page.waitForTimeout(120);
+    }
     await page.click("#nextBtn"); await page.waitForTimeout(150);
-    ok(await page.locator(".method").count() > 0, "ThinkTrace：次の問題に進める");
+    ok(await page.locator("#sumCard").isVisible(), "ThinkTrace：3問目のあとに結果画面が出る");
+    ok((await page.locator("#sumCard").textContent()).includes("おすすめの3問が終わりました"), "ThinkTrace：おすすめ3問のセット終了が明確に表示される");
+    ok(await page.locator('#sumCard [data-mode="rec"]').textContent() === "次のおすすめ3問へ", "ThinkTrace：続ける操作は次の3問だと分かる");
+    ok(await page.locator('#sumCard [data-go="home"]').textContent() === "今日はここまで", "ThinkTrace：今日は終わる操作が表示される");
+    await page.click('#sumCard [data-go="home"]'); await page.waitForTimeout(120);
+    ok(await page.locator("#home").isVisible(), "ThinkTrace：「今日はここまで」でホームに戻れる");
   },
   async threestep(page) {
     if (await page.isVisible("#introOk")) await page.click("#introOk");
@@ -294,14 +294,16 @@ const PLAY = {
     await tap([...g0.slice(0, 3), other]);
     await page.click("#submitBtn"); await page.waitForTimeout(150);
     ok(await page.evaluate(() => game.mistakes) === 1 && ((await page.textContent("#sdToast")) || "").includes("おしい"), "GroupBundle：3つ合っているときは「おしい」と出て、まちがいが1回ふえる");
+    ok(await page.evaluate(() => Study.state().today.n) === 1, "GroupBundle：最初の「これで決定」ですぐに今日の学習1回分になる");
     await page.click("#submitBtn"); await page.waitForTimeout(150);
     ok(await page.evaluate(() => game.mistakes) === 1 && ((await page.textContent("#sdToast")) || "").includes("もうためした"), "GroupBundle：同じ組み合わせは、まちがいに数えない");
+    ok(await page.evaluate(() => Study.state().today.n) === 1, "GroupBundle：同じパズルの再回答では学習回数が増えない");
     await page.click("#deselectBtn");
     ok(await page.locator('#grid .tile[aria-pressed="true"]').count() === 0, "GroupBundle：「全部はずす」で選んだ単語がもどる");
     // 4つのなかまを全部見つける
     for (let g = 0; g < 4; g++) { await tap(await groupIdx(g)); await page.click("#submitBtn"); await page.waitForTimeout(150); }
     ok(await page.locator("#solved .group").count() === 4 && await page.locator("#result").isVisible(), "GroupBundle：4つのなかまを見つけるとクリアになる");
-    ok(await page.evaluate(() => Study.state().today.n) === 1, "GroupBundle：パズルをおえると今日の学習1回分になる");
+    ok(await page.evaluate(() => Study.state().today.n) === 1, "GroupBundle：パズルをクリアしても最初の回答分だけを数える");
     ok(await page.evaluate(() => { const v = Store.read("groupBundleV1", {}); return v.cleared["5"] === 1 && v.played["5"] === 1 && v.daily["5"] === Study.today(); }), "GroupBundle：クリアした数を記録する");
     // 新しいパズルで4回まちがえる → 答えが出ておわる
     await page.click("#againBtn"); await page.waitForTimeout(200);
@@ -313,7 +315,7 @@ const PLAY = {
     }
     await page.waitForTimeout(600);
     ok(await page.locator("#result").isVisible() && await page.locator("#solved .group").count() === 4, "GroupBundle：4回まちがえると、答えが全部出ておわる");
-    ok(await page.evaluate(() => Study.state().today.n) === 2, "GroupBundle：クリアしなくても、決定を押したパズルは今日の学習1回分になる");
+    ok(await page.evaluate(() => Study.state().today.n) === 2, "GroupBundle：クリアできなくても、最初の回答で学習1回分だけを数える");
     await page.click("#backBtn");
     ok((await page.textContent("#stats")).includes("クリア 1回") && (await page.textContent("#stats")).includes("遊んだ 2回"), "GroupBundle：はじめの画面に級ごとの記録が出る");
   },

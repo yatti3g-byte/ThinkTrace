@@ -175,7 +175,7 @@ let grade = "5";
 let mode = "standard"; // standard: 選んだ級中心 / mix: 全級 / challenge: まちがい3回まで
 { const sg = Store.grade(); if (sg && GRADES[sg.grade]) grade = sg.grade; }
 
-// ---- 記録：{ played: {級: 回数}, cleared: {級: 回数}, perfect: {級: 回数}, daily: {級: クリアした日} } ----
+// ---- 記録：{ played / cleared / perfect / daily: {級またはmix: 回数・日付} } ----
 function readStats() {
   const v = Store.read(KEY, {});
   const obj = x => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
@@ -287,7 +287,7 @@ function finish(cleared) {
   render();
   Sfx.play(cleared ? "fanfare" : "finish");
   const perfect = cleared && game.mistakes === 0;
-  addStats(game.level, cleared, perfect, game.daily);
+  addStats(game.mode === "mix" ? "mix" : game.level, cleared, perfect, game.daily);
   $("acts").hidden = true; $("lead").hidden = true; $("result").hidden = false;
   $("resTitle").textContent = perfect ? "🎉 ノーミスでクリア！" : cleared ? "🎉 4つのなかまを全部見つけた！" : "🙌 ナイスチャレンジ！ 答えを見てみよう";
   $("resSub").textContent = cleared ? `まちがえた回数：${game.mistakes}回。上の単語を押すと、もう一度発音が聞けます。` : "上の色のわくが、4つのなかまの答えです。単語を押すと発音が聞けます。";
@@ -311,9 +311,10 @@ function renderSetup() {
     : mode === "challenge"
       ? `${GRADES[grade]}の単語を中心に、まちがえられるのは3回までです。`
       : grade === "5" ? "5級の単語だけで作ります。" : `${GRADES[grade]}の単語を中心に、やさしい級の単語もまぜて作ります。`;
-  const s = readStats(), n = k => (Number.isFinite(+s[k][grade]) ? +s[k][grade] : 0);
-  const done = s.daily[grade] === today();
-  $("stats").innerHTML = `${GRADES[grade]}：クリア <b>${n("cleared")}</b>回（ノーミス ${n("perfect")}回・遊んだ ${n("played")}回）${done ? "　✓ 今日のパズルを1つクリアずみ" : ""}`;
+  const s = readStats(), statKey = mode === "mix" ? "mix" : grade;
+  const n = k => (Number.isFinite(+s[k][statKey]) ? +s[k][statKey] : 0);
+  const done = s.daily[statKey] === today();
+  $("stats").innerHTML = `${mode === "mix" ? "全級ミックス" : GRADES[grade]}：クリア <b>${n("cleared")}</b>回（ノーミス ${n("perfect")}回・遊んだ ${n("played")}回）${done ? "　✓ 今日のパズルを1つクリアずみ" : ""}`;
 }
 function showSetup() {
   Speech.cancel(); game = null;

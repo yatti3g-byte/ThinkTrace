@@ -194,7 +194,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
       <li>級ボーナス：3級の単語 +2点・4級の単語 +1点</li>
     </ul>
     <h3>今日の学習</h3>
-    <ul><li>単語リストにある単語で答えた1ラウンドが、今日の学習1回分になります（StudyDesk の連続記録・今日の目標に入ります）。</li></ul>
+    <ul><li>ラウンドを終えて答えを確定すると、正解・不正解に関係なく今日の学習1回分になります。</li></ul>
   </div>
 </dialog>
 
@@ -402,14 +402,13 @@ function finishRound() {
   $("bestTitle").textContent = best.length ? `この9枚で作れる単語（最大 ${best[0].word.length}文字）` : "この9枚で作れる登録単語はありませんでした";
   $("bestList").innerHTML = best.map(b => `<button class="bw" data-say="${b.word}"><div><b lang="en">${esc(display(b))}</b><span class="g">${b.grade}級・${b.word.length}文字</span><p>${esc(b.pos)}・${esc(b.ja)}</p></div><span class="sp" aria-hidden="true">🔈</span></button>`).join("");
 
-  // 今日の学習（シリーズ共通）：単語リストにある単語で答えたラウンドを1回分
+  // ラウンドを終えて答えを確定したら、正解・不正解に関係なく1回分を記録する
   const note = $("studyNote");
-  if (sc.valid && sc.entry) {
-    const res = Study.record("wordnexus", `${s.id}-r${s.round}`, 1);
-    s.counted += 1;
-    note.className = "study-note ok"; note.textContent = "✅ 今日の学習1回分になりました";
-    StudyUI.notify(res, toast, studyUI);
-  } else { note.className = "study-note"; note.textContent = "単語リストにある単語で答えると、今日の学習1回分になります"; }
+  const res = Study.record("wordnexus", `${s.id}-r${s.round}`, 1);
+  if (res.counted) s.counted += 1;
+  note.className = "study-note ok";
+  note.textContent = res.counted ? "✅ このラウンドで今日の学習1回分になりました" : "このラウンドは今日の学習に数え済みです";
+  StudyUI.notify(res, toast, studyUI);
 
   $("resTotal").textContent = s.total;
   const last = s.round >= MODES[s.mode].rounds;

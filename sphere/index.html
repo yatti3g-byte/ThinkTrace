@@ -252,7 +252,7 @@ const cur = () => game.deck[game.idx];
 
 function startGame(daily) {
   Sfx.play("fanfare"); Speech.cancel();
-  game = { grade: pref.grade, daily, deck: buildDeck(pref.grade, daily), idx: 0, lap: 1, time: +pref.time, left: +pref.time, timer: null, playing: true, studyAdded: 0, date: dayStr(), id: daily ? `daily-${pref.grade}-${dayStr()}` : `random-${Date.now()}` };
+  game = { grade: pref.grade, daily, deck: buildDeck(pref.grade, daily), idx: 0, lap: 1, time: +pref.time, left: +pref.time, timer: null, playing: true, studyAdded: 0, date: dayStr() };
   $("start").hidden = true; $("result").hidden = true; $("game").hidden = false;
   $("answer").value = ""; $("feedback").textContent = "";
   renderRing(); renderQuestion(); renderStatus();

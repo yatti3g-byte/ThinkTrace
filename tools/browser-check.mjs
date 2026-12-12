@@ -281,6 +281,16 @@ const PLAY = {
     ok(await page.evaluate(() => Study.state().today.n) === 0, "WordNexus：文字を選ばずに終えたラウンドは学習回数に入らない");
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     await page.click("#autoBtn"); await page.waitForTimeout(200);
+    await page.evaluate(() => { pickTile(r.hand[0].id); clearWord(); });
+    await page.click("#submitBtn"); await page.waitForTimeout(150);
+    ok(await page.evaluate(() => Study.state().today.n) === 0, "WordNexus：1文字選んで「すべてもどす」で消したラウンドは学習回数に入らない");
+    await page.click("#nextBtn"); await page.waitForTimeout(150);
+    await page.click("#autoBtn"); await page.waitForTimeout(200);
+    await page.evaluate(() => pickTile(r.hand[0].id));
+    await page.click("#submitBtn"); await page.waitForTimeout(150);
+    ok(await page.evaluate(() => Study.state().today.n) === 0, "WordNexus：1文字だけ置いて答えたラウンドは学習回数に入らない");
+    await page.click("#nextBtn"); await page.waitForTimeout(150);
+    await page.click("#autoBtn"); await page.waitForTimeout(200);
     const invalid = await page.evaluate(() => {
       const tiles = r.hand.map((t, i) => ({ ch: t.ch, i }));
       for (const a of tiles) for (const b of tiles) {

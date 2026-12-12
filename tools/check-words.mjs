@@ -111,6 +111,7 @@ for (const g of GRADES) {
     if (!p) { err("GroupBundle 全級ミックス", `パズルを作れませんでした（${i}問目）`); break; }
     const all = p.groups.flatMap(g => g.words);
     if (p.groups.length !== 4 || all.length !== 16 || new Set(all.map(w => w.word)).size !== 16) err("GroupBundle 全級ミックス", "4つのなかま×4語（16語ちがう単語）になっていません");
+    if (new Set(all.map(w => w.grade)).size !== 3) err("GroupBundle 全級ミックス", "5級・4級・3級の単語がそろっていません");
     const themes = p.groups.map(g => BUNDLE.THEMES.find(t => t.id === g.id));
     for (const g of p.groups) for (const w of g.words) {
       if (!GRADES.includes(w.grade)) err("GroupBundle 全級ミックス", `${w.word} の級が正しくありません`);

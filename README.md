@@ -97,7 +97,7 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 | `shared/ui.js` | 短いお知らせ（`UI.toast`）とダイアログ（`UI.open`・`UI.close`）。ダイアログは外側・Esc・閉じるボタンで閉じ、閉じたら開く前のボタンにもどる |
 | `shared/rand.js` | 乱数とシャッフル（`Rand.shuffle`・`Rand.pick`・`Rand.int`）と、同じ文字からいつも同じ乱数を出す `Rand.seeded`（WordSphere の今日のチャレンジ） |
 | `shared/store.js` | 保存と読み込み（`Store`）。全アプリ共通の「選んだ級」（`Store.grade()`・`Store.setGrade()`）もここ（WordNexusは使わない）。ほかのタブが記録を変えたら知らせる `Store.watch()` と、記録のバックアップ（`Store.exportAll()`・`Store.importAll()`・`Store.undoImport()`）もある。4つのアプリと `shared/` は localStorage をこれを通して使う。キー名の一覧（`KEYS`）もここ。こわれた記録は `キー名_broken` に残す |
-| `shared/words.js` | 共通の単語リスト（1語1行）。級と訳はここだけで決める |
+| `shared/words.js` | 共通の単語リスト（1語1行）。級と訳はここで決める。WordNexusだけで使う2文字の基本単語は `nexus/words.js` に分ける |
 | `shared/study.js` | 連続記録・シールド・今日の目標（`Study`）。保存先は localStorage の `thinkTraceStudyV1`。「今日」の日付（`Study.today()`）も全アプリでこれを使う |
 | `shared/study-ui.js` | 連続記録とシールドの画面（`StudyUI`）。ボタン1つにつなぐだけで使える。いちばん下の「記録のバックアップ」で、4つのアプリの記録をファイルに書き出し・読み込みできる（読み込みはそっくり置きかえ。読み込む前の記録にもどせる） |
 | `shared/series-nav.js` | StudyDesk のロゴとアプリ名（ヘッダーの `<div id="seriesBrand">`）と、アプリの一覧・応援リンク（`<footer id="seriesFoot">`）。表記は `docs/BRAND.md` |
@@ -113,7 +113,7 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 A〜Z の26文字それぞれについて、日本語の意味から英単語を思い出してつづるクイズです。単語は `shared/words.js` から、その級の「その文字で始まる語」を選びます（Q・X・Y・Z は「その文字を含む語」も候補）。「今日のチャレンジ」は、日付と級が同じならだれでも同じ26問です。答えを確定した文字は、正解・不正解に関係なく1文字につき今日の学習1回分になります（同じ級・文字は1日1回まで）。設定と自己ベストは localStorage の `wordSphereV1` に保存します。
 
 ### WordNexus（`nexus/`）
-- 級は選ばず、StudyDesk共通の単語リストで答え合わせをする。プレイ中は候補を出さず、答えはラウンドのあとに確かめられる。
+- 級は選ばず、StudyDesk共通の単語リストと、WordNexus専用の2文字の基本単語で答え合わせをする。専用単語はWordSphereなどの出題には影響しない。プレイ中は候補を出さず、答えはラウンドのあとに確かめられる。
 
 配られた9枚のアルファベットで、できるだけ長い英単語を作るパズルです。級は選ばず、WordSphereと共有する `shared/words.js` の2〜9文字の語で答え合わせをします。プレイ中は候補を出さず、ラウンドのあとに、その9枚で作れるいちばん長い単語を意味・発音つきで見せます。「おまかせ」は6〜9文字の単語を種にして、作れる単語が多い9枚を最大24回探します。2文字以上ならべて答えると、正解・不正解に関係なく今日の学習1回分になります。設定と自己ベストは localStorage の `wordNexusV1` に保存します。
 

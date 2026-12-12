@@ -101,7 +101,7 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 | `shared/words.js` | WordSphere・WordNexus・GroupBundle が共有する単語リスト（1語1行）。級と訳はここで決める |
 | `shared/study.js` | 連続記録・シールド・今日の目標（`Study`）。保存先は localStorage の `thinkTraceStudyV1`。「今日」の日付（`Study.today()`）も全アプリでこれを使う |
 | `shared/study-ui.js` | 連続記録とシールドの画面（`StudyUI`）。ボタン1つにつなぐだけで使える。いちばん下の「記録のバックアップ」で、5つのアプリの記録をファイルに書き出し・読み込みできる（読み込みはそっくり置きかえ。読み込む前の記録にもどせる） |
-| `shared/series-nav.js` | StudyDesk のロゴとアプリ名（ヘッダーの `<div id="seriesBrand">`）と、アプリの一覧・応援リンク（`<footer id="seriesFoot">`）。表記は `docs/BRAND.md` |
+| `shared/series-nav.js` | StudyDesk のロゴとアプリ名（ヘッダーの `<div id="seriesBrand">`）と、アプリの一覧・応援リンク・同じ作者のポータル DugoutTools へのリンク（`<footer id="seriesFoot">`）。表記は `docs/BRAND.md` |
 | `shared/speech.js` | 英語の読み上げ（`Speech`）。端末にある英語の声を選んで読む Android の Chrome で、読み上げを止めた直後の読み上げが消えないよう、止めたあと少し待ってから読む。読み上げの音が出ない端末では、`tools/speech-test.html`（開発用。公開ページの `/ThinkTrace/tools/speech-test.html`）で、どの読み方なら音が出るかをしらべられる |
 | `shared/sfx.js` | 効果音（`Sfx`）。Web Audio で作る。消音の設定は全アプリ共通 |
 

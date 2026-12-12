@@ -17,6 +17,7 @@
   const base = me ? new URL("../", me.src).href : "./";
   const SERIES = "StudyDesk";
   const SUPPORT_URL = "https://buymeacoffee.com/formnote";
+  const PORTAL_URL = "https://yatti3g-byte.github.io/"; // 同じ作者のポータル（DugoutTools）。同じアドレスの中なので、同じタブで開く
   // tile：ロゴの4枚のうち、どれを濃い青にするか（0 左上・1 右上・2 左下・3 右下）。
   // 5つ目以降のアプリは tile を書かない（StudyDesk のロゴ＝4枚とも濃い青になり、アプリ名で区別する。docs/BRAND.md）
   const APPS = [
@@ -58,6 +59,9 @@
   .sd-apps svg{flex:none}
   .sd-foot .sd-support{color:var(--blue,#315fce);font-weight:750;text-decoration:none}
   .sd-foot .sd-support:hover{text-decoration:underline}
+  .sd-foot .sd-portal{color:var(--muted,#68758a);font-weight:700;text-decoration:none}
+  .sd-foot .sd-portal b{color:var(--ink,#172033)}
+  .sd-foot .sd-portal:hover{text-decoration:underline}
   .sd-foot .sd-legal{font-size:11px}
   .sd-warn{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--amberbg,#fff4df);color:var(--amber,#a86a13);font-size:13px;font-weight:700;line-height:1.6}
   /* スマホ：1行目にアプリ名と連続記録、2行目にそのアプリの道具（級・音・遊び方など） */
@@ -90,7 +94,8 @@
       }).join("");
       const head = `<p class="sd-me">${app ? `<b>${app.name}</b> · ` : ""}${SERIES}</p>`
         + `<nav aria-label="${SERIES}のアプリ"><p>${SERIES}のアプリ</p><ul class="sd-apps">${items}</ul></nav>`
-        + `<p><a class="sd-support" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ ${SERIES}を応援する</a></p>`;
+        + `<p><a class="sd-support" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ ${SERIES}を応援する</a></p>`
+        + `<p><a class="sd-portal" href="${PORTAL_URL}">同じ作者のサイト：<b>DugoutTools</b>（野球の無料ツール）</a></p>`;
       foot.insertAdjacentHTML("afterbegin", head);
     }
   }

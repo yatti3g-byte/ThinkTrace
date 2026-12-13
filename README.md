@@ -100,6 +100,7 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 | `shared/store.js` | 保存と読み込み（`Store`）。全アプリ共通の「選んだ級」（`Store.grade()`・`Store.setGrade()`）もここ（WordNexusは使わない）。ほかのタブが記録を変えたら知らせる `Store.watch()` と、記録のバックアップ（`Store.exportAll()`・`Store.importAll()`・`Store.undoImport()`）もある。5つのアプリと `shared/` は localStorage をこれを通して使う。キー名の一覧（`KEYS`）もここ。こわれた記録は `キー名_broken` に残す |
 | `shared/words.js` | WordSphere・WordNexus・GroupBundle が共有する単語リスト（1語1行）。級と訳はここで決める |
 | `shared/study.js` | 連続記録・シールド・今日の目標（`Study`）。保存先は localStorage の `thinkTraceStudyV1`。「今日」の日付（`Study.today()`）も全アプリでこれを使う |
+| `shared/word-cards.js` | 単語カード（`WordCards`）。WordSphere・WordNexus・GroupBundle で正解した単語がカードになり、別の日にもう一度正解すると★が増える（最大3）。まちがえた単語は「要復習」。保存先は localStorage の `wordCardsV1`（3つのアプリで共通）。ヘッダーの 📖 ボタンで開く |
 | `shared/study-ui.js` | 連続記録とシールドの画面（`StudyUI`）。ボタン1つにつなぐだけで使える。いちばん下の「記録のバックアップ」で、5つのアプリの記録をファイルに書き出し・読み込みできる（読み込みはそっくり置きかえ。読み込む前の記録にもどせる） |
 | `shared/series-nav.js` | StudyDesk のロゴとアプリ名（ヘッダーの `<div id="seriesBrand">`）と、アプリの一覧・応援リンク・同じ作者のポータル DugoutTools へのリンク（`<footer id="seriesFoot">`）。表記は `docs/BRAND.md` |
 | `shared/speech.js` | 英語の読み上げ（`Speech`）。端末にある英語の声を選んで読む Android の Chrome で、読み上げを止めた直後の読み上げが消えないよう、止めたあと少し待ってから読む。読み上げの音が出ない端末では、`tools/speech-test.html`（開発用。公開ページの `/ThinkTrace/tools/speech-test.html`）で、どの読み方なら音が出るかをしらべられる |

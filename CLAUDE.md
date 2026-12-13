@@ -10,7 +10,7 @@
 | WordNexus | `nexus/` | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字で最長の単語を作るパズル |
 | GroupBundle | `bundle/` | https://yatti3g-byte.github.io/ThinkTrace/bundle/ | 16個の英単語を4つのなかまに分けるパズル |
 
-共通の部品は `shared/` にあります（共通の見た目 `base.css`、保存と読み込み `store.js`、短いお知らせとダイアログ `ui.js`、乱数とシャッフル `rand.js`、単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、ロゴ・アプリ名・フッターのアプリ一覧 `series-nav.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。5つのアプリはどれも、ヘッダーにアプリのロゴと名前（`<div id="seriesBrand">`）と🔥連続記録・🛡️シールドのボタン、フッター（`<footer id="seriesFoot">`）にアプリの一覧を置く。ほかのアプリへのリンクはフッターの一覧だけにする。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
+共通の部品は `shared/` にあります（共通の見た目 `base.css`、保存と読み込み `store.js`、短いお知らせとダイアログ `ui.js`、乱数とシャッフル `rand.js`、単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、単語カード `word-cards.js`、ロゴ・アプリ名・フッターのアプリ一覧 `series-nav.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。5つのアプリはどれも、ヘッダーにアプリのロゴと名前（`<div id="seriesBrand">`）と🔥連続記録・🛡️シールドのボタン、フッター（`<footer id="seriesFoot">`）にアプリの一覧を置く。ほかのアプリへのリンクはフッターの一覧だけにする。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
 
 ## 作り方のルール
 
@@ -29,7 +29,7 @@
 記録はブラウザの localStorage にあり、全アプリが同じアドレス（`yatti3g-byte.github.io`）なので共有されています。
 
 - **保存と読み込みは `shared/store.js` の `Store` を通す。** ページで `localStorage` を直接さわらない（`Store.read`・`Store.write`・`Store.readText`・`Store.writeText`）。こわれた記録は `キー名_broken` に残り、保存できないブラウザではヘッダーの下にお知らせが出る。
-- **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）、`thinkTraceGrade`（ThinkTrace で選んだ級）、`wordSphereV1`（WordSphere の設定と自己ベスト）、`wordNexusV1`（WordNexus の設定と自己ベスト）、`groupBundleV1`（GroupBundle の級ごとのクリア数など）、`thinkTraceSfxMuted`（効果音の消音）、`thinkTraceSharedGrade`（全アプリ共通の選んだ級）、`thinkTraceBeforeRestore`（バックアップを読み込む前の記録。もとにもどす用）。シリーズ名が StudyDesk に変わっても、`thinkTrace…` で始まるキー名はそのまま使う（`studyDesk…` に変えない）。昔の ThinkTrace のキー（`thinkTraceV3`・`thinkTraceV2`・`thinkTraceProgress`・`thinkEnglishProgress`）は引き継ぎのために読むだけ。新しいキーを足すときは `shared/store.js` の `KEYS` とこの一覧に書く（`tools/test-store.mjs` が食い違いを止める）。
+- **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）、`thinkTraceGrade`（ThinkTrace で選んだ級）、`wordSphereV1`（WordSphere の設定と自己ベスト）、`wordNexusV1`（WordNexus の設定と自己ベスト）、`groupBundleV1`（GroupBundle の級ごとのクリア数など）、`wordCardsV1`（単語カード。WordSphere・WordNexus・GroupBundle で共通）、`thinkTraceSfxMuted`（効果音の消音）、`thinkTraceSharedGrade`（全アプリ共通の選んだ級）、`thinkTraceBeforeRestore`（バックアップを読み込む前の記録。もとにもどす用）。シリーズ名が StudyDesk に変わっても、`thinkTrace…` で始まるキー名はそのまま使う（`studyDesk…` に変えない）。昔の ThinkTrace のキー（`thinkTraceV3`・`thinkTraceV2`・`thinkTraceProgress`・`thinkEnglishProgress`）は引き継ぎのために読むだけ。新しいキーを足すときは `shared/store.js` の `KEYS` とこの一覧に書く（`tools/test-store.mjs` が食い違いを止める）。
 - **ほかのタブが記録を変えたら読み直す。** 同じアプリを2つのタブで開くと、古い記録のまま保存してほかのタブの進み具合を消してしまう。記録を画面の中に持っているページは `Store.watch(キー名, 読み直す関数)` を使う（ほかのタブが書いたとき・タブにもどってきたときに呼ばれる）。自己ベストのように「高いほうを残す」ものは、保存の前に保存済みの値と合わせる。
 - **バックアップ**（🔥のボタンの画面の「記録のバックアップ」）は、`Store.exportAll()`・`Store.importAll()`・`Store.undoImport()` を使う。`Store.KEYS`・`Store.LEGACY_KEYS` のキーを、保存されている文字のまま書き出す。新しいキーは `KEYS` に足せば、自動でバックアップに入る。読み込みはそっくり置きかえで、読み込む前の記録は `thinkTraceBeforeRestore` に残して「読み込む前の記録にもどす」でもどせる。読み込む前に、キーごとの中身の形を `Store.checkBackup()` で確かめる（`KEYS` にキーを足したら、`SHAPES` にも形を足す）。
 - **保存データの形を変えるとき** は、読み込むときに古い形を新しい形に直す処理を入れ、テストを書く。
@@ -74,6 +74,7 @@
 - **選んだ級は全アプリ共通**（`Store.grade()`・`Store.setGrade(g)`、保存先は `thinkTraceSharedGrade`）。ページを開いたときは共通の級を使い、利用者が級のボタンを押したときだけ `Store.setGrade` で書く（開いただけ・カードから別の級の問題を開いただけでは書かない）。WordNexus は級を選ばない（共通の級を使わない）。GroupBundle は共通の級を使う。
 - 学習の記録は、`Study.record("アプリ名", 問題の id)` で残す。アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`・`groupbundle`。
 - 日次目標は正解数ではなく学習への取り組みを数える。ThinkTrace・ThreeStepは回答が確定した問題ごとに `Study.record` を呼び、同じアプリ・同じ問題は1日1回分まで。WordSphereは空でない答えを確定した文字ごとに呼び、同じ級・文字は1日1回分まで（「あとで」は数えない）。WordNexusは2文字以上ならべて答えを確定したときに `Study.record` を呼び、単語リストにあるかどうかは問わない。2文字未満なら数えない。GroupBundleは最初に「これで決定」を押したときに、パズルの id で呼ぶ（途中でやめても記録し、同じパズルは1日1回分まで）。
+- **単語カード**（`shared/word-cards.js`）：WordSphere・WordNexus・GroupBundle は、単語に答えたら `WordCards.record({ word, result, app })` を呼ぶ（`result` は `"ok"`：正解・`"miss"`：まちがえた／答えられなかった・`"seen"`：見ただけ）。★は正解した日の数（別の日にもう一度正解すると増える。最大3）、最後が `miss` の単語は「要復習」。ヘッダーの 📖 ボタン（`WordCards.mount({ button })`）で、どのアプリからも同じカードを見られる。
 - **新しいアプリを足すとき**：次をすべて更新する。
   - `shared/study.js` の `APPS` と `shared/series-nav.js` の `APPS`（`shared/` を変えるので、全ページの版の番号も上げる）
   - `docs/BRAND.md` の一言説明の表（一覧の順番）。アプリ名は `docs/BRAND.md` の形にする

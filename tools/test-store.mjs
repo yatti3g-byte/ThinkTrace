@@ -212,7 +212,7 @@ const sources = ["index.html", "reading/index.html", "sphere/index.html", "nexus
 test("ページと shared/ で使っているキーは、すべて Store.KEYS か LEGACY_KEYS にある", () => {
   const unknown = [];
   for (const f of sources) {
-    for (const m of read(f).matchAll(/["'`]((?:thinkTrace|thinkEnglish|threeStep|wordSphere|wordNexus|groupBundle)[A-Za-z0-9]*)["'`]/g)) {
+    for (const m of read(f).matchAll(/["'`]((?:thinkTrace|thinkEnglish|threeStep|wordSphere|wordNexus|groupBundle|wordCards)[A-Za-z0-9]*)["'`]/g)) {
       if (!known.has(m[1])) unknown.push(`${f}: ${m[1]}`);
     }
   }

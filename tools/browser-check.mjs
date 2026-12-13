@@ -611,18 +611,21 @@ for (const app of APPS) {
   await page.reload(); await page.waitForTimeout(250);
   ok(await pressed("challenge") === "true", "GroupBundle：チャレンジを選んで開き直すと選択状態が戻る");
   await page.click("#newBtn"); await page.waitForTimeout(180);
-  const pick = await page.evaluate(() => {
-    const by = g => game.tiles.map((t, i) => t.g === g ? i : -1).filter(i => i >= 0);
-    return [by(0)[0], by(1)[0], by(2)[0], by(3)[0]];
-  });
-  for (const i of pick) await page.click(`#grid [data-tile="${i}"]`);
-  await page.click("#submitBtn"); await page.waitForTimeout(120);
-  await page.evaluate(() => finish(false));
+  for (let k = 0; k < 3; k++) {
+    const pick = await page.evaluate(k => {
+      const by = g => game.tiles.map((t, i) => t.g === g ? i : -1).filter(i => i >= 0);
+      return [by(0)[0], by(1)[0], by(2)[0], by(3)[k]];
+    }, k);
+    for (const i of pick) await page.click(`#grid [data-tile="${i}"]`);
+    await page.click("#submitBtn"); await page.waitForTimeout(150);
+    if (k < 2) await page.click("#deselectBtn");
+  }
+  await page.waitForTimeout(600);
   const afterFinish = await page.evaluate(() => {
     const v = Store.read("groupBundleV1", {});
-    return { mode: v.mode, played: v.played && v.played["challenge-5"], gameMode: game.mode };
+    return { mode: v.mode, played: v.played && v.played["challenge-5"], gameMode: game.mode, over: game.over };
   });
-  ok(afterFinish.mode === "challenge" && afterFinish.played === 1 && afterFinish.gameMode === "challenge", "GroupBundle：パズル終了後もchallengeとplayedの記録が両方残る");
+  ok(afterFinish.mode === "challenge" && afterFinish.played === 1 && afterFinish.gameMode === "challenge" && afterFinish.over, "GroupBundle：パズル終了後もchallengeとplayedの記録が両方残る");
   await page.evaluate(() => Store.write("groupBundleV1", { ...Store.read("groupBundleV1", {}), mode: "xyz" }));
   await page.reload(); await page.waitForTimeout(250);
   ok(await pressed("standard") === "true", "GroupBundle：知らないmode値でもエラーにならず選んだ級中心ではじまる");

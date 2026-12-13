@@ -160,6 +160,18 @@ async function checkLayout(app, page, view) {
   const consent = page.locator("#aiConsultDialog");
   const consentText = await consent.textContent();
   ok(await consent.isVisible() && consentText.includes("送るかどうかは、共有先で自分で決めます") && consentText.includes("学習の記録は送りません") && consentText.includes("年齢のルール") && consentText.includes("おうちの人"), `${app.name}：共有前に確認と年齢の注意が表示される`);
+  if (view.width === 390) {
+    const dialogLayout = await page.evaluate(() => {
+      const title = document.querySelector("#aiConsultTitle").getBoundingClientRect();
+      const close = document.querySelector("#aiConsultDialog .ai-x").getBoundingClientRect();
+      const body = document.querySelector("#aiConsultDialog .ai-body");
+      const style = getComputedStyle(body);
+      return { sameRow: Math.abs((title.top + title.bottom) / 2 - (close.top + close.bottom) / 2) < 12,
+        paddingLeft: parseFloat(style.paddingLeft), paddingRight: parseFloat(style.paddingRight) };
+    });
+    ok(dialogLayout.sameRow, `${app.name}：相談ダイアログの見出しと✕が同じ行にある`);
+    ok(dialogLayout.paddingLeft >= 12 && dialogLayout.paddingRight >= 12, `${app.name}：相談ダイアログ本文に左右の余白がある`);
+  }
   await consent.locator("#aiConsultCancel").click();
   ok(!await consent.isVisible() && !await page.evaluate(() => window.__sharedConsult), `${app.name}：「やめる」では共有しない`);
   await page.click("#aiConsultBtn");
@@ -198,6 +210,12 @@ const PLAY = {
     // pickMethods は [0, ...] を返すため、正しい考え方が先頭になるよう固定する。
     await page.evaluate(() => { window.__shuffle = Rand.shuffle; Rand.shuffle = a => [...a]; });
     await page.click("#startBtn"); await page.waitForTimeout(200);
+    const emptyProblemOmitted = await page.evaluate(() => {
+      const q = sess.list[sess.i], saved = q.p; q.p = "";
+      const prompt = StudyDeskAIConsult.makePrompt(); q.p = saved;
+      return !prompt.includes("問題文：");
+    });
+    ok(emptyProblemOmitted, "ThinkTrace：問題文がないときは「問題文：」を出さない");
     ok(await page.locator("#dots i").count() === 3, "ThinkTrace：1回の出題は3問");
     ok(await page.locator("#submitMethod").count() === 0, "ThinkTrace：決定ボタンが表示されない");
     ok(await page.locator("#methodChoices [role=\"radio\"]").count() === 0, "ThinkTrace：選択肢をラジオボタンとして扱わない");
@@ -320,10 +338,15 @@ const PLAY = {
     }), "WordSphere：2文字の24語は空らんつきの意味で出題され、答えの単語を含まない");
     ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
+    const beforePrompt = await page.evaluate(() => StudyDeskAIConsult.makePrompt());
+    ok(!beforePrompt.includes("文字目"), "WordSphere：答える前の相談文に位置のヒント（文字目）を含めない");
     const before = await page.evaluate(() => Study.state().today.n);
     await page.evaluate(() => { document.getElementById("answer").value = "wronganswer"; });
     await page.click("#answerBtn"); await page.waitForTimeout(150);
     ok(await page.evaluate(() => game.deck.some(d => d.typed === "wronganswer" && d.status === "wrong")), "WordSphere：わざとまちがえた答えが不正解として扱われる");
+    const afterPrompt = await page.evaluate(() => StudyDeskAIConsult.makePrompt());
+    ok(afterPrompt.includes("さっき答えた問題") && afterPrompt.includes("文字目") && afterPrompt.includes("自分の答え：wronganswer"),
+      "WordSphere：回答後は見出し・文字の位置・自分の答えが相談文に入る");
     ok(await page.evaluate(() => Study.state().today.n) === before + 1, "WordSphere：まちがえても答えを確定した1文字が今日の学習1回分になる");
   },
   async groupbundle(page) {

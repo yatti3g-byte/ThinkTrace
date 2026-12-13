@@ -21,9 +21,13 @@
 
   function learningContext() {
     const rootEl = document.querySelector("main") || document.querySelector(".app") || document.body;
-    const clone = rootEl.cloneNode(true);
-    clone.querySelectorAll("header, footer, nav, script, style, [hidden], [aria-hidden='true']").forEach(el => el.remove());
-    const lines = (clone.innerText || clone.textContent || "")
+    const visibleText = rootEl.matches("main")
+      ? rootEl.innerText
+      : [...rootEl.children]
+        .filter(el => !/^(HEADER|FOOTER|NAV|SCRIPT|STYLE)$/.test(el.tagName) && isVisible(el))
+        .map(el => el.innerText)
+        .join("\n");
+    const lines = (visibleText || "")
       .split("\n")
       .map(line => line.replace(/\s+/g, " ").trim())
       .filter(Boolean);

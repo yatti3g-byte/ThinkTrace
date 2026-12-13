@@ -157,9 +157,17 @@ async function checkLayout(app, page, view) {
   });
   ok(await page.locator("#aiConsultBtn").isVisible(), "AIに相談ボタンが見える");
   await page.click("#aiConsultBtn");
+  const consent = page.locator("#aiConsultDialog");
+  const consentText = await consent.textContent();
+  ok(await consent.isVisible() && consentText.includes("送るかどうかは、共有先で自分で決めます") && consentText.includes("学習の記録は送りません") && consentText.includes("年齢のルール") && consentText.includes("おうちの人"), `${app.name}：共有前に確認と年齢の注意が表示される`);
+  await consent.locator("#aiConsultCancel").click();
+  ok(!await consent.isVisible() && !await page.evaluate(() => window.__sharedConsult), `${app.name}：「やめる」では共有しない`);
+  await page.click("#aiConsultBtn");
+  await consent.locator("#aiConsultShare").click();
   const sharedConsult = await page.evaluate(() => window.__sharedConsult || null);
-  ok(!!sharedConsult && sharedConsult.title === "StudyDeskの学習相談", "AI相談でOS共有機能を呼び出す");
-  ok(!!sharedConsult && sharedConsult.text.includes(app.name) && sharedConsult.text.includes("今の学習画面"), "AI相談文にアプリ名と学習画面の情報が入る");
+  ok(!!sharedConsult && sharedConsult.title === "StudyDeskの学習相談", "「共有する」でOS共有機能を呼び出す");
+  ok(!!sharedConsult && sharedConsult.text.includes(app.name) && sharedConsult.text.includes("今の学習内容"), "AI相談文にアプリ名と学習内容が入る");
+  ok(!!sharedConsult && !sharedConsult.text.includes(app.name + "について") && !sharedConsult.text.includes("日本英語検定協会") && !sharedConsult.text.includes("DugoutTools") && !sharedConsult.text.includes("はじめての人へ"), `${app.name}：紹介文・フッター・初回案内を相談文に含めない`);
   ok(r.brandName === app.name, `ヘッダーのアプリ名が「${app.name}」（いま: ${r.brandName}）`);
   ok(r.logo, "ヘッダーにロゴがある");
   ok(r.streak, "🔥連続記録のボタンが見える");
@@ -203,6 +211,11 @@ const PLAY = {
     ok(((await page.textContent("#feedback")) || "").trim().length > 0, "ThinkTrace：考え方を1回タップすると、すぐに説明が出る");
     ok(await page.evaluate(() => document.activeElement?.id === "feedback"), "ThinkTrace：回答後に解説へフォーカスが移る");
     ok(await page.locator(".method:disabled").count() === 3, "ThinkTrace：回答後は選択肢が無効になり、二重回答を防ぐ");
+    const thinkContext = await page.evaluate(() => {
+      const q = sess.list[sess.i];
+      return { prompt: StudyDeskAIConsult.makePrompt(), selected: q.m[perm[selected]], best: q.m[0], explanation: q.e };
+    });
+    ok(thinkContext.prompt.includes("選んだ考え方：" + thinkContext.selected) && thinkContext.prompt.includes("いちばん良い考え方：" + thinkContext.best) && thinkContext.prompt.includes(thinkContext.explanation), "ThinkTrace：回答後の選んだ考え方・最良の考え方・説明が相談文に入る");
     // 2問目・3問目は正しい考え方を選び、3問目のあとに結果画面へ進む。
     for (let q = 1; q < 3; q++) {
       await page.click("#nextBtn"); await page.waitForTimeout(120);
@@ -276,6 +289,11 @@ const PLAY = {
     await page.click(`[data-choice="${i}"]`); await page.waitForTimeout(300);
     ok(await page.locator(".choice.wrong").count() === 1, "ThreeStep：選んだ答えがまちがいとして表示される");
     ok(await page.evaluate(() => Study.state().today.n) === before + 1, "ThreeStep：わざとまちがえた答えでも今日の学習が1回分ふえる");
+    const readingContext = await page.evaluate(() => {
+      const q = cur();
+      return { prompt: StudyDeskAIConsult.makePrompt(), selected: q.choices[aiConsultSelectedChoice], correct: q.choices[q.answerIndex], translations: q.translations.join("\\n") };
+    });
+    ok(readingContext.prompt.includes("選んだ答え：" + readingContext.selected) && readingContext.prompt.includes("正解：" + readingContext.correct) && readingContext.prompt.includes(readingContext.translations), "ThreeStep：回答後の選んだ答え・正解・和訳が相談文に入る");
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     ok(await page.locator("[data-choice]").count() > 0, "ThreeStep：次の問題に進める");
   },

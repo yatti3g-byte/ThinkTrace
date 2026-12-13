@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../icons/wordsphere-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="WordSphere">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026121304">
+<link rel="stylesheet" href="../shared/base.css?v=2026121305">
 <style>
 
 a{color:var(--blue)}
@@ -175,6 +175,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
   <h2>WordSphereについて</h2>
   <p>WordSphere（ワードスフィア）は、英検5級・4級・3級の英単語を、日本語の意味から思い出してつづる無料のスペリングクイズです。A〜Zの26文字それぞれについて1語ずつ出ます。Q・X・Y・Z のように、その文字で始まる単語が少ない文字は「その文字を含む単語」も出ます。</p>
   <p>単語はStudyDesk共通の単語リスト（<span id="wordCount"></span>）から出ます。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
+  <p class="ai-consult-note">AIに相談すると、いまの問題だけを相談文にまとめ、学習の記録は送りません（送るかどうかは共有先で自分で決めます）。AIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使いましょう。</p>
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
@@ -195,17 +196,17 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 </dialog>
 
 
-<script src="../shared/store.js?v=2026121304"></script>
-<script src="../shared/ui.js?v=2026121304"></script>
-<script src="../shared/rand.js?v=2026121304"></script>
-<script src="../shared/words.js?v=2026121304"></script>
-<script src="../shared/study.js?v=2026121304"></script>
-<script src="../shared/study-ui.js?v=2026121304"></script>
-<script src="../shared/speech.js?v=2026121304"></script>
-<script src="../shared/sfx.js?v=2026121304"></script>
-<script src="../shared/word-cards.js?v=2026121304"></script>
-<script src="../shared/series-nav.js?v=2026121304" data-app="wordsphere"></script>
-<script src="../shared/ai-consult.js?v=2026121304" data-app="wordsphere"></script>
+<script src="../shared/store.js?v=2026121305"></script>
+<script src="../shared/ui.js?v=2026121305"></script>
+<script src="../shared/rand.js?v=2026121305"></script>
+<script src="../shared/words.js?v=2026121305"></script>
+<script src="../shared/study.js?v=2026121305"></script>
+<script src="../shared/study-ui.js?v=2026121305"></script>
+<script src="../shared/speech.js?v=2026121305"></script>
+<script src="../shared/sfx.js?v=2026121305"></script>
+<script src="../shared/word-cards.js?v=2026121305"></script>
+<script src="../shared/series-nav.js?v=2026121305" data-app="wordsphere"></script>
+<script src="../shared/ai-consult.js?v=2026121305" data-app="wordsphere"></script>
 <script>
 const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");
@@ -254,6 +255,7 @@ let game = null;
 const cur = () => game.deck[game.idx];
 
 function startGame(daily) {
+  aiConsultLastAnswered = null;
   Sfx.play("fanfare"); Speech.cancel();
   game = { grade: pref.grade, daily, deck: buildDeck(pref.grade, daily), idx: 0, lap: 1, time: +pref.time, left: +pref.time, timer: null, playing: true, studyAdded: 0, date: dayStr() };
   $("start").hidden = true; $("result").hidden = true; $("game").hidden = false;
@@ -339,7 +341,7 @@ function answer() {
   const v = $("answer").value.trim().toLowerCase();
   if (!v) { feedback("英単語を入れてから「答える」を押そう", "pass"); return; }
   const d = cur(), node = $(`node-${game.idx}`);
-  d.typed = v;
+  d.typed = v; aiConsultLastAnswered = { ...d, typed: v };
   const study = Study.record("wordsphere", `${game.grade}-${d.char}`);
   if (study.counted) { game.studyAdded += 1; StudyUI.notify(study, toast, studyUI); }
   if (pref.voice) Speech.speak(d.word, { rate: 0.9 });
@@ -486,6 +488,18 @@ studyUI.setToast(toast);
 WordCards.mount({ button: $("cardsBtn") }); // 単語カード（WordSphere・WordNexus・GroupBundle で共通）
 $("wordCount").textContent = `${WORDS.length}語。5級 ${WORDS.filter(w => w.grade === "5").length}語・4級 ${WORDS.filter(w => w.grade === "4").length}語・3級 ${WORDS.filter(w => w.grade === "3").length}語`;
 renderSetup(); renderInputMode(); renderToggles();
+
+let aiConsultLastAnswered = null;
+StudyDeskAIConsult.setContext(() => {
+  const d = aiConsultLastAnswered || (game ? cur() : null);
+  if (!d) return "まだ問題を開いていません。";
+  const position = d.word.indexOf(d.char) + 1;
+  const lines = ["日本語の意味：" + d.ja,
+    "問題の文字：" + d.char.toUpperCase() + "（" + (d.type === "contains" ? "単語の中に含む" : "単語の先頭") + "）",
+    "単語の中の位置：" + position + "文字目"];
+  if (d.typed) lines.push("自分の答え：" + d.typed, "正解：" + d.word);
+  return lines.join("\n");
+});
 </script>
 </body>
 </html>

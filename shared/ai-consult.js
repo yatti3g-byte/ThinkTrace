@@ -1,47 +1,36 @@
 // StudyDesk 共通の外部AI相談
-// 学習画面の表示内容を相談文にまとめ、OS標準の共有機能へ渡す。
-// 外部AIへの送信は利用者が共有先で行う。学習記録や localStorage は読み取らない。
+// いまの学習内容だけを相談文にまとめ、利用者が確認してから共有する。
+// 学習記録や localStorage は読み取らない。
 (function (root) {
   "use strict";
-
   const script = document.currentScript;
   const appId = script && script.dataset.app;
-  const APP_NAMES = {
-    thinktrace: "ThinkTrace",
-    threestep: "ThreeStep",
-    wordsphere: "WordSphere",
-    wordnexus: "WordNexus",
-    groupbundle: "GroupBundle",
-  };
+  const APP_NAMES = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle" };
   const appName = APP_NAMES[appId] || "StudyDesk";
+  const CONSENT_TEXT = "いまの画面の問題を、AIに相談するための文にします。送るかどうかは、共有先で自分で決めます。学習の記録は送りません。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
+  let contextProvider = null, dialog = null;
 
-  function isVisible(el) {
-    return !!(el && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
-  }
-
-  function learningContext() {
+  function fallbackContext() {
     const rootEl = document.querySelector("main") || document.querySelector(".app") || document.body;
-    const visibleText = rootEl.matches("main")
-      ? rootEl.innerText
-      : [...rootEl.children]
-        .filter(el => !/^(HEADER|FOOTER|NAV|SCRIPT|STYLE)$/.test(el.tagName) && isVisible(el))
-        .map(el => el.innerText)
-        .join("\n");
-    const lines = (visibleText || "")
-      .split("\n")
-      .map(line => line.replace(/\s+/g, " ").trim())
-      .filter(Boolean);
+    const clone = rootEl.cloneNode(true);
+    clone.querySelectorAll(".about, footer, dialog, button, .btn, .pill, [role='button'], script, style, #intro, [id*='intro']").forEach(el => el.remove());
+    const lines = (clone.innerText || "").split("\n").map(line => line.replace(/\s+/g, " ").trim())
+      .filter(line => line && !line.includes("はじめての人へ"));
     const values = [];
     rootEl.querySelectorAll("input:not([type='hidden']), textarea, select").forEach(el => {
-      if (!isVisible(el) || el.disabled) return;
+      if (el.disabled || el.closest("dialog, .about, footer, #intro")) return;
       if ((el.type === "checkbox" || el.type === "radio") && !el.checked) return;
-      const value = el.value && el.value.trim();
-      if (value) values.push(value);
+      const value = el.value && el.value.trim(); if (value) values.push(value);
     });
-    const text = [...lines, ...values].join("\n").replace(/\n{3,}/g, "\n\n");
-    return text.slice(0, 5000) || "学習画面から取得できる問題・回答情報はありません。";
+    return [...lines, ...values].join("\n").slice(0, 5000) || "学習画面から取得できる問題・回答情報はありません。";
   }
-
+  function learningContext() {
+    if (typeof contextProvider === "function") {
+      try { const value = contextProvider(); if (typeof value === "string" && value.trim()) return value.trim().slice(0, 5000); }
+      catch (_) { /* 取得できない場合だけ画面の文字を使う */ }
+    }
+    return fallbackContext();
+  }
   function makePrompt() {
     return [
       "【StudyDeskの学習相談】",
@@ -49,75 +38,49 @@
       "学習者は英検5級・4級・3級を学ぶ中学生を想定し、難しい言葉を避けて説明してください。",
       "学習者が自分で考えることを大切にしてください。すぐに正解だけを伝えるのではなく、必要なら小さなヒントや問いかけから始めてください。ただし、説明を求められたら、理由も含めてきちんと答えてください。",
       "間違いを責めず、できている点を認めてください。画面にない学習履歴や情報を知っているふりはせず、不明な点は質問してください。",
-      "",
-      "【学習アプリ】" + appName,
-      "【今の学習画面】",
-      learningContext(),
-      "",
+      "", "【学習アプリ】" + appName, "【今の学習内容】", learningContext(), "",
       "この学習内容を踏まえて、学習者の相談に乗ってください。まずは画面の内容を短く確認し、会話を始めてください。",
     ].join("\n");
   }
-
-  function toast(message) {
-    if (root.UI && typeof root.UI.toast === "function") root.UI.toast(message);
-  }
-
+  function toast(message) { if (root.UI && typeof root.UI.toast === "function") root.UI.toast(message); }
   async function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    let copied = false;
-    try { copied = document.execCommand("copy"); } catch (_) {}
-    area.remove();
-    return copied;
+    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    const area = document.createElement("textarea"); area.value = text; area.setAttribute("readonly", "");
+    area.style.position = "fixed"; area.style.opacity = "0"; document.body.appendChild(area); area.select();
+    let copied = false; try { copied = document.execCommand("copy"); } catch (_) {} area.remove(); return copied;
   }
-
-  async function consult() {
+  async function share() {
     const text = makePrompt();
     if (typeof navigator.share === "function") {
-      try {
-        await navigator.share({ title: "StudyDeskの学習相談", text });
-        return;
-      } catch (error) {
-        if (error && error.name === "AbortError") return;
-      }
+      try { await navigator.share({ title: "StudyDeskの学習相談", text }); return; }
+      catch (error) { if (error && error.name === "AbortError") return; }
     }
     try {
-      if (await copyText(text)) {
-        toast("相談文をコピーしました。AIを開いて貼り付けてください。");
-      } else {
-        toast("相談文をコピーできませんでした。もう一度お試しください。");
-      }
-    } catch (_) {
-      toast("相談文をコピーできませんでした。もう一度お試しください。");
-    }
+      if (await copyText(text)) toast("相談文をコピーしました。AIを開いて貼り付けてください。");
+      else toast("相談文をコピーできませんでした。もう一度お試しください。");
+    } catch (_) { toast("相談文をコピーできませんでした。もう一度お試しください。"); }
   }
-
+  function buildDialog() {
+    if (dialog) return dialog;
+    dialog = document.createElement("dialog"); dialog.id = "aiConsultDialog"; dialog.className = "sd-dialog";
+    dialog.setAttribute("aria-labelledby", "aiConsultTitle");
+    dialog.innerHTML = `<div class="dlg-head"><h2 id="aiConsultTitle">AIに相談する前に</h2><button class="x" type="button" data-close aria-label="閉じる">✕</button></div>
+      <div class="dlg-body"><p class="ai-consult-consent" style="white-space:pre-line"></p>
+      <div class="dlg-actions" style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+      <button class="btn secondary" type="button" id="aiConsultCancel" data-close>やめる</button>
+      <button class="btn" type="button" id="aiConsultShare">共有する</button></div></div>`;
+    dialog.querySelector(".ai-consult-consent").textContent = CONSENT_TEXT; document.body.appendChild(dialog);
+    dialog.querySelector("#aiConsultShare").addEventListener("click", () => { if (root.UI) root.UI.close(dialog); else dialog.close(); share(); });
+    return dialog;
+  }
+  function consult() { const d = buildDialog(); if (root.UI && typeof root.UI.open === "function") root.UI.open(d); else d.showModal(); }
   function mount() {
     const headerRight = document.querySelector("header .header-right");
     if (!headerRight || headerRight.querySelector("#aiConsultBtn")) return;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "pill";
-    button.id = "aiConsultBtn";
-    button.textContent = "AIに相談";
-    button.setAttribute("aria-label", "学習内容を使ってAIに相談する");
-    button.addEventListener("click", consult);
-    headerRight.appendChild(button);
+    const button = document.createElement("button"); button.type = "button"; button.className = "pill";
+    button.id = "aiConsultBtn"; button.textContent = "AIに相談"; button.setAttribute("aria-label", "学習内容を使ってAIに相談する");
+    button.addEventListener("click", consult); headerRight.appendChild(button);
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mount, { once: true });
-  } else {
-    mount();
-  }
-  root.StudyDeskAIConsult = { makePrompt };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once:true }); else mount();
+  root.StudyDeskAIConsult = { makePrompt, setContext(fn) { contextProvider = typeof fn === "function" ? fn : null; } };
 })(window);

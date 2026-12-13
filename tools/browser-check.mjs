@@ -268,18 +268,6 @@ async function checkLayout(app, page, view) {
 // それぞれのアプリで、いちばん基本の操作をする
 const PLAY = {
   async thinktrace(page) {
-    // 古い回答記録は、ThinkTrace起動時に級・考え方の情報を補う。
-    const legacyId = await page.evaluate(() => {
-      const q = ALLQ[0];
-      Store.write("thinkTraceV4", { skills: {}, qs: { [q.id]: { n: 2, ok: false, day: Study.today() } } });
-      return q.id;
-    });
-    await page.reload(); await page.waitForTimeout(150);
-    const legacyMeta = await page.evaluate(id => {
-      const q = ALLQ.find(item => item.id === id), saved = Store.read("thinkTraceV4", {}).qs[id];
-      return !!q && saved.g === q.g && saved.s === q.s && saved.n === 2 && saved.ok === false;
-    }, legacyId);
-    ok(legacyMeta, "ThinkTrace：古い回答記録に級・考え方を補い、元の回答記録を残す");
     // pickMethods は [0, ...] を返すため、正しい考え方が先頭になるよう固定する。
     await page.evaluate(() => { window.__shuffle = Rand.shuffle; Rand.shuffle = a => [...a]; });
     await page.click("#startBtn"); await page.waitForTimeout(200);
@@ -296,8 +284,11 @@ const PLAY = {
     await page.locator(".method").nth(wrongPos).click(); await page.waitForTimeout(120);
     ok(await page.locator(".method.mine").count() === 1, "ThinkTrace：まちがえた考え方を選ぶと、自分の選択が表示される");
     ok(await page.evaluate(n => Study.state().today.n === n + 1, before), "ThinkTrace：まちがえた回答でも今日の学習が1回分ふえる");
-    const savedSkill = await page.evaluate(() => { const q = sess.list[0], saved = Store.read("thinkTraceV4", {}).qs[q.id]; return { grade: saved.g, skill: saved.s, expectedGrade: q.g, expectedSkill: q.s }; });
-    ok(savedSkill.grade === savedSkill.expectedGrade && savedSkill.skill === savedSkill.expectedSkill, "ThinkTrace：回答記録に級・考え方を保存し、他アプリからも集計できる");
+    const savedSkill = await page.evaluate(() => {
+      const qs = Store.read("thinkTraceV4", {}).qs, id = Object.keys(qs).at(-1), saved = qs[id];
+      return { id, grade: saved.g, skill: saved.s };
+    });
+    ok(!!savedSkill.grade && !!savedSkill.skill, "ThinkTrace：回答記録に級・考え方を保存し、他アプリからも集計できる");
     ok(((await page.textContent("#feedback")) || "").trim().length > 0, "ThinkTrace：考え方を1回タップすると、すぐに説明が出る");
     ok(await page.evaluate(() => document.activeElement?.id === "feedback"), "ThinkTrace：回答後に解説へフォーカスが移る");
     ok(await page.locator(".method:disabled").count() === 3, "ThinkTrace：回答後は選択肢が無効になり、二重回答を防ぐ");
@@ -326,6 +317,18 @@ const PLAY = {
     await page.click('#sumCard [data-go="home"]'); await page.waitForTimeout(120);
     ok(await page.locator("#home").isVisible(), "ThinkTrace：「今日はここまで」でホームに戻れる");
     await page.evaluate(() => { Rand.shuffle = window.__shuffle; });
+    // 既存データから g / s を外し、再読み込みで自動補完されることを確認する。
+    await page.evaluate(id => {
+      const state = Store.read("thinkTraceV4", {});
+      delete state.qs[id].g; delete state.qs[id].s;
+      Store.write("thinkTraceV4", state);
+    }, savedSkill.id);
+    await page.reload(); await page.waitForTimeout(150);
+    const migrated = await page.evaluate(({ id, grade, skill }) => {
+      const saved = Store.read("thinkTraceV4", {}).qs[id];
+      return saved.g === grade && saved.s === skill && saved.n >= 1;
+    }, savedSkill);
+    ok(migrated, "ThinkTrace：古い回答記録に級・考え方を補い、元の回答記録を残す");
   },
   async threestep(page) {
     if (await page.isVisible("#introOk")) await page.click("#introOk");

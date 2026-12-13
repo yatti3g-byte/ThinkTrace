@@ -126,6 +126,7 @@ async function checkLayout(app, page, view) {
       footVisible: visible(foot),
       legal: !!foot && foot.textContent.includes("日本英語検定協会の登録商標です"),
       support: !!(foot && foot.querySelector(".sd-support")),
+      portal: (() => { const a = foot && foot.querySelector("a.sd-portal"); return !!a && a.getAttribute("href") === "https://yatti3g-byte.github.io/" && !a.closest(".sd-apps") && !a.target; })(),
       icon: !!document.querySelector('link[rel="icon"]'),
       warn: !!document.getElementById("sdWarn"),
       overflow: document.documentElement.scrollWidth - innerWidth,
@@ -160,6 +161,7 @@ async function checkLayout(app, page, view) {
   ok(r.current.includes(app.name) && r.current.includes("いまここ"), "フッターで今のアプリに「いまここ」");
   ok(r.legal, "フッターに商標の文がある");
   ok(r.support, "フッターに応援リンクがある");
+  ok(r.portal, "フッターに DugoutTools へのリンクがある（アプリの一覧の外・同じタブで開く）");
   ok(r.icon, "ファビコンがある");
   ok(!r.warn, "保存できるブラウザでは、保存できないお知らせは出ない");
   ok(r.overflow <= 0, `横にはみ出さない（${r.overflow}px はみ出し）`);

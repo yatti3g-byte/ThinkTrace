@@ -50,9 +50,10 @@ ThinkTrace　ThreeStep　WordSphere　WordNexus　GroupBundle
 1. 「ThinkTrace · StudyDesk」（今のアプリ · シリーズ名）
 2. StudyDeskのアプリ（上の表の5つ。説明つき）
 3. ☕ StudyDeskを応援する（https://buymeacoffee.com/formnote）
-4. 「英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。」（英文があるアプリは「英文はすべて学習用に作成したものです。」も）
+4. 同じ作者のサイト：DugoutTools（野球の無料ツール）（https://yatti3g-byte.github.io/。同じアドレスの中なので同じタブで開く。アプリの一覧には入れない）
+5. 「英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。」（英文があるアプリは「英文はすべて学習用に作成したものです。」も）
 
-1〜3は `shared/series-nav.js` が出す。4はページの `<footer id="seriesFoot">` に書く（JavaScript が動かなくても出るように）。
+1〜4は `shared/series-nav.js` が出す。5はページの `<footer id="seriesFoot">` に書く（JavaScript が動かなくても出るように）。
 
 **ほかのアプリへのリンクは、このフッターの一覧だけ。** ページの中（カード・説明・よくある質問）にはリンクを書かず、アプリ名を書くだけにする。GitHub Actions がこれを確かめる。
 

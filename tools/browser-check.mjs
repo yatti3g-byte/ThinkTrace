@@ -323,6 +323,17 @@ const PLAY = {
     ok(await page.evaluate(() => Study.state().today.n) === 2, "GroupBundle：クリアできなくても、最初の回答で学習1回分だけを数える");
     await page.click("#backBtn");
     ok((await page.textContent("#stats")).includes("クリア 1回") && (await page.textContent("#stats")).includes("遊んだ 2回"), "GroupBundle：はじめの画面に級ごとの記録が出る");
+    // 出題モード：全級ミックスとチャレンジ
+    await page.reload(); await page.waitForTimeout(250);
+    await page.click('#modeOpts [data-mode="mix"]');
+    ok(await page.locator('#modeOpts [data-mode="mix"]').getAttribute("aria-pressed") === "true", "GroupBundle：全級ミックスを選べる");
+    await page.click("#dailyBtn"); await page.waitForTimeout(200);
+    ok((await page.textContent("#playLabel")).includes("全級ミックス") && await page.locator("#grid .tile").count() === 16, "GroupBundle：全級ミックスで16語が出る");
+    ok(await page.evaluate(() => game.tiles.every(t => ["5","4","3"].includes(t.w.grade))), "GroupBundle：全級ミックスは5級・4級・3級の単語だけを使う");
+    await page.reload(); await page.waitForTimeout(250);
+    await page.click('#modeOpts [data-mode="challenge"]');
+    await page.click("#dailyBtn"); await page.waitForTimeout(200);
+    ok(await page.evaluate(() => game.lives === 3) && (await page.textContent("#lives")).includes("あと3回"), "GroupBundle：チャレンジはまちがえられる回数が3回");
   },
   async wordnexus(page) {
     ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");

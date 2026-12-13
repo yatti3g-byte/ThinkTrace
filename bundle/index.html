@@ -178,16 +178,19 @@ function toast(msg) { UI.toast(msg); } // 短いお知らせは全アプリ共�
 
 // ---- 級（全アプリ共通） ----
 let grade = "5";
-let mode = "standard"; // standard: 選んだ級中心 / mix: 全級 / challenge: まちがい3回まで
+const MODES = ["standard", "mix", "challenge"];
+const savedBundle = Store.read(KEY, {});
+let mode = savedBundle && MODES.includes(savedBundle.mode) ? savedBundle.mode : "standard"; // standard: 選んだ級中心 / mix: 全級 / challenge: まちがい3回まで
 { const sg = Store.grade(); if (sg && GRADES[sg.grade]) grade = sg.grade; }
 
 // ---- 記録：{ played / cleared / perfect / daily: {級またはmix: 回数・日付} } ----
 function readStats() {
   const v = Store.read(KEY, {});
   const obj = x => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
-  return { played: obj(v && v.played), cleared: obj(v && v.cleared), perfect: obj(v && v.perfect), daily: obj(v && v.daily) };
+  return { ...(v && typeof v === "object" && !Array.isArray(v) ? v : {}),
+    played: obj(v && v.played), cleared: obj(v && v.cleared), perfect: obj(v && v.perfect), daily: obj(v && v.daily) };
 }
-// 保存の直前に読み直して足す（ほかのタブの記録を古い値で消さないため）
+// 保存の直前に読み直して、記録以外の項目（選んだモードなど）も残す。
 function addStats(level, cleared, perfect, daily) {
   const s = readStats(), n = k => (Number.isFinite(+s[k][level]) ? +s[k][level] : 0);
   s.played[level] = n("played") + 1;
@@ -195,6 +198,13 @@ function addStats(level, cleared, perfect, daily) {
   if (perfect) s.perfect[level] = n("perfect") + 1;
   if (cleared && daily) s.daily[level] = today();
   return Store.write(KEY, s);
+}
+// モードを押したときだけ保存する。保存直前に読み直し、ほかの記録・将来の項目を残す。
+function saveMode(nextMode) {
+  if (!MODES.includes(nextMode)) return false;
+  const latest = Store.read(KEY, {});
+  const current = latest && typeof latest === "object" && !Array.isArray(latest) ? latest : {};
+  return Store.write(KEY, { ...current, mode: nextMode });
 }
 
 // ---- パズル ----
@@ -340,7 +350,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.tile) tapTile(+t.dataset.tile);
   else if (t.dataset.say) Speech.speak(t.dataset.say, { rate: 0.9 });
-  else if (t.dataset.mode) { mode = t.dataset.mode; renderSetup(); }
+  else if (t.dataset.mode && MODES.includes(t.dataset.mode)) { mode = t.dataset.mode; saveMode(mode); renderSetup(); }
   else if (t.dataset.grade) {
     if (t.dataset.grade !== grade) { const g = GRADES[t.dataset.grade]; toast(Store.setGrade(t.dataset.grade) ? `${g}にしました。ほかのアプリも${g}ではじまります` : `${g}にしました`); } // 保存できなかったら、ほかのアプリのことは言わない
     grade = t.dataset.grade; renderSetup();
@@ -366,7 +376,11 @@ $("shuffleBtn").onclick = () => {
 };
 $("helpBtn").onclick = () => UI.open("helpDlg");
 $("soundBtn").onclick = () => { Sfx.setMuted(!Sfx.isMuted()); renderSound(); Sfx.play("tap"); };
-Store.watch(KEY, () => { if (!$("setup").hidden) renderSetup(); }); // ほかのタブで遊んだら、記録の表示を読み直す
+Store.watch(KEY, () => {
+  const latest = Store.read(KEY, {});
+  mode = latest && MODES.includes(latest.mode) ? latest.mode : "standard";
+  if (!$("setup").hidden) renderSetup(); // パズル中は game.mode を変えず、級選択画面だけ更新
+}); // ほかのタブでモード・記録が変わったら読み直す
 addEventListener("pagehide", () => Speech.cancel());
 
 // ---- 起動 ----

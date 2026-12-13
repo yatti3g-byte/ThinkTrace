@@ -10,6 +10,25 @@
   const CONSENT_TEXT = "いまの画面の問題を、AIに相談するための文にします。送るかどうかは、共有先で自分で決めます。学習の記録は送りません。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
   let contextProvider = null, dialog = null;
 
+  const CSS = `
+  .ai-dialog{width:min(520px,calc(100% - 24px));max-width:520px;padding:0;border:0;border-radius:18px;overflow:hidden;color:var(--ink,#172238);background:#fff;box-shadow:0 18px 60px #101a2c40}
+  .ai-dialog::backdrop{background:#101a2c80}
+  .ai-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line,#e4e9f1)}
+  .ai-head h2{margin:0;font-size:17px;line-height:1.4;font-weight:800}
+  .ai-x{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:#eef2fa;color:#45536b;font:800 16px/1 inherit;cursor:pointer}
+  .ai-body{padding:16px 20px 18px}
+  .ai-body p{margin:0;white-space:pre-line;font-size:14px;line-height:1.85;color:var(--ink,#172238)}
+  .ai-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .ai-action{min-height:44px;padding:10px 18px;border:1px solid var(--line,#dce3ef);border-radius:12px;background:#fff;color:var(--ink,#172238);font:700 14px/1.3 inherit;cursor:pointer}
+  .ai-action-primary{border-color:var(--blue,#315fce);background:var(--blue,#315fce);color:#fff}
+  @media(max-width:420px){.ai-head{padding:14px 16px}.ai-body{padding:14px 16px 16px}.ai-head h2{font-size:16px}}
+  `;
+  function installCss() {
+    if (document.getElementById("aiConsultCss")) return;
+    const style = document.createElement("style"); style.id = "aiConsultCss"; style.textContent = CSS;
+    document.head.appendChild(style);
+  }
+
   function fallbackContext() {
     const rootEl = document.querySelector("main") || document.querySelector(".app") || document.body;
     const clone = rootEl.cloneNode(true);
@@ -62,13 +81,14 @@
   }
   function buildDialog() {
     if (dialog) return dialog;
-    dialog = document.createElement("dialog"); dialog.id = "aiConsultDialog"; dialog.className = "sd-dialog";
+    installCss();
+    dialog = document.createElement("dialog"); dialog.id = "aiConsultDialog"; dialog.className = "sd-dialog ai-dialog";
     dialog.setAttribute("aria-labelledby", "aiConsultTitle");
-    dialog.innerHTML = `<div class="dlg-head"><h2 id="aiConsultTitle">AIに相談する前に</h2><button class="x" type="button" data-close aria-label="閉じる">✕</button></div>
-      <div class="dlg-body"><p class="ai-consult-consent" style="white-space:pre-line"></p>
-      <div class="dlg-actions" style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
-      <button class="btn secondary" type="button" id="aiConsultCancel" data-close>やめる</button>
-      <button class="btn" type="button" id="aiConsultShare">共有する</button></div></div>`;
+    dialog.innerHTML = `<div class="ai-head"><h2 id="aiConsultTitle">AIに相談する前に</h2><button class="ai-x" type="button" data-close aria-label="閉じる">✕</button></div>
+      <div class="ai-body"><p class="ai-consult-consent"></p>
+      <div class="ai-actions">
+      <button class="ai-action" type="button" id="aiConsultCancel" data-close>やめる</button>
+      <button class="ai-action ai-action-primary" type="button" id="aiConsultShare">共有する</button></div></div>`;
     dialog.querySelector(".ai-consult-consent").textContent = CONSENT_TEXT; document.body.appendChild(dialog);
     dialog.querySelector("#aiConsultShare").addEventListener("click", () => { if (root.UI) root.UI.close(dialog); else dialog.close(); share(); });
     return dialog;

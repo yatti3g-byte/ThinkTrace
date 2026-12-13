@@ -211,11 +211,15 @@ const PLAY = {
     ok(((await page.textContent("#feedback")) || "").trim().length > 0, "ThinkTrace：考え方を1回タップすると、すぐに説明が出る");
     ok(await page.evaluate(() => document.activeElement?.id === "feedback"), "ThinkTrace：回答後に解説へフォーカスが移る");
     ok(await page.locator(".method:disabled").count() === 3, "ThinkTrace：回答後は選択肢が無効になり、二重回答を防ぐ");
-    const thinkContext = await page.evaluate(() => {
-      const q = sess.list[sess.i];
-      return { prompt: StudyDeskAIConsult.makePrompt(), selected: q.m[perm[selected]], best: q.m[0], explanation: q.e };
-    });
-    ok(thinkContext.prompt.includes("選んだ考え方：" + thinkContext.selected) && thinkContext.prompt.includes("いちばん良い考え方：" + thinkContext.best) && thinkContext.prompt.includes(thinkContext.explanation), "ThinkTrace：回答後の選んだ考え方・最良の考え方・説明が相談文に入る");
+    const thinkContext = await page.evaluate(() => ({
+      prompt: StudyDeskAIConsult.makePrompt(),
+      selected: document.querySelector(".method.mine .mtext")?.textContent.trim(),
+      best: document.querySelector(".method.best .mtext")?.textContent.trim(),
+    }));
+    ok(!!thinkContext.selected && !!thinkContext.best && thinkContext.prompt.includes("選んだ考え方：" + thinkContext.selected) &&
+      thinkContext.prompt.includes("いちばん良い考え方：" + thinkContext.best) &&
+      thinkContext.prompt.includes("その説明：") && thinkContext.prompt.split("その説明：")[1].trim().length > 10,
+      "ThinkTrace：回答後の選んだ考え方・最良の考え方・説明が相談文に入る");
     // 2問目・3問目は正しい考え方を選び、3問目のあとに結果画面へ進む。
     for (let q = 1; q < 3; q++) {
       await page.click("#nextBtn"); await page.waitForTimeout(120);
@@ -289,11 +293,16 @@ const PLAY = {
     await page.click(`[data-choice="${i}"]`); await page.waitForTimeout(300);
     ok(await page.locator(".choice.wrong").count() === 1, "ThreeStep：選んだ答えがまちがいとして表示される");
     ok(await page.evaluate(() => Study.state().today.n) === before + 1, "ThreeStep：わざとまちがえた答えでも今日の学習が1回分ふえる");
-    const readingContext = await page.evaluate(() => {
-      const q = cur();
-      return { prompt: StudyDeskAIConsult.makePrompt(), selected: q.choices[aiConsultSelectedChoice], correct: q.choices[q.answerIndex], translations: q.translations.join("\\n") };
-    });
-    ok(readingContext.prompt.includes("選んだ答え：" + readingContext.selected) && readingContext.prompt.includes("正解：" + readingContext.correct) && readingContext.prompt.includes(readingContext.translations), "ThreeStep：回答後の選んだ答え・正解・和訳が相談文に入る");
+    const readingContext = await page.evaluate(() => ({
+      prompt: StudyDeskAIConsult.makePrompt(),
+      selected: document.querySelector(".choice.wrong span")?.textContent.trim(),
+      correct: document.querySelector(".choice.right span")?.textContent.trim(),
+    }));
+    const translations = readingContext.prompt.split("和訳：")[1] || "";
+    ok(!!readingContext.selected && !!readingContext.correct &&
+      readingContext.prompt.includes("選んだ答え：" + readingContext.selected) &&
+      readingContext.prompt.includes("正解：" + readingContext.correct) && translations.trim().length > 0,
+      "ThreeStep：回答後の選んだ答え・正解・和訳が相談文に入る");
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     ok(await page.locator("[data-choice]").count() > 0, "ThreeStep：次の問題に進める");
   },

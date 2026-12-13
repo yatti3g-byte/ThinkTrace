@@ -5,7 +5,7 @@
 //   <script src="../shared/study-ui.js"></script>
 //   const ui = StudyUI.mount({ button: document.getElementById("streakBtn") });
 //   ui.open();                     // ダイアログを開く
-//   StudyUI.notify(Study.record("wordsphere", id, 3), toast);  // 記録の結果を知らせる（toast は文字を出す関数）
+//   StudyUI.notify(Study.record("wordsphere", id), toast);  // 記録の結果を知らせる（toast は文字を出す関数）
 //
 // ボタンの中に <b data-streak></b> と <b data-shields></b> があれば、数字を入れる。
 // 見た目はページの CSS 変数（--navy・--blue・--line など）に合わせる。
@@ -38,7 +38,7 @@
   .sui-legend{display:flex;gap:10px;margin-top:6px;font-size:10.5px;color:var(--muted,#68758a)}.sui-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}`;
 
   const HTML = `
-  <div class="sui-head"><div><h2 id="suiTitle">🛡️ 連続記録とシールド</h2><p>StudyDeskのどのアプリでも、1回分学習するとその日の学習になります。</p></div><button class="sui-x" data-sui-close aria-label="閉じる">✕</button></div>
+  <div class="sui-head"><div><h2 id="suiTitle">🔥 連続記録とシールド</h2><p>StudyDeskのどのアプリでも、1日1回学習すれば連続記録が続きます。</p></div><button class="sui-x" data-sui-close aria-label="閉じる">✕</button></div>
   <div class="sui-body">
     <div class="sui-alert" data-sui-alert hidden>
       <strong>連続記録が途切れかけています</strong>
@@ -50,19 +50,18 @@
       <div class="sui-stat"><span>シールド</span><b>🛡️ <span data-sui-shields>1</span><small> / 3</small></b></div>
     </div>
     <div>
-      <div class="sui-row"><b>今日の目標</b><span class="sui-sub" data-sui-today></span></div>
-      <div class="sui-bar"><span data-sui-todaybar style="width:0%"></span></div>
-      <p class="sui-note">どのアプリでも合計3回分で達成です。</p>
+      <div class="sui-row"><b>今日の学習</b><span class="sui-sub" data-sui-today></span></div>
+      <p class="sui-note">正解・不正解に関係なく、取り組んだ回数です。</p>
     </div>
     <div>
       <div class="sui-row"><b>次のシールドまで</b><span class="sui-sub" data-sui-shieldtext></span></div>
       <div class="sui-bar"><span data-sui-shieldbar style="width:0%"></span></div>
-      <p class="sui-note">今日の目標を達成した日が5日たまるごとに、シールドが1個たまります（最大3個）。</p>
+      <p class="sui-note">学習した日が5日たまるごとに、シールドが1個たまります（最大3個）。</p>
     </div>
     <div>
       <div class="sui-row"><b>この2週間</b><span class="sui-sub" data-sui-best></span></div>
       <div class="sui-days" data-sui-days aria-label="この2週間の学習"></div>
-      <div class="sui-legend"><span><i style="background:var(--blue,#315fce)"></i>目標達成</span><span><i style="background:#b9cdf6"></i>少し学習</span><span><i style="background:#edf0f5"></i>学習なし</span></div>
+      <div class="sui-legend"><span><i style="background:var(--blue,#315fce)"></i>学習した日</span><span><i style="background:#edf0f5"></i>学習なし</span></div>
     </div>
     <div class="sui-backup">
       <div class="sui-row"><b>記録のバックアップ</b><span class="sui-sub">おうちの人といっしょに</span></div>
@@ -98,15 +97,14 @@
         button.setAttribute("aria-label", `連続記録 ${s.streak}日、シールド ${s.shields}個`);
       }
       q("[data-sui-streak]").textContent = s.streak; q("[data-sui-shields]").textContent = s.shields;
-      q("[data-sui-today]").textContent = s.today.done ? `達成 ${s.today.n} / ${s.today.goal}` : `${s.today.n} / ${s.today.goal}`;
-      q("[data-sui-todaybar]").style.width = `${Math.min(100, s.today.n / s.today.goal * 100)}%`;
+      q("[data-sui-today]").textContent = s.today.n ? `${s.today.n}回` : "まだ学習していません";
       if (s.shields >= s.maxShields) { q("[data-sui-shieldtext]").textContent = "最大の3個まであります"; q("[data-sui-shieldbar]").style.width = "100%"; }
-      else { q("[data-sui-shieldtext]").textContent = `目標を達成した日 あと${s.goalDaysPerShield - s.goalDays}日`; q("[data-sui-shieldbar]").style.width = `${s.goalDays / s.goalDaysPerShield * 100}%`; }
+      else { q("[data-sui-shieldtext]").textContent = `学習した日 あと${s.studyDaysPerShield - s.shieldDays}日`; q("[data-sui-shieldbar]").style.width = `${s.shieldDays / s.studyDaysPerShield * 100}%`; }
       q("[data-sui-best]").textContent = `いちばん長い連続記録 ${s.best}日`;
       q("[data-sui-days]").innerHTML = s.recent.map((r, i) => {
         const names = r.apps.map(a => s.apps[a] || a).join("・");
-        const label = `${r.date.slice(5).replace("-", "/")} ${r.goal ? "目標達成" : r.n ? `${r.n}回分` : "学習なし"}${names ? `（${names}）` : ""}`;
-        return `<span class="${r.goal ? "goal" : r.n ? "some" : ""}${i === s.recent.length - 1 ? " today" : ""}" title="${label}" aria-label="${label}"></span>`;
+        const label = `${r.date.slice(5).replace("-", "/")} ${r.studied ? `${r.n}回学習` : "学習なし"}${names ? `（${names}）` : ""}`;
+        return `<span class="${r.studied ? "goal" : ""}${i === s.recent.length - 1 ? " today" : ""}" title="${label}" aria-label="${label}"></span>`;
       }).join("");
       q("[data-sui-alert]").hidden = !s.pending;
       if (s.pending) {
@@ -184,8 +182,8 @@
   // Study.record の結果を、ページのトースト（短いお知らせ）で知らせる。途切れかけのときはダイアログを開く
   function notify(result, toast, ui) {
     if (!result) return;
-    if (result.shieldEarned) setTimeout(() => toast("🎯 今日の目標を達成！ 🛡️ シールドが1個たまりました"), 400);
-    else if (result.goalReached) setTimeout(() => toast("🎯 今日の目標を達成しました"), 400);
+    if (result.shieldEarned) setTimeout(() => toast("🛡️ 学習した日が5日になり、シールドが1個たまりました"), 400);
+    else if (result.firstToday && !result.askShield) setTimeout(() => toast(`🔥 連続${result.state.streak}日目！`), 400);
     if (result.askShield && ui) setTimeout(() => ui.open(), 900);
   }
 

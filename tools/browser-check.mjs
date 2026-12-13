@@ -268,6 +268,18 @@ async function checkLayout(app, page, view) {
 // それぞれのアプリで、いちばん基本の操作をする
 const PLAY = {
   async thinktrace(page) {
+    // 古い回答記録は、ThinkTrace起動時に級・考え方の情報を補う。
+    const legacyId = await page.evaluate(() => {
+      const q = ALLQ[0];
+      Store.write("thinkTraceV4", { skills: {}, qs: { [q.id]: { n: 2, ok: false, day: Study.today() } } });
+      return q.id;
+    });
+    await page.reload(); await page.waitForTimeout(150);
+    const legacyMeta = await page.evaluate(id => {
+      const q = ALLQ.find(item => item.id === id), saved = Store.read("thinkTraceV4", {}).qs[id];
+      return !!q && saved.g === q.g && saved.s === q.s && saved.n === 2 && saved.ok === false;
+    }, legacyId);
+    ok(legacyMeta, "ThinkTrace：古い回答記録に級・考え方を補い、元の回答記録を残す");
     // pickMethods は [0, ...] を返すため、正しい考え方が先頭になるよう固定する。
     await page.evaluate(() => { window.__shuffle = Rand.shuffle; Rand.shuffle = a => [...a]; });
     await page.click("#startBtn"); await page.waitForTimeout(200);

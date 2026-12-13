@@ -11,7 +11,7 @@
 //
 // 変更したら、リポジトリのルートで node tools/check-words.mjs を実行して確認する。
 const WORDS = [
-  // ==================== 英検5級（227語） ====================
+  // ==================== 英検5級（228語） ====================
   { word: "always", grade: "5", pos: "副詞", ja: "いつも" },
   { word: "am", grade: "5", pos: "動詞", ja: "（I と使う）〜です：I ___ Ken.", cefr: "A1" },
   { word: "an", grade: "5", pos: "冠詞", ja: "1つの（母音で始まる語の前）：___ apple", cefr: "A1" },
@@ -212,6 +212,7 @@ const WORDS = [
   { word: "today", grade: "5", pos: "副詞・名詞", ja: "今日" },
   { word: "town", grade: "5", pos: "名詞", ja: "町" },
   { word: "tree", grade: "5", pos: "名詞", ja: "木" },
+  { word: "train", grade: "5", pos: "名詞", ja: "電車、列車" },
   { word: "tuesday", grade: "5", pos: "名詞", ja: "火曜日", proper: true, cefr: "A1" },
   { word: "two", grade: "5", pos: "数詞", ja: "数字の「2」", cefr: "A1" },
   { word: "umbrella", grade: "5", pos: "名詞", ja: "かさ（雨具）" },
@@ -241,7 +242,7 @@ const WORDS = [
   { word: "zoo", grade: "5", pos: "名詞", ja: "動物園" },
 
 
-  // ==================== 英検4級（161語） ====================
+  // ==================== 英検4級（160語） ====================
   { word: "address", grade: "4", pos: "名詞・動詞", ja: "住所、話しかける", cefr: "A1" },
   { word: "airport", grade: "4", pos: "名詞", ja: "空港" },
   { word: "answer", grade: "4", pos: "名詞・動詞", ja: "答え、答える" },
@@ -390,7 +391,7 @@ const WORDS = [
   { word: "ticket", grade: "4", pos: "名詞", ja: "チケット、切符" },
   { word: "tired", grade: "4", pos: "形容詞", ja: "疲れた" },
   { word: "together", grade: "4", pos: "副詞", ja: "一緒に" },
-  { word: "train", grade: "4", pos: "名詞", ja: "電車、列車" },
+
   { word: "travel", grade: "4", pos: "動詞・名詞", ja: "旅行する、旅行" },
   { word: "under", grade: "4", pos: "前置詞", ja: "〜の下に" },
   { word: "understand", grade: "4", pos: "動詞", ja: "理解する、わかる" },

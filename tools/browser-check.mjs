@@ -223,7 +223,13 @@ async function checkLayout(app, page, view) {
   ok(!!sharedConsult && sharedConsult.text.includes(app.name) && sharedConsult.text.includes("今の学習内容"), "AI相談文にアプリ名と学習内容が入る");
   ok(!!sharedConsult && sharedConsult.text.length <= 6000, `${app.name}：120日分・全単語を含めても相談文は6000文字以下（${sharedConsult ? sharedConsult.text.length : 0}文字）`);
   ok(!!sharedConsult && ["120日", "ThinkTrace", "ThreeStep", "WordSphere", "WordNexus", "GroupBundle"].every(x => sharedConsult.text.includes(x)), `${app.name}：連続記録の日数と5アプリ名を相談文に含める`);
-  const reviewWord = await page.evaluate(() => WORDS.find((word, i) => i % 3 === 0 && i % 4 !== 0)?.word || "");
+  const reviewWord = await page.evaluate(() => {
+    const cards = Store.read("wordCardsV1", {}).words || {};
+    return WORDS.find(word => {
+      const card = cards[word.word];
+      return card && card.review && card.seen === Study.today() && !(card.okDays || []).includes(Study.today());
+    })?.word || "";
+  });
   ok(!!sharedConsult && !!reviewWord && sharedConsult.text.includes(reviewWord), `${app.name}：要復習の単語を相談文に含める（${reviewWord}）`);
   ok(!!sharedConsult && !sharedConsult.text.includes("{") && !sharedConsult.text.includes('"okDays"'), `${app.name}：保存データのJSONやキー名を相談文に含めない`);
   ok(!!sharedConsult && !sharedConsult.text.includes("thinkTraceV3") && !sharedConsult.text.includes("thinkTraceBeforeRestore") && !sharedConsult.text.includes("旧形式の記録は含めない"), `${app.name}：旧形式の記録とバックアップ前の記録を含めない`);

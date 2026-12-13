@@ -95,14 +95,18 @@ for (const g of GRADES) {
     for (const w of [...(t.core || []), ...(t.maybe || [])]) if (!have.has(w)) err(id, `「${w}」は共通の単語リスト（shared/words.js）にありません`);
     for (const w of t.core || []) if ((t.maybe || []).includes(w)) err(id, `「${w}」が core と maybe の両方にあります`);
   }
-  // 基本語のなかまは、5級の単語だけで成立するようにする。
+  // 基本語のなかまは、指定級と同じか、よりやさしい級に置く。
+  // 5級のなかまは5級だけ。4級のなかまは4級または5級を認める。
   const GRADE5_THEMES = new Set(["body", "number", "weekday", "month", "stationery"]);
   const GRADE4_THEMES = new Set(["clothes", "vehicle", "tableware"]);
-  for (const [grade, themeIds] of [["5", GRADE5_THEMES], ["4", GRADE4_THEMES]]) {
+  for (const [grade, allowedGrades, themeIds] of [
+    ["5", ["5"], GRADE5_THEMES],
+    ["4", ["4", "5"], GRADE4_THEMES],
+  ]) {
     for (const t of BUNDLE.THEMES.filter(t => themeIds.has(t.id))) {
       for (const word of t.core || []) {
         const entry = WORDS.find(w => w.word === word);
-        if (!entry || entry.grade !== grade) err(`GroupBundle「${t.id}」`, `このなかまの「${word}」は${grade}級に置いてください`);
+        if (!entry || !allowedGrades.includes(entry.grade)) err(`GroupBundle「${t.id}」`, `このなかまの「${word}」は${grade}級か、それよりやさしい級に置いてください`);
       }
     }
   }

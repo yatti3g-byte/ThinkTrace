@@ -150,13 +150,43 @@ async function checkLayout(app, page, view) {
     };
   });
   await page.evaluate(() => {
-    const studyRecord = Study.state(); studyRecord.marker = "history-streak-marker"; Store.write("thinkTraceStudyV1", studyRecord);
-    Store.write("thinkTraceV4", { marker: "history-thinktrace-marker" });
-    Store.write("threeStepV1", { solved: ["history-threestep-marker"] });
-    Store.write("wordSphereV1", { best: { "5": "history-wordsphere-marker" } });
-    Store.write("wordNexusV1", { best: { standard: "history-wordnexus-marker" } });
-    Store.write("groupBundleV1", { played: { "5": "history-groupbundle-marker" } });
-    Store.write("wordCardsV1", { marker: "history-wordcards-marker", words: { apple: { okDays: ["2026-12-13"] } } });
+    const days = {};
+    for (let i = 0; i < 120; i++) {
+      const date = Study.today(-i);
+      days[date] = { n: 5, apps: { thinktrace: 1, threestep: 1, wordsphere: 1, wordnexus: 1, groupbundle: 1 }, keys: [] };
+    }
+    Store.write("thinkTraceStudyV1", { v: 1, streak: 120, best: 120, shields: 3, shieldDays: 0, last: Study.today(), days });
+    const skills = {}, qs = {};
+    ALLQ.slice(0, 8).forEach((q, i) => {
+      const key = q.g + ":" + q.s;
+      if (!skills[key]) skills[key] = { status: "review", ok: [] };
+      qs[q.id] = { n: 1, ok: i % 2 === 0, day: Study.today() };
+      if (i % 2 === 0) skills[key].ok.push(q.id);
+    });
+    Store.write("thinkTraceV4", { skills, qs });
+    const solved = ["5", "4", "3"].map(g => QUESTIONS.find(q => q.id.startsWith("g" + g + "-")).id);
+    const readingQs = {};
+    QUESTIONS.slice(0, 6).forEach((q, i) => { readingQs[q.id] = { n: 1, ok: i % 2 === 0, day: Study.today() }; });
+    Store.write("threeStepV1", { solved, qs: readingQs });
+    Store.write("wordSphereV1", { best: { "5": 24, "4": 18, "3": 12 } });
+    Store.write("wordNexusV1", { best: { standard: 42, practice: 18, endless: 76 } });
+    Store.write("groupBundleV1", {
+      played: { "5": 10, "4": 5, mix: 3, "challenge-5": 2 },
+      cleared: { "5": 8, "4": 4, mix: 2, "challenge-5": 1 },
+      perfect: { "5": 3, "4": 2, mix: 1, "challenge-5": 1 },
+    });
+    const words = {};
+    WORDS.forEach((word, i) => {
+      words[word.word] = {
+        okDays: i % 4 === 0 ? [Study.today()] : [],
+        ok: i % 4 === 0 ? 1 : 0,
+        miss: i % 3 === 0 ? 1 : 0,
+        review: i % 3 === 0,
+        seen: Study.today(-(i % 14)),
+        apps: ["wordsphere"],
+      };
+    });
+    Store.write("wordCardsV1", { v: 1, words });
     Object.defineProperty(navigator, "share", {
       configurable: true,
       value: async data => { window.__sharedConsult = data; },
@@ -166,7 +196,7 @@ async function checkLayout(app, page, view) {
   await page.click("#aiConsultBtn");
   const consent = page.locator("#aiConsultDialog");
   const consentText = await consent.textContent();
-  ok(await consent.isVisible() && consentText.includes("学習記録全体") && consentText.includes("送るかどうかは自分で決めます") && consentText.includes("年齢のルール") && consentText.includes("おうちの人"), `${app.name}：学習記録全体を含むことと年齢の注意を共有前に表示する`);
+  ok(await consent.isVisible() && consentText.includes("学習記録のまとめ") && consentText.includes("共有したあと、送る前に共有先で内容を確かめられます") && consentText.includes("送るかどうかは自分で決めます") && consentText.includes("年齢のルール") && consentText.includes("おうちの人"), `${app.name}：学習記録のまとめと共有先で確認できることを説明する`);
   if (view.width === 390) {
     const dialogLayout = await page.evaluate(() => {
       const title = document.querySelector("#aiConsultTitle").getBoundingClientRect();
@@ -186,8 +216,11 @@ async function checkLayout(app, page, view) {
   const sharedConsult = await page.evaluate(() => window.__sharedConsult || null);
   ok(!!sharedConsult && sharedConsult.title === "StudyDeskの学習相談", "「共有する」でOS共有機能を呼び出す");
   ok(!!sharedConsult && sharedConsult.text.includes(app.name) && sharedConsult.text.includes("今の学習内容"), "AI相談文にアプリ名と学習内容が入る");
-  ok(!!sharedConsult && ["history-streak-marker", "history-thinktrace-marker", "history-threestep-marker", "history-wordsphere-marker", "history-wordnexus-marker", "history-groupbundle-marker", "history-wordcards-marker"].every(x => sharedConsult.text.includes(x)),
-    `${app.name}：5アプリの保存済み学習記録全体を相談文に含める`);
+  ok(!!sharedConsult && sharedConsult.text.length <= 6000, `${app.name}：120日分・492語を含めても相談文は6000文字以下（${sharedConsult ? sharedConsult.text.length : 0}文字）`);
+  ok(!!sharedConsult && ["120日", "ThinkTrace", "ThreeStep", "WordSphere", "WordNexus", "GroupBundle"].every(x => sharedConsult.text.includes(x)), `${app.name}：連続記録の日数と5アプリ名を相談文に含める`);
+  const reviewWord = await page.evaluate(() => WORDS.find((word, i) => i % 3 === 0 && i % 4 !== 0)?.word || "");
+  ok(!!sharedConsult && !!reviewWord && sharedConsult.text.includes(reviewWord), `${app.name}：要復習の単語を相談文に含める（${reviewWord}）`);
+  ok(!!sharedConsult && !sharedConsult.text.includes("{") && !sharedConsult.text.includes('"okDays"'), `${app.name}：保存データのJSONやキー名を相談文に含めない`);
   ok(!!sharedConsult && !sharedConsult.text.includes(app.name + "について") && !sharedConsult.text.includes("日本英語検定協会") && !sharedConsult.text.includes("DugoutTools") && !sharedConsult.text.includes("はじめての人へ"), `${app.name}：紹介文・フッター・初回案内を相談文に含めない`);
   ok(r.brandName === app.name, `ヘッダーのアプリ名が「${app.name}」（いま: ${r.brandName}）`);
   ok(r.logo, "ヘッダーにロゴがある");
@@ -607,12 +640,16 @@ for (const app of APPS) {
   ok((await page.textContent("#cardsBtn [data-cards]")).trim() === "1", "GroupBundle：WordSphere で手に入れたカードが数に入っている");
   await page.click("#cardsBtn"); await page.waitForTimeout(150);
   ok(await page.locator("#wcDlg").isVisible() && await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1, "GroupBundle：📖 で単語カードが開き、正解した単語が出る");
+  ok(await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1 &&
+    await page.locator(`#wcDlg .wc-item[data-wc-say="${w1}"]`).count() === 0,
+    "単語カード：「すべて」には★1以上だけを表示する");
   await page.evaluate(w => WordCards.record({ word: w, result: "miss", app: "wordsphere" }), w2);
   await page.click('#wcDlg [data-wc-tab="review"]');
-  ok(await page.locator("#wcDlg .wc-item").count() === 1 &&
+  ok(await page.locator("#wcDlg .wc-item").count() === 2 &&
     await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1 &&
-    await page.locator(`#wcDlg .wc-item[data-wc-say="${w1}"]`).count() === 0,
-    "単語カード：「要復習」でも★がない単語はカードにせず、★付きだけを表示する");
+    await page.locator(`#wcDlg .wc-item[data-wc-say="${w1}"]`).count() === 1 &&
+    (await page.locator('#wcDlg [data-wc-tab="review"]').textContent()).includes("（2）"),
+    "単語カード：「要復習」には★0も含め、一覧の数にも加える");
   await page.keyboard.press("Escape"); await page.waitForTimeout(100);
   ok(!(await page.locator("#wcDlg").isVisible()) && await page.evaluate(() => document.activeElement && document.activeElement.id) === "cardsBtn", "単語カード：Esc で閉じ、📖 ボタンにもどる");
   // GroupBundle：なかまを1つ見つけると4枚ふえる

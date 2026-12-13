@@ -561,7 +561,9 @@ for (const app of APPS) {
   // ThreeStep：タブ A で1問、タブ B で別の1問に正解 → 両方とも正解済みに残る
   const a = await tab("reading/"), b = await tab("reading/");
   for (const pg of [a, b]) if (await pg.isVisible("#introOk")) await pg.click("#introOk");
-  await b.evaluate(() => { idx = (idx + 1) % list.length; renderQuestion(); }); // B は2問目へ
+  // B は、A とちがう問題へ（おすすめ3問は乱数で選ぶので、B の2問目が A の1問目と同じになることがある）
+  const aId = await a.evaluate(() => cur().id);
+  await b.evaluate(aId => { idx = list.findIndex(q => q.id !== aId); renderQuestion(); }, aId);
   const answer = async pg => { const q = await pg.evaluate(() => ({ id: cur().id, i: cur().answerIndex })); await pg.click(`[data-choice="${q.i}"]`); await pg.waitForTimeout(250); return q.id; };
   const idA = await answer(a), idB = await answer(b);
   const solved = await a.evaluate(() => Store.read("threeStepV1", {}).solved || []);

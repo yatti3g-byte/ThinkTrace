@@ -717,6 +717,11 @@ for (const app of APPS) {
   await other.click("#dailyBtn"); await other.waitForTimeout(150);
   await page.click('#modeOpts [data-mode="challenge"]'); await other.waitForTimeout(180);
   ok(await other.evaluate(() => game.mode) === "mix", "GroupBundle：パズル中は別タブの変更でgame.modeを変えない");
+  // 保存できないブラウザのように、選んだモードが記録に残っていないときは、いま選んでいるモードのままにする。
+  await page.evaluate(() => { Store.write = () => false; });
+  await page.click('#modeOpts [data-mode="mix"]');
+  await other.evaluate(() => Store.write("groupBundleV1", { played: { "5": 3 }, cleared: {}, perfect: {}, daily: {} })); await page.waitForTimeout(250);
+  ok(await pressed("mix") === "true", "GroupBundle：記録にモードがないときに読み直しても、選んでいるモードを「選んだ級中心」にもどさない");
   ok(errors.length === 0 && tabErrors.length === 0, `GroupBundle：エラーが出ない${errors.length + tabErrors.length ? "\\n      " + errors.concat(tabErrors).join("\\n      ") : ""}`);
   console.log(`  モード保存・バックアップ・別タブ同期${failures > f0 ? "" : " ✓"}`);
   await ctx.close();

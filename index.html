@@ -934,8 +934,10 @@ const studyUI=StudyUI.mount({button:$("streakBtn")});studyUI.setToast(ttToast);
 StudyDeskAIConsult.setContext(() => {
   const q = sess && sess.list[sess.i];
   if (!q) return "まだ問題を開いていません。";
-  const lines = ["問題文：" + (q.p || ""), q.q, "選択肢：" + q.o.map((v, i) => (i + 1) + ". " + v).join(" / "),
-    "考え方の選択肢：" + perm.map(mi => q.m[mi]).join(" / ")];
+  const lines = [];
+  if (q.p) lines.push("問題文：" + q.p);
+  lines.push(q.q, "選択肢：" + q.o.map((v, i) => (i + 1) + ". " + v).join(" / "),
+    "考え方の選択肢：" + perm.map(mi => q.m[mi]).join(" / "));
   if (answered) lines.push("選んだ考え方：" + q.m[perm[selected]], "いちばん良い考え方：" + q.m[0], "その説明：" + q.e);
   return lines.filter(Boolean).join("\n");
 });

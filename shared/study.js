@@ -59,7 +59,7 @@
       data.pendingStudy = typeof old.pendingStudy === "string" ? old.pendingStudy : null;
       const ids = old.daily && old.daily.date === dayStr() && Array.isArray(old.daily.ids) ? old.daily.ids : [];
       if (ids.length) {
-        data.days[dayStr()] = { n: ids.length, apps: { threestep: ids.length }, keys: ids.map(id => `threestep:${id}`) };
+        data.days[dayStr()] = { n: ids.length, apps: { threestep: ids.length }, keys: ids.map(id => `threestep:${id}`), shield: true };
         data.shieldDays = 1;
       }
       data.migrated.push("threeStepV1");
@@ -78,6 +78,9 @@
       d.shieldDays = Math.min(STUDY_DAYS_PER_SHIELD - 1, num(data.shieldDays, num(data.goalDays)));
       delete d.goalDays;
       if (!d.days || typeof d.days !== "object") d.days = {};
+      for (const day of Object.values(d.days)) {
+        if (day && typeof day === "object") day.shield = !!day.shield || day.goal === true;
+      }
       if (!Array.isArray(d.migrated)) d.migrated = [];
       return d;
     }
@@ -101,9 +104,10 @@
       const d = load(), today = dayStr();
       const day = d.days[today] || (d.days[today] = { n: 0, apps: {}, keys: [] });
       const k = key == null ? null : `${app}:${key}`;
-      if (k && day.keys.includes(k)) return { counted: false, shieldEarned: false, askShield: false, state: state() };
+      if (k && day.keys.includes(k)) return { counted: false, firstToday: false, shieldEarned: false, askShield: false, state: state() };
       if (k) day.keys.push(k);
-      const firstStudyToday = day.n === 0 && weight > 0;
+      const firstToday = day.n === 0 && weight > 0;
+      const firstShieldDay = !day.shield && weight > 0;
       day.n += weight; day.apps[app] = (day.apps[app] || 0) + weight;
       let askShield = false;
       if (d.pending) { d.pendingStudy = today; askShield = true; }
@@ -115,14 +119,15 @@
       }
       d.best = Math.max(d.best, d.streak);
       let shieldEarned = false;
-      if (firstStudyToday && d.shields < MAX_SHIELDS) {
-        d.shieldDays += 1;
+      if (firstShieldDay) {
+        day.shield = true;
+        if (d.shields < MAX_SHIELDS) d.shieldDays += 1;
         if (d.shieldDays >= STUDY_DAYS_PER_SHIELD) {
           d.shieldDays = 0; d.shields += 1; shieldEarned = true;
         }
       }
       commit(d);
-      return { counted: true, shieldEarned, askShield, state: state() };
+      return { counted: true, firstToday, shieldEarned, askShield, state: state() };
     }
 
     function useShield() {

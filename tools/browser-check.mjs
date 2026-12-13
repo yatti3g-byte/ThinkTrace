@@ -149,6 +149,9 @@ async function checkLayout(app, page, view) {
       })(),
     };
   });
+  if (!await page.evaluate(() => typeof WORDS !== "undefined")) {
+    await page.addScriptTag({ url: ORIGIN + BASE + "shared/words.js?v=2026121310" });
+  }
   await page.evaluate(() => {
     const days = {};
     for (let i = 0; i < 120; i++) {

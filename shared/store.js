@@ -26,7 +26,7 @@
 
   // いま使っているキー（バックアップするときはこの全部）
   const KEYS = {
-    thinkTraceStudyV1: "連続記録・シールド・今日の目標（全アプリ共通）",
+    thinkTraceStudyV1: "連続記録・シールド・今日の学習回数（全アプリ共通）",
     thinkTraceGrade: "ThinkTrace で選んだ級",
     thinkTraceV4: "ThinkTrace の記録",
     threeStepV1: "ThreeStep の記録と設定",

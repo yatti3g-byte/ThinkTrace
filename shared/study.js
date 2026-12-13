@@ -75,7 +75,7 @@
       d.streak = num(d.streak); d.best = Math.max(num(d.best), d.streak); d.pending = num(d.pending);
       d.shields = Math.min(MAX_SHIELDS, num(d.shields, 1));
       // 旧データの goalDays は「目標を達成した日」の数。新ルールの shieldDays に引き継ぐ。
-      d.shieldDays = Math.min(STUDY_DAYS_PER_SHIELD - 1, num(d.shieldDays, num(d.goalDays)));
+      d.shieldDays = Math.min(STUDY_DAYS_PER_SHIELD - 1, num(data.shieldDays, num(data.goalDays)));
       delete d.goalDays;
       if (!d.days || typeof d.days !== "object") d.days = {};
       if (!Array.isArray(d.migrated)) d.migrated = [];

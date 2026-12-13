@@ -43,7 +43,7 @@
 
   ```sh
   node tools/check-words.mjs      # 共通の単語リスト・GroupBundle のなかま
-  node tools/test-study.mjs       # 連続記録・シールド・今日の目標
+  node tools/test-study.mjs       # 連続記録・シールド・今日の学習
   node tools/test-store.mjs       # 保存と読み込み・保存のキー名
   node tools/test-rand.mjs        # 乱数とシャッフル
   node tools/check-brand.mjs      # StudyDesk の名前の書き方（タイトル・説明・構造化データ・manifest・README）
@@ -73,7 +73,7 @@
 - **乱数とシャッフルは `Rand`**（`shared/rand.js`：`Rand.shuffle`・`Rand.pick`・`Rand.int`・`Rand.seeded`）。ページで `Math.random` を直接使わない（`tools/test-rand.mjs` が止める）。`Rand.seeded` の計算は WordSphere の「今日のチャレンジ」の問題を決めているので変えない。
 - **選んだ級は全アプリ共通**（`Store.grade()`・`Store.setGrade(g)`、保存先は `thinkTraceSharedGrade`）。ページを開いたときは共通の級を使い、利用者が級のボタンを押したときだけ `Store.setGrade` で書く（開いただけ・カードから別の級の問題を開いただけでは書かない）。WordNexus は級を選ばない（共通の級を使わない）。GroupBundle は共通の級を使う。
 - 学習の記録は、`Study.record("アプリ名", 問題の id)` で残す。アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`・`groupbundle`。
-- 日次目標は正解数ではなく学習への取り組みを数える。ThinkTrace・ThreeStepは回答が確定した問題ごとに `Study.record` を呼び、同じアプリ・同じ問題は1日1回分まで。WordSphereは空でない答えを確定した文字ごとに呼び、同じ級・文字は1日1回分まで（「あとで」は数えない）。WordNexusは2文字以上ならべて答えを確定したときに `Study.record` を呼び、単語リストにあるかどうかは問わない。2文字未満なら数えない。GroupBundleは最初に「これで決定」を押したときに、パズルの id で呼ぶ（途中でやめても記録し、同じパズルは1日1回分まで）。
+- 今日の学習回数は正解数ではなく学習への取り組みを数える。ThinkTrace・ThreeStepは回答が確定した問題ごとに `Study.record` を呼び、同じアプリ・同じ問題は1日1回分まで。WordSphereは空でない答えを確定した文字ごとに呼び、同じ級・文字は1日1回分まで（「あとで」は数えない）。WordNexusは2文字以上ならべて答えを確定したときに `Study.record` を呼び、単語リストにあるかどうかは問わない。2文字未満なら数えない。GroupBundleは最初に「これで決定」を押したときに、パズルの id で呼ぶ（途中でやめても記録し、同じパズルは1日1回分まで）。1日1回分以上学習すると連続記録がつき、学習した日が5日たまるごとにシールドが1個たまる（最大3個）。
 - **単語カード**（`shared/word-cards.js`）：WordSphere・WordNexus・GroupBundle は、単語に答えたら `WordCards.record({ word, result, app })` を呼ぶ（`result` は `"ok"`：正解・`"miss"`：まちがえた／答えられなかった・`"seen"`：見ただけ）。★は正解した日の数（別の日にもう一度正解すると増える。最大3）、最後が `miss` の単語は「要復習」。ヘッダーの 📖 ボタン（`WordCards.mount({ button })`）で、どのアプリからも同じカードを見られる。
 - **新しいアプリを足すとき**：次をすべて更新する。
   - `shared/study.js` の `APPS` と `shared/series-nav.js` の `APPS`（`shared/` を変えるので、全ページの版の番号も上げる）

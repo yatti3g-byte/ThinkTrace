@@ -119,22 +119,22 @@
       const data = api.read();
       const known = Object.entries(data.words).filter(([w]) => byWord.has(w));
       const cards = known.filter(([, e]) => api.stars(e) > 0);
-      const review = known.filter(([, e]) => e.review);
+      const review = known.filter(([, e]) => api.stars(e) > 0 && e.review);
       if (button) { const b = button.querySelector("[data-cards]"); if (b) b.textContent = cards.length; button.setAttribute("aria-label", `単語カード（${cards.length}枚）`); }
       if (!dlg || !dlg.open) return;
       const starSum = cards.reduce((n, [, e]) => n + api.stars(e), 0);
       dlg.querySelector("#wcStats").innerHTML = `<div><b>${cards.length}</b><span>カード / ${WORDS_.length}語</span></div><div><b>${starSum}</b><span>★ / ${WORDS_.length * MAX_STARS}</span></div><div><b>${review.length}</b><span>要復習</span></div>`;
       dlg.querySelector("#wcTabs").innerHTML = TABS.map(([k, n]) => `<button data-wc-tab="${k}" aria-pressed="${k === tab}">${n}${k === "review" ? `（${review.length}）` : ""}</button>`).join("");
-      let list = known;
+      let list = cards;
       if (tab === "review") list = review;
-      else if (tab !== "all") list = known.filter(([w]) => byWord.get(w).grade === tab);
+      else if (tab !== "all") list = cards.filter(([w]) => byWord.get(w).grade === tab);
       // 要復習を先に、そのあとは最近見た順
       list = [...list].sort((a, b) => (b[1].review - a[1].review) || String(b[1].seen).localeCompare(String(a[1].seen)) || a[0].localeCompare(b[0]));
       dlg.querySelector("#wcList").innerHTML = list.length ? list.map(([w, e]) => {
         const info = byWord.get(w), n = api.stars(e);
         return `<button class="wc-item" data-wc-say="${esc(w)}" aria-label="${esc(display(info))}（${esc(info.ja)}）を読み上げる"><div><div class="wc-meta"><b lang="en">${esc(display(info))}</b>${starHtml(n)}<span class="wc-g">${info.grade}級</span>${e.review ? '<span class="wc-rev">要復習</span>' : ""}</div><p>${esc(info.pos)}・${esc(info.ja)}</p></div><span class="wc-sp" aria-hidden="true">🔈</span></button>`;
       }).join("") : `<p class="wc-empty">${tab === "review" ? "要復習の単語はありません。" : "まだカードがありません。単語のゲームで正解すると、ここにカードが集まります。"}</p>`;
-      dlg.querySelector("#wcNote").textContent = `まだ出会っていない単語：${WORDS_.length - known.length}語。単語を押すと発音が聞けます。`;
+      dlg.querySelector("#wcNote").textContent = `カードになった単語は${cards.length}語です。単語を押すと発音が聞けます。`;
     }
     function open() { if (!dlg) build(); if (root.UI) root.UI.open(dlg); else dlg.showModal(); render(); }
     if (button) button.addEventListener("click", open);

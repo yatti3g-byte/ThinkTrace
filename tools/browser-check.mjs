@@ -260,6 +260,9 @@ async function checkLayout(app, page, view) {
   ok(r.cut.length === 0, `画面の右からはみ出して切れている部品がない${r.cut.length ? "：" + r.cut.join("、") : ""}`);
   ok(r.baseCss === "#101a2c", `共通の CSS（shared/base.css）が効いている（--navy: ${r.baseCss || "なし"}）`);
   ok(r.heroTitleRatio >= 0.5, `${app.name}：ヒーローの見出し幅がヒーロー全体の半分以上（${Math.round(r.heroTitleRatio * 100)}%・${view.width}px）`);
+  // AI相談の大容量テストデータは、次の基本操作テストに持ちこさない。
+  await page.evaluate(() => localStorage.clear());
+  await page.reload(); await page.waitForTimeout(150);
 }
 
 // それぞれのアプリで、いちばん基本の操作をする
@@ -661,10 +664,11 @@ for (const app of APPS) {
     "単語カード：「すべて」には★1以上だけを表示する");
   await page.evaluate(w => WordCards.record({ word: w, result: "miss", app: "wordsphere" }), w2);
   await page.click('#wcDlg [data-wc-tab="review"]');
-  ok(await page.locator("#wcDlg .wc-item").count() === 2 &&
+  ok(await page.locator("#wcDlg .wc-item").count() === 3 &&
     await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1 &&
     await page.locator(`#wcDlg .wc-item[data-wc-say="${w1}"]`).count() === 1 &&
-    (await page.locator('#wcDlg [data-wc-tab="review"]').textContent()).includes("（2）"),
+    await page.locator(`#wcDlg .wc-item[data-wc-say="${w3}"]`).count() === 1 &&
+    (await page.locator('#wcDlg [data-wc-tab="review"]').textContent()).includes("（3）"),
     "単語カード：「要復習」には★0も含め、一覧の数にも加える");
   await page.keyboard.press("Escape"); await page.waitForTimeout(100);
   ok(!(await page.locator("#wcDlg").isVisible()) && await page.evaluate(() => document.activeElement && document.activeElement.id) === "cardsBtn", "単語カード：Esc で閉じ、📖 ボタンにもどる");

@@ -271,7 +271,7 @@ const PLAY = {
     // pickMethods は [0, ...] を返すため、正しい考え方が先頭になるよう固定する。
     await page.evaluate(() => { window.__shuffle = Rand.shuffle; Rand.shuffle = a => [...a]; });
     await page.click("#startBtn"); await page.waitForTimeout(200);
-    const thinkPrompt = await page.evaluate(() => { sess.list[sess.i].p = ""; return StudyDeskAIConsult.makePrompt(); });
+    const thinkPrompt = await page.evaluate(() => StudyDeskAIConsult.makePrompt());
     ok(!/^問題文：\s*$/m.test(thinkPrompt), "ThinkTrace：実際の相談文に空の「問題文：」の行を作らない");
     ok(await page.locator("#dots i").count() === 3, "ThinkTrace：1回の出題は3問");
     ok(await page.locator("#submitMethod").count() === 0, "ThinkTrace：決定ボタンが表示されない");

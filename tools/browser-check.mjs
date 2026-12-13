@@ -172,9 +172,9 @@ async function checkLayout(app, page, view) {
     Store.write("wordSphereV1", { best: { "5": 24, "4": 18, "3": 12 } });
     Store.write("wordNexusV1", { best: { standard: 42, practice: 18, endless: 76 } });
     Store.write("groupBundleV1", {
-      played: { "5": 10, "4": 5, mix: 3, "challenge-5": 2 },
-      cleared: { "5": 8, "4": 4, mix: 2, "challenge-5": 1 },
-      perfect: { "5": 3, "4": 2, mix: 1, "challenge-5": 1 },
+      played: { "5": 10, "4": 5, mix: 3 },
+      cleared: { "5": 8, "4": 4, mix: 2 },
+      perfect: { "5": 3, "4": 2, mix: 1 },
     });
     const words = {};
     WORDS.forEach((word, i) => {

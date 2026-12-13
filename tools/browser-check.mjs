@@ -195,8 +195,8 @@ async function checkLayout(app, page, view) {
       value: async data => { window.__sharedConsult = data; },
     });
   });
-  const seededSizes = await page.evaluate(() => ({ days: Object.keys(Store.read("thinkTraceStudyV1", {}).days || {}).length, words: Object.keys(Store.read("wordCardsV1", {}).words || {}).length }));
-  ok(seededSizes.days === 120 && seededSizes.words === 492, "AI相談テストに120日分・492語の保存記録を入れる");
+  const seededSizes = await page.evaluate(() => ({ days: Object.keys(Store.read("thinkTraceStudyV1", {}).days || {}).length, words: Object.keys(Store.read("wordCardsV1", {}).words || {}).length, all: WORDS.length }));
+  ok(seededSizes.days === 120 && seededSizes.words === seededSizes.all, `AI相談テストに120日分・全${seededSizes.all}語の保存記録を入れる`);
   ok(await page.locator("#aiConsultBtn").isVisible(), "AIに相談ボタンが見える");
   await page.click("#aiConsultBtn");
   const consent = page.locator("#aiConsultDialog");
@@ -221,9 +221,15 @@ async function checkLayout(app, page, view) {
   const sharedConsult = await page.evaluate(() => window.__sharedConsult || null);
   ok(!!sharedConsult && sharedConsult.title === "StudyDeskの学習相談", "「共有する」でOS共有機能を呼び出す");
   ok(!!sharedConsult && sharedConsult.text.includes(app.name) && sharedConsult.text.includes("今の学習内容"), "AI相談文にアプリ名と学習内容が入る");
-  ok(!!sharedConsult && sharedConsult.text.length <= 6000, `${app.name}：120日分・492語を含めても相談文は6000文字以下（${sharedConsult ? sharedConsult.text.length : 0}文字）`);
+  ok(!!sharedConsult && sharedConsult.text.length <= 6000, `${app.name}：120日分・全単語を含めても相談文は6000文字以下（${sharedConsult ? sharedConsult.text.length : 0}文字）`);
   ok(!!sharedConsult && ["120日", "ThinkTrace", "ThreeStep", "WordSphere", "WordNexus", "GroupBundle"].every(x => sharedConsult.text.includes(x)), `${app.name}：連続記録の日数と5アプリ名を相談文に含める`);
-  const reviewWord = await page.evaluate(() => WORDS.find((word, i) => i % 3 === 0 && i % 4 !== 0)?.word || "");
+  const reviewWord = await page.evaluate(() => {
+    const cards = Store.read("wordCardsV1", {}).words || {};
+    return WORDS.find(word => {
+      const card = cards[word.word];
+      return card && card.review && card.seen === Study.today() && !(card.okDays || []).includes(Study.today());
+    })?.word || "";
+  });
   ok(!!sharedConsult && !!reviewWord && sharedConsult.text.includes(reviewWord), `${app.name}：要復習の単語を相談文に含める（${reviewWord}）`);
   ok(!!sharedConsult && !sharedConsult.text.includes("{") && !sharedConsult.text.includes('"okDays"'), `${app.name}：保存データのJSONやキー名を相談文に含めない`);
   ok(!!sharedConsult && !sharedConsult.text.includes("thinkTraceV3") && !sharedConsult.text.includes("thinkTraceBeforeRestore") && !sharedConsult.text.includes("旧形式の記録は含めない"), `${app.name}：旧形式の記録とバックアップ前の記録を含めない`);
@@ -519,7 +525,7 @@ const PLAY = {
     ok(await page.evaluate(() => ["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"].every(w => solve(w.toUpperCase().split("")).some(entry => entry.word === w))), "WordNexus：共通辞書の2文字単語24語を正解として判定する");
     ok(await page.evaluate(() => ["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"].every(w => score(w, "strict").valid)), "WordNexus：共通辞書の基本的な2文字単語を正解として判定する");
     ok(await page.evaluate(() => solve("ATXXXXXXX".split("")).some(w => w.word === "at")), "WordNexus：2文字単語も9枚から作れる候補に表示する");
-    ok((await page.textContent("#wordCount")).includes("478語"), "WordNexus：画面の2〜9文字の単語数が辞書と一致する");
+    ok((await page.textContent("#wordCount")) === `${await page.evaluate(() => WORDS.filter(w => w.word.length >= 2 && w.word.length <= 9).length)}語`, "WordNexus：画面の2〜9文字の単語数が辞書と一致する");
     ok(await page.locator("[data-level]").count() === 0, "WordNexus：級のボタンがない");
     ok(await page.locator("[data-dict]").count() === 0, "WordNexus：自分で判定するモードがない");
     const help = await page.locator("#helpDlg").textContent();

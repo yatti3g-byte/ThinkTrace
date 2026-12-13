@@ -13,6 +13,8 @@ const WORDS = vm.runInNewContext(fs.readFileSync(file, "utf8") + "\n;WORDS", {},
 
 const GRADES = ["5", "4", "3"];
 const POS = new Set(["名詞", "動詞", "形容詞", "副詞", "前置詞", "接続詞", "数詞", "代名詞", "助動詞", "間投詞", "冠詞", "限定詞"]);
+// 5級に残す既存のA1語は、先に追加済みの基本2文字単語24語だけ。新規A1語は4級にする。
+const LEGACY_A1_GRADE5 = new Set(["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"]);
 // WordSphere（A〜Z の円環）：各級・各文字に必要な語の数。Q・X・Y・Z は「その文字を含む語」でもよい
 const SPHERE_MIN = 2, CONTAINS_OK = "qxyz";
 // WordNexus（9文字で最長の単語）：各級に必要な 6〜9 文字の語の数
@@ -38,6 +40,7 @@ for (const [i, w] of WORDS.entries()) {
     const gradeForCefr = { A1: ["5", "4"], A2: ["3"], B1: ["3"] };
     if (!Object.prototype.hasOwnProperty.call(gradeForCefr, w.cefr)) err(id, `cefr は A1・A2・B1 のどれかにしてください（${w.cefr}）`);
     else if (!gradeForCefr[w.cefr].includes(w.grade)) err(id, `cefr ${w.cefr} は ${gradeForCefr[w.cefr].join("・")}級でなければなりません（grade: ${w.grade}）`);
+    if (w.cefr === "A1" && w.grade === "5" && !LEGACY_A1_GRADE5.has(w.word)) err(id, "新しく追加する CEFR-J A1 の単語は4級にしてください");
   }
   if ("proper" in w && w.proper !== true) err(id, "proper は true か、書かないかのどちらかにしてください");
   for (const k of Object.keys(w)) if (!["word", "grade", "pos", "ja", "proper", "cefr"].includes(k)) err(id, `知らない項目です: ${k}`);

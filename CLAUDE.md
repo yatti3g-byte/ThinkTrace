@@ -10,7 +10,7 @@
 | WordNexus | `nexus/` | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字で最長の単語を作るパズル |
 | GroupBundle | `bundle/` | https://yatti3g-byte.github.io/ThinkTrace/bundle/ | 16個の英単語を4つのなかまに分けるパズル |
 
-共通の部品は `shared/` にあります（共通の見た目 `base.css`、保存と読み込み `store.js`、短いお知らせとダイアログ `ui.js`、乱数とシャッフル `rand.js`、単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、単語カード `word-cards.js`、ロゴ・アプリ名・フッターのアプリ一覧 `series-nav.js`、外部AI相談 `ai-consult.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。5つのアプリはどれも、ヘッダーにアプリのロゴと名前（`<div id="seriesBrand">`）と🔥連続記録・🛡️シールドのボタン、フッター（`<footer id="seriesFoot">`）にアプリの一覧を置く。ほかのアプリへのリンクはフッターの一覧だけにする。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
+共通の部品は `shared/` にあります（共通の見た目 `base.css`、保存と読み込み `store.js`、短いお知らせとダイアログ `ui.js`、乱数とシャッフル `rand.js`、単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、単語カード `word-cards.js`、ロゴ・アプリ名・フッターのアプリ一覧 `series-nav.js`、外部AI相談 `ai-consult.js`、SNS投稿用の結果コピー `result-share.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。5つのアプリはどれも、ヘッダーにアプリのロゴと名前（`<div id="seriesBrand">`）と🔥連続記録・🛡️シールドのボタン、フッター（`<footer id="seriesFoot">`）にアプリの一覧を置く。ほかのアプリへのリンクはフッターの一覧だけにする。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
 
 ## 作り方のルール
 
@@ -22,6 +22,7 @@
 - **英文は学習用に作ったものにする。** 実在の人物と分かる語り手や、有名人の言葉に近い文は使わない。
 - **テレビ番組や他社の名前・ロゴを使わない。** 「El Rosco」「Cifras y Letras」「本家準拠」などの表現も使わない。URL（フォルダ名）にも使わない。
 - **「英検」はアプリ名に入れない。** ページには「英検®は公益財団法人 日本英語検定協会の登録商標です。」と書く。
+- **SNS投稿用の結果コピー**（`shared/result-share.js`）：5アプリの結果画面は `StudyDeskResultShare.copy({ app, result })` を使う。アプリ名・結果文・アプリへの直接リンク・共通ハッシュタグの書式と、クリップボード／非対応環境の代替処理は共通部品にまとめ、ページごとにコピー処理を重複させない。
 - **事実と違う説明を書かない。** たとえば、ブラウザの読み上げ機能を「ネイティブ音声」と書かない。単語数などの数は実際のデータと合わせる。
 
 ## 学習記録を消さないためのルール（重要）

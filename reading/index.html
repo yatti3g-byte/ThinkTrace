@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../icons/threestep-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="ThreeStep">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026121310">
+<link rel="stylesheet" href="../shared/base.css?v=2026121311">
 <style>
 
 a{color:var(--blue)}
@@ -171,7 +171,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
       </div>
       <div class="fb-step"><h4>カギになる単語</h4><div class="chips" id="keywords"></div></div>
       <div class="fb-step"><h4>文法のポイント</h4><div class="chips" id="grammar"></div></div>
-      <div class="fb-foot"><button class="btn big" id="nextBtn">次の問題へ →</button></div>
+      <div class="fb-foot"><button class="btn secondary" id="copyResultBtn" hidden>📋 結果をコピー</button><button class="btn big" id="nextBtn">次の問題へ →</button></div>
     </div>
   </section>
 
@@ -225,14 +225,15 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 </dialog>
 
 
-<script src="../shared/store.js?v=2026121310"></script>
-<script src="../shared/ui.js?v=2026121310"></script>
-<script src="../shared/rand.js?v=2026121310"></script>
-<script src="../shared/study.js?v=2026121310"></script>
-<script src="../shared/study-ui.js?v=2026121310"></script>
-<script src="../shared/speech.js?v=2026121310"></script>
-<script src="../shared/series-nav.js?v=2026121310" data-app="threestep"></script>
-<script src="../shared/ai-consult.js?v=2026121310" data-app="threestep"></script>
+<script src="../shared/store.js?v=2026121311"></script>
+<script src="../shared/ui.js?v=2026121311"></script>
+<script src="../shared/rand.js?v=2026121311"></script>
+<script src="../shared/study.js?v=2026121311"></script>
+<script src="../shared/study-ui.js?v=2026121311"></script>
+<script src="../shared/speech.js?v=2026121311"></script>
+<script src="../shared/series-nav.js?v=2026121311" data-app="threestep"></script>
+<script src="../shared/ai-consult.js?v=2026121311" data-app="threestep"></script>
+<script src="../shared/result-share.js?v=2026121311"></script>
 <script src="questions.js"></script>
 <script>
 
@@ -271,7 +272,7 @@ Store.watch(KEY, () => {
 });
 
 // ---- 画面の状態 ----
-let list = [], idx = 0, answered = false, order = [0, 1, 2], aiConsultSelectedChoice = null;
+let list = [], idx = 0, answered = false, order = [0, 1, 2], aiConsultSelectedChoice = null, setCorrect = 0, setAnswered = 0;
 let mode = "recommended", colFilter = "all", colTab = "cards";
 let speaking = false, speechId = 0, revealed = new Set();
 let cardId = null, cardRevealed = new Set(), cardTransAll = false;
@@ -332,7 +333,7 @@ function buildList() {
 }
 function setMode(m) {
   stopSpeech();
-  mode = m;
+  mode = m; setCorrect = 0; setAnswered = 0;
   const fb = buildList(); idx = 0;
   if (fb === "missed") toast("まちがえた問題はありません。おすすめ3問を出します");
   else if (fb === "unsolved") toast("この級はすべて正解済みです。おすすめ3問に戻します");
@@ -372,7 +373,7 @@ function renderGrades() {
 
 function renderQuestion() {
   const q = cur(); if (!q) return;
-  answered = false; aiConsultSelectedChoice = null; order = shuffled([0, 1, 2]); revealed = new Set();
+  answered = false; aiConsultSelectedChoice = null; $("copyResultBtn").hidden = true; order = shuffled([0, 1, 2]); revealed = new Set();
   $("progressTag").textContent = mode === "missed" ? `復習 ${idx + 1} / ${list.length}` : `${idx + 1} / ${list.length}`;
   const tags = [];
   if (mode === "missed") tags.push(GRADES[q.grade].label);
@@ -403,6 +404,8 @@ function answer(choice) {
   answered = true; aiConsultSelectedChoice = choice;
   if (!st.introSeen) { st.introSeen = true; save(); $("intro").hidden = true; }
   const q = cur(), ok = choice === q.answerIndex;
+  setAnswered += 1; if (ok) setCorrect += 1;
+  $("copyResultBtn").hidden = !(["recommended", "random10"].includes(mode) && idx === list.length - 1);
   const wasMissed = isMissed(q.id), before = stars(q.id);
   document.querySelectorAll(".choice").forEach(b => {
     const c = +b.dataset.choice; b.disabled = true;
@@ -453,7 +456,7 @@ function next() {
   stopSpeech();
   if (mode === "recommended" || mode === "random10") {
     // 3問を解き終えたら、新しい3問を選び直す。
-    if (idx >= list.length - 1) { buildList(); idx = 0; }
+    if (idx >= list.length - 1) { buildList(); idx = 0; setCorrect = 0; setAnswered = 0; }
     else idx++;
   } else if (mode === "missed" || mode === "unsolved") {
     // 復習・未クリアモードは、正解して対象から外れた問題を次回から除く。
@@ -478,6 +481,7 @@ function selectGrade(g) {
   const changed = g !== st.grade;
   stopSpeech(); st.grade = g; save();
   if (changed) toast(Store.setGrade(g) ? `${GRADES[g].label}にしました。ほかのアプリも${GRADES[g].label}ではじまります` : `${GRADES[g].label}にしました`); // 保存できなかったら、ほかのアプリのことは言わない
+  setCorrect = 0; setAnswered = 0;
   if (mode === "missed") mode = "recommended";
   const fb = buildList(); idx = 0;
   if (fb === "unsolved") toast("この級はすべて正解済みです。おすすめ3問に戻します");
@@ -611,6 +615,10 @@ $("transBtn").onclick = () => { st.transAlways = !st.transAlways; save(); render
 $("introOk").onclick = () => { st.introSeen = true; save(); $("intro").hidden = true; $("sents").querySelector(".sent").focus(); };
 $("introShow").onclick = () => { $("intro").hidden = false; $("intro").scrollIntoView({ behavior: "smooth", block: "center" }); };
 $("nextBtn").onclick = next;
+$("copyResultBtn").onclick = () => {
+  if (!["recommended", "random10"].includes(mode) || setAnswered !== 3) return;
+  StudyDeskResultShare.copy({ app: "threestep", result: [`${GRADES[st.grade].label}・おすすめ3問`, `3問中${setCorrect}問正解`].join("\n") });
+};
 $("colBtn").onclick = () => openDlg("colDlg");
 addEventListener("pagehide", stopSpeech);
 

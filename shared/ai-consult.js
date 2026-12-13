@@ -96,8 +96,8 @@
         `シールド：${count(d.shields)}個`,
       ];
       const days = isObj(d.days) ? d.days : {};
-      const today = root.Study && typeof root.Study.today === "function" ? root.Study.today() : new Date().toISOString().slice(0, 10);
-      const from = root.Study && typeof root.Study.today === "function" ? root.Study.today(-13) : today;
+      const today = root.Study.today();
+      const from = root.Study.today(-13);
       const recent = Object.keys(days).filter(day => day >= from && day <= today && isObj(days[day]) && count(days[day].n) > 0).sort().reverse();
       if (recent.length) {
         for (const day of recent) {
@@ -159,7 +159,7 @@
     if (bundle.status === "broken") sections.push(fitSection("【GroupBundle】", ["読めませんでした"], 300));
     else if (bundle.status === "missing" || !isObj(bundle.value) || !isObj(bundle.value.played) || !Object.keys(bundle.value.played).length) sections.push(fitSection("【GroupBundle】", ["まだ記録がありません"], 300));
     else {
-      const labels = { "5":"5級", "4":"4級", "3":"3級", mix:"全級ミックス" };
+      const labels = { "5":"5級", "4":"4級", "3":"3級", mix:"全級ミックス", "challenge-5":"チャレンジ（5級）", "challenge-4":"チャレンジ（4級）", "challenge-3":"チャレンジ（3級）" };
       const keys = [...new Set([...Object.keys(bundle.value.played || {}), ...Object.keys(bundle.value.cleared || {}), ...Object.keys(bundle.value.perfect || {})])];
       const items = keys.map(key => `${labels[key] || key}：遊んだ${count(bundle.value.played && bundle.value.played[key])}回・クリア${count(bundle.value.cleared && bundle.value.cleared[key])}回・ノーミス${count(bundle.value.perfect && bundle.value.perfect[key])}回`);
       sections.push(fitSection("【GroupBundle】級・モードごとの記録", items, 300));
@@ -177,7 +177,7 @@
       const review = entries.filter(([, e]) => e.review === true).sort((a, b) => String(b[1].seen || "").localeCompare(String(a[1].seen || ""))).slice(0, 30);
       items.push("要復習（最近見た順・最大30語）");
       if (review.length) items.push(...review.map(([word]) => {
-        const info = words.get(word); return info && info.ja ? `${word}（${String(info.ja).replace(/\\s+/g, " ").slice(0, 24)}）` : word;
+        const info = words.get(word); return info && info.ja ? `${word}（${String(info.ja).replace(/\s+/g, " ").slice(0, 24)}）` : word;
       }));
       else items.push("ありません");
       sections.push(fitSection("【単語カード】", items, 550));

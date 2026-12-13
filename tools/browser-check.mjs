@@ -271,9 +271,8 @@ const PLAY = {
     // pickMethods は [0, ...] を返すため、正しい考え方が先頭になるよう固定する。
     await page.evaluate(() => { window.__shuffle = Rand.shuffle; Rand.shuffle = a => [...a]; });
     await page.click("#startBtn"); await page.waitForTimeout(200);
-    const thinkSource = fs.readFileSync(path.join(root, "index.html"), "utf8");
-    ok(thinkSource.includes('if (q.p) lines.push("問題文：" + q.p);'),
-      "ThinkTrace：問題文がないときは「問題文：」の行を作らない");
+    const thinkPrompt = await page.evaluate(() => StudyDeskAIConsult.makePrompt());
+    ok(!/^問題文：\s*$/m.test(thinkPrompt), "ThinkTrace：実際の相談文に空の「問題文：」の行を作らない");
     ok(await page.locator("#dots i").count() === 3, "ThinkTrace：1回の出題は3問");
     ok(await page.locator("#submitMethod").count() === 0, "ThinkTrace：決定ボタンが表示されない");
     ok(await page.locator("#methodChoices [role=\"radio\"]").count() === 0, "ThinkTrace：選択肢をラジオボタンとして扱わない");
@@ -309,6 +308,7 @@ const PLAY = {
     }
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     ok(await page.locator("#sumCard").isVisible(), "ThinkTrace：3問目のあとに結果画面が出る");
+    ok(await page.locator("#sumCard [data-share-result]").count() === 1, "ThinkTrace：3問セットの結果画面に共通の結果コピーがある");
     ok((await page.locator("#sumCard").textContent()).includes("おすすめの3問が終わりました"), "ThinkTrace：おすすめ3問のセット終了が明確に表示される");
     ok(await page.locator('#sumCard button[data-mode="rec"]').count() === 1 && await page.locator('#sumCard button[data-mode="rec"]').textContent() === "次のおすすめ3問へ", "ThinkTrace：おすすめ結果に同じ動きのボタンを重ねて出さない");
     ok(await page.locator('#sumCard button[data-mode="rand"]').count() === 0, "ThinkTrace：おすすめ結果に「同じ範囲」のボタンを出さない");
@@ -396,7 +396,21 @@ const PLAY = {
       readingContext.prompt.includes("選んだ答え：" + readingContext.selected) &&
       readingContext.prompt.includes("正解：" + readingContext.correct) && translations.trim().length > 0,
       "ThreeStep：回答後の選んだ答え・正解・和訳が相談文に入る");
+    ok(await page.locator("#copyResultBtn").isHidden(), "ThreeStep：1問ごとの結果コピーは表示しない");
     await page.click("#nextBtn"); await page.waitForTimeout(150);
+    const secondCorrect = await page.evaluate(() => cur().answerIndex);
+    await page.click(`[data-choice="${secondCorrect}"]`); await page.waitForTimeout(150);
+    ok(await page.locator("#copyResultBtn").isHidden(), "ThreeStep：2問目にも結果コピーを表示しない");
+    await page.click("#nextBtn"); await page.waitForTimeout(150);
+    const thirdCorrect = await page.evaluate(() => cur().answerIndex);
+    await page.click(`[data-choice="${thirdCorrect}"]`); await page.waitForTimeout(200);
+    ok(await page.locator("#copyResultBtn").isVisible(), "ThreeStep：おすすめ3問の最後にだけ結果コピーを表示する");
+    await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__threeStepCopied = text; } } }));
+    await page.click("#copyResultBtn"); await page.waitForTimeout(100);
+    const copied = await page.evaluate(() => window.__threeStepCopied || "");
+    ok(copied.includes("5級・おすすめ3問") && copied.includes("3問中2問正解") && !copied.includes("質問：") && !copied.includes("選んだ答え：") && !copied.includes("正解："), "ThreeStep：コピーは級・3問の正解数だけで、問題文や答えを含めない");
+    await page.click("#nextBtn"); await page.waitForTimeout(150);
+    ok(await page.locator("#copyResultBtn").isHidden(), "ThreeStep：次のセットでは結果コピーを隠す");
     ok(await page.locator("[data-choice]").count() > 0, "ThreeStep：次の問題に進める");
   },
   async wordsphere(page) {
@@ -404,11 +418,11 @@ const PLAY = {
       const shortWords = ["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"];
       return shortWords.every(word => {
         const entry = candidates("5", word[0]).find(w => w.word === word);
-        if (!entry || !entry.ja.includes("___") || new RegExp(`\\\\b${word}\\\\b`, "i").test(entry.ja)) return false;
+        if (!entry || !entry.ja.includes("___") || new RegExp(`\\b${word}\\b`, "i").test(entry.ja)) return false;
         game = { grade: "5", daily: false, deck: [{ ...entry, char: word[0], type: "starts", status: "new", passed: false, typed: "" }], idx: 0, lap: 1, time: 0, left: 0, timer: null, playing: true, studyAdded: 0, date: "" };
         renderQuestion();
         const clue = document.getElementById("clueText").textContent;
-        return clue === entry.ja && clue.includes("___") && !new RegExp(`\\\\b${word}\\\\b`, "i").test(clue);
+        return clue === entry.ja && clue.includes("___") && !new RegExp(`\\b${word}\\b`, "i").test(clue);
       });
     }), "WordSphere：2文字の24語は空らんつきの意味で出題され、答えの単語を含まない");
     ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
@@ -473,6 +487,20 @@ const PLAY = {
     await page.click('#modeOpts [data-mode="challenge"]');
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     ok(await page.evaluate(() => game.lives === 3) && (await page.textContent("#lives")).includes("あと3回"), "GroupBundle：チャレンジはまちがえられる回数が3回");
+    await page.evaluate(() => finish(false));
+    for (const mode of ["challenge", "mix", "standard"]) {
+      await page.click("#backBtn"); await page.waitForTimeout(120);
+      await page.click(`#modeOpts [data-mode="${mode}"]`);
+      await page.click("#dailyBtn"); await page.waitForTimeout(150);
+      await page.evaluate(() => { game.solved = [0, 1]; game.mistakes = 2; finish(false); });
+      await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__groupCopied = text; } } }));
+      await page.click("#copyResultBtn"); await page.waitForTimeout(100);
+      const copied = await page.evaluate(() => window.__groupCopied || "");
+      const details = await page.evaluate(() => ({ names: game.groups.map(g => g.name), date: game.date.slice(5).replace("-", "/") }));
+      const expected = mode === "mix" ? "全級ミックス" : mode === "challenge" ? "5級・チャレンジ" : "5級・選んだ級中心";
+      ok(copied.includes(expected) && copied.includes("今日のパズル " + details.date) && !copied.includes("undefined"), `GroupBundle：${mode}の結果コピーに正しい級・モード・日付が入り、undefinedがない`);
+      ok(copied.includes("見つけたなかま：2組／4組") && copied.includes("まちがえた回数：2回") && (copied.includes("最後までチャレンジ") || copied.includes("クリア")) && details.names.every(name => !name || !copied.includes(name)), `GroupBundle：${mode}の結果コピーに組数・まちがい回数・結果だけを含め、なかまの名前は含めない`);
+    }
   },
   async wordnexus(page) {
     ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");
@@ -814,6 +842,41 @@ for (const app of APPS) {
   console.log(`  ThreeStep${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
+// 共通の結果コピー：5アプリの名前・直接リンク、コピー方法、お知らせ文を確認する。
+{
+  console.log("共通の結果コピー");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(QUIET);
+  const page = await ctx.newPage(); page.setDefaultTimeout(8000);
+  const apps = [
+    ["thinktrace", "", "https://yatti3g-byte.github.io/ThinkTrace/"],
+    ["threestep", "reading/", "https://yatti3g-byte.github.io/ThinkTrace/reading/"],
+    ["wordsphere", "sphere/", "https://yatti3g-byte.github.io/ThinkTrace/sphere/"],
+    ["wordnexus", "nexus/", "https://yatti3g-byte.github.io/ThinkTrace/nexus/"],
+    ["groupbundle", "bundle/", "https://yatti3g-byte.github.io/ThinkTrace/bundle/"],
+  ];
+  for (const [app, pathName, url] of apps) {
+    await page.goto(`${ORIGIN}${BASE}${pathName}`); await page.waitForTimeout(180);
+    const text = await page.evaluate(app => StudyDeskResultShare.makeText({ app, result: "テスト結果" }), app);
+    ok(text.includes("テスト結果") && text.includes(url) && text.includes("#StudyDesk #英語学習"), `${app}：共通コピーに結果・直接リンク・ハッシュタグが入る`);
+  }
+  await page.evaluate(async () => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__resultCopied = text; } } });
+    window.__copyResult = await StudyDeskResultShare.copy({ app: "threestep", result: "5級・おすすめ3問\\n3問中2問正解" });
+  });
+  ok(await page.evaluate(() => !!window.__copyResult.copied && window.__resultCopied === window.__copyResult.text), "共通コピー：Clipboard APIで結果をコピーする");
+  ok((await page.locator("#sdToast").textContent()) === "結果をコピーしました", "共通コピー：お知らせは「結果をコピーしました」");
+  const fallback = await page.evaluate(async () => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async () => { throw new Error("not available"); } } });
+    document.execCommand = () => true;
+    return await StudyDeskResultShare.copy({ app: "thinktrace", result: "テスト結果" });
+  });
+  ok(fallback.copied && fallback.text.includes("https://yatti3g-byte.github.io/ThinkTrace/"), "共通コピー：Clipboard APIが使えないときは代替コピーを使う");
+  ok((await page.locator("#sdToast").textContent()) === "結果をコピーしました", "共通コピー：代替コピーでもお知らせ文が共通");
+  await ctx.close();
+}
+
 // その日の最初の学習だけ連続記録のお知らせを出す（2回目は出さない）。
 {
   console.log("連続記録の最初のお知らせ");
@@ -828,7 +891,7 @@ for (const app of APPS) {
     const first = Study.record("threestep", "toast-first");
     StudyUI.notify(first, UI.toast);
   });
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(2100);
   const firstToast = await page.locator("#sdToast").textContent();
   ok(firstToast === "🔥 連続1日目！" && await page.locator("#sdToast").isVisible(), `その日の最初の学習で連続記録のお知らせが出る（${firstToast}）`);
   await page.evaluate(() => {
@@ -836,7 +899,7 @@ for (const app of APPS) {
     const second = Study.record("threestep", "toast-second");
     StudyUI.notify(second, UI.toast);
   });
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(2100);
   ok(await page.locator("#sdToast").isHidden(), "同じ日の2回目の学習では連続記録のお知らせを出さない");
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\\n      " + errors.join("\\n      ") : ""}`);
   console.log(`  その日の最初の1回だけ通知${failures > f0 ? "" : " ✓"}`);

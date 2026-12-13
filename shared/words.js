@@ -211,7 +211,6 @@ const WORDS = [
   { word: "to", grade: "5", pos: "前置詞", ja: "〜へ、〜まで：from Monday ___ Friday", cefr: "A1" },
   { word: "today", grade: "5", pos: "副詞・名詞", ja: "今日" },
   { word: "town", grade: "5", pos: "名詞", ja: "町" },
-  { word: "train", grade: "4", pos: "名詞", ja: "電車、列車" },
   { word: "tree", grade: "5", pos: "名詞", ja: "木" },
   { word: "tuesday", grade: "5", pos: "名詞", ja: "火曜日", proper: true, cefr: "A1" },
   { word: "two", grade: "5", pos: "数詞", ja: "数字の「2」", cefr: "A1" },
@@ -240,6 +239,7 @@ const WORDS = [
   { word: "young", grade: "5", pos: "形容詞", ja: "若い" },
   { word: "zero", grade: "5", pos: "数詞", ja: "数字の「0」" },
   { word: "zoo", grade: "5", pos: "名詞", ja: "動物園" },
+
 
   // ==================== 英検4級（161語） ====================
   { word: "address", grade: "4", pos: "名詞・動詞", ja: "住所、話しかける", cefr: "A1" },

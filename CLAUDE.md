@@ -74,7 +74,8 @@
 - **選んだ級は全アプリ共通**（`Store.grade()`・`Store.setGrade(g)`、保存先は `thinkTraceSharedGrade`）。ページを開いたときは共通の級を使い、利用者が級のボタンを押したときだけ `Store.setGrade` で書く（開いただけ・カードから別の級の問題を開いただけでは書かない）。WordNexus は級を選ばない（共通の級を使わない）。GroupBundle は共通の級を使う。
 - 学習の記録は、`Study.record("アプリ名", 問題の id)` で残す。アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`・`groupbundle`。
 - 今日の学習回数は正解数ではなく学習への取り組みを数える。ThinkTrace・ThreeStepは回答が確定した問題ごとに `Study.record` を呼び、同じアプリ・同じ問題は1日1回分まで。WordSphereは空でない答えを確定した文字ごとに呼び、同じ級・文字は1日1回分まで（「あとで」は数えない）。WordNexusは2文字以上ならべて答えを確定したときに `Study.record` を呼び、単語リストにあるかどうかは問わない。2文字未満なら数えない。GroupBundleは最初に「これで決定」を押したときに、パズルの id で呼ぶ（途中でやめても記録し、同じパズルは1日1回分まで）。1日1回分以上学習すると連続記録がつき、学習した日が5日たまるごとにシールドが1個たまる（最大3個）。
-- **単語カード**（`shared/word-cards.js`）：WordSphere・WordNexus・GroupBundle は、単語に答えたら `WordCards.record({ word, result, app })` を呼ぶ（`result` は `"ok"`：正解・`"miss"`：まちがえた／答えられなかった・`"seen"`：見ただけ）。★は正解した日の数（別の日にもう一度正解すると増える。最大3）、最後が `miss` の単語は「要復習」。ヘッダーの 📖 ボタン（`WordCards.mount({ button })`）で、どのアプリからも同じカードを見られる。
+- **単語カード**（`shared/word-cards.js`）：WordSphere・WordNexus・GroupBundle は、単語に答えたら `WordCards.record({ word, result, app })` を呼ぶ（`result` は `"ok"`：正解・`"miss"`：まちがえた／答えられなかった・`"seen"`：見ただけ）。★は正解した日の数（別の日にもう一度正解すると増える。最大3）、最後が `miss` の単語は「要復習」。カード一覧（「すべて」と級ごと）は★1つ以上、要復習一覧は★0も含む。ヘッダーの 📖 ボタン（`WordCards.mount({ button })`）で、どのアプリからも同じカードを見られる。
+- **外部AI相談**（`shared/ai-consult.js`）：相談文には現在の学習内容と、保存済みの学習記録のまとめ（3000文字まで）を含める。保存データをそのまま入れない。共通の連続記録・2週間の学習日・各アプリの学習状況・単語カードを日本語で要約し、旧形式のキーと `thinkTraceBeforeRestore` は含めない。保存キーは変えない。ThinkTrace の `thinkTraceV4.qs` には考え方・級の `s` / `g` を追加し、古い回答記録には ThinkTrace 起動時に補う（既存の `n` / `ok` / `day` は残す）。保存済みデータは `Store.read` で読み取る。共有前の画面では、共有後に共有先で内容を確認してから送れることを説明する。
 - **新しいアプリを足すとき**：次をすべて更新する。
   - `shared/study.js` の `APPS` と `shared/series-nav.js` の `APPS`（`shared/` を変えるので、全ページの版の番号も上げる）
   - `docs/BRAND.md` の一言説明の表（一覧の順番）。アプリ名は `docs/BRAND.md` の形にする

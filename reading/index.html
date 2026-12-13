@@ -617,7 +617,7 @@ $("introShow").onclick = () => { $("intro").hidden = false; $("intro").scrollInt
 $("nextBtn").onclick = next;
 $("copyResultBtn").onclick = () => {
   if (!["recommended", "random10"].includes(mode) || setAnswered !== 3) return;
-  StudyDeskResultShare.copy({ app: "threestep", result: [`${GRADES[st.grade].label}・おすすめ3問`, `3問中${setCorrect}問正解`].join("\n") });
+  StudyDeskResultShare.copy({ app: "threestep", result: [`${GRADES[st.grade].label}・${mode === "random10" ? "ランダム3問" : "おすすめ3問"}`, `3問中${setCorrect}問正解`].join("\n") });
 };
 $("colBtn").onclick = () => openDlg("colDlg");
 addEventListener("pagehide", stopSpeech);

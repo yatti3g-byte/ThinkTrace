@@ -380,8 +380,8 @@ function endGame(reason) {
   game.playing = false; clearInterval(game.timer);
   Sfx.play("finish");
   const deck = game.deck, score = deck.filter(d => d.status === "correct").length;
-  // 単語カード：「あとで」のまま答えなかった単語は要復習、たどりつかなかった単語は「見た」だけ
-  WordCards.record(deck.filter(d => d.status === "passed" || d.status === "new").map(d => ({ word: d.word, result: d.status === "passed" ? "miss" : "seen", app: "wordsphere" })));
+  // 単語カード：「あとで」のまま答えなかった単語は要復習。まだ出題されていない単語は記録しない
+  WordCards.record(deck.filter(d => d.status === "passed").map(d => ({ word: d.word, result: "miss", app: "wordsphere" })));
   const k = `${game.grade}`, prev = pref.best[k] || 0;
   if (score > prev) { pref.best[k] = score; savePref(); }
 

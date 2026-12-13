@@ -526,6 +526,14 @@ for (const app of APPS) {
   const saved = await page.evaluate(() => Store.read("wordCardsV1", {}).words || {});
   ok(saved[w1] && saved[w1].review && saved[w2] && saved[w2].okDays.length === 1, `WordSphere：まちがえた単語は要復習、正解した単語は★1（${w1}・${w2}）`);
   ok((await page.textContent("#cardsBtn [data-cards]")).trim() === "1", "WordSphere：ヘッダーの 📖 にカードの枚数が出る");
+  // 3問目は「あとで」、そこで終える → 「あとで」の単語は要復習、まだ出題されていない単語は記録しない
+  const w3 = await page.evaluate(() => cur().word);
+  await page.click("#passBtn"); await page.waitForTimeout(150);
+  const notYet = await page.evaluate(() => game.deck.filter(d => d.status === "new").map(d => d.word));
+  await page.evaluate(() => endGame("quit")); await page.waitForTimeout(200);
+  const after = await page.evaluate(() => Store.read("wordCardsV1", {}).words || {});
+  ok(after[w3] && after[w3].review === true, `WordSphere：「あとで」のまま終えた単語は要復習（${w3}）`);
+  ok(notYet.length > 0 && notYet.every(w => !after[w]), `WordSphere：まだ出題されていない単語は単語カードに記録しない（${notYet.length}語）`);
   // ほかのアプリでも同じカード
   await go("bundle/");
   ok((await page.textContent("#cardsBtn [data-cards]")).trim() === "1", "GroupBundle：WordSphere で手に入れたカードが数に入っている");

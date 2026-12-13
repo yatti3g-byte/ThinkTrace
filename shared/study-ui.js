@@ -5,7 +5,7 @@
 //   <script src="../shared/study-ui.js"></script>
 //   const ui = StudyUI.mount({ button: document.getElementById("streakBtn") });
 //   ui.open();                     // ダイアログを開く
-//   StudyUI.notify(Study.record("wordsphere", id, 3), toast);  // 記録の結果を知らせる（toast は文字を出す関数）
+//   StudyUI.notify(Study.record("wordsphere", id), toast);  // 記録の結果を知らせる（toast は文字を出す関数）
 //
 // ボタンの中に <b data-streak></b> と <b data-shields></b> があれば、数字を入れる。
 // 見た目はページの CSS 変数（--navy・--blue・--line など）に合わせる。

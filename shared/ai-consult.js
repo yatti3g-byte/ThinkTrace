@@ -69,7 +69,7 @@
     const lines = [title];
     let used = title.length, shown = 0;
     for (let i = 0; i < items.length; i++) {
-      const line = String(items[i]).replace(/\s+/g, " ").slice(0, 100);
+      const line = String(items[i]).replace(/\s+/g, " ");
       const remaining = items.length - i - 1;
       const suffix = remaining ? `ほか${remaining}件` : "";
       if (used + 1 + line.length + (suffix ? suffix.length + 1 : 0) > maxChars) break;
@@ -169,9 +169,11 @@
         `★1：${entries.filter(([, e]) => star(e) === 1).length}語・★2：${entries.filter(([, e]) => star(e) === 2).length}語・★3：${entries.filter(([, e]) => star(e) === 3).length}語`];
       const words = typeof WORDS !== "undefined" && Array.isArray(WORDS) ? new Map(WORDS.map(w => [w.word, w])) : new Map();
       const review = entries.filter(([, e]) => e.review === true).sort((a, b) => String(b[1].seen || "").localeCompare(String(a[1].seen || ""))).slice(0, 30);
-      items.push("要復習（最近見た順・最大30語）：" + (review.length ? review.map(([word]) => {
-        const info = words.get(word); return info && info.ja ? `${word}（${String(info.ja).replace(/\s+/g, " ").slice(0, 24)}）` : word;
-      }).join("、") : "ありません"));
+      items.push("要復習（最近見た順・最大30語）");
+      if (review.length) items.push(...review.map(([word]) => {
+        const info = words.get(word); return info && info.ja ? `${word}（${String(info.ja).replace(/\\s+/g, " ").slice(0, 24)}）` : word;
+      }));
+      else items.push("ありません");
       sections.push(fitSection("【単語カード】", items, 550));
     }
 

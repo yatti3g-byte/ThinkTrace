@@ -378,7 +378,7 @@ $("helpBtn").onclick = () => UI.open("helpDlg");
 $("soundBtn").onclick = () => { Sfx.setMuted(!Sfx.isMuted()); renderSound(); Sfx.play("tap"); };
 Store.watch(KEY, () => {
   const latest = Store.read(KEY, {});
-  mode = latest && MODES.includes(latest.mode) ? latest.mode : "standard";
+  if (latest && MODES.includes(latest.mode)) mode = latest.mode; // 読めないとき（保存できないブラウザなど）は、いま選んでいるモードのまま
   if (!$("setup").hidden) renderSetup(); // パズル中は game.mode を変えず、級選択画面だけ更新
 }); // ほかのタブでモード・記録が変わったら読み直す
 addEventListener("pagehide", () => Speech.cancel());

@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../icons/groupbundle-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="GroupBundle">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026121312">
+<link rel="stylesheet" href="../shared/base.css?v=2026121313">
 <style>
 a{color:var(--blue)}
 .app{max-width:760px;margin:auto;padding:22px 24px 60px}
@@ -153,18 +153,18 @@ dialog.help{width:min(460px,calc(100% - 32px))}
   </div>
 </dialog>
 
-<script src="../shared/store.js?v=2026121312"></script>
-<script src="../shared/ui.js?v=2026121312"></script>
-<script src="../shared/rand.js?v=2026121312"></script>
-<script src="../shared/words.js?v=2026121312"></script>
-<script src="../shared/study.js?v=2026121312"></script>
-<script src="../shared/study-ui.js?v=2026121312"></script>
-<script src="../shared/speech.js?v=2026121312"></script>
-<script src="../shared/sfx.js?v=2026121312"></script>
-<script src="../shared/word-cards.js?v=2026121312"></script>
-<script src="../shared/series-nav.js?v=2026121312" data-app="groupbundle"></script>
-<script src="../shared/ai-consult.js?v=2026121312" data-app="groupbundle"></script>
-<script src="../shared/result-share.js?v=2026121312"></script>
+<script src="../shared/store.js?v=2026121313"></script>
+<script src="../shared/ui.js?v=2026121313"></script>
+<script src="../shared/rand.js?v=2026121313"></script>
+<script src="../shared/words.js?v=2026121313"></script>
+<script src="../shared/study.js?v=2026121313"></script>
+<script src="../shared/study-ui.js?v=2026121313"></script>
+<script src="../shared/speech.js?v=2026121313"></script>
+<script src="../shared/sfx.js?v=2026121313"></script>
+<script src="../shared/word-cards.js?v=2026121313"></script>
+<script src="../shared/series-nav.js?v=2026121313" data-app="groupbundle"></script>
+<script src="../shared/ai-consult.js?v=2026121313" data-app="groupbundle"></script>
+<script src="../shared/result-share.js?v=2026121313"></script>
 <script src="themes.js"></script>
 <script>
 const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
@@ -378,7 +378,7 @@ $("helpBtn").onclick = () => UI.open("helpDlg");
 $("soundBtn").onclick = () => { Sfx.setMuted(!Sfx.isMuted()); renderSound(); Sfx.play("tap"); };
 Store.watch(KEY, () => {
   const latest = Store.read(KEY, {});
-  mode = latest && MODES.includes(latest.mode) ? latest.mode : "standard";
+  if (latest && MODES.includes(latest.mode)) mode = latest.mode; // 読めないとき（保存できないブラウザなど）は、いま選んでいるモードのまま
   if (!$("setup").hidden) renderSetup(); // パズル中は game.mode を変えず、級選択画面だけ更新
 }); // ほかのタブでモード・記録が変わったら読み直す
 addEventListener("pagehide", () => Speech.cancel());

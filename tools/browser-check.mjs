@@ -149,6 +149,17 @@ async function checkLayout(app, page, view) {
       })(),
     };
   });
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: async data => { window.__sharedConsult = data; },
+    });
+  });
+  ok(await page.locator("#aiConsultBtn").isVisible(), "AIに相談ボタンが見える");
+  await page.click("#aiConsultBtn");
+  const sharedConsult = await page.evaluate(() => window.__sharedConsult || null);
+  ok(!!sharedConsult && sharedConsult.title === "StudyDeskの学習相談", "AI相談でOS共有機能を呼び出す");
+  ok(!!sharedConsult && sharedConsult.text.includes(app.name) && sharedConsult.text.includes("今の学習画面"), "AI相談文にアプリ名と学習画面の情報が入る");
   ok(r.brandName === app.name, `ヘッダーのアプリ名が「${app.name}」（いま: ${r.brandName}）`);
   ok(r.logo, "ヘッダーにロゴがある");
   ok(r.streak, "🔥連続記録のボタンが見える");

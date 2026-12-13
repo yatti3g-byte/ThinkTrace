@@ -493,11 +493,13 @@ let aiConsultLastAnswered = null;
 StudyDeskAIConsult.setContext(() => {
   const d = aiConsultLastAnswered || (game ? cur() : null);
   if (!d) return "まだ問題を開いていません。";
-  const position = d.word.indexOf(d.char) + 1;
-  const lines = ["日本語の意味：" + d.ja,
-    "問題の文字：" + d.char.toUpperCase() + "（" + (d.type === "contains" ? "単語の中に含む" : "単語の先頭") + "）",
-    "単語の中の位置：" + position + "文字目"];
-  if (d.typed) lines.push("自分の答え：" + d.typed, "正解：" + d.word);
+  const lines = [d.typed ? "さっき答えた問題" : "今の問題",
+    "日本語の意味：" + d.ja,
+    "問題の文字：" + d.char.toUpperCase() + "（" + (d.type === "contains" ? "単語の中に含む" : "単語の先頭") + "）"];
+  if (d.typed) {
+    const position = d.word.indexOf(d.char) + 1;
+    lines.push("単語の中の位置：" + position + "文字目", "自分の答え：" + d.typed, "正解：" + d.word);
+  }
   return lines.join("\n");
 });
 </script>

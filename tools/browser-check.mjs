@@ -590,6 +590,79 @@ for (const app of APPS) {
   await ctx.close();
 }
 
+// ThinkTrace：問題カード。いちばん良い考え方を選べた問題がカードになり、★・要復習・解き直しができる。
+{
+  console.log("ThinkTraceの問題カード");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(QUIET);
+  await ctx.addInitScript(() => { try { if (!sessionStorage.getItem("qcInit")) { sessionStorage.setItem("qcInit", "1"); localStorage.setItem("thinkTraceSharedGrade", JSON.stringify({ grade: "5" })); } } catch (e) {} });
+  const page = await ctx.newPage(); page.setDefaultTimeout(8000);
+  const errors = []; page.on("pageerror", e => errors.push(e.message));
+  const go = async () => { await page.goto(`${ORIGIN}${BASE}`); await page.waitForTimeout(250); await page.evaluate(() => { Rand.shuffle = a => a.slice(); }); }; // いちばん良い考え方を1番目にする
+  await go();
+  ok(await page.textContent("#cardNum") === "0", "ThinkTrace：はじめはカードが0枚");
+  await page.click("#startBtn"); await page.waitForTimeout(150);
+  const first = await page.textContent("#qId");
+  await page.click('#methodChoices [data-pos="0"]'); await page.waitForTimeout(150);
+  const rec1 = await page.evaluate(id => Store.read("thinkTraceV4").qs[id], first);
+  ok(await page.textContent("#cardNum") === "1" && Array.isArray(rec1.okDays) && rec1.okDays.length === 1 && rec1.okDays[0] === await page.evaluate(() => Study.today()),
+    "ThinkTrace：いちばん良い考え方を選ぶとカードが1枚ふえ、選べた日が okDays に残る");
+  await page.click("#nextBtn"); await page.waitForTimeout(150);
+  const second = await page.textContent("#qId");
+  await page.click('#methodChoices [data-pos="1"]'); await page.waitForTimeout(150);
+  ok(await page.textContent("#cardNum") === "1", "ThinkTrace：まちがえた問題はカードにならない");
+  await page.click("#cardBtn"); await page.waitForTimeout(150);
+  ok(await page.locator("#qcDlg").evaluate(d => d.open), "ThinkTrace：🏆 のボタンで問題カードの一覧が開く");
+  ok(await page.getAttribute('#qcFilters [data-qc-filter="5"]', "aria-pressed") === "true", "ThinkTrace：カードの一覧は、いまの級ではじまる");
+  ok(await page.locator(`#qcList [data-qc-card="${first}"]`).count() === 1 && await page.locator(`#qcList [data-qc-card="${second}"] .qc-miss`).count() === 1,
+    "ThinkTrace：選べた問題はカード、まちがえた問題は要復習として一覧に出る");
+  ok(await page.locator("#qcList .qc-item:disabled").count() > 0, "ThinkTrace：まだ解いていない問題のカードは開けない");
+  await page.click(`#qcList [data-qc-card="${first}"]`); await page.waitForTimeout(150);
+  const cardText = await page.textContent("#qcCardMain");
+  ok(await page.locator("#qcCardStars .qc-stars").getAttribute("aria-label") === "★1" && cardText.includes("いちばん良い考え方") && await page.locator("#qcCardMain .option.correct").count() === 1,
+    "ThinkTrace：カードに★1・答え・いちばん良い考え方・解説が出る");
+  ok((await page.textContent("#qcCardHint")).includes("明日以降"), "ThinkTrace：同じ日にもう一度選んでも★はふえないと分かる");
+  await page.keyboard.press("Escape"); await page.waitForTimeout(100);
+  await page.click('#qcFilters [data-qc-filter="missed"]'); await page.waitForTimeout(100);
+  ok(await page.locator("#qcList .qc-item").count() === 1, "ThinkTrace：要復習でしぼりこむと、まちがえた問題だけが出る");
+  await page.click(`#qcList [data-qc-card="${second}"]`); await page.waitForTimeout(150);
+  ok(await page.locator("#qcCardMain .option.correct").count() === 0 && await page.locator("#qcCardMain .qc-best").count() === 0,
+    "ThinkTrace：カードを持っていない要復習の問題は、答えと解説を見せない");
+  await page.click("#qcRetry"); await page.waitForTimeout(250);
+  ok(await page.textContent("#qId") === second && await page.textContent("#qCounter") === "第1問 / 1問" && await page.evaluate(() => !document.querySelector("dialog[open]")),
+    "ThinkTrace：「この問題をもう一度解く」で、その1問だけを解き直せる");
+  await page.click('#methodChoices [data-pos="0"]'); await page.waitForTimeout(150);
+  ok(await page.textContent("#cardNum") === "2", "ThinkTrace：解き直して選べると、要復習の問題もカードになる");
+  // 2日目にもう一度選ぶと★2。古い形の記録（okDays なし）は、最後が正解なら★1として引きつぐ。
+  await page.evaluate(id => { const s = Store.read("thinkTraceV4"); s.qs[id].okDays = ["2026-01-01"]; s.qs.Q001 = { n: 1, ok: true, day: "2026-01-02" }; Store.write("thinkTraceV4", s); }, first);
+  await go();
+  ok(await page.textContent("#cardNum") === "3", "ThinkTrace：okDays のない古い記録も、最後が正解ならカードとして数える");
+  await page.click("#cardBtn"); await page.waitForTimeout(100);
+  await page.click(`#qcList [data-qc-card="${first}"]`); await page.waitForTimeout(100);
+  await page.click("#qcRetry"); await page.waitForTimeout(250);
+  await page.click('#methodChoices [data-pos="0"]'); await page.waitForTimeout(150);
+  ok(await page.evaluate(id => Store.read("thinkTraceV4").qs[id].okDays.length, first) === 2, "ThinkTrace：別の日にもう一度選ぶと★がふえる");
+  // 別の級のカードを解き直しても、共通の級は書きかえない。
+  await page.click("#cardBtn"); await page.waitForTimeout(100);
+  await page.click('#qcFilters [data-qc-filter="3"]'); await page.waitForTimeout(100);
+  await page.click('#qcList [data-qc-card="Q001"]'); await page.waitForTimeout(100);
+  ok(await page.locator("#qcCardStars .qc-stars").getAttribute("aria-label") === "★1", "ThinkTrace：古い記録のカードは★1");
+  await page.click("#qcRetry"); await page.waitForTimeout(250);
+  ok(await page.textContent("#qId") === "Q001" && await page.getAttribute('#grades [data-grade="3"]', "aria-pressed") === "true", "ThinkTrace：別の級のカードからその級の問題を解き直せる");
+  ok(await page.evaluate(() => Store.grade().grade) === "5" && await page.evaluate(() => Store.readText("thinkTraceGrade")) !== "3", "ThinkTrace：カードから別の級の問題を開いただけでは、選んだ級を保存しない");
+  await page.click('#methodChoices [data-pos="0"]'); await page.waitForTimeout(150);
+  const q001 = await page.evaluate(() => Store.read("thinkTraceV4").qs.Q001);
+  ok(q001.n === 2 && q001.okDays.length === 2 && q001.okDays[0] === "2026-01-02", "ThinkTrace：古い記録の回答数を残したまま okDays を足す");
+  await page.click("#nextBtn"); await page.waitForTimeout(150);
+  ok((await page.textContent("#sumCard")).includes("この問題をもう一度"), "ThinkTrace：カードの問題の結果画面から、同じ問題をもう一度解ける");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "ThinkTrace：問題カードを足しても横にはみ出さない");
+  ok(await page.evaluate(() => Store.checkBackup({ format: "studydesk-backup", version: 1, data: { thinkTraceV4: localStorage.getItem("thinkTraceV4") } }).ok), "ThinkTrace：okDays を含む記録もバックアップの形チェックを通る");
+  ok(errors.length === 0, `ThinkTrace 問題カード：エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
+  console.log(`  問題カード・★・要復習・解き直し${failures > f0 ? "" : " ✓"}`);
+  await ctx.close();
+}
+
 // GroupBundle：選んだモードを保存し、別タブと同期する。記録・バックアップの形も確認する。
 {
   console.log("GroupBundleの選択モード保存・タブ同期");

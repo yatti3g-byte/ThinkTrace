@@ -222,6 +222,16 @@ async function checkLayout(app, page, view) {
   ok(!!sharedConsult && !!reviewWord && sharedConsult.text.includes(reviewWord), `${app.name}：要復習の単語を相談文に含める（${reviewWord}）`);
   ok(!!sharedConsult && !sharedConsult.text.includes("{") && !sharedConsult.text.includes('"okDays"'), `${app.name}：保存データのJSONやキー名を相談文に含めない`);
   ok(!!sharedConsult && !sharedConsult.text.includes("thinkTraceV3") && !sharedConsult.text.includes("thinkTraceBeforeRestore") && !sharedConsult.text.includes("旧形式の記録は含めない"), `${app.name}：旧形式の記録とバックアップ前の記録を含めない`);
+  const summaryChecks = await page.evaluate(() => {
+    const summary = StudyDeskAIConsult.learningSummary();
+    const raw = Store.readText("wordSphereV1");
+    Store.writeText("wordSphereV1", "{broken-private-data");
+    const broken = StudyDeskAIConsult.learningSummary();
+    Store.writeText("wordSphereV1", raw);
+    return { length: summary.length, broken: broken.includes("【WordSphere】\\n読めませんでした") && !broken.includes("broken-private-data") };
+  });
+  ok(summaryChecks.length <= 3000, "AI相談：学習記録のまとめは3000文字以下");
+  ok(summaryChecks.broken, "AI相談：こわれた記録は「読めませんでした」とだけ表示し、中身を含めない");
   ok(!!sharedConsult && !sharedConsult.text.includes(app.name + "について") && !sharedConsult.text.includes("日本英語検定協会") && !sharedConsult.text.includes("DugoutTools") && !sharedConsult.text.includes("はじめての人へ"), `${app.name}：紹介文・フッター・初回案内を相談文に含めない`);
   ok(r.brandName === app.name, `ヘッダーのアプリ名が「${app.name}」（いま: ${r.brandName}）`);
   ok(r.logo, "ヘッダーにロゴがある");

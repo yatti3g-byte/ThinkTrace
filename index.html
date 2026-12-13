@@ -931,9 +931,6 @@ document.addEventListener("click",e=>{
 /* ---- 連続記録・シールド（シリーズ共通：shared/study.js・study-ui.js） ---- */
 function ttToast(msg){UI.toast(msg)} /* 短いお知らせは全アプリ共通（shared/ui.js） */
 const studyUI=StudyUI.mount({button:$("streakBtn")});studyUI.setToast(ttToast);
-render();
-}
-
 StudyDeskAIConsult.setContext(() => {
   const q = sess && sess.list[sess.i];
   if (!q) return "まだ問題を開いていません。";
@@ -942,6 +939,8 @@ StudyDeskAIConsult.setContext(() => {
   if (answered) lines.push("選んだ考え方：" + q.m[perm[selected]], "いちばん良い考え方：" + q.m[0], "その説明：" + q.e);
   return lines.filter(Boolean).join("\n");
 });
+render();
+}
 </script>
 </body>
 </html>

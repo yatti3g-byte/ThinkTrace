@@ -30,7 +30,7 @@
 
 ```sh
 node tools/check-words.mjs      # 共通の単語リスト・GroupBundle のなかま
-node tools/test-study.mjs       # 連続記録・シールド・今日の目標
+node tools/test-study.mjs       # 連続記録・シールド・今日の学習
 node tools/test-store.mjs       # 保存と読み込み・保存のキー名
 node tools/test-rand.mjs        # 乱数とシャッフル
 node tools/check-brand.mjs      # StudyDesk の名前の書き方

@@ -98,7 +98,7 @@
       const days = isObj(d.days) ? d.days : {};
       const today = root.Study && typeof root.Study.today === "function" ? root.Study.today() : new Date().toISOString().slice(0, 10);
       const from = root.Study && typeof root.Study.today === "function" ? root.Study.today(-13) : today;
-      const recent = Object.keys(days).filter(day => day >= from && day <= today && isObj(days[day]) && count(days[day].n) > 0).sort();
+      const recent = Object.keys(days).filter(day => day >= from && day <= today && isObj(days[day]) && count(days[day].n) > 0).sort().reverse();
       if (recent.length) {
         for (const day of recent) {
           const x = days[day], apps = isObj(x.apps) ? Object.entries(x.apps).filter(([, n]) => count(n) > 0).map(([id, n]) => `${APP_NAMES_BY_ID[id] || id} ${count(n)}回`) : [];
@@ -149,8 +149,9 @@
       if (rec.status === "broken") sections.push(fitSection(`【${title}】`, ["読めませんでした"], budget));
       else if (rec.status === "missing" || !isObj(rec.value) || !isObj(rec.value.best) || !Object.keys(rec.value.best).some(k => Number.isFinite(+rec.value.best[k]))) sections.push(fitSection(`【${title}】`, ["まだ記録がありません"], budget));
       else {
-        const best = Object.entries(rec.value.best).filter(([, v]) => Number.isFinite(+v)).map(([k, v]) => `${k}：${count(v)}点`);
-        sections.push(fitSection(`【${title}】自己ベスト`, best, budget));
+        const labels = id === "wordsphere" ? { "5":"5級", "4":"4級", "3":"3級" } : { standard:"4ラウンド", practice:"1ラウンド", endless:"エンドレス" };
+        const best = Object.entries(rec.value.best).filter(([k, v]) => Number.isFinite(+v) && labels[k]).map(([k, v]) => labels[k] + "：" + count(v) + "点");
+        sections.push(fitSection("【" + title + "】自己ベスト", best.length ? best : ["まだ記録がありません"], budget));
       }
     }
 
@@ -158,9 +159,9 @@
     if (bundle.status === "broken") sections.push(fitSection("【GroupBundle】", ["読めませんでした"], 300));
     else if (bundle.status === "missing" || !isObj(bundle.value) || !isObj(bundle.value.played) || !Object.keys(bundle.value.played).length) sections.push(fitSection("【GroupBundle】", ["まだ記録がありません"], 300));
     else {
-      const labels = { "5":"5級", "4":"4級", "3":"3級", mix:"全級ミックス" };
+      const labels = { "5":"5級", "4":"4級", "3":"3級", mix:"全級ミックス", "challenge-5":"5級・チャレンジ", "challenge-4":"4級・チャレンジ", "challenge-3":"3級・チャレンジ" };
       const keys = [...new Set([...Object.keys(bundle.value.played || {}), ...Object.keys(bundle.value.cleared || {}), ...Object.keys(bundle.value.perfect || {})])];
-      const items = keys.map(key => `${labels[key] || key.replace(/^challenge-/, "チャレンジ・")}：遊んだ${count(bundle.value.played && bundle.value.played[key])}回・クリア${count(bundle.value.cleared && bundle.value.cleared[key])}回・ノーミス${count(bundle.value.perfect && bundle.value.perfect[key])}回`);
+      const items = keys.map(key => `${labels[key] || key}：遊んだ${count(bundle.value.played && bundle.value.played[key])}回・クリア${count(bundle.value.cleared && bundle.value.cleared[key])}回・ノーミス${count(bundle.value.perfect && bundle.value.perfect[key])}回`);
       sections.push(fitSection("【GroupBundle】級・モードごとの記録", items, 300));
     }
 

@@ -97,10 +97,25 @@ test("1日1回の学習でシールドが進み、5日ごとに1個たまる（�
   assert.equal(S.state().streak, 20); assert.equal(S.state().best, 20);
 });
 
-test("1回だけ学習した日もシールドの進捗に数える", () => {
+test("1回だけ学習した日もシールドの進捗に数え、同じ日の2回目は重ねない", () => {
   const c = clock(), S = create({ storage: memStorage(), now: c.now });
-  for (let i = 0; i < 6; i++) { S.record("threestep", `day-${i}`); c.next(); }
+  for (let i = 0; i < 6; i++) {
+    S.record("threestep", `day-${i}-a`);
+    S.record("threestep", `day-${i}-b`);
+    c.next();
+  }
   assert.equal(S.state().shieldDays, 1); assert.equal(S.state().shields, 2); assert.equal(S.state().streak, 6);
+});
+
+test("古い goalDays の進捗を shieldDays に引き継ぐ", () => {
+  const c = clock(), st = memStorage({ thinkTraceStudyV1: JSON.stringify({ shields: 2, goalDays: 3, days: {} }) });
+  const S = create({ storage: st, now: c.now });
+  assert.equal(S.state().shieldDays, 3);
+  S.record("threestep", "today");
+  assert.equal(S.state().shieldDays, 4);
+  const saved = JSON.parse(st.getItem("thinkTraceStudyV1"));
+  assert.equal(saved.shieldDays, 4);
+  assert.equal("goalDays" in saved, false, "古い項目は次の保存時に新しい形へ移す");
 });
 
 test("ThreeStep の記録（threeStepV1）を初回だけ引き継ぐ。ThreeStep の記録は消さない", () => {

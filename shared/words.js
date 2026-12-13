@@ -1,4 +1,4 @@
-// StudyDesk 共通の単語リスト（全492語）
+// StudyDesk 共通の単語リスト（全554語）
 // WordSphere・WordNexus・GroupBundle が使う単語リスト。級と訳はここだけで決める。
 // ja には答えの単語を書かない。区別しにくい語は、空らん（___）つきの短い英語の例文を添える。
 //
@@ -11,7 +11,7 @@
 //
 // 変更したら、リポジトリのルートで node tools/check-words.mjs を実行して確認する。
 const WORDS = [
-  // ==================== 英検5級（188語） ====================
+  // ==================== 英検5級（239語） ====================
   { word: "am", grade: "5", pos: "動詞", ja: "（I と使う）〜です：I ___ Ken.", cefr: "A1" },
   { word: "an", grade: "5", pos: "冠詞", ja: "1つの（母音で始まる語の前）：___ apple", cefr: "A1" },
   { word: "as", grade: "5", pos: "接続詞・前置詞", ja: "〜と同じくらい：___ tall ___ Tom", cefr: "A1" },
@@ -200,8 +200,60 @@ const WORDS = [
   { word: "young", grade: "5", pos: "形容詞", ja: "若い" },
   { word: "zero", grade: "5", pos: "数詞", ja: "数字の「0」" },
   { word: "zoo", grade: "5", pos: "名詞", ja: "動物園" },
+  // GroupBundle のなかま（体の部分・身につけるもの・乗り物・食器・文ぼう具・数・曜日・月）のために追加した語
+  { word: "head", grade: "5", pos: "名詞", ja: "頭", cefr: "A1" },
+  { word: "hand", grade: "5", pos: "名詞", ja: "手", cefr: "A1" },
+  { word: "eye", grade: "5", pos: "名詞", ja: "目", cefr: "A1" },
+  { word: "ear", grade: "5", pos: "名詞", ja: "耳", cefr: "A1" },
+  { word: "nose", grade: "5", pos: "名詞", ja: "鼻", cefr: "A1" },
+  { word: "mouth", grade: "5", pos: "名詞", ja: "口", cefr: "A1" },
+  { word: "face", grade: "5", pos: "名詞", ja: "顔", cefr: "A1" },
+  { word: "foot", grade: "5", pos: "名詞", ja: "足（足首から先）", cefr: "A1" },
+  { word: "leg", grade: "5", pos: "名詞", ja: "脚（ももから足首まで）", cefr: "A1" },
+  { word: "arm", grade: "5", pos: "名詞", ja: "腕", cefr: "A1" },
+  { word: "hair", grade: "5", pos: "名詞", ja: "かみの毛", cefr: "A1" },
+  { word: "shirt", grade: "5", pos: "名詞", ja: "シャツ", cefr: "A1" },
+  { word: "cap", grade: "5", pos: "名詞", ja: "（前だけにつばのある）ぼうし", cefr: "A1" },
+  { word: "hat", grade: "5", pos: "名詞", ja: "（まわりにつばのある）ぼうし", cefr: "A1" },
+  { word: "jacket", grade: "5", pos: "名詞", ja: "上着、ジャケット", cefr: "A1" },
+  { word: "coat", grade: "5", pos: "名詞", ja: "コート", cefr: "A1" },
+  { word: "skirt", grade: "5", pos: "名詞", ja: "スカート", cefr: "A1" },
+  { word: "dress", grade: "5", pos: "名詞", ja: "ワンピース、ドレス", cefr: "A1" },
+  { word: "bus", grade: "5", pos: "名詞", ja: "バス", cefr: "A1" },
+  { word: "car", grade: "5", pos: "名詞", ja: "車、自動車", cefr: "A1" },
+  { word: "bike", grade: "5", pos: "名詞", ja: "自転車（くだけた言い方）", cefr: "A1" },
+  { word: "cup", grade: "5", pos: "名詞", ja: "カップ、茶わん", cefr: "A1" },
+  { word: "eraser", grade: "5", pos: "名詞", ja: "消しゴム", cefr: "A1" },
+  { word: "ruler", grade: "5", pos: "名詞", ja: "定規", cefr: "A1" },
+  { word: "one", grade: "5", pos: "数詞", ja: "数字の「1」", cefr: "A1" },
+  { word: "two", grade: "5", pos: "数詞", ja: "数字の「2」", cefr: "A1" },
+  { word: "three", grade: "5", pos: "数詞", ja: "数字の「3」", cefr: "A1" },
+  { word: "four", grade: "5", pos: "数詞", ja: "数字の「4」", cefr: "A1" },
+  { word: "five", grade: "5", pos: "数詞", ja: "数字の「5」", cefr: "A1" },
+  { word: "seven", grade: "5", pos: "数詞", ja: "数字の「7」", cefr: "A1" },
+  { word: "eight", grade: "5", pos: "数詞", ja: "数字の「8」", cefr: "A1" },
+  { word: "nine", grade: "5", pos: "数詞", ja: "数字の「9」", cefr: "A1" },
+  { word: "ten", grade: "5", pos: "数詞", ja: "数字の「10」", cefr: "A1" },
+  { word: "sunday", grade: "5", pos: "名詞", ja: "日曜日", proper: true, cefr: "A1" },
+  { word: "monday", grade: "5", pos: "名詞", ja: "月曜日", proper: true, cefr: "A1" },
+  { word: "tuesday", grade: "5", pos: "名詞", ja: "火曜日", proper: true, cefr: "A1" },
+  { word: "wednesday", grade: "5", pos: "名詞", ja: "水曜日", proper: true, cefr: "A1" },
+  { word: "thursday", grade: "5", pos: "名詞", ja: "木曜日", proper: true, cefr: "A1" },
+  { word: "friday", grade: "5", pos: "名詞", ja: "金曜日", proper: true, cefr: "A1" },
+  { word: "saturday", grade: "5", pos: "名詞", ja: "土曜日", proper: true, cefr: "A1" },
+  { word: "february", grade: "5", pos: "名詞", ja: "2月", proper: true, cefr: "A1" },
+  { word: "march", grade: "5", pos: "名詞", ja: "3月", proper: true, cefr: "A1" },
+  { word: "april", grade: "5", pos: "名詞", ja: "4月", proper: true, cefr: "A1" },
+  { word: "may", grade: "5", pos: "名詞", ja: "5月", proper: true, cefr: "A1" },
+  { word: "june", grade: "5", pos: "名詞", ja: "6月", proper: true, cefr: "A1" },
+  { word: "july", grade: "5", pos: "名詞", ja: "7月", proper: true, cefr: "A1" },
+  { word: "august", grade: "5", pos: "名詞", ja: "8月", proper: true, cefr: "A1" },
+  { word: "september", grade: "5", pos: "名詞", ja: "9月", proper: true, cefr: "A1" },
+  { word: "october", grade: "5", pos: "名詞", ja: "10月", proper: true, cefr: "A1" },
+  { word: "november", grade: "5", pos: "名詞", ja: "11月", proper: true, cefr: "A1" },
+  { word: "december", grade: "5", pos: "名詞", ja: "12月", proper: true, cefr: "A1" },
 
-  // ==================== 英検4級（139語） ====================
+  // ==================== 英検4級（149語） ====================
   { word: "bottle", grade: "4", pos: "名詞", ja: "びん、ボトル", cefr: "A1" },
   { word: "button", grade: "4", pos: "名詞", ja: "ボタン", cefr: "A1" },
   { word: "cheese", grade: "4", pos: "名詞", ja: "チーズ", cefr: "A1" },
@@ -341,8 +393,19 @@ const WORDS = [
   { word: "wear", grade: "4", pos: "動詞", ja: "着ている、身につける" },
   { word: "weekend", grade: "4", pos: "名詞", ja: "週末" },
   { word: "yesterday", grade: "4", pos: "副詞", ja: "昨日" },
+  // GroupBundle のなかま（身につけるもの・乗り物・食器）のために追加した語
+  { word: "sweater", grade: "4", pos: "名詞", ja: "セーター", cefr: "A1" },
+  { word: "uniform", grade: "4", pos: "名詞", ja: "制服、ユニフォーム", cefr: "A1" },
+  { word: "plane", grade: "4", pos: "名詞", ja: "飛行機", cefr: "A1" },
+  { word: "ship", grade: "4", pos: "名詞", ja: "（大きな）船", cefr: "A1" },
+  { word: "boat", grade: "4", pos: "名詞", ja: "ボート、小さな船", cefr: "A1" },
+  { word: "dish", grade: "4", pos: "名詞", ja: "（深めの）皿、料理", cefr: "A1" },
+  { word: "fork", grade: "4", pos: "名詞", ja: "フォーク", cefr: "A1" },
+  { word: "spoon", grade: "4", pos: "名詞", ja: "スプーン", cefr: "A1" },
+  { word: "plate", grade: "4", pos: "名詞", ja: "（平らな）皿", cefr: "A1" },
+  { word: "bowl", grade: "4", pos: "名詞", ja: "おわん、ボウル", cefr: "A1" },
 
-  // ==================== 英検3級（165語） ====================
+  // ==================== 英検3級（166語） ====================
   { word: "ability", grade: "3", pos: "名詞", ja: "能力", cefr: "A2" },
   { word: "across", grade: "3", pos: "前置詞・副詞", ja: "〜を横切って、向こう側に", cefr: "A2" },
   { word: "common", grade: "3", pos: "形容詞", ja: "共通の、よくある", cefr: "A2" },
@@ -508,5 +571,6 @@ const WORDS = [
   { word: "resource", grade: "3", pos: "名詞", ja: "資源、資料", cefr: "B1" },
   { word: "valuable", grade: "3", pos: "形容詞", ja: "価値のある", cefr: "B1" },
   { word: "behavior", grade: "3", pos: "名詞", ja: "行動、ふるまい", cefr: "A2" },
-
+  // GroupBundle のなかま（「すばらしい」という意味のことば）のために追加した語
+  { word: "fantastic", grade: "3", pos: "形容詞", ja: "すてきな、最高の", cefr: "A2" },
 ];

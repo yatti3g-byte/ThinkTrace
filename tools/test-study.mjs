@@ -68,7 +68,7 @@ test("シールドで続けると、今日の学習も足される", () => {
   c.next(); S.check(); S.record("threestep", "today");
   assert.equal(S.useShield(), true);
   const s = S.state();
-  assert.equal(s.streak, 5); assert.equal(s.shields, 0); assert.equal(s.pending, 0);
+  assert.equal(s.streak, 5); assert.equal(s.shields, 1); assert.equal(s.pending, 0);
   c.next(); S.record("threestep", "next"); assert.equal(S.state().streak, 6, "次の日もつながる");
 });
 

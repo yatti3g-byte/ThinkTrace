@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../icons/wordnexus-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="WordNexus">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026121303">
+<link rel="stylesheet" href="../shared/base.css?v=2026121306">
 <style>
 
 a{color:var(--blue)}
@@ -174,6 +174,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
   <h2>WordNexusについて</h2>
   <p>WordNexus（ワードネクサス）は、配られた9枚のアルファベットで、できるだけ長い英単語を作る無料の単語パズルです。WordSphere と共通の単語リストで判定し、ラウンドのあとには、その9枚で作れたいちばん長い単語を、意味と発音つきで確かめられます。</p>
   <p>判定に使う単語は、WordSphere と共通の単語リストにある2〜9文字の<span id="wordCount"></span>です。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
+  <p class="ai-consult-note">AIに相談すると、いまの問題だけを相談文にまとめ、学習の記録は送りません（送るかどうかは共有先で自分で決めます）。AIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使いましょう。</p>
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
@@ -200,16 +201,17 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 </dialog>
 
 
-<script src="../shared/store.js?v=2026121303"></script>
-<script src="../shared/ui.js?v=2026121303"></script>
-<script src="../shared/rand.js?v=2026121303"></script>
-<script src="../shared/words.js?v=2026121303"></script>
-<script src="../shared/study.js?v=2026121303"></script>
-<script src="../shared/study-ui.js?v=2026121303"></script>
-<script src="../shared/speech.js?v=2026121303"></script>
-<script src="../shared/sfx.js?v=2026121303"></script>
-<script src="../shared/word-cards.js?v=2026121303"></script>
-<script src="../shared/series-nav.js?v=2026121303" data-app="wordnexus"></script>
+<script src="../shared/store.js?v=2026121306"></script>
+<script src="../shared/ui.js?v=2026121306"></script>
+<script src="../shared/rand.js?v=2026121306"></script>
+<script src="../shared/words.js?v=2026121306"></script>
+<script src="../shared/study.js?v=2026121306"></script>
+<script src="../shared/study-ui.js?v=2026121306"></script>
+<script src="../shared/speech.js?v=2026121306"></script>
+<script src="../shared/sfx.js?v=2026121306"></script>
+<script src="../shared/word-cards.js?v=2026121306"></script>
+<script src="../shared/series-nav.js?v=2026121306" data-app="wordnexus"></script>
+<script src="../shared/ai-consult.js?v=2026121306" data-app="wordnexus"></script>
 <script>
 const MODES = { standard: { label: "4ラウンド", rounds: 4 }, endless: { label: "エンドレス", rounds: Infinity }, practice: { label: "1ラウンド", rounds: 1 } };
 const VOWELS = "AEIOUAEIOEA".split("");
@@ -505,6 +507,19 @@ studyUI.setToast(toast);
 WordCards.mount({ button: $("cardsBtn") }); // 単語カード（WordSphere・WordNexus・GroupBundle で共通）
 $("wordCount").textContent = `${DICT.size}語`;
 renderSetup(); renderSound();
+
+StudyDeskAIConsult.setContext(() => {
+  if (!r || !s) return "まだラウンドを始めていません。";
+  const lines = ["配られた9枚の文字：" + r.hand.map(t => t.ch).join(" ")];
+  if (r.active) lines.push("いま並べている単語：" + (builtWord() || "まだありません"));
+  else {
+    const last = s.history[s.history.length - 1];
+    if (last) lines.push("このラウンドで作った単語：" + (last.word || "なし"));
+    const examples = solve(r.hand.map(t => t.ch)).slice(0, 5).map(w => w.word + "（" + w.ja + "）");
+    lines.push("この9枚で作れる単語の例：" + (examples.join("、") || "ありません"));
+  }
+  return lines.join("\n");
+});
 </script>
 </body>
 </html>

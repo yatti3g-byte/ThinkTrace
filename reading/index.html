@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../icons/threestep-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="ThreeStep">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026121303">
+<link rel="stylesheet" href="../shared/base.css?v=2026121306">
 <style>
 
 a{color:var(--blue)}
@@ -195,6 +195,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
     <dt>ThinkTraceとのちがいは？</dt><dd>ThinkTraceは1問ごとに「どこに注目すれば解けるか」を考える練習、ThreeStepは続けて読む量に慣れる練習です。組み合わせて使えます。</dd>
     <dt>英検の公式アプリですか？</dt><dd>いいえ。個人が作った学習アプリで、公益財団法人 日本英語検定協会とは関係ありません。</dd>
   </dl>
+  <p class="ai-consult-note">AIに相談すると、いまの問題だけを相談文にまとめ、学習の記録は送りません（送るかどうかは共有先で自分で決めます）。AIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使いましょう。</p>
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
@@ -224,13 +225,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 </dialog>
 
 
-<script src="../shared/store.js?v=2026121303"></script>
-<script src="../shared/ui.js?v=2026121303"></script>
-<script src="../shared/rand.js?v=2026121303"></script>
-<script src="../shared/study.js?v=2026121303"></script>
-<script src="../shared/study-ui.js?v=2026121303"></script>
-<script src="../shared/speech.js?v=2026121303"></script>
-<script src="../shared/series-nav.js?v=2026121303" data-app="threestep"></script>
+<script src="../shared/store.js?v=2026121306"></script>
+<script src="../shared/ui.js?v=2026121306"></script>
+<script src="../shared/rand.js?v=2026121306"></script>
+<script src="../shared/study.js?v=2026121306"></script>
+<script src="../shared/study-ui.js?v=2026121306"></script>
+<script src="../shared/speech.js?v=2026121306"></script>
+<script src="../shared/series-nav.js?v=2026121306" data-app="threestep"></script>
+<script src="../shared/ai-consult.js?v=2026121306" data-app="threestep"></script>
 <script src="questions.js"></script>
 <script>
 
@@ -269,7 +271,7 @@ Store.watch(KEY, () => {
 });
 
 // ---- 画面の状態 ----
-let list = [], idx = 0, answered = false, order = [0, 1, 2];
+let list = [], idx = 0, answered = false, order = [0, 1, 2], aiConsultSelectedChoice = null;
 let mode = "recommended", colFilter = "all", colTab = "cards";
 let speaking = false, speechId = 0, revealed = new Set();
 let cardId = null, cardRevealed = new Set(), cardTransAll = false;
@@ -370,7 +372,7 @@ function renderGrades() {
 
 function renderQuestion() {
   const q = cur(); if (!q) return;
-  answered = false; order = shuffled([0, 1, 2]); revealed = new Set();
+  answered = false; aiConsultSelectedChoice = null; order = shuffled([0, 1, 2]); revealed = new Set();
   $("progressTag").textContent = mode === "missed" ? `復習 ${idx + 1} / ${list.length}` : `${idx + 1} / ${list.length}`;
   const tags = [];
   if (mode === "missed") tags.push(GRADES[q.grade].label);
@@ -398,7 +400,7 @@ function renderChunks() {
 
 function answer(choice) {
   if (answered) return;
-  answered = true;
+  answered = true; aiConsultSelectedChoice = choice;
   if (!st.introSeen) { st.introSeen = true; save(); $("intro").hidden = true; }
   const q = cur(), ok = choice === q.answerIndex;
   const wasMissed = isMissed(q.id), before = stars(q.id);
@@ -617,6 +619,15 @@ const studyUI = StudyUI.mount({ button: $("streakBtn") }); // 連続記録とシ
 studyUI.setToast(toast);
 buildList(); renderGrades(); renderQuestion(); renderStatus();
 $("intro").hidden = st.introSeen;
+
+StudyDeskAIConsult.setContext(() => {
+  const q = cur(); if (!q) return "まだ問題を開いていません。";
+  const lines = ["英文：" + q.sentences.map((s, i) => (i + 1) + ". " + s).join("\n"),
+    "質問：" + q.question,
+    "選択肢：" + order.map((choice, i) => String.fromCharCode(65 + i) + ". " + q.choices[choice]).join(" / ")];
+  if (answered) lines.push("選んだ答え：" + q.choices[aiConsultSelectedChoice], "正解：" + q.choices[q.answerIndex], "和訳：" + q.translations.join("\n"));
+  return lines.join("\n");
+});
 </script>
 </body>
 </html>

@@ -141,7 +141,7 @@ A〜Z の26文字それぞれについて、日本語の意味から英単語を
 
 ```sh
 node tools/check-words.mjs     # 単語リストと GroupBundle のなかまのチェック
-node tools/test-study.mjs      # 連続記録・シールド・今日の目標のテスト
+node tools/test-study.mjs      # 連続記録・シールド・今日の学習のテスト
 node tools/test-store.mjs      # 保存と読み込み・保存のキー名のテスト
 node tools/test-rand.mjs       # 乱数とシャッフルのテスト
 node tools/check-brand.mjs     # StudyDesk の名前の書き方（タイトル・説明・構造化データなど）

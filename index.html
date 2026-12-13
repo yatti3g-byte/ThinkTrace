@@ -98,13 +98,30 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 
 /* ヒーローの見出しに十分な横幅を確保する（並べ方は各ページで指定） */
 .hero>div:first-child{flex:1;min-width:0}
+/* 問題カード（いちばん良い考え方を選べた問題を見直す） */
+.qc-dhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}.qc-dhead h2{margin:0;font-size:16px}.qc-dhead p{margin:2px 0 0;font-size:11px;color:var(--muted)}.qc-x{border:0;background:#eef2fa;border-radius:50%;width:34px;height:34px;font-weight:800;color:#45536b;flex:none}
+.qc-stats{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px 0}.qc-stats span{font-size:11px;font-weight:750;color:#45536b;background:#f7f8fb;border-radius:99px;padding:4px 10px}
+.qc-filters{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px 0}.qc-filters .mode[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.qc-list{display:grid;gap:8px;padding:12px 18px 18px;overflow:auto;max-height:min(60vh,520px)}
+.qc-item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;color:var(--ink)}.qc-item:hover:not(:disabled){border-color:#9db4ef}.qc-item i{font-style:normal;width:38px;height:38px;border-radius:11px;background:var(--blue2);display:grid;place-items:center;font-size:19px;flex:none}.qc-item div{flex:1;min-width:0}.qc-item small{font-size:10px;font-weight:800;color:var(--blue)}.qc-item p{margin:1px 0 0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qc-item:disabled{background:#f7f8fb;cursor:default}.qc-item:disabled i{background:#e9edf5}.qc-item:disabled p{color:var(--muted)}
+.qc-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qc-stars{color:#d69a35;letter-spacing:1px;font-size:12px;white-space:nowrap}.qc-stars .off{color:#d5dbe6}
+.qc-miss{font-size:10px;font-weight:800;color:var(--red);background:var(--redbg);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.qc-body{padding:16px 18px;display:grid;gap:12px}
+.qc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.qc-hint{font-size:11px;color:var(--muted);margin:0}
+.qc-prompt{font-size:12px;font-weight:750;color:#45536b;margin:0}
+.qc-sentence{font-family:Georgia,"Noto Serif JP",serif;font-size:15.5px;line-height:1.6;background:#f7f8fb;border-radius:10px;padding:10px 12px;margin:0;overflow-wrap:anywhere}.qc-sentence .line{display:block}
+.qc-body .options{margin:0}
+.qc-best{background:var(--greenbg);border:1px solid #ccebd9;border-radius:11px;padding:10px 12px}.qc-best small{font-size:10px;font-weight:800;color:var(--green)}.qc-best p{margin:2px 0 0;font-size:13px;font-weight:700;line-height:1.55}
+.qc-exp{font-size:12.5px;line-height:1.65;margin:0}
+.qc-lock{font-size:12px;color:var(--muted);margin:0}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
   <div id="seriesBrand"></div>
-  <div class="header-right"><button class="pill" id="streakBtn" aria-label="連続記録とシールド">🔥 <b data-streak>0</b>日 <span aria-hidden="true">·</span> 🛡️ <b data-shields>1</b></button><div class="grades" id="grades" role="group" aria-label="級を選ぶ"></div></div>
+  <div class="header-right"><button class="pill" id="streakBtn" aria-label="連続記録とシールド">🔥 <b data-streak>0</b>日 <span aria-hidden="true">·</span> 🛡️ <b data-shields>1</b></button><button class="pill" id="cardBtn" aria-label="問題カード">🏆 <b id="cardNum">0</b></button><div class="grades" id="grades" role="group" aria-label="級を選ぶ"></div></div>
 </header>
 <section class="hero sd-hero">
   <div><div class="eyebrow">DON'T JUST CHOOSE THE ANSWER.</div><h1>答えではなく、<br>考え方を身につける。</h1><p>英検5級・4級・3級の問題で、答えにたどり着くための考え方を選ぼう。</p></div>
@@ -222,6 +239,23 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
+<dialog class="sd-dialog" id="qcDlg" aria-labelledby="qcTitle">
+  <div class="qc-dhead"><div><h2 id="qcTitle">🏆 問題カード</h2><p>いちばん良い考え方を選べた問題がカードになります。別の日にもう一度選べると★が増えます（最大★3）。</p></div><button class="qc-x" data-close aria-label="閉じる">✕</button></div>
+  <div class="qc-stats" id="qcStats"></div>
+  <div class="qc-filters" id="qcFilters" role="group" aria-label="しぼりこむ"></div>
+  <div class="qc-list" id="qcList"></div>
+</dialog>
+
+<dialog class="sd-dialog" id="qcCardDlg" aria-labelledby="qcCardTitle">
+  <div class="qc-dhead"><div><h2 id="qcCardTitle"></h2><p id="qcCardSub"></p></div><button class="qc-x" data-close aria-label="閉じる">✕</button></div>
+  <div class="qc-body">
+    <div class="qc-head"><span class="qc-stars" id="qcCardStars"></span><span class="qc-miss" id="qcCardMiss" hidden>要復習</span></div>
+    <p class="qc-hint" id="qcCardHint"></p>
+    <div id="qcCardMain"></div>
+    <button class="btn big" id="qcRetry">この問題をもう一度解く →</button>
+  </div>
+</dialog>
+
 <script src="shared/store.js?v=2026121311"></script>
 <script src="shared/ui.js?v=2026121311"></script>
 <script src="shared/rand.js?v=2026121311"></script>
@@ -626,7 +660,7 @@ const LABEL={mastered:"定着",candidate:"定着候補",learning:"学習中",rev
 let grade="3";
 {const sg=Store.grade(),gs=Store.readText("thinkTraceGrade");if(sg)grade=sg.grade;else if(GRADES[gs])grade=gs} /* 選んだ級は全アプリ共通（Store.grade） */
 let groups,SK,QS;
-function setGrade(g){grade=g;groups=GRADES[g].groups;SK=groups.flatMap(x=>x.items);QS=ALLQ.filter(q=>q.g===g);Store.writeText("thinkTraceGrade",g)}
+function setGrade(g,keep=true){grade=g;groups=GRADES[g].groups;SK=groups.flatMap(x=>x.items);QS=ALLQ.filter(q=>q.g===g);if(keep)Store.writeText("thinkTraceGrade",g)} /* keep=false：カードから別の級の問題を開いたときは保存しない */
 setGrade(grade);
 const groupOf=s=>groups.find(g=>g.items.includes(s));
 const qCount=s=>QS.filter(q=>q.s===s).length;
@@ -701,13 +735,18 @@ for (const q of ALLQ) {
 if (skillMetaAdded) Store.write(KEY, st);
 const save=()=>Store.write(KEY,st);
 /* ほかのタブが記録を変えたら読み直す（古い記録で上書きして、ほかのタブの進み具合を消さないため） */
-Store.watch(KEY,()=>{st=loadSt();render()});
+Store.watch(KEY,()=>{st=loadSt();render();if($("qcDlg").open)renderCards();if($("qcCardDlg").open)renderCard()});
 const skey=s=>grade+":"+s;
 const statusOf=s=>st.skills[skey(s)]?.status||"new";
 const isDue=s=>{const k=st.skills[skey(s)];return !!k&&k.status==="candidate"&&(k.candDay||"")<today()};
 /* 判定：学習中（1問）→ 定着候補（違う2問）→ 定着（別の日に、まだ正解していない問題で正解）。間違えると要復習。 */
 function record(q,good){
- const r=st.qs[q.id]||{n:0};r.n++;r.ok=good;r.day=today();r.g=q.g;r.s=q.s;st.qs[q.id]=r;
+ const r=st.qs[q.id]||{n:0};
+ /* 問題カードの★：いちばん良い考え方を選べた日（最大3日分）。okDays がない古い記録は、最後の回答が正解ならその日を1日目にする */
+ if(!Array.isArray(r.okDays))r.okDays=r.ok===true&&typeof r.day==="string"&&r.day?[r.day]:[];
+ r.n++;r.ok=good;r.day=today();r.g=q.g;r.s=q.s;
+ if(good&&!r.okDays.includes(r.day))r.okDays=[...r.okDays,r.day].slice(-MAX_STARS);
+ st.qs[q.id]=r;
  const k=st.skills[skey(q.s)]||{status:"new",ok:[]};k.ok=k.ok||[];
  const fresh=!k.ok.includes(q.id);
  let ev;
@@ -721,6 +760,62 @@ function record(q,good){
   if(k.ok.length>=2){k.status="candidate";k.candDay=today();ev="candidate"}else{k.status="learning";ev="learning"}
  }
  st.skills[skey(q.s)]=k;save();return ev;
+}
+
+/* ---- 問題カード ---- */
+const MAX_STARS=3;
+const QBY=new Map(ALLQ.map(q=>[q.id,q]));
+/* カード：いちばん良い考え方を一度でも選べた問題。okDays がない古い記録は、最後の回答が正解ならカード（★1）とする */
+const okDaysOf=id=>{const r=st.qs[id];if(!r||typeof r!=="object")return [];if(Array.isArray(r.okDays))return r.okDays.filter(d=>typeof d==="string");return r.ok===true?[r.day||""]:[]};
+const starsOf=id=>Math.min(MAX_STARS,okDaysOf(id).length);
+const ownedQ=id=>starsOf(id)>0;
+const missedQ=id=>!!st.qs[id]&&st.qs[id].ok===false;
+const starHtml=n=>`<span class="qc-stars" aria-label="★${n}">${"★".repeat(n)}<span class="off">${"★".repeat(MAX_STARS-n)}</span></span>`;
+const GICON=["🧩","🔤","📖","💬","✏️"]; /* 5つの力：文法・単語・読解・会話・表現 */
+const iconOf=q=>GICON[GRADES[q.g].groups.findIndex(g=>g.items.includes(q.s))]||"📝";
+const promptOf=q=>(!q.t&&q.p&&q.p.includes(q.q))?"次の日本語を表す正しい英文はどれ？":(q.p||"（　）に入るものを考えましょう。");
+let qcFilter="5",qcId=null,qcTr=false;
+function cardHint(id){
+ const n=starsOf(id);
+ if(!n)return "いちばん良い考え方を選べると、カードを手に入れられます。";
+ if(n>=MAX_STARS)return "★3のカードです。いつでも見直せます。";
+ return okDaysOf(id).includes(today())?`明日以降にもう一度選べると、★${n+1}になります。`:`今日もう一度選べると、★${n+1}になります。`;
+}
+function renderCardNum(){$("cardNum").textContent=ALLQ.filter(q=>ownedQ(q.id)).length}
+function renderCards(){
+ const owned=ALLQ.filter(q=>ownedQ(q.id)).length,sum=ALLQ.reduce((n,q)=>n+starsOf(q.id),0),nm=ALLQ.filter(q=>missedQ(q.id)).length;
+ $("qcStats").innerHTML=`<span>🏆 カード ${owned} / ${ALLQ.length}</span><span>★ ${sum} / ${ALLQ.length*MAX_STARS}</span>`;
+ const fs=[["all","すべて"],["5","5級"],["4","4級"],["3","3級"],["missed",`要復習 (${nm})`]];
+ $("qcFilters").innerHTML=fs.map(([f,l])=>`<button class="mode" data-qc-filter="${f}" aria-pressed="${f===qcFilter}">${l}</button>`).join("");
+ const pick=qcFilter==="all"?ALLQ:qcFilter==="missed"?ALLQ.filter(q=>missedQ(q.id)):ALLQ.filter(q=>q.g===qcFilter);
+ $("qcList").innerHTML=pick.length?pick.map(q=>{
+  const open=ownedQ(q.id),miss=missedQ(q.id),can=open||miss;
+  const text=open?`<p lang="en">${esc(q.q.split("\n")[0].replace("___","(　)"))}</p>`:`<p>${miss?"もう一度解いて、カードを手に入れよう":"いちばん良い考え方を選べると見られます"}</p>`;
+  return `<button class="qc-item" ${can?`data-qc-card="${q.id}"`:"disabled"} aria-label="${can?esc(q.s)+"のカードを見る":"まだ手に入れていないカード"}"><i aria-hidden="true">${open?iconOf(q):"🔒"}</i><div><div class="qc-meta"><small>${GRADES[q.g].label}・${esc(q.s)}</small>${open?starHtml(starsOf(q.id)):""}${miss?'<span class="qc-miss">要復習</span>':""}</div>${text}</div><span class="subtle">${can?"見る →":""}</span></button>`;
+ }).join(""):`<p class="subtle">${qcFilter==="missed"?"要復習の問題はありません。":"ここに出るカードはありません。"}</p>`;
+}
+function renderCard(){
+ const q=QBY.get(qcId);if(!q)return;
+ const open=ownedQ(q.id),n=starsOf(q.id);
+ $("qcCardTitle").textContent=`${iconOf(q)} ${q.s}`;
+ $("qcCardSub").textContent=`${GRADES[q.g].label}・${q.id}`;
+ $("qcCardStars").innerHTML=open?starHtml(n):"";
+ $("qcCardMiss").hidden=!missedQ(q.id);
+ $("qcCardHint").textContent=cardHint(q.id);
+ const sentence=`<p class="qc-sentence" lang="en">${q.q.split("\n").map(l=>`<span class="line">${esc(l).replace("___","(　　　)")}</span>`).join("")}</p>`;
+ const opts=`<div class="options${q.o.some(o=>o.length>22)?" wide":""}">${q.o.map((o,i)=>`<div class="option${open&&i===q.a?" correct":""}"><b>${L[i]}</b>${esc(o)}</div>`).join("")}</div>`;
+ const tr=q.t?(qcTr?`<p class="translation">${esc(q.t)}</p>`:`<button class="tr-btn" id="qcTrBtn">日本語訳を見る</button>`):"";
+ $("qcCardMain").innerHTML=`<div class="qc-body" style="padding:0"><p class="qc-prompt">${esc(promptOf(q))}</p>${sentence}${tr}${opts}`+
+  (open?`<div class="qc-best"><small>いちばん良い考え方</small><p>${esc(q.m[0])}</p></div><p class="qc-exp">${rich(q.e)}</p>`
+   :`<p class="qc-lock">まだカードを手に入れていません。もう一度解いて、いちばん良い考え方を選べると、答えと解説をここで見直せます。</p>`)+`</div>`;
+}
+function openCards(){qcFilter=grade;renderCards();UI.open("qcDlg")} /* 閉じたら、開く前に押したボタンにもどる（shared/ui.js） */
+function openCard(id){qcId=id;qcTr=false;renderCard();UI.open("qcCardDlg")}
+function retryCard(){
+ const q=QBY.get(qcId);if(!q)return;
+ document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+ if(q.g!==grade)setGrade(q.g,false); /* 共通の級は変えない（利用者が級のボタンを押したときだけ保存する） */
+ sess=buildSession("card:"+q.id);switchTab("lesson");
 }
 
 /* ---- session ---- */
@@ -743,6 +838,8 @@ function buildSession(mode){
   title="ランダム";list=shuffle(QS).slice(0,3);
  }else if(mode==="miss"){
   title="まちがえた問題";list=missed().slice(0,3);
+ }else if(mode.startsWith("card:")){
+  const q=QBY.get(mode.slice(5));title="カードの問題";list=q?[q]:[];
  }else if(mode.startsWith("g:")){
   const g=groups[+mode.slice(2)];title=g.name;
   list=sortQ(QS.filter(q=>g.items.includes(q.s))).slice(0,3);
@@ -758,7 +855,7 @@ function startSession(mode){sess=buildSession(mode);switchTab("lesson")}
 function renderModes(){
  const nm=missed().length;
  const ms=[["rec","おすすめ3問"],["rand","ランダム3問"],["miss",`まちがえた問題（${nm}）`],...groups.map((g,i)=>["g:"+i,g.name])];
- $("modes").innerHTML=ms.map(([k,n])=>`<button class="mode ${sess&&sess.mode===k?"active":""}" data-mode="${k}">${esc(n)}</button>`).join("")+(sess&&sess.mode.startsWith("s:")?`<button class="mode active" data-mode="${esc(sess.mode)}">${esc(sess.title)}</button>`:"");
+ $("modes").innerHTML=ms.map(([k,n])=>`<button class="mode ${sess&&sess.mode===k?"active":""}" data-mode="${k}">${esc(n)}</button>`).join("")+(sess&&/^(s|card):/.test(sess.mode)?`<button class="mode active" data-mode="${esc(sess.mode)}">${esc(sess.title)}</button>`:"");
 }
 const shuffle=a=>Rand.shuffle(a); /* 乱数は全アプリ共通（shared/rand.js） */
 
@@ -890,7 +987,7 @@ function showSummary(){
  c.innerHTML=`<h3>${esc(sess.title)}${sess.mode==="rec"?"の3問が終わりました":"の結果"}</h3><p class="subtle">${sess.list.length}問のうち、いちばん良い考え方を選べた問題の数です。</p><div class="big">${n} / ${sess.list.length}</div>
  <div class="sum-list">${skills.map(s=>`<div class="sum-item"><span>${esc(s)}</span><span class="status ${statusOf(s)}">${LABEL[statusOf(s)]}</span></div>`).join("")}</div>
  ${sess.traps.length?`<div class="sum-traps"><h4>今回ひっかかったパターン</h4>${habitList(sess.traps.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{}))}</div>`:""}
- <div class="sum-actions">${missed().length?`<button class="btn" data-mode="miss">まちがえた問題を復習する（${missed().length}）</button>`:""}<button class="btn${missed().length?" secondary":""}" data-mode="rec">次のおすすめ3問へ</button>${["rec","rand"].includes(sess.mode)?"":`<button class="btn secondary" data-mode="${esc(sess.mode)}">同じ範囲をもう一度</button>`}<button class="btn secondary" data-share-result>📋 結果をコピー</button><button class="btn ghost" data-go="home">今日はここまで</button></div>`;
+ <div class="sum-actions">${missed().length?`<button class="btn" data-mode="miss">まちがえた問題を復習する（${missed().length}）</button>`:""}<button class="btn${missed().length?" secondary":""}" data-mode="rec">次のおすすめ3問へ</button>${["rec","rand"].includes(sess.mode)?"":`<button class="btn secondary" data-mode="${esc(sess.mode)}">${sess.mode.startsWith("card:")?"この問題をもう一度":"同じ範囲をもう一度"}</button>`}<button class="btn secondary" data-share-result>📋 結果をコピー</button><button class="btn ghost" data-go="home">今日はここまで</button></div>`;
  renderSide(sess.list[sess.list.length-1],false);$("sideHidden").hidden=true;$("dots").innerHTML=sess.res.map(g=>`<i class="${g?"good":"neutral"}"></i>`).join("");
 }
 
@@ -899,6 +996,7 @@ function habitList(obj,n=3){return Object.entries(obj).sort((a,b)=>b[1]-a[1]).sl
 function counts(){const v=SK.map(statusOf),f=k=>v.filter(x=>x===k).length;return {mastered:f("mastered"),candidate:f("candidate"),learning:f("learning"),review:f("review"),new:f("new")}}
 function render(){
  const G=GRADES[grade],c=counts(),pct=Math.round(c.mastered/SK.length*100);
+ renderCardNum();
  $("grades").innerHTML=["5","4","3"].map(k=>`<button class="grade ${k===grade?"active":""}" data-grade="${k}" aria-pressed="${k===grade}">${GRADES[k].label}</button>`).join("");
  $("homeTitle").textContent=`英検${G.label}で学ぶこと`;
  $("homeLead").textContent=`${G.theme}（${G.level}レベル）。正解の数だけでなく、答えにたどり着くための考え方が身についたかを確かめます。`;
@@ -926,6 +1024,11 @@ function switchTab(name){document.querySelectorAll(".tab").forEach(b=>b.classLis
 document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t||t.disabled)return;
  if(t.dataset.grade){if(t.dataset.grade!==grade){setGrade(t.dataset.grade);ttToast(Store.setGrade(grade)?`${GRADES[grade].label}にしました。ほかのアプリも${GRADES[grade].label}ではじまります`:`${GRADES[grade].label}にしました`);sess=null}const cur=document.querySelector(".tab.active").dataset.tab;return switchTab(t.closest("#emptyCard")?"lesson":cur)}
+ if(t.id==="cardBtn")return openCards();
+ if(t.dataset.qcFilter){qcFilter=t.dataset.qcFilter;return renderCards()}
+ if(t.dataset.qcCard)return openCard(t.dataset.qcCard);
+ if(t.id==="qcTrBtn"){qcTr=true;return renderCard()}
+ if(t.id==="qcRetry")return retryCard();
  if(t.dataset.tab)return switchTab(t.dataset.tab);
  if(t.dataset.go)return switchTab(t.dataset.go);
  if(t.dataset.mode)return startSession(t.dataset.mode);

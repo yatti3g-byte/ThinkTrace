@@ -97,10 +97,13 @@ for (const g of GRADES) {
   }
   // 基本語のなかまは、5級の単語だけで成立するようにする。
   const GRADE5_THEMES = new Set(["body", "number", "weekday", "month", "stationery"]);
-  for (const t of BUNDLE.THEMES.filter(t => GRADE5_THEMES.has(t.id))) {
-    for (const word of t.core || []) {
-      const entry = WORDS.find(w => w.word === word);
-      if (!entry || entry.grade !== "5") err(`GroupBundle「${t.id}」`, `基本のなかま「${word}」は5級に置いてください`);
+  const GRADE4_THEMES = new Set(["clothes", "vehicle", "tableware"]);
+  for (const [grade, themeIds] of [["5", GRADE5_THEMES], ["4", GRADE4_THEMES]]) {
+    for (const t of BUNDLE.THEMES.filter(t => themeIds.has(t.id))) {
+      for (const word of t.core || []) {
+        const entry = WORDS.find(w => w.word === word);
+        if (!entry || entry.grade !== grade) err(`GroupBundle「${t.id}」`, `このなかまの「${word}」は${grade}級に置いてください`);
+      }
     }
   }
   // 決まった乱数で、級ごとに200問作って確かめる：作れるか・16語がちがうか・どの語も選んだなかまの1つだけに当てはまるか

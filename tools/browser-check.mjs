@@ -284,6 +284,8 @@ const PLAY = {
     await page.locator(".method").nth(wrongPos).click(); await page.waitForTimeout(120);
     ok(await page.locator(".method.mine").count() === 1, "ThinkTrace：まちがえた考え方を選ぶと、自分の選択が表示される");
     ok(await page.evaluate(n => Study.state().today.n === n + 1, before), "ThinkTrace：まちがえた回答でも今日の学習が1回分ふえる");
+    const savedSkill = await page.evaluate(() => { const q = sess.list[0], saved = Store.read("thinkTraceV4", {}).qs[q.id]; return { grade: saved.g, skill: saved.s, expectedGrade: q.g, expectedSkill: q.s }; });
+    ok(savedSkill.grade === savedSkill.expectedGrade && savedSkill.skill === savedSkill.expectedSkill, "ThinkTrace：回答記録に級・考え方を保存し、他アプリからも集計できる");
     ok(((await page.textContent("#feedback")) || "").trim().length > 0, "ThinkTrace：考え方を1回タップすると、すぐに説明が出る");
     ok(await page.evaluate(() => document.activeElement?.id === "feedback"), "ThinkTrace：回答後に解説へフォーカスが移る");
     ok(await page.locator(".method:disabled").count() === 3, "ThinkTrace：回答後は選択肢が無効になり、二重回答を防ぐ");

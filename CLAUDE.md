@@ -65,7 +65,7 @@
 
 ## データを変えるとき
 
-- **共通の単語**：WordSphere・WordNexus・GroupBundle で使う単語は `shared/words.js` に1語1行で書く。2つ以上の級に出てくる語は、いちばんやさしい級にする。WordNexusで使う単語も例外にせず、共通辞書に追加する。
+- **共通の単語**：WordSphere・WordNexus・GroupBundle で使う単語は `shared/words.js` に1語1行で書く。2つ以上の級に出てくる語は、いちばんやさしい級にする。CEFR-J は参考にするが、A1だから一律に4級とはしない。曜日・月・数・体の部分・文ぼう具のような基本語は5級に置き、同じGroupBundleのなかまの語は原則として同じ級にそろえる。服・乗り物・食器のなかまは4級にそろえる。5級に置くA1語は `tools/check-words.mjs` の許可リストで管理する。WordNexusで使う単語も例外にせず、共通辞書に追加する。
 - **GroupBundle のなかま**：`bundle/themes.js` に書く。単語は共通の単語リストから選ぶ（ここには書き足さない）。意味のなかまは、当てはまる単語を `core`（出してよい）と `maybe`（そう思う子もいる）にもれなく書く（書きもらすと答えが2つになる）。`tools/check-words.mjs` が、単語がリストにあるか・どの級でもパズルが作れて答えが1つに決まるかを確かめる。
 - **ThreeStep の問題**：`reading/questions.js` に書く。問題を増やす・減らすときは、`tools/check-questions.mjs` の `EXPECTED` と、ページ・README の「全◯問」「◯級（◯問）」も合わせる。
 - **オフライン（PWA）**：トップの `sw.js`（サービスワーカー）が、5つのアプリをつながっていなくても開けるようにする。ページと版の番号がないファイルは「ネットワークが先」（つながっていればいつも最新）、`shared/` の `?v=` つきのファイルは「保存したものが先」。`sw.js` の `VERSION` は `shared/` の版の番号と同じにする（`tools/check-version.mjs` が止める）。各アプリのフォルダに `manifest.webmanifest`（ホーム画面に追加するための情報）、アイコンは `icons/`。

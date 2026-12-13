@@ -118,6 +118,41 @@ test("古い goalDays の進捗を shieldDays に引き継ぐ", () => {
   assert.equal("goalDays" in saved, false, "古い項目は次の保存時に新しい形へ移す");
 });
 
+test("旧記録で今日2回学習済み・目標未達なら、今日をシールドの日数に加える", () => {
+  const c = clock(), today = ymd(c.now());
+  const st = memStorage({ thinkTraceStudyV1: JSON.stringify({
+    shields: 1, goalDays: 2, days: { [today]: { n: 2, goal: false, apps: { threestep: 2 }, keys: ["threestep:a", "threestep:b"] } },
+  }) });
+  const S = create({ storage: st, now: c.now });
+  assert.equal(S.state().shieldDays, 2);
+  const r = S.record("threestep", "c");
+  assert.equal(r.firstToday, false, "今日すでに学習しているため初回通知ではない");
+  assert.equal(S.state().shieldDays, 3, "今日のシールド日数は一度だけ加える");
+  S.record("threestep", "d");
+  assert.equal(S.state().shieldDays, 3, "同じ日の2回目以降は増やさない");
+  assert.equal(JSON.parse(st.getItem("thinkTraceStudyV1")).days[today].shield, true);
+});
+
+test("旧記録で今日の目標を達成済みなら、シールドの日数に重ねて加えない", () => {
+  const c = clock(), today = ymd(c.now());
+  const st = memStorage({ thinkTraceStudyV1: JSON.stringify({
+    shields: 1, goalDays: 2, days: { [today]: { n: 3, goal: true, apps: { threestep: 3 }, keys: ["threestep:a", "threestep:b", "threestep:c"] } },
+  }) });
+  const S = create({ storage: st, now: c.now });
+  S.record("threestep", "d");
+  assert.equal(S.state().shieldDays, 2);
+  assert.equal(JSON.parse(st.getItem("thinkTraceStudyV1")).days[today].shield, true);
+});
+
+test("新しい記録でも同じ日の2回目以降はシールドの日数を増やさない", () => {
+  const c = clock(), S = create({ storage: memStorage(), now: c.now });
+  S.record("threestep", "a");
+  assert.equal(S.state().shieldDays, 1);
+  S.record("threestep", "b");
+  S.record("threestep", "c");
+  assert.equal(S.state().shieldDays, 1);
+});
+
 test("ThreeStep の記録（threeStepV1）を初回だけ引き継ぐ。ThreeStep の記録は消さない", () => {
   const c = clock(), today = ymd(c.now()); const yest = new Date(c.now()); yest.setDate(yest.getDate() - 1);
   const old = { grade: "4", solved: ["g5-1"], streak: 7, shields: 2, last: ymd(yest), pending: 0, daily: { date: today, ids: ["g5-1", "g5-2", "g5-3"] } };

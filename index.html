@@ -688,6 +688,16 @@ try{
 }catch(e){st={skills:{},qs:{},traps:{}}}
 return st}
 let st=loadSt();
+// 以前の回答記録にも級・考え方を補い、別アプリからの学習まとめで正誤を分類できるようにする。
+// 既存の n / ok / day は変更せず、足りないメタデータだけを追加する。
+let skillMetaAdded = false;
+for (const q of ALLQ) {
+ const record = st.qs[q.id];
+ if (record && typeof record === "object" && (record.g !== q.g || record.s !== q.s)) {
+  record.g = q.g; record.s = q.s; skillMetaAdded = true;
+ }
+}
+if (skillMetaAdded) Store.write(KEY, st);
 const save=()=>Store.write(KEY,st);
 /* ほかのタブが記録を変えたら読み直す（古い記録で上書きして、ほかのタブの進み具合を消さないため） */
 Store.watch(KEY,()=>{st=loadSt();render()});

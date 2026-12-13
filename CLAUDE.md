@@ -1,6 +1,6 @@
 # StudyDesk（リポジトリ名は ThinkTrace）
 
-英検5級・4級・3級を目指す子ども向けの、無料の英語学習アプリ集 **StudyDesk** です。GitHub Pages で公開しています。名前・ロゴ・ヘッダーとフッターの形は `docs/BRAND.md` に従う。
+英検5級・4級・3級を目指す中学生向けの、無料の英語学習アプリ集 **StudyDesk** です。GitHub Pages で公開しています。名前・ロゴ・ヘッダーとフッターの形は `docs/BRAND.md` に従う。
 
 | アプリ | 場所 | 公開 URL | 内容 |
 |---|---|---|---|
@@ -17,7 +17,7 @@
 - **ビルドも外部ライブラリも使わない。** 各アプリは HTML・CSS・JavaScript だけで動かす。Tailwind・Tone.js・Google Fonts などの CDN は読み込まない。例外は、開発のときだけ使うテストの道具 Playwright（`tools/browser-check.mjs`）。アプリのページからは読み込まず、`package.json` や `node_modules/` もリポジトリに入れない。
 - **シリーズ名は StudyDesk、ThinkTrace はアプリ名。** 表記は `docs/BRAND.md` のとおり（「ThinkTrace シリーズ」とは書かない）。検索エンジン・SNS・ホーム画面向けの情報（`<title>`・`og:title`・`description`・`og:site_name`・構造化データの `isPartOf`・`manifest.webmanifest`）も `docs/BRAND.md` の 7 の形にする（`tools/check-brand.mjs` が止める）。
 - **見た目は ThinkTrace にそろえる。** 色の CSS 変数（`--navy`・`--blue` など）は `shared/base.css` の `:root` にあり、5つのアプリが読み込む。名前と値は変えない（足すのはよい）。5つのアプリで同じ見た目（土台・キーボード操作の枠・カード・動きを減らす設定など）は `shared/base.css` に、そのアプリだけの形は各ページの `<style>` に書く（ページの `<style>` があとに読まれるので、同じものを書けばページが勝つ）。
-- **利用者は子ども。** 画面の文言はやさしい日本語で、何をすればよいか迷わないようにする。
+- **利用者は中学生。** 画面の文言は中学生が読みやすい日本語で、何をすればよいか迷わないようにする。中学生が読める漢字は使ってよい（ひらがなにしすぎない）。むずかしい言葉・大人向けの言い回しは使わない。
 - **短いお知らせは `UI.toast(文)`、ダイアログは `<dialog class="sd-dialog">` と `UI.open(id)`**（`shared/ui.js`）。ページで自分のトーストを作らない。ダイアログは外側・Esc・`data-close` のボタンで閉じ、閉じたら開く前のボタンにもどる（自動で設定される）。
 - **英文は学習用に作ったものにする。** 実在の人物と分かる語り手や、有名人の言葉に近い文は使わない。
 - **テレビ番組や他社の名前・ロゴを使わない。** 「El Rosco」「Cifras y Letras」「本家準拠」などの表現も使わない。URL（フォルダ名）にも使わない。
@@ -71,7 +71,7 @@
 - **`shared/` を変えたら版の番号を上げる。** ページは `shared/` のファイル（`base.css` も）を `?v=YYYYMMDD`（変えた日付。同じ日に2回目からは `YYYYMMDD02` のように2けたの番号を足す）を付けて読み込む。`store.js` はほかの `shared/` より先に読み込み、そのすぐあとに `ui.js`・`rand.js` を読み込む。どれか1つでも変えたら、すべてのページの `?v=` と `sw.js` の `VERSION` を同じ新しい番号にする（古いキャッシュと新しいページが組み合わさると、ロゴやフッターが出なくなるため）。番号の付け忘れ・食い違い・上げ忘れは `tools/check-version.mjs` と GitHub Actions が止める。
 - **「今日」の日付は `Study.today()` で決める**（`"YYYY-MM-DD"`、昨日は `Study.today(-1)`）。ページで `new Date()` から日付の文字を作らない（連続記録とアプリごとの「今日解いた」がずれないように。`tools/test-study.mjs` が止める）。
 - **乱数とシャッフルは `Rand`**（`shared/rand.js`：`Rand.shuffle`・`Rand.pick`・`Rand.int`・`Rand.seeded`）。ページで `Math.random` を直接使わない（`tools/test-rand.mjs` が止める）。`Rand.seeded` の計算は WordSphere の「今日のチャレンジ」の問題を決めているので変えない。
-- **選んだ級は全アプリ共通**（`Store.grade()`・`Store.setGrade(g)`、保存先は `thinkTraceSharedGrade`）。ページを開いたときは共通の級を使い、子どもが級のボタンを押したときだけ `Store.setGrade` で書く（開いただけ・カードから別の級の問題を開いただけでは書かない）。WordNexus は級を選ばない（共通の級を使わない）。GroupBundle は共通の級を使う。
+- **選んだ級は全アプリ共通**（`Store.grade()`・`Store.setGrade(g)`、保存先は `thinkTraceSharedGrade`）。ページを開いたときは共通の級を使い、利用者が級のボタンを押したときだけ `Store.setGrade` で書く（開いただけ・カードから別の級の問題を開いただけでは書かない）。WordNexus は級を選ばない（共通の級を使わない）。GroupBundle は共通の級を使う。
 - 学習の記録は、`Study.record("アプリ名", 問題の id)` で残す。アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`・`groupbundle`。
 - 日次目標は正解数ではなく学習への取り組みを数える。ThinkTrace・ThreeStepは回答が確定した問題ごとに `Study.record` を呼び、同じアプリ・同じ問題は1日1回分まで。WordSphereは空でない答えを確定した文字ごとに呼び、同じ級・文字は1日1回分まで（「あとで」は数えない）。WordNexusは2文字以上ならべて答えを確定したときに `Study.record` を呼び、単語リストにあるかどうかは問わない。2文字未満なら数えない。GroupBundleは最初に「これで決定」を押したときに、パズルの id で呼ぶ（途中でやめても記録し、同じパズルは1日1回分まで）。
 - **新しいアプリを足すとき**：次をすべて更新する。

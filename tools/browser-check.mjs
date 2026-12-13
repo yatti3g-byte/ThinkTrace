@@ -187,6 +187,8 @@ async function checkLayout(app, page, view) {
       };
     });
     Store.write("wordCardsV1", { v: 1, words });
+    Store.write("thinkTraceV3", { legacyMarker: "旧形式の記録は含めない" });
+    Store.write("thinkTraceBeforeRestore", { restoreMarker: "バックアップ前の記録は含めない" });
     Object.defineProperty(navigator, "share", {
       configurable: true,
       value: async data => { window.__sharedConsult = data; },
@@ -221,6 +223,7 @@ async function checkLayout(app, page, view) {
   const reviewWord = await page.evaluate(() => WORDS.find((word, i) => i % 3 === 0 && i % 4 !== 0)?.word || "");
   ok(!!sharedConsult && !!reviewWord && sharedConsult.text.includes(reviewWord), `${app.name}：要復習の単語を相談文に含める（${reviewWord}）`);
   ok(!!sharedConsult && !sharedConsult.text.includes("{") && !sharedConsult.text.includes('"okDays"'), `${app.name}：保存データのJSONやキー名を相談文に含めない`);
+  ok(!!sharedConsult && !sharedConsult.text.includes("thinkTraceV3") && !sharedConsult.text.includes("thinkTraceBeforeRestore") && !sharedConsult.text.includes("旧形式の記録は含めない"), `${app.name}：旧形式の記録とバックアップ前の記録を含めない`);
   ok(!!sharedConsult && !sharedConsult.text.includes(app.name + "について") && !sharedConsult.text.includes("日本英語検定協会") && !sharedConsult.text.includes("DugoutTools") && !sharedConsult.text.includes("はじめての人へ"), `${app.name}：紹介文・フッター・初回案内を相談文に含めない`);
   ok(r.brandName === app.name, `ヘッダーのアプリ名が「${app.name}」（いま: ${r.brandName}）`);
   ok(r.logo, "ヘッダーにロゴがある");

@@ -447,7 +447,7 @@ function showFinal() {
 async function copyResult() {
   const lines = [`WordNexus・${MODES[s.mode].label}`, `合計 ${s.total}点（${s.history.length}ラウンド）`,
     ...s.history.map(h => `${h.word.length >= 9 ? "👑" : h.word.length >= 7 ? "🔥" : h.valid ? "🔤" : "💦"} R${h.round} ${h.word || "なし"}（${h.word.length}文字・+${h.points}点）`),
-    "https://yatti3g-byte.github.io/ThinkTrace/nexus/"];
+];
   StudyDeskResultShare.copy({ app: "wordnexus", result: lines.join("\n") });
 }
 

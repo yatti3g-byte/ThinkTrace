@@ -228,7 +228,7 @@ async function checkLayout(app, page, view) {
     Store.writeText("wordSphereV1", "{broken-private-data");
     const broken = StudyDeskAIConsult.learningSummary();
     Store.writeText("wordSphereV1", raw);
-    return { length: summary.length, broken: broken.includes("【WordSphere】\\n読めませんでした") && !broken.includes("broken-private-data") };
+    return { length: summary.length, broken: broken.includes("【WordSphere】\n読めませんでした") && !broken.includes("broken-private-data") };
   });
   ok(summaryChecks.length <= 3000, "AI相談：学習記録のまとめは3000文字以下");
   ok(summaryChecks.broken, "AI相談：こわれた記録は「読めませんでした」とだけ表示し、中身を含めない");

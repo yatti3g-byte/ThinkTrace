@@ -156,17 +156,15 @@ async function checkLayout(app, page, view) {
       days[date] = { n: 5, apps: { thinktrace: 1, threestep: 1, wordsphere: 1, wordnexus: 1, groupbundle: 1 }, keys: [] };
     }
     Store.write("thinkTraceStudyV1", { v: 1, streak: 120, best: 120, shields: 3, shieldDays: 0, last: Study.today(), days });
-    const skills = {}, qs = {};
-    ALLQ.slice(0, 8).forEach((q, i) => {
-      const key = q.g + ":" + q.s;
-      if (!skills[key]) skills[key] = { status: "review", ok: [] };
-      qs[q.id] = { n: 1, ok: i % 2 === 0, day: Study.today() };
-      if (i % 2 === 0) skills[key].ok.push(q.id);
-    });
+    const skillName = "文の中心を見つける";
+    const skills = { ["3:" + skillName]: { status: "review", ok: ["sample-correct"] } };
+    const qs = {
+      "sample-correct": { n: 1, ok: true, g: "3", s: skillName, day: Study.today() },
+      "sample-miss": { n: 1, ok: false, g: "3", s: skillName, day: Study.today() },
+    };
     Store.write("thinkTraceV4", { skills, qs });
-    const solved = ["5", "4", "3"].map(g => QUESTIONS.find(q => q.id.startsWith("g" + g + "-")).id);
-    const readingQs = {};
-    QUESTIONS.slice(0, 6).forEach((q, i) => { readingQs[q.id] = { n: 1, ok: i % 2 === 0, day: Study.today() }; });
+    const solved = ["g5-sample", "g4-sample", "g3-sample"];
+    const readingQs = { "g5-missed": { n: 1, ok: false }, "g4-missed": { n: 1, ok: false } };
     Store.write("threeStepV1", { solved, qs: readingQs });
     Store.write("wordSphereV1", { best: { "5": 24, "4": 18, "3": 12 } });
     Store.write("wordNexusV1", { best: { standard: 42, practice: 18, endless: 76 } });

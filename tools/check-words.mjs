@@ -13,8 +13,15 @@ const WORDS = vm.runInNewContext(fs.readFileSync(file, "utf8") + "\n;WORDS", {},
 
 const GRADES = ["5", "4", "3"];
 const POS = new Set(["名詞", "動詞", "形容詞", "副詞", "前置詞", "接続詞", "数詞", "代名詞", "助動詞", "間投詞", "冠詞", "限定詞"]);
-// 5級に残す既存のA1語は、先に追加済みの基本2文字単語24語だけ。新規A1語は4級にする。
-const LEGACY_A1_GRADE5 = new Set(["am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we"]);
+// A1語は一律に4級とせず、基本語のなかまは5級に置く。5級に置くA1語はここで明示する。
+const GRADE5_A1 = new Set([
+  "am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we",
+  "head", "hand", "eye", "ear", "nose", "mouth", "face", "foot", "leg", "arm", "hair",
+  "one", "two", "three", "four", "five", "seven", "eight", "nine", "ten",
+  "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
+  "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
+  "eraser", "ruler",
+]);
 // WordSphere（A〜Z の円環）：各級・各文字に必要な語の数。Q・X・Y・Z は「その文字を含む語」でもよい
 const SPHERE_MIN = 2, CONTAINS_OK = "qxyz";
 // WordNexus（9文字で最長の単語）：各級に必要な 6〜9 文字の語の数
@@ -40,7 +47,7 @@ for (const [i, w] of WORDS.entries()) {
     const gradeForCefr = { A1: ["5", "4"], A2: ["3"], B1: ["3"] };
     if (!Object.prototype.hasOwnProperty.call(gradeForCefr, w.cefr)) err(id, `cefr は A1・A2・B1 のどれかにしてください（${w.cefr}）`);
     else if (!gradeForCefr[w.cefr].includes(w.grade)) err(id, `cefr ${w.cefr} は ${gradeForCefr[w.cefr].join("・")}級でなければなりません（grade: ${w.grade}）`);
-    if (w.cefr === "A1" && w.grade === "5" && !LEGACY_A1_GRADE5.has(w.word)) err(id, "新しく追加する CEFR-J A1 の単語は4級にしてください");
+    if (w.cefr === "A1" && w.grade === "5" && !GRADE5_A1.has(w.word)) err(id, "5級に置くA1語は、基本語として認めた単語だけにしてください");
   }
   if ("proper" in w && w.proper !== true) err(id, "proper は true か、書かないかのどちらかにしてください");
   for (const k of Object.keys(w)) if (!["word", "grade", "pos", "ja", "proper", "cefr"].includes(k)) err(id, `知らない項目です: ${k}`);
@@ -88,10 +95,19 @@ for (const g of GRADES) {
     for (const w of [...(t.core || []), ...(t.maybe || [])]) if (!have.has(w)) err(id, `「${w}」は共通の単語リスト（shared/words.js）にありません`);
     for (const w of t.core || []) if ((t.maybe || []).includes(w)) err(id, `「${w}」が core と maybe の両方にあります`);
   }
+  // 基本語のなかまは、5級の単語だけで成立するようにする。
+  const GRADE5_THEMES = new Set(["body", "number", "weekday", "month", "stationery"]);
+  for (const t of BUNDLE.THEMES.filter(t => GRADE5_THEMES.has(t.id))) {
+    for (const word of t.core || []) {
+      const entry = WORDS.find(w => w.word === word);
+      if (!entry || entry.grade !== "5") err(`GroupBundle「${t.id}」`, `基本のなかま「${word}」は5級に置いてください`);
+    }
+  }
   // 決まった乱数で、級ごとに200問作って確かめる：作れるか・16語がちがうか・どの語も選んだなかまの1つだけに当てはまるか
   const TRIES = 200;
   for (const level of GRADES) {
     const variety = new Set();
+    const themeCounts = new Map(BUNDLE.THEMES.map(t => [t.id, 0]));
     for (let i = 0; i < TRIES; i++) {
       const p = BUNDLE.make(level, Rand.seeded(`check-${level}-${i}`), WORDS, Rand.shuffle);
       if (!p) { err(`GroupBundle ${level}級`, `パズルを作れませんでした（${i}問目）`); break; }
@@ -104,7 +120,11 @@ for (const g of GRADES) {
         const n = themes.filter(t => BUNDLE.fits(t, w.word)).length;
         if (n !== 1) err(`GroupBundle ${level}級`, `${w.word} が、選んだなかまの${n}つに当てはまります（答えが1つに決まりません）`);
       }
+      for (const g of p.groups) themeCounts.set(g.id, (themeCounts.get(g.id) || 0) + 1);
       variety.add(all.map(w => w.word).sort().join(","));
+    }
+    if (level === "5") for (const id of GRADE5_THEMES) {
+      if (!themeCounts.get(id)) err("GroupBundle 5級", `基本のなかま「${id}」が200問に1回も出ません`);
     }
     if (variety.size < TRIES * 0.9) err(`GroupBundle ${level}級`, `${TRIES}問のうち、ちがうパズルが${variety.size}問しかありません`);
   }

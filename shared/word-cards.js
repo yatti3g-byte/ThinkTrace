@@ -119,7 +119,7 @@
       const data = api.read();
       const known = Object.entries(data.words).filter(([w]) => byWord.has(w));
       const cards = known.filter(([, e]) => api.stars(e) > 0);
-      const review = known.filter(([, e]) => api.stars(e) > 0 && e.review);
+      const review = known.filter(([, e]) => e.review);
       if (button) { const b = button.querySelector("[data-cards]"); if (b) b.textContent = cards.length; button.setAttribute("aria-label", `単語カード（${cards.length}枚）`); }
       if (!dlg || !dlg.open) return;
       const starSum = cards.reduce((n, [, e]) => n + api.stars(e), 0);

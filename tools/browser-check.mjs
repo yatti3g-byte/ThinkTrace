@@ -596,7 +596,6 @@ for (const app of APPS) {
   const f0 = failures;
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.addInitScript(QUIET);
-  await ctx.addInitScript(() => localStorage.clear());
   const page = await ctx.newPage(); page.setDefaultTimeout(8000);
   const errors = []; page.on("pageerror", e => errors.push(e.message));
   const go = async () => { await page.goto(`${ORIGIN}${BASE}bundle/`); await page.waitForTimeout(250); };

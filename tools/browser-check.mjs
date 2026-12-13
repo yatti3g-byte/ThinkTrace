@@ -156,7 +156,7 @@ async function checkLayout(app, page, view) {
     Store.write("wordSphereV1", { best: { "5": "history-wordsphere-marker" } });
     Store.write("wordNexusV1", { best: { standard: "history-wordnexus-marker" } });
     Store.write("groupBundleV1", { played: { "5": "history-groupbundle-marker" } });
-    Store.write("wordCardsV1", { words: { apple: { okDays: ["2026-12-13"] } } });
+    Store.write("wordCardsV1", { marker: "history-wordcards-marker", words: { apple: { okDays: ["2026-12-13"] } } });
     Object.defineProperty(navigator, "share", {
       configurable: true,
       value: async data => { window.__sharedConsult = data; },
@@ -186,7 +186,7 @@ async function checkLayout(app, page, view) {
   const sharedConsult = await page.evaluate(() => window.__sharedConsult || null);
   ok(!!sharedConsult && sharedConsult.title === "StudyDeskの学習相談", "「共有する」でOS共有機能を呼び出す");
   ok(!!sharedConsult && sharedConsult.text.includes(app.name) && sharedConsult.text.includes("今の学習内容"), "AI相談文にアプリ名と学習内容が入る");
-  ok(!!sharedConsult && ["history-streak-marker", "history-thinktrace-marker", "history-threestep-marker", "history-wordsphere-marker", "history-wordnexus-marker", "history-groupbundle-marker"].every(x => sharedConsult.text.includes(x)),
+  ok(!!sharedConsult && ["history-streak-marker", "history-thinktrace-marker", "history-threestep-marker", "history-wordsphere-marker", "history-wordnexus-marker", "history-groupbundle-marker", "history-wordcards-marker"].every(x => sharedConsult.text.includes(x)),
     `${app.name}：5アプリの保存済み学習記録全体を相談文に含める`);
   ok(!!sharedConsult && !sharedConsult.text.includes(app.name + "について") && !sharedConsult.text.includes("日本英語検定協会") && !sharedConsult.text.includes("DugoutTools") && !sharedConsult.text.includes("はじめての人へ"), `${app.name}：紹介文・フッター・初回案内を相談文に含めない`);
   ok(r.brandName === app.name, `ヘッダーのアプリ名が「${app.name}」（いま: ${r.brandName}）`);

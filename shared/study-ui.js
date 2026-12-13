@@ -183,6 +183,7 @@
   function notify(result, toast, ui) {
     if (!result) return;
     if (result.shieldEarned) setTimeout(() => toast("🛡️ 学習した日が5日になり、シールドが1個たまりました"), 400);
+    else if (result.firstToday && !result.askShield) setTimeout(() => toast(`🔥 連続${result.state.streak}日目！`), 400);
     if (result.askShield && ui) setTimeout(() => ui.open(), 900);
   }
 

@@ -91,7 +91,7 @@
     else if (common.status === "missing" || !isObj(common.value)) sections.push(fitSection("【共通】", ["まだ記録がありません"], 650));
     else {
       const d = common.value, items = [
-        `連続記録：${count(d.streak)}日`,
+        `連続記録：${d.pending ? 0 : count(d.streak)}日`,
         `いちばん長い連続記録：${count(d.best)}日`,
         `シールド：${count(d.shields)}個`,
       ];
@@ -159,7 +159,7 @@
     if (bundle.status === "broken") sections.push(fitSection("【GroupBundle】", ["読めませんでした"], 300));
     else if (bundle.status === "missing" || !isObj(bundle.value) || !isObj(bundle.value.played) || !Object.keys(bundle.value.played).length) sections.push(fitSection("【GroupBundle】", ["まだ記録がありません"], 300));
     else {
-      const labels = { "5":"5級", "4":"4級", "3":"3級", mix:"全級ミックス", "challenge-5":"5級・チャレンジ", "challenge-4":"4級・チャレンジ", "challenge-3":"3級・チャレンジ" };
+      const labels = { "5":"5級", "4":"4級", "3":"3級", mix:"全級ミックス" };
       const keys = [...new Set([...Object.keys(bundle.value.played || {}), ...Object.keys(bundle.value.cleared || {}), ...Object.keys(bundle.value.perfect || {})])];
       const items = keys.map(key => `${labels[key] || key}：遊んだ${count(bundle.value.played && bundle.value.played[key])}回・クリア${count(bundle.value.cleared && bundle.value.cleared[key])}回・ノーミス${count(bundle.value.perfect && bundle.value.perfect[key])}回`);
       sections.push(fitSection("【GroupBundle】級・モードごとの記録", items, 300));

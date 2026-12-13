@@ -1,12 +1,12 @@
-// StudyDesk 共通の学習記録：連続記録・シールド・今日の目標
+// StudyDesk 共通の学習記録：連続記録・シールド・今日の学習
 //
 // どのアプリも、学習したときに Study.record(アプリ名, 問題などの id) を呼ぶだけでよい。
 // 記録は localStorage の "thinkTraceStudyV1" に1つだけ置き、全アプリ（同じアドレス）で共有する。
 //
 // ルール
-//   - 今日の目標：1日に「3回分」学習する（どのアプリでも合計でよい）。問題への回答など、学習の取り組みを数える。同じ問題は1日1回分まで
-//   - 連続記録：1回分でも学習した日が続いた日数
-//   - シールド：今日の目標を達成した日が5日たまるごとに1個（最大3個）。
+//   - 1日に1回分以上学習すると、その日の連続記録がつく。正解・不正解は問わない。
+//   - 同じ問題などは1日1回分まで数える。
+//   - シールド：学習した日が5日たまるごとに1個（最大3個）。
 //     1日以上あいたときに、シールドを1個使って連続記録を続けられる（使うかどうかは本人が選ぶ）
 //
 // 保存データの形を変えるときは、KEY を変えずに読み込み時に古い形を新しい形に直すこと（記録が消えないように）。
@@ -14,7 +14,7 @@
   "use strict";
 
   const KEY = "thinkTraceStudyV1";
-  const DAILY_GOAL = 3, MAX_SHIELDS = 3, GOAL_DAYS_PER_SHIELD = 5, KEEP_DAYS = 120;
+  const MAX_SHIELDS = 3, STUDY_DAYS_PER_SHIELD = 5, KEEP_DAYS = 120;
   const APPS = { thinktrace: "ThinkTrace", threestep: "ThreeStep", wordsphere: "WordSphere", wordnexus: "WordNexus", groupbundle: "GroupBundle" };
 
   function createStudy({ storage, now = () => new Date() } = {}) {
@@ -26,7 +26,7 @@
       const d = now(); d.setDate(d.getDate() + offset);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     };
-    const fresh = () => ({ v: 1, streak: 0, best: 0, last: null, pending: 0, pendingStudy: null, shields: 1, goalDays: 0, days: {}, migrated: [] });
+    const fresh = () => ({ v: 1, streak: 0, best: 0, last: null, pending: 0, pendingStudy: null, shields: 1, shieldDays: 0, days: {}, migrated: [] });
     const num = (v, d = 0) => (Number.isFinite(+v) && +v >= 0 ? Math.floor(+v) : d);
 
     function read(key) {
@@ -59,9 +59,8 @@
       data.pendingStudy = typeof old.pendingStudy === "string" ? old.pendingStudy : null;
       const ids = old.daily && old.daily.date === dayStr() && Array.isArray(old.daily.ids) ? old.daily.ids : [];
       if (ids.length) {
-        const goal = ids.length >= DAILY_GOAL;
-        data.days[dayStr()] = { n: ids.length, apps: { threestep: ids.length }, keys: ids.map(id => `threestep:${id}`), goal };
-        if (goal) data.goalDays = 1;
+        data.days[dayStr()] = { n: ids.length, apps: { threestep: ids.length }, keys: ids.map(id => `threestep:${id}`) };
+        data.shieldDays = 1;
       }
       data.migrated.push("threeStepV1");
       return data;
@@ -74,7 +73,10 @@
       if (!data || typeof data !== "object") data = storage ? migrate(fresh()) : (memory ? JSON.parse(JSON.stringify(memory)) : fresh());
       const d = Object.assign(fresh(), data);
       d.streak = num(d.streak); d.best = Math.max(num(d.best), d.streak); d.pending = num(d.pending);
-      d.shields = Math.min(MAX_SHIELDS, num(d.shields, 1)); d.goalDays = Math.min(GOAL_DAYS_PER_SHIELD - 1, num(d.goalDays));
+      d.shields = Math.min(MAX_SHIELDS, num(d.shields, 1));
+      // 旧データの goalDays は「目標を達成した日」の数。新ルールの shieldDays に引き継ぐ。
+      d.shieldDays = Math.min(STUDY_DAYS_PER_SHIELD - 1, num(d.shieldDays, num(d.goalDays)));
+      delete d.goalDays;
       if (!d.days || typeof d.days !== "object") d.days = {};
       if (!Array.isArray(d.migrated)) d.migrated = [];
       return d;
@@ -97,12 +99,12 @@
     // 学習の取り組みを1回分記録する。正解・不正解は問わない。key を渡すと、同じ key は1日1回分まで
     function record(app, key = null, weight = 1) {
       const d = load(), today = dayStr();
-      const day = d.days[today] || (d.days[today] = { n: 0, apps: {}, keys: [], goal: false });
+      const day = d.days[today] || (d.days[today] = { n: 0, apps: {}, keys: [] });
       const k = key == null ? null : `${app}:${key}`;
-      if (k && day.keys.includes(k)) return { counted: false, goalReached: false, shieldEarned: false, askShield: false, state: state() };
+      if (k && day.keys.includes(k)) return { counted: false, shieldEarned: false, askShield: false, state: state() };
       if (k) day.keys.push(k);
+      const firstStudyToday = day.n === 0 && weight > 0;
       day.n += weight; day.apps[app] = (day.apps[app] || 0) + weight;
-
       let askShield = false;
       if (d.pending) { d.pendingStudy = today; askShield = true; }
       else {
@@ -112,17 +114,15 @@
         d.last = today;
       }
       d.best = Math.max(d.best, d.streak);
-
-      let goalReached = false, shieldEarned = false;
-      if (!day.goal && day.n >= DAILY_GOAL) {
-        day.goal = goalReached = true;
-        if (d.shields < MAX_SHIELDS) {
-          d.goalDays += 1;
-          if (d.goalDays >= GOAL_DAYS_PER_SHIELD) { d.goalDays = 0; d.shields += 1; shieldEarned = true; }
+      let shieldEarned = false;
+      if (firstStudyToday && d.shields < MAX_SHIELDS) {
+        d.shieldDays += 1;
+        if (d.shieldDays >= STUDY_DAYS_PER_SHIELD) {
+          d.shieldDays = 0; d.shields += 1; shieldEarned = true;
         }
       }
       commit(d);
-      return { counted: true, goalReached, shieldEarned, askShield, state: state() };
+      return { counted: true, shieldEarned, askShield, state: state() };
     }
 
     function useShield() {
@@ -141,13 +141,16 @@
 
     // 画面に出すための状態
     function state() {
-      const d = load(), today = d.days[dayStr()] || { n: 0, apps: {}, goal: false };
+      const d = load(), today = d.days[dayStr()] || { n: 0, apps: {} };
       const recent = [];
-      for (let i = 13; i >= 0; i--) { const k = dayStr(-i), x = d.days[k]; recent.push({ date: k, n: x ? x.n : 0, goal: !!(x && x.goal), apps: x ? Object.keys(x.apps) : [] }); }
+      for (let i = 13; i >= 0; i--) {
+        const k = dayStr(-i), x = d.days[k];
+        recent.push({ date: k, n: x ? x.n : 0, studied: !!(x && x.n > 0), apps: x ? Object.keys(x.apps) : [] });
+      }
       return {
         streak: d.pending ? 0 : d.streak, best: d.best, pending: d.pending, shields: d.shields, maxShields: MAX_SHIELDS,
-        goalDays: d.goalDays, goalDaysPerShield: GOAL_DAYS_PER_SHIELD,
-        today: { n: today.n, goal: DAILY_GOAL, done: !!today.goal, apps: Object.assign({}, today.apps) },
+        shieldDays: d.shieldDays, studyDaysPerShield: STUDY_DAYS_PER_SHIELD,
+        today: { n: today.n, studied: today.n > 0, apps: Object.assign({}, today.apps) },
         recent, apps: APPS,
       };
     }
@@ -155,7 +158,7 @@
 
     // today()：今日の日付 "YYYY-MM-DD"（端末の時計の日付）。today(-1) で昨日。
     // 5つのアプリは「今日」をすべてこれで決める（連続記録と、アプリごとの「今日解いた」がずれないように）。
-    return { KEY, DAILY_GOAL, MAX_SHIELDS, GOAL_DAYS_PER_SHIELD, APPS, check, record, useShield, resetStreak, state, subscribe, today: dayStr, _dayStr: dayStr, _onStorage: emit };
+    return { KEY, MAX_SHIELDS, STUDY_DAYS_PER_SHIELD, APPS, check, record, useShield, resetStreak, state, subscribe, today: dayStr, _dayStr: dayStr, _onStorage: emit };
   }
 
   root.createThinkTraceStudy = createStudy;

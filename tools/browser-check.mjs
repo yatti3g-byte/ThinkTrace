@@ -669,6 +669,35 @@ for (const app of APPS) {
   console.log(`  ThreeStep${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
+// その日の最初の学習だけ連続記録のお知らせを出す（2回目は出さない）。
+{
+  console.log("連続記録の最初のお知らせ");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(QUIET);
+  await ctx.addInitScript(() => localStorage.clear());
+  const page = await ctx.newPage(); page.setDefaultTimeout(8000);
+  const errors = []; page.on("pageerror", e => errors.push(e.message));
+  await page.goto(`${ORIGIN}${BASE}reading/`); await page.waitForTimeout(300);
+  await page.evaluate(() => {
+    const first = Study.record("threestep", "toast-first");
+    StudyUI.notify(first, UI.toast);
+  });
+  await page.waitForTimeout(500);
+  const firstToast = await page.locator("#sdToast").textContent();
+  ok(firstToast === "🔥 連続1日目！" && await page.locator("#sdToast").isVisible(), `その日の最初の学習で連続記録のお知らせが出る（${firstToast}）`);
+  await page.evaluate(() => {
+    document.getElementById("sdToast").hidden = true;
+    const second = Study.record("threestep", "toast-second");
+    StudyUI.notify(second, UI.toast);
+  });
+  await page.waitForTimeout(500);
+  ok(await page.locator("#sdToast").isHidden(), "同じ日の2回目の学習では連続記録のお知らせを出さない");
+  ok(errors.length === 0, `エラーが出ない${errors.length ? "\\n      " + errors.join("\\n      ") : ""}`);
+  console.log(`  その日の最初の1回だけ通知${failures > f0 ? "" : " ✓"}`);
+  await ctx.close();
+}
+
 // 記録のバックアップ（🔥のボタンの画面）：書き出したファイルを読み込むと、同じ記録にもどる。読み込む前にももどせる
 {
   console.log("記録のバックアップ");

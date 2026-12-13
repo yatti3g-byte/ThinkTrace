@@ -272,7 +272,7 @@ const PLAY = {
     await page.evaluate(() => { window.__shuffle = Rand.shuffle; Rand.shuffle = a => [...a]; });
     await page.click("#startBtn"); await page.waitForTimeout(200);
     const thinkPrompt = await page.evaluate(() => { sess.list[sess.i].p = ""; return StudyDeskAIConsult.makePrompt(); });
-    ok(!/^問題文：\\s*$/m.test(thinkPrompt), "ThinkTrace：実際の相談文に空の「問題文：」の行を作らない");
+    ok(!/^問題文：\s*$/m.test(thinkPrompt), "ThinkTrace：実際の相談文に空の「問題文：」の行を作らない");
     ok(await page.locator("#dots i").count() === 3, "ThinkTrace：1回の出題は3問");
     ok(await page.locator("#submitMethod").count() === 0, "ThinkTrace：決定ボタンが表示されない");
     ok(await page.locator("#methodChoices [role=\"radio\"]").count() === 0, "ThinkTrace：選択肢をラジオボタンとして扱わない");
@@ -486,6 +486,7 @@ const PLAY = {
     await page.click('#modeOpts [data-mode="challenge"]');
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     ok(await page.evaluate(() => game.lives === 3) && (await page.textContent("#lives")).includes("あと3回"), "GroupBundle：チャレンジはまちがえられる回数が3回");
+    await page.evaluate(() => finish(false));
     for (const mode of ["challenge", "mix", "standard"]) {
       await page.click("#backBtn"); await page.waitForTimeout(120);
       await page.click(`#modeOpts [data-mode="${mode}"]`);

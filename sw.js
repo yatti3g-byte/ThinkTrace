@@ -7,9 +7,9 @@
 // - VERSION は shared/ の版の番号と同じにする（tools/check-version.mjs が5つのページとの食い違いを止める）。
 //   番号を上げるとこのファイルも変わるので、ブラウザが新しいサービスワーカーに入れかえ、古い保存は消す。
 // - 学習の記録（localStorage）には、さわらない。
-const VERSION = "2026121303";
+const VERSION = "2026121304";
 const CACHE = `studydesk-${VERSION}`;
-const SHARED = ["base.css", "store.js", "ui.js", "rand.js", "words.js", "study.js", "study-ui.js", "speech.js", "sfx.js", "word-cards.js", "series-nav.js"];
+const SHARED = ["base.css", "store.js", "ui.js", "rand.js", "words.js", "study.js", "study-ui.js", "speech.js", "sfx.js", "word-cards.js", "series-nav.js", "ai-consult.js"];
 const PRECACHE = [
   "./", "reading/", "sphere/", "nexus/", "bundle/", "reading/questions.js", "bundle/themes.js",
   "manifest.webmanifest", "reading/manifest.webmanifest", "sphere/manifest.webmanifest", "nexus/manifest.webmanifest", "bundle/manifest.webmanifest",

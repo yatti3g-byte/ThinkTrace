@@ -412,6 +412,17 @@ const PLAY = {
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     ok(await page.locator("#copyResultBtn").isHidden(), "ThreeStep：次のセットでは結果コピーを隠す");
     ok(await page.locator("[data-choice]").count() > 0, "ThreeStep：次の問題に進める");
+    // ランダム3問の結果コピーは「ランダム3問」と表記する。
+    await page.click('[data-mode="random10"]'); await page.waitForTimeout(150);
+    for (let n = 0; n < 3; n++) {
+      const correct = await page.evaluate(() => cur().answerIndex);
+      await page.click(`[data-choice="${correct}"]`); await page.waitForTimeout(120);
+      if (n < 2) { await page.click("#nextBtn"); await page.waitForTimeout(120); }
+    }
+    await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__threeStepRandomCopied = text; } } }));
+    await page.click("#copyResultBtn"); await page.waitForTimeout(100);
+    const randomCopied = await page.evaluate(() => window.__threeStepRandomCopied || "");
+    ok(randomCopied.includes("5級・ランダム3問") && !randomCopied.includes("おすすめ3問"), "ThreeStep：ランダム3問の結果コピーは「ランダム3問」とし、おすすめ表記を含めない");
   },
   async wordsphere(page) {
     ok(await page.evaluate(() => {
@@ -576,6 +587,63 @@ for (const app of APPS) {
   ok(await page.evaluate(() => { const e = document.getElementById("sdWarn"); return !!e && e.checkVisibility(); }), "記録を保存できないブラウザでは、お知らせが出る");
   ok(await page.evaluate(() => !!document.querySelector("#seriesFoot .sd-apps")), "記録を保存できないブラウザでも、フッターが出る");
   console.log(`  記録を保存できないブラウザ${failures > f1 ? "" : " ✓"}`);
+  await ctx.close();
+}
+
+// GroupBundle：選んだモードを保存し、別タブと同期する。記録・バックアップの形も確認する。
+{
+  console.log("GroupBundleの選択モード保存・タブ同期");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(QUIET);
+  await ctx.addInitScript(() => localStorage.clear());
+  const page = await ctx.newPage(); page.setDefaultTimeout(8000);
+  const errors = []; page.on("pageerror", e => errors.push(e.message));
+  const go = async () => { await page.goto(`${ORIGIN}${BASE}bundle/`); await page.waitForTimeout(250); };
+  const pressed = mode => page.locator(`#modeOpts [data-mode="${mode}"]`).getAttribute("aria-pressed");
+  await go();
+  ok(await page.evaluate(() => !Object.prototype.hasOwnProperty.call(Store.read("groupBundleV1", {}), "mode")), "GroupBundle：ページを開いただけでは初期記録にmodeを書かない");
+  ok(await page.evaluate(() => Store.checkBackup({ format: "studydesk-backup", version: 1, data: { groupBundleV1: JSON.stringify({ mode: "challenge", played: {}, cleared: {}, perfect: {}, daily: {} }) } }).ok), "GroupBundle：modeを含むgroupBundleV1もバックアップの形チェックを通る");
+  await page.click('#modeOpts [data-mode="mix"]');
+  await page.reload(); await page.waitForTimeout(250);
+  ok(await pressed("mix") === "true", "GroupBundle：全級ミックスを選んで開き直すと選択状態が戻る");
+  await page.click('#modeOpts [data-mode="challenge"]');
+  await page.reload(); await page.waitForTimeout(250);
+  ok(await pressed("challenge") === "true", "GroupBundle：チャレンジを選んで開き直すと選択状態が戻る");
+  await page.click("#newBtn"); await page.waitForTimeout(180);
+  const pick = await page.evaluate(() => {
+    const by = g => game.tiles.map((t, i) => t.g === g ? i : -1).filter(i => i >= 0);
+    return [by(0)[0], by(1)[0], by(2)[0], by(3)[0]];
+  });
+  for (const i of pick) await page.click(`#grid [data-tile="${i}"]`);
+  await page.click("#submitBtn"); await page.waitForTimeout(120);
+  await page.evaluate(() => finish(false));
+  const afterFinish = await page.evaluate(() => {
+    const v = Store.read("groupBundleV1", {});
+    return { mode: v.mode, played: v.played && v.played["challenge-5"], gameMode: game.mode };
+  });
+  ok(afterFinish.mode === "challenge" && afterFinish.played === 1 && afterFinish.gameMode === "challenge", "GroupBundle：パズル終了後もchallengeとplayedの記録が両方残る");
+  await page.evaluate(() => Store.write("groupBundleV1", { ...Store.read("groupBundleV1", {}), mode: "xyz" }));
+  await page.reload(); await page.waitForTimeout(250);
+  ok(await pressed("standard") === "true", "GroupBundle：知らないmode値でもエラーにならず選んだ級中心ではじまる");
+  // 2つのタブで、片方のモード変更がもう片方の級選択画面に反映される。
+  await page.evaluate(() => localStorage.removeItem("groupBundleV1"));
+  await go();
+  const other = await ctx.newPage(); other.setDefaultTimeout(8000);
+  const tabErrors = []; other.on("pageerror", e => tabErrors.push(e.message));
+  await other.goto(`${ORIGIN}${BASE}bundle/`); await other.waitForTimeout(250);
+  await page.click('#modeOpts [data-mode="mix"]'); await other.waitForTimeout(250);
+  const sync = await other.evaluate(() => ({
+    pressed: document.querySelector('#modeOpts [data-mode="mix"]')?.getAttribute("aria-pressed"),
+    note: document.querySelector("#gradeNote")?.textContent || ""
+  }));
+  ok(sync.pressed === "true" && sync.note.includes("5級・4級・3級"), "GroupBundle：別タブでモードを変えると級選択画面のボタンと説明文が更新される");
+  // パズル中のgame.modeは、別タブからの変更で書きかえない。
+  await other.click("#dailyBtn"); await other.waitForTimeout(150);
+  await page.click('#modeOpts [data-mode="challenge"]'); await other.waitForTimeout(180);
+  ok(await other.evaluate(() => game.mode) === "mix", "GroupBundle：パズル中は別タブの変更でgame.modeを変えない");
+  ok(errors.length === 0 && tabErrors.length === 0, `GroupBundle：エラーが出ない${errors.length + tabErrors.length ? "\\n      " + errors.concat(tabErrors).join("\\n      ") : ""}`);
+  console.log(`  モード保存・バックアップ・別タブ同期${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
 

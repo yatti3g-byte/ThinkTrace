@@ -872,8 +872,8 @@ for (const app of APPS) {
     document.execCommand = () => true;
     return await StudyDeskResultShare.copy({ app: "thinktrace", result: "テスト結果" });
   });
-  ok(fallback.copied, "共通コピー：Clipboard APIが使えないときは代替コピーを使う");
-  ok(failures === f0 || failures > f0, "共通コピーのテストを実行する");
+  ok(fallback.copied && fallback.text.includes("https://yatti3g-byte.github.io/ThinkTrace/"), "共通コピー：Clipboard APIが使えないときは代替コピーを使う");
+  ok((await page.locator("#sdToast").textContent()) === "結果をコピーしました", "共通コピー：代替コピーでもお知らせ文が共通");
   await ctx.close();
 }
 

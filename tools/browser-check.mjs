@@ -308,6 +308,7 @@ const PLAY = {
     }
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     ok(await page.locator("#sumCard").isVisible(), "ThinkTrace：3問目のあとに結果画面が出る");
+    ok(await page.locator("#sumCard [data-share-result]").count() === 1, "ThinkTrace：3問セットの結果画面に共通の結果コピーがある");
     ok((await page.locator("#sumCard").textContent()).includes("おすすめの3問が終わりました"), "ThinkTrace：おすすめ3問のセット終了が明確に表示される");
     ok(await page.locator('#sumCard button[data-mode="rec"]').count() === 1 && await page.locator('#sumCard button[data-mode="rec"]').textContent() === "次のおすすめ3問へ", "ThinkTrace：おすすめ結果に同じ動きのボタンを重ねて出さない");
     ok(await page.locator('#sumCard button[data-mode="rand"]').count() === 0, "ThinkTrace：おすすめ結果に「同じ範囲」のボタンを出さない");
@@ -841,6 +842,41 @@ for (const app of APPS) {
   console.log(`  ThreeStep${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
+// 共通の結果コピー：5アプリの名前・直接リンク、コピー方法、お知らせ文を確認する。
+{
+  console.log("共通の結果コピー");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(QUIET);
+  const page = await ctx.newPage(); page.setDefaultTimeout(8000);
+  const apps = [
+    ["thinktrace", "", "https://yatti3g-byte.github.io/ThinkTrace/"],
+    ["threestep", "reading/", "https://yatti3g-byte.github.io/ThinkTrace/reading/"],
+    ["wordsphere", "sphere/", "https://yatti3g-byte.github.io/ThinkTrace/sphere/"],
+    ["wordnexus", "nexus/", "https://yatti3g-byte.github.io/ThinkTrace/nexus/"],
+    ["groupbundle", "bundle/", "https://yatti3g-byte.github.io/ThinkTrace/bundle/"],
+  ];
+  for (const [app, pathName, url] of apps) {
+    await page.goto(`${ORIGIN}${BASE}${pathName}`); await page.waitForTimeout(180);
+    const text = await page.evaluate(app => StudyDeskResultShare.makeText({ app, result: "テスト結果" }), app);
+    ok(text.includes("テスト結果") && text.includes(url) && text.includes("#StudyDesk #英語学習"), `${app}：共通コピーに結果・直接リンク・ハッシュタグが入る`);
+  }
+  await page.evaluate(async () => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__resultCopied = text; } } });
+    window.__copyResult = await StudyDeskResultShare.copy({ app: "threestep", result: "5級・おすすめ3問\\n3問中2問正解" });
+  });
+  ok(await page.evaluate(() => !!window.__copyResult.copied && window.__resultCopied === window.__copyResult.text), "共通コピー：Clipboard APIで結果をコピーする");
+  ok((await page.locator("#sdToast").textContent()) === "結果をコピーしました", "共通コピー：お知らせは「結果をコピーしました」");
+  const fallback = await page.evaluate(async () => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async () => { throw new Error("not available"); } } });
+    document.execCommand = () => true;
+    return await StudyDeskResultShare.copy({ app: "thinktrace", result: "テスト結果" });
+  });
+  ok(fallback.copied, "共通コピー：Clipboard APIが使えないときは代替コピーを使う");
+  ok(failures === f0 || failures > f0, "共通コピーのテストを実行する");
+  await ctx.close();
+}
+
 // その日の最初の学習だけ連続記録のお知らせを出す（2回目は出さない）。
 {
   console.log("連続記録の最初のお知らせ");

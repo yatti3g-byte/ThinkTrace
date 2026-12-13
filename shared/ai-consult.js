@@ -1,13 +1,18 @@
 // StudyDesk 共通の外部AI相談
-// いまの学習内容だけを相談文にまとめ、利用者が確認してから共有する。
-// 学習記録や localStorage は読み取らない。
+// 現在の学習内容と、5アプリに保存された学習記録全体を相談文にまとめ、利用者が確認してから共有する。
+// 保存データは Store 経由で読み取り、共有先への送信は利用者が選んだときだけ行う。
 (function (root) {
   "use strict";
   const script = document.currentScript;
   const appId = script && script.dataset.app;
   const APP_NAMES = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle" };
   const appName = APP_NAMES[appId] || "StudyDesk";
-  const CONSENT_TEXT = "いまの画面の問題を、AIに相談するための文にします。送るかどうかは、共有先で自分で決めます。学習の記録は送りません。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
+  const CONSENT_TEXT = "いまの問題に加えて、StudyDeskの5つのアプリに保存された学習記録全体を相談文に含めます。共有先に渡す前に、内容を確認できます。送るかどうかは自分で決めます。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
+  const RECORD_KEYS = [
+    "thinkTraceStudyV1", "thinkTraceV4", "threeStepV1", "wordSphereV1",
+    "wordNexusV1", "groupBundleV1", "wordCardsV1",
+    "thinkTraceV3", "thinkTraceV2", "thinkTraceProgress", "thinkEnglishProgress",
+  ];
   let contextProvider = null, dialog = null;
 
   const CSS = `
@@ -50,15 +55,34 @@
     }
     return fallbackContext();
   }
+  function savedLearningRecords() {
+    const records = {};
+    if (!root.Store || typeof root.Store.readText !== "function") return records;
+    for (const key of RECORD_KEYS) {
+      const raw = root.Store.readText(key);
+      if (raw == null) continue;
+      try { records[key] = JSON.parse(raw); }
+      catch (_) { records[key] = { 読み取り状態: "JSONとして読み取れないため、保存されていた文字列をそのまま記録", raw }; }
+    }
+    return records;
+  }
   function makePrompt() {
+    const records = savedLearningRecords();
+    const recordText = Object.keys(records).length
+      ? JSON.stringify(records, null, 2)
+      : "保存済みの学習記録はありません。";
     return [
       "【StudyDeskの学習相談】",
       "あなたは英語学習者の相談相手です。場面に応じて、わかりやすく教える先生にも、一緒に考える同級生にもなってください。",
       "学習者は英検5級・4級・3級を学ぶ中学生を想定し、難しい言葉を避けて説明してください。",
       "学習者が自分で考えることを大切にしてください。すぐに正解だけを伝えるのではなく、必要なら小さなヒントや問いかけから始めてください。ただし、説明を求められたら、理由も含めてきちんと答えてください。",
-      "間違いを責めず、できている点を認めてください。画面にない学習履歴や情報を知っているふりはせず、不明な点は質問してください。",
-      "", "【学習アプリ】" + appName, "【今の学習内容】", learningContext(), "",
-      "この学習内容を踏まえて、学習者の相談に乗ってください。まずは画面の内容を短く確認し、会話を始めてください。",
+      "間違いを責めず、できている点を認めてください。記録にない情報を知っているふりはせず、不明な点は質問してください。",
+      "", "【相談を始めたアプリ】" + appName,
+      "【今の学習内容】", learningContext(),
+      "", "【StudyDesk全5アプリの保存済み学習記録】",
+      "以下は端末内に保存されている学習記録です。全体を確認し、アプリをまたいだ得意・苦手、学習の変化、継続状況を踏まえて相談に乗ってください。記録にないことは推測で断定しないでください。",
+      recordText,
+      "", "この学習内容と過去の記録を踏まえて、学習者の相談に乗ってください。まず記録から分かることを短く整理し、会話を始めてください。",
     ].join("\n");
   }
   function toast(message) { if (root.UI && typeof root.UI.toast === "function") root.UI.toast(message); }
@@ -102,5 +126,5 @@
     button.addEventListener("click", consult); headerRight.appendChild(button);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once:true }); else mount();
-  root.StudyDeskAIConsult = { makePrompt, setContext(fn) { contextProvider = typeof fn === "function" ? fn : null; } };
+  root.StudyDeskAIConsult = { makePrompt, savedLearningRecords, setContext(fn) { contextProvider = typeof fn === "function" ? fn : null; } };
 })(window);

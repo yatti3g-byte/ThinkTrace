@@ -696,7 +696,7 @@ const statusOf=s=>st.skills[skey(s)]?.status||"new";
 const isDue=s=>{const k=st.skills[skey(s)];return !!k&&k.status==="candidate"&&(k.candDay||"")<today()};
 /* 判定：学習中（1問）→ 定着候補（違う2問）→ 定着（別の日に、まだ正解していない問題で正解）。間違えると要復習。 */
 function record(q,good){
- const r=st.qs[q.id]||{n:0};r.n++;r.ok=good;r.day=today();st.qs[q.id]=r;
+ const r=st.qs[q.id]||{n:0};r.n++;r.ok=good;r.day=today();r.g=q.g;r.s=q.s;st.qs[q.id]=r;
  const k=st.skills[skey(q.s)]||{status:"new",ok:[]};k.ok=k.ok||[];
  const fresh=!k.ok.includes(q.id);
  let ev;

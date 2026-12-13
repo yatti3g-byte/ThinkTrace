@@ -153,8 +153,9 @@ async function checkLayout(app, page, view) {
   ok(r.logo, "ヘッダーにロゴがある");
   ok(r.streak, "🔥連続記録のボタンが見える");
   await page.click("#streakBtn");
-  const goalDialog = page.locator("dialog.sui-dlg");
-  ok(await goalDialog.isVisible() && (await goalDialog.textContent()).includes("今日の目標"), `${app.name}：今日の目標を共通の🔥ボタンから確認できる`);
+  const studyDialog = page.locator("dialog.sui-dlg");
+  const studyDialogText = await studyDialog.textContent();
+  ok(await studyDialog.isVisible() && studyDialogText.includes("今日の学習") && !studyDialogText.includes("今日の目標"), `${app.name}：今日の学習回数を共通の🔥ボタンから確認できる`);
   await goalDialog.locator("[data-sui-close]").click();
   ok(r.footVisible, "フッターが見える");
   ok(r.apps === APPS.length && r.links === APPS.length - 1, `フッターのアプリ一覧が${APPS.length}つ（リンクは今のアプリ以外の${APPS.length - 1}つ）（いま: ${r.apps}・${r.links}）`);

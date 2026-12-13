@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// shared/study.js（連続記録・シールド・今日の目標）のテスト。
+// shared/study.js（連続記録・シールド・今日の学習）のテスト。
 // 使い方（リポジトリのルートで）: node tools/test-study.mjs
 // 日付とブラウザの保存場所をテスト用に差しかえて、何日分もの動きを確かめる。
 import fs from "node:fs";
@@ -27,24 +27,25 @@ test("はじめて：連続0日・シールド1個", () => {
   assert.equal(s.streak, 0); assert.equal(s.shields, 1); assert.equal(s.today.n, 0);
 });
 
-test("どのアプリでも合計3回分で今日の目標を達成。同じ問題は1日1回分まで", () => {
+test("どのアプリでも1回学習すれば今日の連続記録がつく。同じ問題は1日1回分まで", () => {
   const c = clock(), S = create({ storage: memStorage(), now: c.now });
-  assert.equal(S.record("threestep", "g5-1").counted, true);
+  const first = S.record("threestep", "g5-1");
+  assert.equal(first.counted, true); assert.equal(first.state.streak, 1);
+  assert.equal(first.state.today.n, 1); assert.equal(first.state.today.studied, true);
   assert.equal(S.record("threestep", "g5-1").counted, false);
-  assert.equal(S.record("wordsphere", null).goalReached, false);
-  const r = S.record("thinktrace", "q1");
-  assert.equal(r.goalReached, true); assert.equal(r.state.today.n, 3); assert.equal(r.state.today.done, true);
-  assert.deepEqual(Object.keys(r.state.today.apps).sort(), ["thinktrace", "threestep", "wordsphere"]);
-  assert.equal(S.record("thinktrace", "q2").goalReached, false, "2回目は達成にならない");
+  assert.equal(S.state().today.n, 1, "同じ問題をくり返しても増えない");
+  const second = S.record("thinktrace", "q1");
+  assert.equal(second.counted, true); assert.equal(second.state.today.n, 2);
+  assert.equal(second.state.streak, 1, "同じ日の学習回数が増えても連続記録は1日分");
+  assert.deepEqual(Object.keys(second.state.today.apps).sort(), ["thinktrace", "threestep"]);
 });
 
-test("正解・不正解を問わず、回答した別々の問題3問で今日の目標を達成する", () => {
+test("正解・不正解を問わず、別々の学習をその日の回数に加える", () => {
   const c = clock(), S = create({ storage: memStorage(), now: c.now });
   assert.equal(S.record("thinktrace", "wrong-q").counted, true);
   assert.equal(S.record("threestep", "correct-q").counted, true);
   const r = S.record("threestep", "another-wrong-q");
-  assert.equal(r.counted, true); assert.equal(r.goalReached, true);
-  assert.equal(r.state.today.n, 3); assert.equal(r.state.today.done, true);
+  assert.equal(r.counted, true); assert.equal(r.state.today.n, 3); assert.equal(r.state.today.studied, true);
   assert.equal(S.record("threestep", "wrong-q").counted, true, "別アプリの同じ問題IDは別の問題として扱う");
   assert.equal(S.record("thinktrace", "wrong-q").counted, false, "同じアプリ・同じ問題は同じ日に1回まで");
 });
@@ -85,21 +86,21 @@ test("リセットすると、今日学習していれば1日目から", () => {
   S.resetStreak(); assert.equal(S.state().streak, 1); assert.equal(S.state().pending, 0);
 });
 
-test("シールドは目標を達成した日5日で1個たまり、最大3個", () => {
+test("1日1回の学習でシールドが進み、5日ごとに1個たまる（最大3個）", () => {
   const c = clock(), S = create({ storage: memStorage(), now: c.now });
-  const goalDay = () => { for (let i = 0; i < 3; i++) S.record("wordsphere", `${ymd(c.now())}-${i}`); c.next(); };
-  for (let i = 0; i < 4; i++) goalDay();
-  assert.equal(S.state().shields, 1); assert.equal(S.state().goalDays, 4);
-  goalDay(); assert.equal(S.state().shields, 2); assert.equal(S.state().goalDays, 0);
-  for (let i = 0; i < 5; i++) goalDay(); assert.equal(S.state().shields, 3);
-  for (let i = 0; i < 10; i++) goalDay(); assert.equal(S.state().shields, 3, "最大3個"); assert.equal(S.state().goalDays, 0, "最大のときはためない");
+  const studyDay = () => { S.record("wordsphere", ymd(c.now())); c.next(); };
+  for (let i = 0; i < 4; i++) studyDay();
+  assert.equal(S.state().shields, 1); assert.equal(S.state().shieldDays, 4);
+  studyDay(); assert.equal(S.state().shields, 2); assert.equal(S.state().shieldDays, 0);
+  for (let i = 0; i < 5; i++) studyDay(); assert.equal(S.state().shields, 3);
+  for (let i = 0; i < 10; i++) studyDay(); assert.equal(S.state().shields, 3, "最大3個"); assert.equal(S.state().shieldDays, 0, "最大のときはためない");
   assert.equal(S.state().streak, 20); assert.equal(S.state().best, 20);
 });
 
-test("目標に届かない日（1〜2回分）はシールドが進まない", () => {
+test("1回だけ学習した日もシールドの進捗に数える", () => {
   const c = clock(), S = create({ storage: memStorage(), now: c.now });
-  for (let i = 0; i < 6; i++) { S.record("threestep", "a"); S.record("threestep", "b"); c.next(); }
-  assert.equal(S.state().goalDays, 0); assert.equal(S.state().shields, 1); assert.equal(S.state().streak, 6);
+  for (let i = 0; i < 6; i++) { S.record("threestep", `day-${i}`); c.next(); }
+  assert.equal(S.state().shieldDays, 1); assert.equal(S.state().shields, 2); assert.equal(S.state().streak, 6);
 });
 
 test("ThreeStep の記録（threeStepV1）を初回だけ引き継ぐ。ThreeStep の記録は消さない", () => {
@@ -108,7 +109,7 @@ test("ThreeStep の記録（threeStepV1）を初回だけ引き継ぐ。ThreeSte
   const st = memStorage({ threeStepV1: JSON.stringify(old) });
   const S = create({ storage: st, now: c.now });
   const s = S.check();
-  assert.equal(s.streak, 7); assert.equal(s.shields, 2); assert.equal(s.today.n, 3); assert.equal(s.today.done, true); assert.equal(s.goalDays, 1);
+  assert.equal(s.streak, 7); assert.equal(s.shields, 2); assert.equal(s.today.n, 3); assert.equal(s.today.studied, true); assert.equal(s.shieldDays, 1);
   assert.equal(S.record("threestep", "g5-1").counted, false, "今日すでに数えた問題は数えない");
   assert.equal(S.record("threestep", "g5-9").state.streak, 8, "昨日の続きとして8日目");
   assert.deepEqual(JSON.parse(st.getItem("threeStepV1")), old, "threeStepV1 はそのまま");
@@ -126,7 +127,7 @@ test("引き継ぐ記録が途切れかけ（pending）でも、そのまま引�
 
 test("壊れた保存データでも動く", () => {
   const c = clock();
-  for (const bad of ["{not json", JSON.stringify({ streak: "abc", shields: -3, days: null, goalDays: 99 }), JSON.stringify(null)]) {
+  for (const bad of ["{not json", JSON.stringify({ streak: "abc", shields: -3, days: null, shieldDays: 99 }), JSON.stringify(null)]) {
     const S = create({ storage: memStorage({ thinkTraceStudyV1: bad }), now: c.now });
     const s = S.check(); assert.ok(s.streak >= 0); assert.ok(s.shields >= 0 && s.shields <= 3);
     assert.equal(S.record("threestep", "x").counted, true);
@@ -143,7 +144,7 @@ test("別のタブで記録しても、読み直すと反映される（同じ�
   const c = clock(), st = memStorage();
   const A = create({ storage: st, now: c.now }), B = create({ storage: st, now: c.now });
   A.record("threestep", "a"); B.record("wordsphere", null); A.record("thinktrace", "q");
-  assert.equal(A.state().today.n, 3); assert.equal(B.state().today.done, true);
+  assert.equal(A.state().today.n, 3); assert.equal(B.state().today.studied, true);
 });
 
 test("120日より前の日ごとの記録は消す（連続記録・シールドは残る）", () => {
@@ -160,7 +161,7 @@ test("保存に失敗している間も、画面を開いている間の進み�
   let full = true; const real = st.setItem;
   st.setItem = (k, v) => { if (full) throw new Error("QuotaExceededError"); real(k, v); };
   S.record("threestep", "b"); S.record("wordnexus", "c");
-  assert.equal(S.state().today.n, 3); assert.equal(S.state().today.done, true);
+  assert.equal(S.state().today.n, 3); assert.equal(S.state().today.studied, true);
   assert.equal(S.record("threestep", "b").counted, false);
   assert.equal(st.getItem("thinkTraceStudyV1"), before);
   full = false;

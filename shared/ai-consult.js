@@ -1,18 +1,19 @@
 // StudyDesk 共通の外部AI相談
-// 現在の学習内容と、5アプリに保存された学習記録全体を相談文にまとめ、利用者が確認してから共有する。
-// 保存データは Store 経由で読み取り、共有先への送信は利用者が選んだときだけ行う。
+// 現在の学習内容と、保存済みの学習記録のまとめを相談文に含める。
+// 保存データは Store.read で読み取り、元のJSONは相談文に入れない。
+// 共有先への送信は、利用者が選んだときだけ行う。
 (function (root) {
   "use strict";
   const script = document.currentScript;
   const appId = script && script.dataset.app;
   const APP_NAMES = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle" };
   const appName = APP_NAMES[appId] || "StudyDesk";
-  const CONSENT_TEXT = "いまの問題に加えて、StudyDeskの5つのアプリに保存された学習記録全体を相談文に含めます。共有先に渡す前に、内容を確認できます。送るかどうかは自分で決めます。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
-  const RECORD_KEYS = [
-    "thinkTraceStudyV1", "thinkTraceV4", "threeStepV1", "wordSphereV1",
-    "wordNexusV1", "groupBundleV1", "wordCardsV1",
-    "thinkTraceV3", "thinkTraceV2", "thinkTraceProgress", "thinkEnglishProgress",
-  ];
+  const CONSENT_TEXT = "いまの問題と、StudyDeskの5つのアプリに保存された学習記録のまとめを相談文に含めます。共有したあと、送る前に共有先で内容を確かめられます。送るかどうかは自分で決めます。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
+  const RECORD_KEYS = {
+    common: "thinkTraceStudyV1", thinktrace: "thinkTraceV4", threestep: "threeStepV1",
+    wordsphere: "wordSphereV1", wordnexus: "wordNexusV1", groupbundle: "groupBundleV1", cards: "wordCardsV1",
+  };
+  const APP_NAMES_BY_ID = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle" };
   let contextProvider = null, dialog = null;
 
   const CSS = `
@@ -46,31 +47,138 @@
       if ((el.type === "checkbox" || el.type === "radio") && !el.checked) return;
       const value = el.value && el.value.trim(); if (value) values.push(value);
     });
-    return [...lines, ...values].join("\n").slice(0, 5000) || "学習画面から取得できる問題・回答情報はありません。";
+    return [...lines, ...values].join("\n").slice(0, 1200) || "学習画面から取得できる問題・回答情報はありません。";
   }
   function learningContext() {
     if (typeof contextProvider === "function") {
-      try { const value = contextProvider(); if (typeof value === "string" && value.trim()) return value.trim().slice(0, 5000); }
+      try { const value = contextProvider(); if (typeof value === "string" && value.trim()) return value.trim().slice(0, 1200); }
       catch (_) { /* 取得できない場合だけ画面の文字を使う */ }
     }
     return fallbackContext();
   }
-  function savedLearningRecords() {
-    const records = {};
-    if (!root.Store || typeof root.Store.readText !== "function") return records;
-    for (const key of RECORD_KEYS) {
-      const raw = root.Store.readText(key);
-      if (raw == null) continue;
-      try { records[key] = JSON.parse(raw); }
-      catch (_) { records[key] = { 読み取り状態: "JSONとして読み取れないため、保存されていた文字列をそのまま記録", raw }; }
+  function readRecord(key) {
+    if (!root.Store || typeof root.Store.read !== "function") return { status: "missing", value: null };
+    const raw = typeof root.Store.readText === "function" ? root.Store.readText(key) : null;
+    if (raw == null || raw === "") return { status: "missing", value: null };
+    const value = root.Store.read(key, null);
+    return value === null ? { status: "broken", value: null } : { status: "ok", value };
+  }
+  const isObj = value => !!value && typeof value === "object" && !Array.isArray(value);
+  const count = value => Number.isFinite(+value) && +value >= 0 ? Math.floor(+value) : 0;
+  function fitSection(title, items, maxChars) {
+    const lines = [title];
+    let used = title.length, shown = 0;
+    for (let i = 0; i < items.length; i++) {
+      const line = String(items[i]).replace(/\s+/g, " ").slice(0, 100);
+      const remaining = items.length - i - 1;
+      const suffix = remaining ? `ほか${remaining}件` : "";
+      if (used + 1 + line.length + (suffix ? suffix.length + 1 : 0) > maxChars) break;
+      lines.push(line); used += 1 + line.length; shown++;
     }
-    return records;
+    if (shown < items.length) {
+      let omitted = items.length - shown;
+      while (lines.length > 1 && used + 1 + (`ほか${omitted}件`).length > maxChars) {
+        const removed = lines.pop(); used -= removed.length + 1; omitted++;
+      }
+      lines.push(`ほか${omitted}件`);
+    }
+    return lines.join("\n");
+  }
+  function learningSummary() {
+    const sections = [];
+    const common = readRecord(RECORD_KEYS.common);
+    if (common.status === "broken") sections.push(fitSection("【共通】", ["読めませんでした"], 650));
+    else if (common.status === "missing" || !isObj(common.value)) sections.push(fitSection("【共通】", ["まだ記録がありません"], 650));
+    else {
+      const d = common.value, items = [
+        `連続記録：${count(d.streak)}日`,
+        `いちばん長い連続記録：${count(d.best)}日`,
+        `シールド：${count(d.shields)}個`,
+      ];
+      const days = isObj(d.days) ? d.days : {};
+      const today = root.Study && typeof root.Study.today === "function" ? root.Study.today() : new Date().toISOString().slice(0, 10);
+      const from = root.Study && typeof root.Study.today === "function" ? root.Study.today(-13) : today;
+      const recent = Object.keys(days).filter(day => day >= from && day <= today && isObj(days[day]) && count(days[day].n) > 0).sort();
+      if (recent.length) {
+        for (const day of recent) {
+          const x = days[day], apps = isObj(x.apps) ? Object.entries(x.apps).filter(([, n]) => count(n) > 0).map(([id, n]) => `${APP_NAMES_BY_ID[id] || id} ${count(n)}回`) : [];
+          items.push(`${day}：${count(x.n)}回${apps.length ? `（${apps.join("、")}）` : ""}`);
+        }
+      } else items.push("この2週間：まだ記録がありません");
+      sections.push(fitSection("【共通】", items, 650));
+    }
+
+    const think = readRecord(RECORD_KEYS.thinktrace);
+    if (think.status === "broken") sections.push(fitSection("【ThinkTrace】", ["読めませんでした"], 650));
+    else if (think.status === "missing" || !isObj(think.value) || !Object.keys(isObj(think.value.qs) ? think.value.qs : {}).length) sections.push(fitSection("【ThinkTrace】", ["まだ記録がありません"], 650));
+    else {
+      const qs = isObj(think.value.qs) ? think.value.qs : {}, skills = isObj(think.value.skills) ? think.value.skills : {};
+      const questions = typeof ALLQ !== "undefined" && Array.isArray(ALLQ) ? ALLQ : [];
+      const answered = Object.keys(qs).length;
+      const skillRows = Object.keys(skills).map(key => {
+        const split = key.indexOf(":"), grade = split >= 0 ? key.slice(0, split) : "", name = split >= 0 ? key.slice(split + 1) : key;
+        const rows = questions.filter(q => String(q.g) === grade && q.s === name && qs[q.id]);
+        const ok = rows.filter(q => qs[q.id].ok === true).length;
+        const miss = rows.filter(q => qs[q.id].ok === false).length;
+        return { name, ok, miss };
+      });
+      const items = [`答えた問題：${answered}問`, ...skillRows.map(x => `${x.name}：正解${x.ok}・まちがい${x.miss}`)];
+      const worst = skillRows.filter(x => x.miss > 0).sort((a, b) => b.miss - a.miss || a.name.localeCompare(b.name, "ja")).slice(0, 5);
+      items.push("まちがいが多い考え方（上位5つ）：" + (worst.length ? worst.map(x => `${x.name} ${x.miss}回`).join("、") : "まだありません"));
+      sections.push(fitSection("【ThinkTrace】", items, 650));
+    }
+
+    const reading = readRecord(RECORD_KEYS.threestep);
+    if (reading.status === "broken") sections.push(fitSection("【ThreeStep】", ["読めませんでした"], 260));
+    else if (reading.status === "missing" || !isObj(reading.value) || !(Array.isArray(reading.value.solved) && reading.value.solved.length) && !(isObj(reading.value.qs) && Object.keys(reading.value.qs).length)) sections.push(fitSection("【ThreeStep】", ["まだ記録がありません"], 260));
+    else {
+      const solved = Array.isArray(reading.value.solved) ? reading.value.solved : [];
+      const qs = isObj(reading.value.qs) ? reading.value.qs : {};
+      const items = ["5級：" + solved.filter(id => String(id).startsWith("g5-")).length + "問", "4級：" + solved.filter(id => String(id).startsWith("g4-")).length + "問", "3級：" + solved.filter(id => String(id).startsWith("g3-")).length + "問",
+        "いままちがえている問題：" + Object.values(qs).filter(x => x && x.ok === false).length + "問"];
+      sections.push(fitSection("【ThreeStep】", items, 260));
+    }
+
+    for (const [id, title, budget] of [["wordsphere", "WordSphere", 220], ["wordnexus", "WordNexus", 220]]) {
+      const rec = readRecord(RECORD_KEYS[id]);
+      if (rec.status === "broken") sections.push(fitSection(`【${title}】`, ["読めませんでした"], budget));
+      else if (rec.status === "missing" || !isObj(rec.value) || !isObj(rec.value.best) || !Object.keys(rec.value.best).some(k => Number.isFinite(+rec.value.best[k]))) sections.push(fitSection(`【${title}】`, ["まだ記録がありません"], budget));
+      else {
+        const best = Object.entries(rec.value.best).filter(([, v]) => Number.isFinite(+v)).map(([k, v]) => `${k}：${count(v)}点`);
+        sections.push(fitSection(`【${title}】自己ベスト`, best, budget));
+      }
+    }
+
+    const bundle = readRecord(RECORD_KEYS.groupbundle);
+    if (bundle.status === "broken") sections.push(fitSection("【GroupBundle】", ["読めませんでした"], 300));
+    else if (bundle.status === "missing" || !isObj(bundle.value) || !isObj(bundle.value.played) || !Object.keys(bundle.value.played).length) sections.push(fitSection("【GroupBundle】", ["まだ記録がありません"], 300));
+    else {
+      const labels = { "5":"5級", "4":"4級", "3":"3級", mix:"全級ミックス" };
+      const keys = [...new Set([...Object.keys(bundle.value.played || {}), ...Object.keys(bundle.value.cleared || {}), ...Object.keys(bundle.value.perfect || {})])];
+      const items = keys.map(key => `${labels[key] || key.replace(/^challenge-/, "チャレンジ・")}：遊んだ${count(bundle.value.played && bundle.value.played[key])}回・クリア${count(bundle.value.cleared && bundle.value.cleared[key])}回・ノーミス${count(bundle.value.perfect && bundle.value.perfect[key])}回`);
+      sections.push(fitSection("【GroupBundle】級・モードごとの記録", items, 300));
+    }
+
+    const cards = readRecord(RECORD_KEYS.cards);
+    if (cards.status === "broken") sections.push(fitSection("【単語カード】", ["読めませんでした"], 550));
+    else if (cards.status === "missing" || !isObj(cards.value) || !isObj(cards.value.words) || !Object.keys(cards.value.words).length) sections.push(fitSection("【単語カード】", ["まだ記録がありません"], 550));
+    else {
+      const entries = Object.entries(cards.value.words).filter(([word, e]) => /^[a-z]+$/.test(word) && isObj(e));
+      const star = e => Math.min(3, Array.isArray(e.okDays) ? e.okDays.length : 0);
+      const items = [`カード：${entries.filter(([, e]) => star(e) > 0).length}語`,
+        `★1：${entries.filter(([, e]) => star(e) === 1).length}語・★2：${entries.filter(([, e]) => star(e) === 2).length}語・★3：${entries.filter(([, e]) => star(e) === 3).length}語`];
+      const words = typeof WORDS !== "undefined" && Array.isArray(WORDS) ? new Map(WORDS.map(w => [w.word, w])) : new Map();
+      const review = entries.filter(([, e]) => e.review === true).sort((a, b) => String(b[1].seen || "").localeCompare(String(a[1].seen || ""))).slice(0, 30);
+      items.push("要復習（最近見た順・最大30語）：" + (review.length ? review.map(([word]) => {
+        const info = words.get(word); return info && info.ja ? `${word}（${String(info.ja).replace(/\s+/g, " ").slice(0, 24)}）` : word;
+      }).join("、") : "ありません"));
+      sections.push(fitSection("【単語カード】", items, 550));
+    }
+
+    return sections.join("\n").slice(0, 3000);
   }
   function makePrompt() {
-    const records = savedLearningRecords();
-    const recordText = Object.keys(records).length
-      ? JSON.stringify(records, null, 2)
-      : "保存済みの学習記録はありません。";
+    const summary = learningSummary();
     return [
       "【StudyDeskの学習相談】",
       "あなたは英語学習者の相談相手です。場面に応じて、わかりやすく教える先生にも、一緒に考える同級生にもなってください。",
@@ -79,10 +187,10 @@
       "間違いを責めず、できている点を認めてください。記録にない情報を知っているふりはせず、不明な点は質問してください。",
       "", "【相談を始めたアプリ】" + appName,
       "【今の学習内容】", learningContext(),
-      "", "【StudyDesk全5アプリの保存済み学習記録】",
-      "以下は端末内に保存されている学習記録です。全体を確認し、アプリをまたいだ得意・苦手、学習の変化、継続状況を踏まえて相談に乗ってください。記録にないことは推測で断定しないでください。",
-      recordText,
-      "", "この学習内容と過去の記録を踏まえて、学習者の相談に乗ってください。まず記録から分かることを短く整理し、会話を始めてください。",
+      "", "【StudyDesk全5アプリの学習記録のまとめ】",
+      "以下は端末に保存されている学習記録のまとめです。アプリをまたいだ得意・苦手、学習の変化、継続状況を踏まえて相談に乗ってください。記録にないことは推測で断定しないでください。",
+      summary,
+      "", "この学習内容と記録のまとめを踏まえて、学習者の相談に乗ってください。まず記録から分かることを短く整理し、会話を始めてください。",
     ].join("\n");
   }
   function toast(message) { if (root.UI && typeof root.UI.toast === "function") root.UI.toast(message); }
@@ -126,5 +234,5 @@
     button.addEventListener("click", consult); headerRight.appendChild(button);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once:true }); else mount();
-  root.StudyDeskAIConsult = { makePrompt, savedLearningRecords, setContext(fn) { contextProvider = typeof fn === "function" ? fn : null; } };
+  root.StudyDeskAIConsult = { makePrompt, learningSummary, setContext(fn) { contextProvider = typeof fn === "function" ? fn : null; } };
 })(window);

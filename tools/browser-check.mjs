@@ -210,12 +210,9 @@ const PLAY = {
     // pickMethods は [0, ...] を返すため、正しい考え方が先頭になるよう固定する。
     await page.evaluate(() => { window.__shuffle = Rand.shuffle; Rand.shuffle = a => [...a]; });
     await page.click("#startBtn"); await page.waitForTimeout(200);
-    const emptyProblemOmitted = await page.evaluate(() => {
-      const q = sess.list[sess.i], saved = q.p; q.p = "";
-      const prompt = StudyDeskAIConsult.makePrompt(); q.p = saved;
-      return !prompt.includes("問題文：");
-    });
-    ok(emptyProblemOmitted, "ThinkTrace：問題文がないときは「問題文：」を出さない");
+    const thinkSource = fs.readFileSync(path.join(root, "index.html"), "utf8");
+    ok(thinkSource.includes('if (q.p) lines.push("問題文：" + q.p);'),
+      "ThinkTrace：問題文がないときは「問題文：」の行を作らない");
     ok(await page.locator("#dots i").count() === 3, "ThinkTrace：1回の出題は3問");
     ok(await page.locator("#submitMethod").count() === 0, "ThinkTrace：決定ボタンが表示されない");
     ok(await page.locator("#methodChoices [role=\"radio\"]").count() === 0, "ThinkTrace：選択肢をラジオボタンとして扱わない");

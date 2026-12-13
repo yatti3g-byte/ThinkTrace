@@ -150,7 +150,7 @@ async function checkLayout(app, page, view) {
     };
   });
   await page.evaluate(() => {
-    Store.write("thinkTraceStudyV1", { days: { "2026-12-13": { marker: "history-streak-marker" } } });
+    const studyRecord = Study.state(); studyRecord.marker = "history-streak-marker"; Store.write("thinkTraceStudyV1", studyRecord);
     Store.write("thinkTraceV4", { marker: "history-thinktrace-marker" });
     Store.write("threeStepV1", { solved: ["history-threestep-marker"] });
     Store.write("wordSphereV1", { best: { "5": "history-wordsphere-marker" } });

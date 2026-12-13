@@ -195,6 +195,8 @@ async function checkLayout(app, page, view) {
       value: async data => { window.__sharedConsult = data; },
     });
   });
+  const seededSizes = await page.evaluate(() => ({ days: Object.keys(Store.read("thinkTraceStudyV1", {}).days || {}).length, words: Object.keys(Store.read("wordCardsV1", {}).words || {}).length }));
+  ok(seededSizes.days === 120 && seededSizes.words === 492, "AI相談テストに120日分・492語の保存記録を入れる");
   ok(await page.locator("#aiConsultBtn").isVisible(), "AIに相談ボタンが見える");
   await page.click("#aiConsultBtn");
   const consent = page.locator("#aiConsultDialog");

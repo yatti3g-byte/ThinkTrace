@@ -150,6 +150,13 @@ async function checkLayout(app, page, view) {
     };
   });
   await page.evaluate(() => {
+    Store.write("thinkTraceStudyV1", { days: { "2026-12-13": { marker: "history-streak-marker" } } });
+    Store.write("thinkTraceV4", { marker: "history-thinktrace-marker" });
+    Store.write("threeStepV1", { solved: ["history-threestep-marker"] });
+    Store.write("wordSphereV1", { best: { "5": "history-wordsphere-marker" } });
+    Store.write("wordNexusV1", { best: { standard: "history-wordnexus-marker" } });
+    Store.write("groupBundleV1", { played: { "5": "history-groupbundle-marker" } });
+    Store.write("wordCardsV1", { words: { apple: { okDays: ["2026-12-13"] } } });
     Object.defineProperty(navigator, "share", {
       configurable: true,
       value: async data => { window.__sharedConsult = data; },
@@ -159,7 +166,7 @@ async function checkLayout(app, page, view) {
   await page.click("#aiConsultBtn");
   const consent = page.locator("#aiConsultDialog");
   const consentText = await consent.textContent();
-  ok(await consent.isVisible() && consentText.includes("送るかどうかは、共有先で自分で決めます") && consentText.includes("学習の記録は送りません") && consentText.includes("年齢のルール") && consentText.includes("おうちの人"), `${app.name}：共有前に確認と年齢の注意が表示される`);
+  ok(await consent.isVisible() && consentText.includes("学習記録全体") && consentText.includes("送るかどうかは自分で決めます") && consentText.includes("年齢のルール") && consentText.includes("おうちの人"), `${app.name}：学習記録全体を含むことと年齢の注意を共有前に表示する`);
   if (view.width === 390) {
     const dialogLayout = await page.evaluate(() => {
       const title = document.querySelector("#aiConsultTitle").getBoundingClientRect();
@@ -179,6 +186,8 @@ async function checkLayout(app, page, view) {
   const sharedConsult = await page.evaluate(() => window.__sharedConsult || null);
   ok(!!sharedConsult && sharedConsult.title === "StudyDeskの学習相談", "「共有する」でOS共有機能を呼び出す");
   ok(!!sharedConsult && sharedConsult.text.includes(app.name) && sharedConsult.text.includes("今の学習内容"), "AI相談文にアプリ名と学習内容が入る");
+  ok(!!sharedConsult && ["history-streak-marker", "history-thinktrace-marker", "history-threestep-marker", "history-wordsphere-marker", "history-wordnexus-marker", "history-groupbundle-marker"].every(x => sharedConsult.text.includes(x)),
+    `${app.name}：5アプリの保存済み学習記録全体を相談文に含める`);
   ok(!!sharedConsult && !sharedConsult.text.includes(app.name + "について") && !sharedConsult.text.includes("日本英語検定協会") && !sharedConsult.text.includes("DugoutTools") && !sharedConsult.text.includes("はじめての人へ"), `${app.name}：紹介文・フッター・初回案内を相談文に含めない`);
   ok(r.brandName === app.name, `ヘッダーのアプリ名が「${app.name}」（いま: ${r.brandName}）`);
   ok(r.logo, "ヘッダーにロゴがある");
@@ -598,8 +607,12 @@ for (const app of APPS) {
   ok((await page.textContent("#cardsBtn [data-cards]")).trim() === "1", "GroupBundle：WordSphere で手に入れたカードが数に入っている");
   await page.click("#cardsBtn"); await page.waitForTimeout(150);
   ok(await page.locator("#wcDlg").isVisible() && await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1, "GroupBundle：📖 で単語カードが開き、正解した単語が出る");
+  await page.evaluate(w => WordCards.record({ word: w, result: "miss", app: "wordsphere" }), w2);
   await page.click('#wcDlg [data-wc-tab="review"]');
-  ok(await page.locator("#wcDlg .wc-item").count() >= 1 && await page.locator(`#wcDlg .wc-item[data-wc-say="${w1}"]`).count() === 1, "単語カード：「要復習」で、まちがえた単語だけにしぼれる");
+  ok(await page.locator("#wcDlg .wc-item").count() === 1 &&
+    await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1 &&
+    await page.locator(`#wcDlg .wc-item[data-wc-say="${w1}"]`).count() === 0,
+    "単語カード：「要復習」でも★がない単語はカードにせず、★付きだけを表示する");
   await page.keyboard.press("Escape"); await page.waitForTimeout(100);
   ok(!(await page.locator("#wcDlg").isVisible()) && await page.evaluate(() => document.activeElement && document.activeElement.id) === "cardsBtn", "単語カード：Esc で閉じ、📖 ボタンにもどる");
   // GroupBundle：なかまを1つ見つけると4枚ふえる

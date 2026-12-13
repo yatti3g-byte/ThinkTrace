@@ -114,12 +114,17 @@
     else {
       const qs = isObj(think.value.qs) ? think.value.qs : {}, skills = isObj(think.value.skills) ? think.value.skills : {};
       const questions = typeof ALLQ !== "undefined" && Array.isArray(ALLQ) ? ALLQ : [];
+      const questionById = new Map(questions.map(q => [q.id, q]));
       const answered = Object.keys(qs).length;
       const skillRows = Object.keys(skills).map(key => {
         const split = key.indexOf(":"), grade = split >= 0 ? key.slice(0, split) : "", name = split >= 0 ? key.slice(split + 1) : key;
-        const rows = questions.filter(q => String(q.g) === grade && q.s === name && qs[q.id]);
-        const ok = rows.filter(q => qs[q.id].ok === true).length;
-        const miss = rows.filter(q => qs[q.id].ok === false).length;
+        const rows = Object.entries(qs).filter(([id, result]) => {
+          const meta = result && result.s && result.g ? result : questionById.get(id);
+          return meta && String(meta.g) === grade && meta.s === name;
+        }).map(([, result]) => result);
+        const savedOk = Array.isArray(skills[key].ok) ? skills[key].ok.length : 0;
+        const ok = rows.length ? rows.filter(result => result.ok === true).length : savedOk;
+        const miss = rows.length ? rows.filter(result => result.ok === false).length : (skills[key].status === "review" ? 1 : 0);
         return { name, ok, miss };
       });
       const items = [`答えた問題：${answered}問`, ...skillRows.map(x => `${x.name}：正解${x.ok}・まちがい${x.miss}`)];

@@ -1171,7 +1171,8 @@ for (const app of APPS) {
   for(const item of table){
     await page.goto(`${ORIGIN}${BASE}?g=${item.g}&skill=${encodeURIComponent(item.skill)}`); await page.waitForTimeout(80);
     const visible=await page.locator("#qCard").isVisible().catch(()=>false);
-    ok(visible,`ThinkTrace：対応表の${item.g}級「${item.skill}」に問題がある`);
+    const counter=await page.locator("#qCounter").textContent().catch(()=>"");
+    ok(visible && counter.includes("第1問"),`ThinkTrace：対応表の${item.g}級「${item.skill}」で第1問が出る`);
   }
   ok(errors.length===0,`エラーが出ない${errors.length?"\n      "+errors.join("\n      "):""}`);
   console.log(`  文法リンク・記録保持・対応表の全案内先${failures>f0?"":" ✓"}`);

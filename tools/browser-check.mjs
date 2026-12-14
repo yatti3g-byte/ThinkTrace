@@ -1161,7 +1161,7 @@ for (const app of APPS) {
   ok(incoming.grade && incoming.q.includes("比較表現を見分ける") && await page.locator("#qCard").isVisible() && !incoming.url.includes("skill") && !incoming.url.includes("g="), "ThinkTrace：指定した3級の考え方の練習を始め、URLから指定を消す");
   ok(incoming.shared===null && incoming.saved===null, "ThinkTrace：案内から開いても級の保存キーを書かない");
   await page.goto(`${ORIGIN}${BASE}?g=99&skill=${encodeURIComponent("知らない考え方")}`); await page.waitForTimeout(150);
-  ok(await page.locator("#qCard").isVisible() && await page.locator("#sdToast").textContent()!=="ThreeStep から：知らない考え方の練習", "ThinkTrace：知らない級・考え方では通常どおり開く");
+  ok(await page.evaluate(()=>document.querySelector(".view.active")?.id==="home") && await page.locator("#sdToast").textContent()!=="ThreeStep から：知らない考え方の練習", "ThinkTrace：知らない級・考え方では通常どおり開く");
   const table = await page.evaluate(() => [...new Map(Object.entries(THINKTRACE_LINKS).flatMap(([tag,by])=>by?Object.entries(by).map(([g,d])=>[g+":"+d[1],{g,skill:d[1]}]):[])).values()]);
   for(const item of table){
     await page.goto(`${ORIGIN}${BASE}?g=${item.g}&skill=${encodeURIComponent(item.skill)}`); await page.waitForTimeout(80);

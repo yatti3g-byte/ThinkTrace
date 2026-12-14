@@ -153,6 +153,35 @@ else {
       if (!items.includes(dest[1])) err("案内対応表", `「${tag}」の案内先「${dest[1]}」が ThinkTrace の${dest[0]}級にありません`);
     }
   }
+  // ThinkTrace の出題データ（RAW5・RAW4・RAW）から、考え方ごとの問題数を数える。
+  // 案内文には「3問」と表示するため、どの案内先にも最低3問必要。
+  const readRaw = name => {
+    const marker = `const ${name}=`;
+    const at = thinkTraceHtml.indexOf(marker);
+    if (at < 0) return null;
+    const begin = at + marker.length;
+    let depth = 0, end = -1, quote = "", escaped = false;
+    for (let i = begin; i < thinkTraceHtml.length; i++) {
+      const c = thinkTraceHtml[i];
+      if (quote) { if (escaped) escaped = false; else if (c === "\\\\") escaped = true; else if (c === quote) quote = ""; continue; }
+      if (c === '"' || c === "'" || c === "\\`" ) { quote = c; continue; }
+      if (c === "[") depth++;
+      else if (c === "]" && --depth === 0) { end = i + 1; break; }
+    }
+    return end > 0 ? vm.runInNewContext("(" + thinkTraceHtml.slice(begin, end) + ")") : null;
+  };
+  const rawByGrade = { "5": readRaw("RAW5"), "4": readRaw("RAW4"), "3": readRaw("RAW") };
+  if (Object.values(rawByGrade).some(x => !Array.isArray(x))) err("案内対応表", "ThinkTrace の問題データ（RAW5・RAW4・RAW）を読み取れません");
+  else {
+    const destinations = new Map();
+    for (const byGrade of Object.values(links)) if (byGrade) for (const dest of Object.values(byGrade)) destinations.set(JSON.stringify(dest), dest);
+    for (const [g, skill] of destinations.values()) {
+      const count = rawByGrade[g].filter(q => q[0] === skill).length;
+      if (count < 3) err("案内対応表", `${g}級「${skill}」は${count}問です（案内文に3問と表示するため、3問以上必要です）`);
+    }
+    console.log(`ThinkTrace の案内先：${destinations.size}種類（すべて3問以上）`);
+  }
+
   const perQuestion = QUESTIONS.map(q => {
     const found = [];
     for (const tag of q.grammar || []) {

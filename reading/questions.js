@@ -38,7 +38,8 @@ const QUESTIONS = [
     question: "What does the speaker want to build?",
     choices: ["More rockets.", "Trips into space.", "A rocket school."],
     answerIndex: 0,
-    evidence: [2],
+    evidence: [0, 2],
+    multiSentence: true,
     keywords: [{ word: "space", meaning: "宇宙" }, { word: "build", meaning: "〜を作る、建てる" }]
   },
   {
@@ -86,7 +87,7 @@ const QUESTIONS = [
     question: "How often does the speaker practice?",
     choices: ["Every day.", "Once a week.", "Only on Sunday."],
     answerIndex: 0,
-    evidence: [0, 1],
+    evidence: [1],
     keywords: [{ word: "practice", meaning: "練習する" }, { word: "great", meaning: "素晴らしい、偉大な" }]
   },
   {
@@ -110,7 +111,7 @@ const QUESTIONS = [
     question: "When does the speaker read books?",
     choices: ["Every day.", "Before bed.", "On weekends."],
     answerIndex: 0,
-    evidence: [0, 1],
+    evidence: [1],
     keywords: [{ word: "important", meaning: "大切な、重要な" }, { word: "learn", meaning: "学ぶ" }]
   },
   {
@@ -134,7 +135,8 @@ const QUESTIONS = [
     question: "How does the team work?",
     choices: ["They work hard together.", "They work hard alone.", "They work slowly together."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [0, 1],
+    multiSentence: true,
     keywords: [{ word: "together", meaning: "一緒に" }, { word: "a lot of ~", meaning: "たくさんの〜" }]
   },
   {
@@ -254,7 +256,8 @@ const QUESTIONS = [
     question: "Where do computers help us?",
     choices: ["At work and at school.", "Only at school at night.", "Only at work on Sunday."],
     answerIndex: 0,
-    evidence: [2],
+    evidence: [0, 2],
+    multiSentence: true,
     keywords: [{ word: "useful", meaning: "便利な、役に立つ" }, { word: "tool", meaning: "道具" }]
   },
   {
@@ -374,7 +377,8 @@ const QUESTIONS = [
     question: "What is the team doing?",
     choices: ["Trying their best.", "Cheering for other teams.", "Watching a soccer game."],
     answerIndex: 0,
-    evidence: [2],
+    evidence: [0, 2],
+    multiSentence: true,
     keywords: [{ word: "cheer for ~", meaning: "〜を応援する" }, { word: "try one's best", meaning: "ベストを尽くす" }]
   },
   {
@@ -399,6 +403,7 @@ const QUESTIONS = [
     choices: ["The show.", "A new song.", "Concert tickets."],
     answerIndex: 0,
     evidence: [1, 2],
+    multiSentence: true,
     keywords: [{ word: "prepare for ~", meaning: "〜の準備をする" }, { word: "wait for ~", meaning: "〜を待つ" }]
   },
   {
@@ -423,6 +428,7 @@ const QUESTIONS = [
     choices: ["They want to make more money.", "They want to study a company.", "They want to work at a company."],
     answerIndex: 0,
     evidence: [1, 2],
+    multiSentence: true,
     keywords: [{ word: "invest", meaning: "投資する" }, { word: "company", meaning: "会社、企業" }]
   },
   {
@@ -587,10 +593,10 @@ const QUESTIONS = [
       "多くの病気の人々が私に会いに来ます。",
       "私はみんなを助けたいです。"
     ],
-    question: "Who is the speaker?",
-    choices: ["A doctor.", "A teacher.", "A farmer."],
+    question: "Where does the speaker work?",
+    choices: ["At a small hospital.", "At a big hospital.", "At a small school."],
     answerIndex: 0,
-    evidence: [0, 1],
+    evidence: [0],
     keywords: [{ word: "hospital", meaning: "病院" }, { word: "sick", meaning: "病気の" }]
   },
   {
@@ -833,6 +839,7 @@ const QUESTIONS = [
     choices: ["Help children who cannot go to school.", "Learn with children at school.", "Stop going to school."],
     answerIndex: 0,
     evidence: [0, 1],
+    multiSentence: true,
     keywords: [{ word: "should", meaning: "〜すべきである" }, { word: "chance", meaning: "機会、チャンス" }]
   },
   {
@@ -857,6 +864,7 @@ const QUESTIONS = [
     choices: ["Experiences growing up.", "The teachers in a small town.", "Many things from the family."],
     answerIndex: 0,
     evidence: [0, 1, 2],
+    multiSentence: true,
     keywords: [{ word: "grew up", meaning: "育った" }, { word: "experience", meaning: "経験" }]
   },
   {
@@ -880,7 +888,8 @@ const QUESTIONS = [
     question: "Why did the speaker start a streaming service?",
     choices: ["Movies gave the speaker business ideas.", "The speaker did not like movies.", "Friends asked the speaker to do it."],
     answerIndex: 0,
-    evidence: [1, 2],
+    evidence: [0, 1, 2],
+    multiSentence: true,
     keywords: [{ word: "later", meaning: "のちに、あとで" }, { word: "business", meaning: "ビジネス、事業" }]
   },
   {
@@ -904,7 +913,8 @@ const QUESTIONS = [
     question: "How did losing matches help the speaker?",
     choices: ["It made the speaker stronger.", "It made the speaker win every match.", "It made the speaker stop playing."],
     answerIndex: 0,
-    evidence: [1, 2],
+    evidence: [0, 1, 2],
+    multiSentence: true,
     keywords: [{ word: "valuable", meaning: "価値のある、大切な" }, { word: "lesson", meaning: "教訓、学び" }]
   },
   {
@@ -1457,6 +1467,7 @@ const QUESTIONS = [
     choices: ["To help a family member open bottles.", "To sell simple bottles to people.", "To teach a grandmother about tools."],
     answerIndex: 0,
     evidence: [0, 1],
+    multiSentence: true,
     keywords: [{ word: "notice", meaning: "気づく" }, { word: "solve", meaning: "解決する" }]
   },
 
@@ -1506,7 +1517,8 @@ const QUESTIONS = [
     question: "How can a business improve its service?",
     choices: ["By listening to customers carefully.", "By getting more customers first.", "By asking customers to trust it."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [0, 1],
+    multiSentence: true,
     keywords: [{ word: "improve", meaning: "向上させる、改善する" }, { word: "As a result", meaning: "その結果" }]
   },
   {
@@ -1626,7 +1638,8 @@ const QUESTIONS = [
     question: "How can small projects become something valuable?",
     choices: ["If you keep improving them.", "If they start as big projects.", "If a successful company buys them."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [0, 1],
+    multiSentence: true,
     keywords: [{ word: "valuable", meaning: "価値のある" }, { word: "that way", meaning: "そのようにして" }]
   },
   {
@@ -1698,7 +1711,7 @@ const QUESTIONS = [
     question: "How will your skills improve if you work hard every day?",
     choices: ["Little by little.", "Very quickly.", "Only overnight."],
     answerIndex: 0,
-    evidence: [0, 1],
+    evidence: [1],
     keywords: [{ word: "overnight", meaning: "一夜にして、急に" }, { word: "little by little", meaning: "少しずつ" }]
   },
   {
@@ -1723,6 +1736,7 @@ const QUESTIONS = [
     choices: ["The speaker thinks about fun first.", "The games are very cheap.", "The speaker makes many games."],
     answerIndex: 0,
     evidence: [1, 2],
+    multiSentence: true,
     keywords: [{ word: "create", meaning: "創造する、作る" }, { word: "reason", meaning: "理由" }]
   },
   {
@@ -1843,6 +1857,7 @@ const QUESTIONS = [
     choices: ["People with access to information learn faster.", "Technology is too expensive for many people.", "Everyone has the same skills."],
     answerIndex: 0,
     evidence: [1, 2],
+    multiSentence: true,
     keywords: [{ word: "available", meaning: "利用できる、手に入る" }, { word: "society", meaning: "社会" }]
   },
   {
@@ -1867,6 +1882,7 @@ const QUESTIONS = [
     choices: ["Even busy adults need time to dream.", "Stories are only for children.", "Adults have no time to read."],
     answerIndex: 0,
     evidence: [1, 2],
+    multiSentence: true,
     keywords: [{ word: "inspire", meaning: "刺激する、勇気づける" }, { word: "imagination", meaning: "想像力" }]
   },
   {
@@ -1963,6 +1979,7 @@ const QUESTIONS = [
     choices: ["People using the product.", "The people who created it.", "Workers in other industries."],
     answerIndex: 0,
     evidence: [0, 1],
+    multiSentence: true,
     keywords: [{ word: "differently", meaning: "異なって、違った形で" }, { word: "possibility", meaning: "可能性" }]
   },
   {
@@ -2248,7 +2265,7 @@ const QUESTIONS = [
       "一人ひとりによる小さな選択が海の生き物を守ることができます。"
     ],
     question: "How can the ocean recover?",
-    choices: ["If everyone uses fewer single-use items.", "If people throw away more plastic.", "If marine life moves to rivers."],
+    choices: ["By reducing single-use items.", "By using more traditional fuels.", "By moving marine life to rivers."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "throw away", meaning: "捨てる" }, { word: "recover", meaning: "回復する" }]
@@ -2323,6 +2340,7 @@ const QUESTIONS = [
     choices: ["The atmosphere looked very fragile from space.", "Many borders could be seen from space.", "The speaker lived on the moon."],
     answerIndex: 0,
     evidence: [1, 2],
+    multiSentence: true,
     keywords: [{ word: "atmosphere", meaning: "大気" }, { word: "realize", meaning: "実感する、気づく" }]
   },
   {

@@ -163,8 +163,8 @@ else {
     let depth = 0, end = -1, quote = "", escaped = false;
     for (let i = begin; i < thinkTraceHtml.length; i++) {
       const c = thinkTraceHtml[i];
-      if (quote) { if (escaped) escaped = false; else if (c === "\\\\") escaped = true; else if (c === quote) quote = ""; continue; }
-      if (c === '"' || c === "'" || c === "\\`" ) { quote = c; continue; }
+      if (quote) { if (escaped) escaped = false; else if (c === "\\") escaped = true; else if (c === quote) quote = ""; continue; }
+      if (c === '"' || c === "'" || c === "`" ) { quote = c; continue; }
       if (c === "[") depth++;
       else if (c === "]" && --depth === 0) { end = i + 1; break; }
     }

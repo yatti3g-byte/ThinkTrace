@@ -1122,6 +1122,53 @@ for (const app of APPS) {
   await ctx.close();
 }
 
+
+// ThreeStep から ThinkTrace へ文法の考え方を引き継ぐ（記録は変更しない）。
+{
+  console.log("ThreeStep から ThinkTrace への文法リンク");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(QUIET);
+  await ctx.addInitScript(() => { localStorage.clear(); });
+  const page = await ctx.newPage(); page.setDefaultTimeout(8000);
+  const errors = []; page.on("pageerror", e => errors.push(e.message));
+  await page.goto(`${ORIGIN}${BASE}reading/`); await page.waitForTimeout(300);
+  await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close()));
+  if (await page.isVisible("#introOk")) await page.click("#introOk");
+  const miss = await page.evaluate(() => {
+    const q = cur(); return { id:q.id, grade:q.grade, tags:q.grammar, wrong:q.choices.findIndex((_,i)=>i!==q.answerIndex), expected:q.grammar.map(t=>THINKTRACE_LINKS[t]&&THINKTRACE_LINKS[t][q.grade]).filter(Boolean).slice(0,2) };
+  });
+  await page.click(`[data-choice="${miss.wrong}"]`); await page.waitForTimeout(150);
+  const resultLinks = await page.locator("#grammarLinks a").evaluateAll(as => as.map(a => ({ text:a.textContent, href:a.getAttribute("href") })));
+  ok(resultLinks.length === miss.expected.length && resultLinks.every((a,i)=>{const u=new URL(a.href,location.href);return u.searchParams.get("g")===miss.expected[i][0]&&u.searchParams.get("skill")===miss.expected[i][1]}), "ThreeStep：不正解の結果に、対応表どおりの案内リンクが出る");
+  const before = await page.evaluate(() => ({ three:localStorage.getItem("threeStepV1"), grade:localStorage.getItem("thinkTraceSharedGrade") }));
+  if(resultLinks.length){await page.locator("#grammarLinks a").first().click();await page.waitForTimeout(300);}
+  const after = await page.evaluate(() => ({ three:localStorage.getItem("threeStepV1"), grade:localStorage.getItem("thinkTraceSharedGrade") }));
+  ok(before.three===after.three && before.grade===after.grade, "ThreeStep：案内リンクを押しても学習記録と共通の級を変更しない");
+  await page.goto(`${ORIGIN}${BASE}reading/`); await page.waitForTimeout(250);
+  await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close()));
+  if (await page.isVisible("#introOk")) await page.click("#introOk");
+  const right = await page.evaluate(() => cur().answerIndex); await page.click(`[data-choice="${right}"]`); await page.waitForTimeout(100);
+  ok(await page.locator("#grammarLinks a").count()===0, "ThreeStep：正解した結果には案内リンクを出さない");
+  await page.setViewportSize({width:390,height:844});
+  ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), "ThreeStep：390pxで案内リンクが横にはみ出さない");
+  await page.goto(`${ORIGIN}${BASE}?g=3&skill=${encodeURIComponent("比較表現を見分ける")}`); await page.waitForTimeout(250);
+  const incoming = await page.evaluate(() => ({grade:document.querySelector('#grades [data-grade="3"]')?.classList.contains("active"),q:document.querySelector("#qCard")?.textContent||"",url:location.search,shared:localStorage.getItem("thinkTraceSharedGrade"),saved:localStorage.getItem("thinkTraceGrade")}));
+  ok(incoming.grade && incoming.q.includes("比較表現を見分ける") && !incoming.url.includes("skill") && !incoming.url.includes("g="), "ThinkTrace：指定した3級の考え方の練習を始め、URLから指定を消す");
+  ok(incoming.shared===null && incoming.saved===null, "ThinkTrace：案内から開いても級の保存キーを書かない");
+  await page.goto(`${ORIGIN}${BASE}?g=99&skill=${encodeURIComponent("知らない考え方")}`); await page.waitForTimeout(150);
+  ok(await page.locator("#qCard").isVisible() && await page.locator("#sdToast").textContent()!=="ThreeStep から：知らない考え方の練習", "ThinkTrace：知らない級・考え方では通常どおり開く");
+  const table = await page.evaluate(() => Object.entries(THINKTRACE_LINKS).flatMap(([tag,by])=>by?Object.entries(by).map(([g,d])=>({g,skill:d[1]})):[]));
+  for(const item of table){
+    await page.goto(`${ORIGIN}${BASE}?g=${item.g}&skill=${encodeURIComponent(item.skill)}`); await page.waitForTimeout(80);
+    const visible=await page.evaluate(skill=>document.querySelector("#qCard")?.textContent.includes(skill),item.skill);
+    ok(visible,`ThinkTrace：対応表の${item.g}級「${item.skill}」に問題がある`);
+  }
+  ok(errors.length===0,`エラーが出ない${errors.length?"\n      "+errors.join("\n      "):""}`);
+  console.log(`  文法リンク・記録保持・対応表の全案内先${failures>f0?"":" ✓"}`);
+  await ctx.close();
+}
+
 await browser.close();
 server.close();
 if (failures) { console.error(`\n${checks}件のうち ${failures}件が失敗しました`); process.exit(1); }

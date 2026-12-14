@@ -1297,7 +1297,7 @@ const QUESTIONS = [
       "クリーンエネルギーは私たちの環境を守るでしょう。"
     ],
     question: "How can we reduce pollution?",
-    choices: ["By using more solar panels on houses.", "By throwing away more plastic.", "By building more houses."],
+    choices: ["By using more solar panels on houses.", "By using more traditional fuels.", "By building more houses."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "reduce", meaning: "減らす" }, { word: "environment", meaning: "環境" }]

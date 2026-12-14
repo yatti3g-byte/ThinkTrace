@@ -11,7 +11,8 @@
 //   question     英語の質問
 //   choices      選択肢3つ（表示順は毎回シャッフルされる）
 //   answerIndex  正解の位置（0〜2）
-//   evidence     答えの根拠になる文の番号（0〜2、複数可）
+//   evidence     答えの根拠になる文の番号（0〜2、必要最小限）
+//   multiSentence 複数の文をつなげないと答えを決められない問題だけ true（省略時は false）
 //   keywords     カギになる単語 { word, meaning }
 //
 // 変更したら、リポジトリのルートで node tools/check-questions.mjs を実行して確認する。

@@ -1137,15 +1137,18 @@ for (const app of APPS) {
   const miss = await page.evaluate(() => {
     const q = QUESTIONS.find(q => q.grammar.some(t => THINKTRACE_LINKS[t] && THINKTRACE_LINKS[t][q.grade]));
     list = [q]; idx = 0; renderQuestion();
-    return { id:q.id, grade:q.grade, tags:q.grammar, wrong:q.choices.findIndex((_,i)=>i!==q.answerIndex), expected:q.grammar.map(t=>THINKTRACE_LINKS[t]&&THINKTRACE_LINKS[t][q.grade]).filter(Boolean).slice(0,2) };
+    return { id:q.id, grade:q.grade, tags:q.grammar, wrong:q.choices.findIndex((_,i)=>i!==q.answerIndex), expected:[...new Map(q.grammar.map(t=>THINKTRACE_LINKS[t]&&THINKTRACE_LINKS[t][q.grade]).filter(Boolean).map(d=>[JSON.stringify(d),d])).values()].slice(0,2) };
   });
   await page.click(`[data-choice="${miss.wrong}"]`); await page.waitForTimeout(150);
   const resultLinks = await page.locator("#grammarLinks a").evaluateAll(as => as.map(a => ({ text:a.textContent, href:a.getAttribute("href") })));
-  ok(resultLinks.length === miss.expected.length && resultLinks.every((a,i)=>{const u=new URL(a.href,location.href);return u.searchParams.get("g")===miss.expected[i][0]&&u.searchParams.get("skill")===miss.expected[i][1]}), "ThreeStep：不正解の結果に、対応表どおりの案内リンクが出る");
+  ok(resultLinks.length === miss.expected.length && resultLinks.every((a,i)=>{const u=new URL(a.href, `${ORIGIN}${BASE}reading/`);return u.searchParams.get("g")===miss.expected[i][0]&&u.searchParams.get("skill")===miss.expected[i][1]}), "ThreeStep：不正解の結果に、対応表どおりの案内リンクが出る");
   const before = await page.evaluate(() => ({ three:localStorage.getItem("threeStepV1"), grade:localStorage.getItem("thinkTraceSharedGrade") }));
   if(resultLinks.length){await page.locator("#grammarLinks a").first().click();await page.waitForTimeout(300);}
   const after = await page.evaluate(() => ({ three:localStorage.getItem("threeStepV1"), grade:localStorage.getItem("thinkTraceSharedGrade") }));
   ok(before.three===after.three && before.grade===after.grade, "ThreeStep：案内リンクを押しても学習記録と共通の級を変更しない");
+  await page.goto(`${ORIGIN}${BASE}reading/`); await page.waitForTimeout(250);
+  await page.evaluate(id => { document.querySelectorAll("dialog[open]").forEach(d => d.close()); cardId=id; renderCard(); UI.open("cardDlg"); }, miss.id);
+  ok(await page.locator("#cardGrLinks a").count()>0, "ThreeStep：要復習の英文カードにも案内リンクが出る");
   await page.goto(`${ORIGIN}${BASE}reading/`); await page.waitForTimeout(250);
   await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close()));
   if (await page.isVisible("#introOk")) await page.click("#introOk");
@@ -1159,7 +1162,7 @@ for (const app of APPS) {
   ok(incoming.shared===null && incoming.saved===null, "ThinkTrace：案内から開いても級の保存キーを書かない");
   await page.goto(`${ORIGIN}${BASE}?g=99&skill=${encodeURIComponent("知らない考え方")}`); await page.waitForTimeout(150);
   ok(await page.locator("#qCard").isVisible() && await page.locator("#sdToast").textContent()!=="ThreeStep から：知らない考え方の練習", "ThinkTrace：知らない級・考え方では通常どおり開く");
-  const table = await page.evaluate(() => Object.entries(THINKTRACE_LINKS).flatMap(([tag,by])=>by?Object.entries(by).map(([g,d])=>({g,skill:d[1]})):[]));
+  const table = await page.evaluate(() => [...new Map(Object.entries(THINKTRACE_LINKS).flatMap(([tag,by])=>by?Object.entries(by).map(([g,d])=>[g+":"+d[1],{g,skill:d[1]}]):[])).values()]);
   for(const item of table){
     await page.goto(`${ORIGIN}${BASE}?g=${item.g}&skill=${encodeURIComponent(item.skill)}`); await page.waitForTimeout(80);
     const visible=await page.locator("#qCard").isVisible().catch(()=>false);

@@ -121,7 +121,7 @@ const links = fs.existsSync(linksFile)
   ? vm.runInNewContext(fs.readFileSync(linksFile, "utf8") + "\n;THINKTRACE_LINKS", {}, { filename: linksFile })
   : null;
 const thinkTraceFile = path.join(root, "index.html");
-const thinkTraceHtml = readIf(thinkTraceFile);
+const thinkTraceHtml = fs.existsSync(thinkTraceFile) ? fs.readFileSync(thinkTraceFile, "utf8") : null;
 let thinkTraceGrades = null;
 if (thinkTraceHtml) {
   const at = thinkTraceHtml.indexOf("const GRADES=");
@@ -130,8 +130,8 @@ if (thinkTraceHtml) {
     let depth = 0, end = -1, quote = "", escaped = false;
     for (let i = begin; i < thinkTraceHtml.length; i++) {
       const c = thinkTraceHtml[i];
-      if (quote) { if (escaped) escaped = false; else if (c === "\\\\") escaped = true; else if (c === quote) quote = ""; continue; }
-      if (c === "\\\"" || c === "'" || c === "`") { quote = c; continue; }
+      if (quote) { if (escaped) escaped = false; else if (c === "\\") escaped = true; else if (c === quote) quote = ""; continue; }
+      if (c === '"' || c === "'" || c === "`") { quote = c; continue; }
       if (c === "{") depth++;
       else if (c === "}" && --depth === 0) { end = i + 1; break; }
     }

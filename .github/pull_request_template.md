@@ -32,5 +32,6 @@ GitHub Actions：
 - [ ] SNS投稿用の結果コピーは `shared/result-share.js` の共通機能を使っている
 - [ ] 単語を追加・変更したとき、CEFR-J だけで級を決めず、基本語とGroupBundleのなかまの級をそろえた
 - [ ] 5級に置くA1語は `tools/check-words.mjs` の許可リストに反映した
+- [ ] ThreeStep の問題を変えたとき、文法のタグは `GRAMMAR_TAGS` の言い方を使い、公開した問題の id と本文（`sentences`）は変えていない
 - [ ] 画面の文言は、中学生が読みやすい日本語で、事実と違う説明・数がない
 - [ ] コミットメッセージは日本語

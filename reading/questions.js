@@ -67,7 +67,7 @@ const QUESTIONS = [
   },
   {
     id: "g5-3", grade: "5", icon: "⚾", topic: "プロスポーツ・日々の練習",
-    grammar: ["現在形", "頻度表現", "want to"],
+    grammar: ["現在形", "頻度副詞", "want to"],
     sentences: [
       "I play baseball every day.",
       "I practice hard every day.",
@@ -83,10 +83,10 @@ const QUESTIONS = [
       "私は毎日一生懸命練習します。",
       "私は素晴らしい選手になりたいです。"
     ],
-    question: "What does the speaker want to be?",
-    choices: ["A great player.", "A baseball coach.", "A baseball fan."],
+    question: "How often does the speaker practice?",
+    choices: ["Every day.", "Once a week.", "Only on Sunday."],
     answerIndex: 0,
-    evidence: [2],
+    evidence: [0, 1],
     keywords: [{ word: "practice", meaning: "練習する" }, { word: "great", meaning: "素晴らしい、偉大な" }]
   },
   {
@@ -107,10 +107,10 @@ const QUESTIONS = [
       "私は毎日それら（本）を読みます。",
       "私はそれらから新しいことを学びます。"
     ],
-    question: "What does the speaker do every day?",
-    choices: ["Reads books.", "Writes books.", "Buys new books."],
+    question: "When does the speaker read books?",
+    choices: ["Every day.", "Before bed.", "On weekends."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [0, 1],
     keywords: [{ word: "important", meaning: "大切な、重要な" }, { word: "learn", meaning: "学ぶ" }]
   },
   {
@@ -259,7 +259,7 @@ const QUESTIONS = [
   },
   {
     id: "g5-11", grade: "5", icon: "🚀", topic: "新型ロケット設計・宇宙旅行",
-    grammar: ["現在進行形", "What", "can"],
+    grammar: ["現在進行形", "疑問詞", "can"],
     sentences: [
       "I am designing a new rocket now.",
       "What are people expecting from space travel?",
@@ -283,7 +283,7 @@ const QUESTIONS = [
   },
   {
     id: "g5-12", grade: "5", icon: "🎤", topic: "新曲制作・リスナーとの絆",
-    grammar: ["現在進行形", "Who", "現在形"],
+    grammar: ["現在進行形", "疑問詞", "現在形"],
     sentences: [
       "I am writing a new song today.",
       "Who is listening to my music now?",
@@ -307,7 +307,7 @@ const QUESTIONS = [
   },
   {
     id: "g5-13", grade: "5", icon: "⚾", topic: "試合前調整・チーム練習",
-    grammar: ["現在進行形", "Where"],
+    grammar: ["現在進行形", "疑問詞"],
     sentences: [
       "I am practicing on the field now.",
       "Where are my teammates training today?",
@@ -323,15 +323,15 @@ const QUESTIONS = [
       "チームメイトたちは今日どこでトレーニングしているのかな。",
       "私たちは試合の準備をしています。"
     ],
-    question: "What are they getting ready for?",
-    choices: ["The game.", "Their teammates.", "A training day."],
+    question: "Where is the speaker now?",
+    choices: ["On the field.", "In the classroom.", "At home."],
     answerIndex: 0,
-    evidence: [2],
+    evidence: [0],
     keywords: [{ word: "field", meaning: "グラウンド、競技場" }, { word: "get ready for ~", meaning: "〜の準備をする" }]
   },
   {
     id: "g5-14", grade: "5", icon: "📚", topic: "愛読書・学びの共有",
-    grammar: ["現在進行形", "What"],
+    grammar: ["現在進行形", "疑問詞"],
     sentences: [
       "I am reading an interesting book now.",
       "What can we learn from great books?",
@@ -355,7 +355,7 @@ const QUESTIONS = [
   },
   {
     id: "g5-15", grade: "5", icon: "⚽", topic: "公式戦・サポーターの応援",
-    grammar: ["現在進行形", "Who"],
+    grammar: ["現在進行形", "疑問詞"],
     sentences: [
       "I am playing soccer with my team.",
       "Who is cheering for us today?",
@@ -379,7 +379,7 @@ const QUESTIONS = [
   },
   {
     id: "g5-16", grade: "5", icon: "🎹", topic: "開演直前・ステージ準備",
-    grammar: ["現在進行形", "When"],
+    grammar: ["現在進行形", "疑問詞"],
     sentences: [
       "I am preparing for a concert now.",
       "When does the show start?",
@@ -491,8 +491,8 @@ const QUESTIONS = [
       "動物たちにはきれいな森が必要です。",
       "私たちの緑の惑星を守りましょう。"
     ],
-    question: "What do animals need?",
-    choices: ["Clean forests.", "Big cities.", "Clean rivers."],
+    question: "Who needs clean forests?",
+    choices: ["Animals.", "Trees.", "People in cities."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "forest", meaning: "森" }, { word: "protect", meaning: "守る、保護する" }]
@@ -523,7 +523,7 @@ const QUESTIONS = [
   },
   {
     id: "g5-22", grade: "5", icon: "🔬", topic: "理科実験・自然の不思議",
-    grammar: ["be動詞", "Why", "like to"],
+    grammar: ["be動詞", "疑問詞", "like to"],
     sentences: [
       "Science is very interesting.",
       "Why does the moon change its shape?",
@@ -587,10 +587,10 @@ const QUESTIONS = [
       "多くの病気の人々が私に会いに来ます。",
       "私はみんなを助けたいです。"
     ],
-    question: "Where does the speaker work?",
-    choices: ["At a small hospital.", "At a big hospital.", "At a small school."],
+    question: "Who is the speaker?",
+    choices: ["A doctor.", "A teacher.", "A farmer."],
     answerIndex: 0,
-    evidence: [0],
+    evidence: [0, 1],
     keywords: [{ word: "hospital", meaning: "病院" }, { word: "sick", meaning: "病気の" }]
   },
   {
@@ -659,10 +659,10 @@ const QUESTIONS = [
       "水は涼しくて気持ちが良いです。",
       "私は金メダルを取りたいです。"
     ],
-    question: "What does the speaker want to win?",
-    choices: ["A gold medal.", "A new pool.", "A silver medal."],
+    question: "Where does the speaker swim every day?",
+    choices: ["In the pool.", "In the sea.", "In a river."],
     answerIndex: 0,
-    evidence: [2],
+    evidence: [0],
     keywords: [{ word: "cool", meaning: "涼しい" }, { word: "medal", meaning: "メダル" }]
   },
   {
@@ -741,7 +741,7 @@ const QUESTIONS = [
   // ==================== 英検4級（30問） ====================
   {
     id: "g4-1", grade: "4", icon: "💻", topic: "IT技術・教育機会",
-    grammar: ["when節", "can", "比較級"],
+    grammar: ["when", "can", "比較級"],
     sentences: [
       "Technology changes our lives.",
       "When people learn new skills, they can find more opportunities.",
@@ -813,7 +813,7 @@ const QUESTIONS = [
   },
   {
     id: "g4-4", grade: "4", icon: "🎬", topic: "教育支援・学習の権利",
-    grammar: ["助動詞should", "不定詞"],
+    grammar: ["should", "不定詞"],
     sentences: [
       "Many children cannot go to school.",
       "We should help them.",
@@ -837,7 +837,7 @@ const QUESTIONS = [
   },
   {
     id: "g4-5", grade: "4", icon: "🌏", topic: "少年時代の経験・成長",
-    grammar: ["過去形", "否定文", "teach A B"],
+    grammar: ["過去形", "否定文", "teach＋人＋物"],
     sentences: [
       "I grew up in a small town.",
       "My family did not have many things.",
@@ -877,10 +877,10 @@ const QUESTIONS = [
       "それらは私にビジネスのアイデアをくれました。",
       "のちに、私は動画配信サービスを始めました。"
     ],
-    question: "What gave the speaker ideas for a business?",
-    choices: ["Watching many movies.", "Starting a streaming service.", "Talking with movie stars."],
+    question: "Why did the speaker start a streaming service?",
+    choices: ["Movies gave the speaker business ideas.", "The speaker did not like movies.", "Friends asked the speaker to do it."],
     answerIndex: 0,
-    evidence: [0, 1],
+    evidence: [1, 2],
     keywords: [{ word: "later", meaning: "のちに、あとで" }, { word: "business", meaning: "ビジネス、事業" }]
   },
   {
@@ -901,10 +901,10 @@ const QUESTIONS = [
       "しかし、私はそれらから価値ある教訓を学びました。",
       "それらの教訓が私をより強くするのを助けてくれました。"
     ],
-    question: "What did the speaker learn from losing matches?",
-    choices: ["Valuable lessons.", "How to win all matches.", "That losing is easy."],
+    question: "How did losing matches help the speaker?",
+    choices: ["It made the speaker stronger.", "It made the speaker win every match.", "It made the speaker stop playing."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [1, 2],
     keywords: [{ word: "valuable", meaning: "価値のある、大切な" }, { word: "lesson", meaning: "教訓、学び" }]
   },
   {
@@ -949,10 +949,10 @@ const QUESTIONS = [
       "しかし、私は勉強と挑戦を続けました。",
       "それらの経験が私をより強くしました。"
     ],
-    question: "What did the speaker do after failing many tests?",
-    choices: ["Kept studying and trying.", "Stopped taking tests.", "Taught other students."],
+    question: "When did the speaker fail many tests?",
+    choices: ["When the speaker was young.", "When the speaker became a teacher.", "After the speaker grew up."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [0],
     keywords: [{ word: "fail", meaning: "失敗する、落ちる" }, { word: "keep ~ing", meaning: "〜し続ける" }]
   },
   {
@@ -1069,10 +1069,10 @@ const QUESTIONS = [
       "私は彼らの教育を支えたいと願っています。",
       "知識は最も価値ある贈り物の一つです。"
     ],
-    question: "What does the speaker hope to support?",
-    choices: ["Their education.", "Their future jobs.", "Gifts for students."],
+    question: "Who will face challenges in the future?",
+    choices: ["Many students.", "Many teachers.", "Young parents."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [0],
     keywords: [{ word: "support", meaning: "支える、支援する" }, { word: "knowledge", meaning: "知識" }]
   },
   {
@@ -1221,7 +1221,7 @@ const QUESTIONS = [
   },
   {
     id: "g4-21", grade: "4", icon: "🎭", topic: "演劇表現・チームワーク",
-    grammar: ["接続詞before", "接続詞when", "動名詞"],
+    grammar: ["before", "when", "動名詞"],
     sentences: [
       "Before a show starts, I always feel a little nervous.",
       "However, when I step on the stage, I enjoy every moment.",
@@ -1285,8 +1285,8 @@ const QUESTIONS = [
       "より多くの家が太陽光パネルを使えば、環境汚染を減らせます。",
       "クリーンエネルギーは私たちの環境を守るでしょう。"
     ],
-    question: "What can we reduce if more houses use solar panels?",
-    choices: ["Pollution.", "Clean energy.", "Solar panels."],
+    question: "How can we reduce pollution?",
+    choices: ["By using more solar panels on houses.", "By using more traditional fuels.", "By building more houses."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "reduce", meaning: "減らす" }, { word: "environment", meaning: "環境" }]
@@ -1695,15 +1695,15 @@ const QUESTIONS = [
       "もし毎日一生懸命努力すれば、あなたのスキルは少しずつ向上するでしょう。",
       "その習慣が大きな違いを生み出すことができます。"
     ],
-    question: "What happens if you work hard every day?",
-    choices: ["Your skills will improve little by little.", "You will succeed overnight.", "Your skills will improve very quickly."],
+    question: "How will your skills improve if you work hard every day?",
+    choices: ["Little by little.", "Very quickly.", "Only overnight."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [0, 1],
     keywords: [{ word: "overnight", meaning: "一夜にして、急に" }, { word: "little by little", meaning: "少しずつ" }]
   },
   {
     id: "g3-11", grade: "3", icon: "🎮", topic: "遊び心・ゲーム制作哲学",
-    grammar: ["関係代名詞who", "when", "reason"],
+    grammar: ["関係代名詞who", "when", "That is the reason"],
     sentences: [
       "Games can bring happiness to people who play them.",
       "When I create a new game, I think about fun first.",
@@ -1719,10 +1719,10 @@ const QUESTIONS = [
       "新しいゲームを作るとき、私はまず楽しさについて考えます。",
       "それが多くのプレイヤーが私の作品を楽しむ理由です。"
     ],
-    question: "What does the speaker think about first when creating a new game?",
-    choices: ["Making the game fun.", "Other popular games.", "How many players there are."],
+    question: "Why do many players enjoy the speaker's work?",
+    choices: ["The speaker thinks about fun first.", "The games are very cheap.", "The speaker makes many games."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [1, 2],
     keywords: [{ word: "create", meaning: "創造する、作る" }, { word: "reason", meaning: "理由" }]
   },
   {
@@ -1839,15 +1839,15 @@ const QUESTIONS = [
       "情報にアクセスできる人々は、より速く学ぶことができます。",
       "その結果、社会は共に成長することができます。"
     ],
-    question: "What can happen when people have access to information?",
-    choices: ["They can learn faster.", "Technology becomes available.", "Society grows smaller."],
+    question: "Why can society grow together?",
+    choices: ["People with access to information learn faster.", "Technology is too expensive for many people.", "Everyone has the same skills."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [1, 2],
     keywords: [{ word: "available", meaning: "利用できる、手に入る" }, { word: "society", meaning: "社会" }]
   },
   {
     id: "g3-17", grade: "3", icon: "📽️", topic: "物語の力・大人の想像力",
-    grammar: ["関係代名詞who", "even", "why"],
+    grammar: ["関係代名詞who", "even", "That is why"],
     sentences: [
       "Stories can inspire people in different ways.",
       "Even adults who are busy need time to dream.",
@@ -1863,10 +1863,10 @@ const QUESTIONS = [
       "忙しい大人でさえ、夢を見る時間が必要です。",
       "だからこそ、想像力が大切なのです。"
     ],
-    question: "What do even busy adults need?",
-    choices: ["Time to dream.", "Time to write stories.", "More busy days."],
+    question: "Why is imagination important?",
+    choices: ["Even busy adults need time to dream.", "Stories are only for children.", "Adults have no time to read."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [1, 2],
     keywords: [{ word: "inspire", meaning: "刺激する、勇気づける" }, { word: "imagination", meaning: "想像力" }]
   },
   {
@@ -1943,7 +1943,7 @@ const QUESTIONS = [
   },
   {
     id: "g3-21", grade: "3", icon: "💡", topic: "革新的な製品・柔軟な発想",
-    grammar: ["目的格関係代名詞that", "現在分詞", "形式主語"],
+    grammar: ["目的格関係代名詞", "現在分詞", "形式主語"],
     sentences: [
       "The product that we created changed the industry.",
       "People using it found new possibilities.",
@@ -1959,10 +1959,10 @@ const QUESTIONS = [
       "それを使っている人々は新しい可能性を見つけました。",
       "異なる視点で考えることが大切です。"
     ],
-    question: "What did people using the product find?",
-    choices: ["New possibilities.", "A new industry.", "Different products."],
+    question: "Who found new possibilities?",
+    choices: ["People using the product.", "The people who created it.", "Workers in other industries."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [0, 1],
     keywords: [{ word: "differently", meaning: "異なって、違った形で" }, { word: "possibility", meaning: "可能性" }]
   },
   {
@@ -2127,10 +2127,10 @@ const QUESTIONS = [
       "物語に刺激を受けた子供たちはしばしば創造的な大人になります。",
       "新しい世界を想像することは素晴らしいことです。"
     ],
-    question: "What do children inspired by stories often become?",
-    choices: ["Creative adults.", "Adults who stop imagining.", "Tired of stories."],
+    question: "How long did it take to complete the movie?",
+    choices: ["Many years.", "A few weeks.", "One month."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [0],
     keywords: [{ word: "complete", meaning: "完成させる" }, { word: "imagine", meaning: "想像する" }]
   },
   {
@@ -2247,8 +2247,8 @@ const QUESTIONS = [
       "もし誰もが使い捨て製品を減らせば、海は回復するでしょう。",
       "一人ひとりによる小さな選択が海の生き物を守ることができます。"
     ],
-    question: "What will happen if everyone reduces single-use items?",
-    choices: ["The ocean will recover.", "Marine life will disappear.", "People will throw away more plastic."],
+    question: "How can the ocean recover?",
+    choices: ["If everyone uses fewer single-use items.", "If people throw away more plastic.", "If marine life moves to rivers."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "throw away", meaning: "捨てる" }, { word: "recover", meaning: "回復する" }]
@@ -2319,10 +2319,10 @@ const QUESTIONS = [
       "私たちを守っている薄い青い大気はとても壊れやすく見えました。",
       "私たちの惑星を大切にすることがどれほど重要かを実感しました。"
     ],
-    question: "What did the atmosphere look like from space?",
-    choices: ["Very fragile.", "Without borders.", "Thick and strong."],
+    question: "Why did the speaker realize the importance of caring for our planet?",
+    choices: ["The atmosphere looked very fragile from space.", "Many borders could be seen from space.", "The speaker lived on the moon."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [1, 2],
     keywords: [{ word: "atmosphere", meaning: "大気" }, { word: "realize", meaning: "実感する、気づく" }]
   },
   {

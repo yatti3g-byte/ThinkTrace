@@ -113,6 +113,59 @@ for (const q of QUESTIONS) {
   if (new Set(q.grammar).size !== q.grammar.length) err(q.id, "文法のタグが重複しています");
 }
 
+
+// ---- ThreeStep から ThinkTrace への案内対応表 ----
+// 新しい文法タグを追加したら reading/thinktrace-links.js にも必ず追加する（null も可）。
+const linksFile = path.join(root, "reading/thinktrace-links.js");
+const links = fs.existsSync(linksFile)
+  ? vm.runInNewContext(fs.readFileSync(linksFile, "utf8") + "\n;THINKTRACE_LINKS", {}, { filename: linksFile })
+  : null;
+const thinkTraceFile = path.join(root, "index.html");
+const thinkTraceHtml = readIf(thinkTraceFile);
+let thinkTraceGrades = null;
+if (thinkTraceHtml) {
+  const at = thinkTraceHtml.indexOf("const GRADES=");
+  if (at >= 0) {
+    const begin = at + "const GRADES=".length;
+    let depth = 0, end = -1, quote = "", escaped = false;
+    for (let i = begin; i < thinkTraceHtml.length; i++) {
+      const c = thinkTraceHtml[i];
+      if (quote) { if (escaped) escaped = false; else if (c === "\\\\") escaped = true; else if (c === quote) quote = ""; continue; }
+      if (c === "\\\"" || c === "'" || c === "`") { quote = c; continue; }
+      if (c === "{") depth++;
+      else if (c === "}" && --depth === 0) { end = i + 1; break; }
+    }
+    if (end > 0) thinkTraceGrades = vm.runInNewContext("(" + thinkTraceHtml.slice(begin, end) + ")");
+  }
+}
+if (!links || typeof links !== "object" || !thinkTraceGrades) err("案内対応表", "reading/thinktrace-links.js または index.html の GRADES を読み取れません");
+else {
+  for (const t of GRAMMAR_TAGS) if (!Object.prototype.hasOwnProperty.call(links, t)) err("案内対応表", `文法タグ「${t}」が対応表にありません（案内しない場合も null を指定してください）`);
+  for (const t of Object.keys(links)) if (!GRAMMAR_TAGS.has(t)) err("案内対応表", `対応表のタグ「${t}」は GRAMMAR_TAGS にありません`);
+  for (const [tag, byGrade] of Object.entries(links)) {
+    if (byGrade === null) continue;
+    if (!byGrade || typeof byGrade !== "object" || Array.isArray(byGrade)) { err("案内対応表", `「${tag}」は null または級ごとの対応表にしてください`); continue; }
+    for (const [sourceGrade, dest] of Object.entries(byGrade)) {
+      if (!["5", "4", "3"].includes(sourceGrade)) { err("案内対応表", `「${tag}」の問題の級「${sourceGrade}」は不正です`); continue; }
+      if (!Array.isArray(dest) || dest.length !== 2 || !["5", "4", "3"].includes(String(dest[0])) || typeof dest[1] !== "string") { err("案内対応表", `「${tag}」の${sourceGrade}級の案内先は [級, 考え方] にしてください`); continue; }
+      if (+dest[0] < +sourceGrade) err("案内対応表", `「${tag}」の${sourceGrade}級から、より難しい${dest[0]}級へ案内しています`);
+      const items = thinkTraceGrades[String(dest[0])]?.groups?.flatMap(g => g.items) || [];
+      if (!items.includes(dest[1])) err("案内対応表", `「${tag}」の案内先「${dest[1]}」が ThinkTrace の${dest[0]}級にありません`);
+    }
+  }
+  const perQuestion = QUESTIONS.map(q => {
+    const found = [];
+    for (const tag of q.grammar || []) {
+      const dest = links[tag] && links[tag][q.grade];
+      if (dest) { const key = JSON.stringify(dest); if (!found.some(x => x.key === key)) found.push({ key, dest }); }
+    }
+    return { q, found };
+  });
+  const zero = perQuestion.filter(x => !x.found.length).length;
+  const countsByGrade = Object.fromEntries(["5", "4", "3"].map(g => [g, perQuestion.filter(x => x.q.grade === g).reduce((a, x) => (a[x.found.length] = (a[x.found.length] || 0) + 1, a), {})]));
+  console.log("ThinkTraceへの案内先（問題ごとの重複を除く）\n" + Object.entries(countsByGrade).map(([g, c]) => `  ${g}級：${Object.entries(c).sort((a,b)=>+a[0]-+b[0]).map(([n,v])=>`${n}個 ${v}問`).join("・")}`).join("\n") + `\n  案内先が0個の問題：${zero}問`);
+}
+
 // ---- 質問の種類：同じ種類ばかりにしない・複数文をつなげて読む問題を入れる ----
 // multiSentence は、人が本文を読み、複数の文がそろわないと答えを特定できない問題だけに付ける。
 // evidence は、その答えに必要な最小限の文番号。複数文の指定と multiSentence の食い違いを検査する。

@@ -226,10 +226,6 @@ const THINKTRACE_LINKS = {
     "3": [
       "3",
       "接続詞・関係代名詞を理解する"
-    ],
-    "4": [
-      "4",
-      "接続詞（when・if・because）で文のつながりをつかむ"
     ]
   },
   "so that": {
@@ -541,7 +537,16 @@ const THINKTRACE_LINKS = {
   "現在形": null,
   "let's": null,
   "help＋人＋動詞": null,
-  "start": null,
+  "start": {
+    "3": [
+      "3",
+      "不定詞・動名詞を見分ける"
+    ],
+    "4": [
+      "4",
+      "不定詞と動名詞を見分ける"
+    ]
+  },
   "前置詞": null,
   "with": null,
   "for": null,
@@ -555,9 +560,36 @@ const THINKTRACE_LINKS = {
   "副詞": null,
   "That is why": null,
   "That is the reason": null,
-  "in order to": null,
-  "by ～ing": null,
-  "instead of": null,
+  "in order to": {
+    "3": [
+      "3",
+      "不定詞・動名詞を見分ける"
+    ],
+    "4": [
+      "4",
+      "不定詞と動名詞を見分ける"
+    ]
+  },
+  "by ～ing": {
+    "3": [
+      "3",
+      "不定詞・動名詞を見分ける"
+    ],
+    "4": [
+      "4",
+      "不定詞と動名詞を見分ける"
+    ]
+  },
+  "instead of": {
+    "3": [
+      "3",
+      "不定詞・動名詞を見分ける"
+    ],
+    "4": [
+      "4",
+      "不定詞と動名詞を見分ける"
+    ]
+  },
   "not only A but also": null,
   "take（時間が）かかる": null,
   "encourage": null

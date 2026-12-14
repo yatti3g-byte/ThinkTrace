@@ -1135,7 +1135,7 @@ for (const app of APPS) {
   await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close()));
   if (await page.isVisible("#introOk")) await page.click("#introOk");
   const miss = await page.evaluate(() => {
-    const q = QUESTIONS.find(q => q.grammar.some(t => THINKTRACE_LINKS[t] && THINKTRACE_LINKS[t][q.grade]));
+    const q = QUESTIONS.find(q => new Set(q.grammar.map(t => THINKTRACE_LINKS[t] && THINKTRACE_LINKS[t][q.grade]).filter(Boolean).map(JSON.stringify)).size >= 2);
     list = [q]; idx = 0; renderQuestion();
     return { id:q.id, grade:q.grade, tags:q.grammar, wrong:q.choices.findIndex((_,i)=>i!==q.answerIndex), expected:[...new Map(q.grammar.map(t=>THINKTRACE_LINKS[t]&&THINKTRACE_LINKS[t][q.grade]).filter(Boolean).map(d=>[JSON.stringify(d),d])).values()].slice(0,2) };
   });
@@ -1157,8 +1157,8 @@ for (const app of APPS) {
   await page.setViewportSize({width:390,height:844});
   ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), "ThreeStep：390pxで案内リンクが横にはみ出さない");
   await page.goto(`${ORIGIN}${BASE}?g=3&skill=${encodeURIComponent("比較表現を見分ける")}`); await page.waitForTimeout(250);
-  const incoming = await page.evaluate(() => ({grade:document.querySelector('#grades [data-grade="3"]')?.classList.contains("active"),q:document.querySelector("#sessTitle")?.textContent||"",url:location.search,shared:localStorage.getItem("thinkTraceSharedGrade"),saved:localStorage.getItem("thinkTraceGrade")}));
-  ok(incoming.grade && incoming.q.includes("比較表現を見分ける") && await page.locator("#qCard").isVisible() && !incoming.url.includes("skill") && !incoming.url.includes("g="), "ThinkTrace：指定した3級の考え方の練習を始め、URLから指定を消す");
+  const incoming = await page.evaluate(() => ({grade:document.querySelector('#grades [data-grade="3"]')?.classList.contains("active"),q:document.querySelector("#sessTitle")?.textContent||"",counter:document.querySelector("#qCounter")?.textContent||"",url:location.search,shared:localStorage.getItem("thinkTraceSharedGrade"),saved:localStorage.getItem("thinkTraceGrade")}));
+  ok(incoming.grade && incoming.q.includes("比較表現を見分ける") && incoming.counter.includes("第1問") && await page.locator("#qCard").isVisible() && !incoming.url.includes("skill") && !incoming.url.includes("g="), "ThinkTrace：指定した3級の考え方の練習を始め、URLから指定を消す");
   ok(incoming.shared===null && incoming.saved===null, "ThinkTrace：案内から開いても級の保存キーを書かない");
   await page.goto(`${ORIGIN}${BASE}?g=99&skill=${encodeURIComponent("知らない考え方")}`); await page.waitForTimeout(150);
   ok(await page.evaluate(()=>document.querySelector(".view.active")?.id==="home") && await page.locator("#sdToast").textContent()!=="ThreeStep から：知らない考え方の練習", "ThinkTrace：知らない級・考え方では通常どおり開く");

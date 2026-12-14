@@ -444,6 +444,31 @@ const PLAY = {
     }), "WordSphere：2文字の24語は空らんつきの意味で出題され、答えの単語を含まない");
     ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
+    const gameType = await page.evaluate(() => {
+      const get = selector => {
+        const el = document.querySelector(selector);
+        return el ? Number.parseFloat(getComputedStyle(el).fontSize) : 0;
+      };
+      const ring = document.querySelector(".ring").getBoundingClientRect();
+      const core = document.querySelector(".core").getBoundingClientRect();
+      return {
+        statusLabel: get(".status>div>span"),
+        node: get(".node"),
+        rule: get(".core .rule"),
+        pos: get(".core .pos"),
+        slots: get(".slots span"),
+        controlsHint: get(".controls .subtle"),
+        ringWidth: ring.width,
+        ringHeight: ring.height,
+        coreHeight: core.height,
+      };
+    });
+    ok(gameType.statusLabel >= 12 && gameType.node >= 12 && gameType.rule >= 13 &&
+      gameType.pos >= 12 && gameType.slots >= 13 && gameType.controlsHint >= 13,
+      "WordSphere：ゲーム中の小さい文字（状況・円の文字・ヒント・入力案内）が読みやすい大きさ");
+    ok(Math.abs(gameType.ringWidth - gameType.ringHeight) < 1 &&
+      gameType.coreHeight < gameType.ringHeight,
+      "WordSphere：文字を大きくしても円環の縦横比と中央エリアの配置を保つ");
     const beforePrompt = await page.evaluate(() => StudyDeskAIConsult.makePrompt());
     ok(!beforePrompt.includes("文字目"), "WordSphere：答える前の相談文に位置のヒント（文字目）を含めない");
     const before = await page.evaluate(() => Study.state().today.n);

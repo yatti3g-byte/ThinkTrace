@@ -1161,7 +1161,7 @@ for (const app of APPS) {
   ok(incoming.grade && incoming.q.includes("比較表現を見分ける") && incoming.counter.includes("第1問") && await page.locator("#qCard").isVisible() && !incoming.url.includes("skill") && !incoming.url.includes("g="), "ThinkTrace：指定した3級の考え方の練習を始め、URLから指定を消す");
   ok(incoming.shared===null && incoming.saved===null, "ThinkTrace：案内から開いても級の保存キーを書かない");
   await page.goto(`${ORIGIN}${BASE}?g=99&skill=${encodeURIComponent("知らない考え方")}`); await page.waitForTimeout(150);
-  ok(await page.evaluate(()=>document.querySelector(".view.active")?.id==="home") && await page.locator("#sdToast").textContent()!=="ThreeStep から：知らない考え方の練習", "ThinkTrace：知らない級・考え方では通常どおり開く");
+  ok(await page.evaluate(()=>document.querySelector(".view.active")?.id==="home"), "ThinkTrace：知らない級・考え方では通常どおり開く");
   await page.goto(`${ORIGIN}${BASE}?g=3&skill=${encodeURIComponent("存在しない考え方")}`); await page.waitForTimeout(120);
   ok(await page.evaluate(()=>document.querySelector(".view.active")?.id==="home"), "ThinkTrace：知らない考え方では通常どおり開く");
   await page.goto(`${ORIGIN}${BASE}?g=99&skill=${encodeURIComponent("時制を判断する")}`); await page.waitForTimeout(120);

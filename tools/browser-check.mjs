@@ -1166,6 +1166,7 @@ for (const app of APPS) {
   ok(await page.evaluate(()=>document.querySelector(".view.active")?.id==="home"), "ThinkTrace：知らない考え方では通常どおり開く");
   await page.goto(`${ORIGIN}${BASE}?g=99&skill=${encodeURIComponent("時制を判断する")}`); await page.waitForTimeout(120);
   ok(await page.evaluate(()=>document.querySelector(".view.active")?.id==="home"), "ThinkTrace：知らない級では通常どおり開く");
+  await page.goto(`${ORIGIN}${BASE}reading/`); await page.waitForTimeout(200);
   const table = await page.evaluate(() => [...new Map(Object.entries(THINKTRACE_LINKS).flatMap(([tag,by])=>by?Object.entries(by).map(([g,d])=>[g+":"+d[1],{g,skill:d[1]}]):[])).values()]);
   for(const item of table){
     await page.goto(`${ORIGIN}${BASE}?g=${item.g}&skill=${encodeURIComponent(item.skill)}`); await page.waitForTimeout(80);

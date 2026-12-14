@@ -102,6 +102,44 @@ for (const q of QUESTIONS) {
   }
 }
 
+// ---- 文法のタグ：決めた言い方だけを使う ----
+// 「when」「接続詞when」「when節」のように同じものを別の言い方で書かないため、使ってよいタグをここに決めておく。
+// あとで、まちがえた問題の文法タグから ThinkTrace の同じ考え方の問題へ案内するときの、対応表の入口にもなる。
+// 新しいタグが必要なときは、ここに足す（同じ意味のタグがすでにあれば、そちらを使う）。
+const GRAMMAR_TAGS = new Set(["現在形", "三人称単数", "be動詞", "代名詞", "複数形", "否定文", "疑問詞", "現在進行形", "can", "want to", "like to", "like ～ing", "enjoy ～ing", "keep ～ing", "need", "need to", "let's", "help＋人＋動詞", "teach＋人＋物", "start", "頻度副詞", "every day", "never", "前置詞", "with", "for", "from", "for free", "each", "and", "so", "before", "when", "if", "because", "because of", "although", "while", "even", "even if", "whether", "接続詞that", "接続副詞", "副詞", "That is why", "That is the reason", "過去形", "will", "be going to", "must", "have to", "should", "比較級", "最上級", "more than", "most", "不定詞", "動名詞", "in order to", "so that", "by ～ing", "instead of", "not only A but also", "take（時間が）かかる", "encourage", "受動態", "現在完了", "現在分詞", "過去分詞", "形容詞的分詞", "関係代名詞who", "関係代名詞that", "関係代名詞what", "目的格関係代名詞", "関係代名詞省略", "間接疑問文", "形式主語"]);
+for (const q of QUESTIONS) {
+  if (!q || !Array.isArray(q.grammar)) continue;
+  for (const t of q.grammar) if (!GRAMMAR_TAGS.has(t)) err(q.id, `文法のタグ「${t}」は決めた言い方にありません（同じ意味のタグを使うか、tools/check-questions.mjs の GRAMMAR_TAGS に足してください）`);
+  if (new Set(q.grammar).size !== q.grammar.length) err(q.id, "文法のタグが重複しています");
+}
+
+// ---- 質問の種類：同じ種類ばかりにしない・複数文をつなげて読む問題を入れる ----
+// multiSentence は、人が本文を読み、複数の文がそろわないと答えを特定できない問題だけに付ける。
+// evidence は、その答えに必要な最小限の文番号。複数文の指定と multiSentence の食い違いを検査する。
+// このフラグは内容の正しさを自動判定するものではないため、問題ごとの目視確認も続ける。
+// 質問の最初の語（What・Who・Where・When・Why・How など）で種類を数える。
+const MAX_ONE_KIND = 0.5;   // 1つの種類は、その級の問題の半分まで
+const MIN_MULTI = 0.15;     // 複数文をつなげて読む必要がある問題を、その級の15%以上
+const kindOf = q => String(q.question || "").trim().split(/\s+/)[0];
+const kindSummary = [];
+for (const g of ["5", "4", "3"]) {
+  const qs = QUESTIONS.filter(q => q && q.grade === g);
+  if (!qs.length) continue;
+  const kinds = {};
+  for (const q of qs) kinds[kindOf(q)] = (kinds[kindOf(q)] || 0) + 1;
+  const [top, topN] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0];
+  if (topN > qs.length * MAX_ONE_KIND) err(`${g}級`, `質問の${Math.round(topN / qs.length * 100)}%（${topN}問）が ${top} です。1つの種類は半分までにしてください`);
+  for (const q of qs) {
+    const evidenceCount = Array.isArray(q.evidence) ? q.evidence.length : 0;
+    if (q.multiSentence !== undefined && typeof q.multiSentence !== "boolean") err(q.id, "multiSentence は true / false で指定してください");
+    if (evidenceCount > 1 && q.multiSentence !== true) err(q.id, "根拠が複数文ですが multiSentence: true がありません。複数文が本当に必要か確認してください");
+    if (q.multiSentence === true && evidenceCount < 2) err(q.id, "multiSentence: true ですが、根拠が2文未満です");
+  }
+  const multi = qs.filter(q => q.multiSentence === true).length;
+  if (multi < Math.ceil(qs.length * MIN_MULTI)) err(`${g}級`, `複数文をつなげて読む問題が${multi}問です（${Math.ceil(qs.length * MIN_MULTI)}問以上にしてください）`);
+  kindSummary.push(`${g}級：${Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join("・")}（複数文をつなげて読む問題 ${multi}問）`);
+}
+
 // ---- 全体：問題数と id のつながり ----
 const byGrade = g => QUESTIONS.filter(q => q && q.grade === g);
 const total = Object.values(EXPECTED).reduce((a, b) => a + b, 0);
@@ -135,6 +173,7 @@ if (sec) checkDocCounts("README.md（ThreeStep の節）", sec[0]);
 else if (readme) note("README.md", "ThreeStep の節が見つからないので、問題数の記載を確かめられませんでした");
 
 console.log(`問題 ${QUESTIONS.length}問（5級 ${byGrade("5").length}・4級 ${byGrade("4").length}・3級 ${byGrade("3").length}）`);
+console.log("質問の種類\n" + kindSummary.map(x => "  " + x).join("\n"));
 if (notes.length) console.log(`\n注意 ${notes.length}件（確認してください。エラーではありません）\n` + notes.map(s => "  - " + s).join("\n"));
 if (errors.length) {
   console.error(`\nエラー ${errors.length}件\n` + errors.map(s => "  ✗ " + s).join("\n"));

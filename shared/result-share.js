@@ -11,9 +11,9 @@
     wordnexus: { name: "WordNexus", url: "https://yatti3g-byte.github.io/ThinkTrace/nexus/" },
     groupbundle: { name: "GroupBundle", url: "https://yatti3g-byte.github.io/ThinkTrace/bundle/" },
   };
-  const URL_RE = /https?:\\/\\/[^\\s<>"']+/giu;
-  const URL_END_PUNCTUATION = /[.,!?;:。、「」『』（）)\\]】]+$/u;
-  const EMOJI_RE = /\\p{Extended_Pictographic}|\\p{Emoji_Presentation}|\\p{Regional_Indicator}|\\u20e3/u;
+  const URL_RE = /https?:\/\/[^\s<>"']+/giu;
+  const URL_END_PUNCTUATION = /[.,!?;:。、「」『』（）)\]}]+$/u;
+  const EMOJI_RE = /\p{Extended_Pictographic}|\p{Emoji_Presentation}|\p{Regional_Indicator}|\u20e3/u;
   function graphemes(text) {
     if (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function") {
       return Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text), item => item.segment);
@@ -61,8 +61,8 @@
     if (!info) throw new Error("StudyDeskのアプリ名が正しくありません。");
     const body = String(result || "").trim();
     if (!body) throw new Error("コピーする結果がありません。");
-    const prefix = `【StudyDesk｜${info.name}】\\n`;
-    const suffix = `\\n\\nあなたも挑戦してみよう！\\n${info.url}\\n#StudyDesk #英語学習`;
+    const prefix = "【StudyDesk｜" + info.name + "】\n";
+    const suffix = "\n\nあなたも挑戦してみよう！\n" + info.url + "\n#StudyDesk #英語学習";
     const budget = Math.max(0, TARGET_X_LENGTH - countXLength(prefix + suffix));
     const shortened = truncateWeighted(body, budget);
     const text = prefix + shortened + suffix;
@@ -90,8 +90,8 @@
     }
     if (root.UI && typeof root.UI.toast === "function") {
       const message = post.truncated
-        ? `長い結果を短くしてX用にコピーしました（${post.weightedLength}/${MAX_X_LENGTH}）`
-        : `X用にコピーしました（${post.weightedLength}/${MAX_X_LENGTH}）`;
+        ? "長い結果を短くしてX用にコピーしました（" + post.weightedLength + "/" + MAX_X_LENGTH + "）"
+        : "X用にコピーしました（" + post.weightedLength + "/" + MAX_X_LENGTH + "）";
       root.UI.toast(copied ? message : "コピーできませんでした。もう一度お試しください。");
     }
     return { copied, ...post };

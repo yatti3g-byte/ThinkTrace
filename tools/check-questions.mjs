@@ -119,7 +119,7 @@ for (const q of QUESTIONS) {
 // このフラグは内容の正しさを自動判定するものではないため、問題ごとの目視確認も続ける。
 // 質問の最初の語（What・Who・Where・When・Why・How など）で種類を数える。
 const MAX_ONE_KIND = 0.5;   // 1つの種類は、その級の問題の半分まで
-const MIN_MULTI = 0.15;     // 根拠が2文以上の問題を、その級の15%以上
+const MIN_MULTI = 0.15;     // 複数文をつなげて読む必要がある問題を、その級の15%以上
 const kindOf = q => String(q.question || "").trim().split(/\s+/)[0];
 const kindSummary = [];
 for (const g of ["5", "4", "3"]) {

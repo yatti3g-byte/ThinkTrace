@@ -1062,6 +1062,17 @@ StudyDeskAIConsult.setContext(() => {
   return lines.filter(Boolean).join("\n");
 });
 render();
+// ThreeStep から届いた案内：正しい級・考え方・問題がある場合だけ、最大3問の練習を始める。
+{
+ const params = new URLSearchParams(location.search);
+ const incomingGrade = params.get("g"), incomingSkill = params.get("skill");
+ if (incomingGrade && incomingSkill && GRADES[incomingGrade] && GRADES[incomingGrade].groups.some(g => g.items.includes(incomingSkill)) && ALLQ.some(q => q.g === incomingGrade && q.s === incomingSkill)) {
+  setGrade(incomingGrade, false);
+  history.replaceState(null, "", location.pathname + location.hash);
+  startSession("s:" + incomingSkill);
+  UI.toast("ThreeStep から：" + incomingSkill + "の練習");
+ }
+}
 }
 </script>
 </body>

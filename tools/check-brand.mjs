@@ -6,12 +6,14 @@ import fs from "node:fs";
 const SERIES = "StudyDesk";
 const ROOT_URL = "https://yatti3g-byte.github.io/ThinkTrace/";
 const APPS = [
-  { name: "ThinkTrace", dir: "" },
-  { name: "ThreeStep", dir: "reading/" },
-  { name: "WordSphere", dir: "sphere/" },
-  { name: "WordNexus", dir: "nexus/" },
-  { name: "GroupBundle", dir: "bundle/" },
+  { id: "thinktrace", name: "ThinkTrace", dir: "" },
+  { id: "threestep", name: "ThreeStep", dir: "reading/" },
+  { id: "wordsphere", name: "WordSphere", dir: "sphere/" },
+  { id: "wordnexus", name: "WordNexus", dir: "nexus/" },
+  { id: "groupbundle", name: "GroupBundle", dir: "bundle/" },
 ];
+// PNG の幅と高さ（ファイルの先頭の IHDR に書かれている）
+const pngSize = file => { const b = fs.readFileSync(file); return b.toString("ascii", 1, 4) === "PNG" ? { w: b.readUInt32BE(16), h: b.readUInt32BE(20) } : null; };
 let errors = 0;
 const fail = msg => { console.error(`✗ ${msg}`); errors++; };
 const attr = (html, re) => { const m = html.match(re); return m ? m[1].replace(/&amp;/g, "&") : null; };
@@ -32,6 +34,17 @@ for (const app of APPS) {
   for (const [k, v] of [["description", desc], ["og:description", ogDesc]]) if (!v || !v.endsWith(`${SERIES}のアプリです。`)) fail(`${file}：${k} の最後に「${SERIES}のアプリです。」`);
   if (site !== SERIES) fail(`${file}：og:site_name は ${SERIES}（いま: ${site}）`);
   if (appleTitle !== app.name) fail(`${file}：apple-mobile-web-app-title は ${app.name}（いま: ${appleTitle}）`);
+
+  // SNS で共有したときの画像（OGP 画像）。tools/make-ogp.mjs で作る 1200×630 の PNG
+  const ogImage = attr(head, /<meta property="og:image" content="([^"]*)">/);
+  const ogImageFile = `icons/ogp-${app.id}.png`;
+  if (ogImage !== `${ROOT_URL}${ogImageFile}`) fail(`${file}：og:image は ${ROOT_URL}${ogImageFile}（いま: ${ogImage}）`);
+  if (!fs.existsSync(ogImageFile)) fail(`${file}：${ogImageFile} がありません（node tools/make-ogp.mjs で作る）`);
+  else { const sz = pngSize(ogImageFile); if (!sz || sz.w !== 1200 || sz.h !== 630) fail(`${ogImageFile}：1200×630 の PNG にする（いま: ${sz ? `${sz.w}×${sz.h}` : "PNG ではない"}）`); }
+  if (attr(head, /<meta property="og:image:width" content="([^"]*)">/) !== "1200" || attr(head, /<meta property="og:image:height" content="([^"]*)">/) !== "630") fail(`${file}：og:image:width は 1200、og:image:height は 630`);
+  const ogAlt = attr(head, /<meta property="og:image:alt" content="([^"]*)">/);
+  if (!ogAlt || !ogAlt.startsWith(`${app.name}（${SERIES}）`)) fail(`${file}：og:image:alt は「${app.name}（${SERIES}）：一言説明」の形（いま: ${ogAlt}）`);
+  if (attr(head, /<meta name="twitter:card" content="([^"]*)">/) !== "summary_large_image") fail(`${file}：twitter:card は summary_large_image（大きい画像で出す）`);
 
   // 構造化データ
   let ld = null;

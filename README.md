@@ -165,7 +165,10 @@ node tools/check-questions.mjs # ThreeStep の問題データのチェック
 npm install --no-save playwright@1.63.0   # はじめての1回だけ
 npx playwright install chromium            # はじめての1回だけ
 node tools/browser-check.mjs               # スマホ幅・パソコン幅で、エラー・ヘッダーとフッター・はみ出し・基本の操作などを確かめる
+node tools/make-ogp.mjs                    # SNS で共有したときの画像（icons/ogp-*.png、1200×630）を作り直す
 ```
+
+SNS で共有したときの画像は、アプリ名・一言説明・ロゴを `shared/series-nav.js` から読んで作ります。名前や説明を変えたら `make-ogp.mjs` を実行し直してください（`check-brand.mjs` が、画像があるか・大きさが 1200×630 か・ページの `og:image` が合っているかを確かめます）。
 
 PR を作ると、GitHub Actions でこれらがすべて自動で動きます。単語リストのチェックでエラーになるのは、次のような場合です。
 

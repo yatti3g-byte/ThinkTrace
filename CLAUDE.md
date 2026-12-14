@@ -14,8 +14,8 @@
 
 ## 作り方のルール
 
-- **ビルドも外部ライブラリも使わない。** 各アプリは HTML・CSS・JavaScript だけで動かす。Tailwind・Tone.js・Google Fonts などの CDN は読み込まない。例外は、開発のときだけ使うテストの道具 Playwright（`tools/browser-check.mjs`）。アプリのページからは読み込まず、`package.json` や `node_modules/` もリポジトリに入れない。
-- **シリーズ名は StudyDesk、ThinkTrace はアプリ名。** 表記は `docs/BRAND.md` のとおり（「ThinkTrace シリーズ」とは書かない）。検索エンジン・SNS・ホーム画面向けの情報（`<title>`・`og:title`・`description`・`og:site_name`・構造化データの `isPartOf`・`manifest.webmanifest`）も `docs/BRAND.md` の 7 の形にする（`tools/check-brand.mjs` が止める）。
+- **ビルドも外部ライブラリも使わない。** 各アプリは HTML・CSS・JavaScript だけで動かす。Tailwind・Tone.js・Google Fonts などの CDN は読み込まない。例外は、開発のときだけ使う道具 Playwright（テストの `tools/browser-check.mjs` と、SNS 用の画像を作る `tools/make-ogp.mjs`）。アプリのページからは読み込まず、`package.json` や `node_modules/` もリポジトリに入れない。
+- **シリーズ名は StudyDesk、ThinkTrace はアプリ名。** 表記は `docs/BRAND.md` のとおり（「ThinkTrace シリーズ」とは書かない）。検索エンジン・SNS・ホーム画面向けの情報（`<title>`・`og:title`・`description`・`og:site_name`・`og:image`・構造化データの `isPartOf`・`manifest.webmanifest`）も `docs/BRAND.md` の 7 の形にする（`tools/check-brand.mjs` が止める）。SNS で共有したときの画像（`icons/ogp-<アプリのid>.png`、1200×630）は `node tools/make-ogp.mjs` で作る。アプリ名・一言説明・ロゴは `shared/series-nav.js` から読むので、変えたら画像も作り直す。
 - **見た目は ThinkTrace にそろえる。** 色の CSS 変数（`--navy`・`--blue` など）は `shared/base.css` の `:root` にあり、5つのアプリが読み込む。名前と値は変えない（足すのはよい）。5つのアプリで同じ見た目（土台・キーボード操作の枠・カード・動きを減らす設定など）は `shared/base.css` に、そのアプリだけの形は各ページの `<style>` に書く（ページの `<style>` があとに読まれるので、同じものを書けばページが勝つ）。
 - **利用者は中学生。** 画面の文言は中学生が読みやすい日本語で、何をすればよいか迷わないようにする。中学生が読める漢字は使ってよい（ひらがなにしすぎない）。むずかしい言葉・大人向けの言い回しは使わない。
 - **短いお知らせは `UI.toast(文)`、ダイアログは `<dialog class="sd-dialog">` と `UI.open(id)`**（`shared/ui.js`）。ページで自分のトーストを作らない。ダイアログは外側・Esc・`data-close` のボタンで閉じ、閉じたら開く前のボタンにもどる（自動で設定される）。
@@ -84,5 +84,6 @@
   - ページ：ヘッダーに `<div id="seriesBrand"></div>`、最後に `<footer class="sd-foot" id="seriesFoot">`（商標の文はページに直接書く）、`shared/` の読み込みに版の番号、ファビコンはそのアプリのロゴ。ほかのアプリへのリンクはページに書かない
   - `.github/workflows/check-questions.yml` のページ一覧（`PAGES`。版の番号・seriesBrand・seriesFoot・商標の文・ファビコン・リンクの重複のチェック）と `paths`
   - `manifest.webmanifest`（そのアプリのフォルダ。`scope` は StudyDesk のトップ）、`icons/` のアイコン（192・512・apple-180）、ページの `<link rel="manifest">`・`<link rel="apple-touch-icon">`
+  - SNS 用の画像（`node tools/make-ogp.mjs` で `icons/ogp-<アプリのid>.png` を作る）と、ページの `og:image`・`og:image:width`・`og:image:height`・`og:image:alt`・`twitter:card`（`summary_large_image`）。`tools/check-brand.mjs` の `APPS` にも足す
   - `sw.js` の `PRECACHE`（ページ・manifest・アイコン）
   - `sitemap.xml`・README・この表

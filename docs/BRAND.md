@@ -66,9 +66,11 @@ StudyDesk がシリーズ名、各アプリ名がアプリの名前。ページ�
 | `<title>`・`og:title` | 「（検索で探される説明）｜アプリ名（StudyDesk）」。同じ文にする | 英検5級・4級・3級の長文が苦手な人向け｜短い英文を読む練習｜ThreeStep（StudyDesk） |
 | `description`・`og:description` | 説明のあと、最後に「StudyDeskのアプリです。」 | …全100問。StudyDeskのアプリです。 |
 | `og:site_name` | StudyDesk | StudyDesk |
+| `og:image` | `icons/ogp-<アプリのid>.png`（1200×630）を StudyDesk の公開アドレスから指す。`og:image:width`・`og:image:height`・`og:image:alt`（「アプリ名（StudyDesk）：一言説明」）も書き、`twitter:card` は `summary_large_image` | https://yatti3g-byte.github.io/ThinkTrace/icons/ogp-threestep.png |
 | 構造化データ（JSON-LD） | `WebApplication` の `name` はアプリ名、`isPartOf` は `WebSite`「StudyDesk」（`url` は StudyDesk のトップ）。トップページ（ThinkTrace）には `WebSite`「StudyDesk」も書く | `"name": "ThreeStep"`, `"isPartOf": {"@type": "WebSite", "name": "StudyDesk", …}` |
 | `manifest.webmanifest` | `short_name` はアプリ名、`name` は「アプリ名（StudyDesk）」 | ThreeStep／ThreeStep（StudyDesk） |
 | `apple-mobile-web-app-title` | アプリ名 | ThreeStep |
 
 - 「ThinkTrace シリーズ」とは書かない。ThinkTrace はアプリ名としてだけ使う（公開アドレスの `/ThinkTrace/` とリポジトリ名はそのまま）。
 - README の見出しも、いちばん上は「StudyDesk」、その下に各アプリ。
+- SNS 用の画像は `node tools/make-ogp.mjs` で作る（手で描かない）。左にアプリのロゴ（4のとおり）、右に「StudyDesk」・アプリ名・一言説明（3の文）・「英検®5級・4級・3級」「無料・登録不要」。アプリ名・一言説明・ロゴを変えたら作り直す。

@@ -113,7 +113,10 @@ for (const q of QUESTIONS) {
   if (new Set(q.grammar).size !== q.grammar.length) err(q.id, "文法のタグが重複しています");
 }
 
-// ---- 質問の種類：同じ種類ばかりにしない・2文以上をつなげて読む問題を入れる ----
+// ---- 質問の種類：同じ種類ばかりにしない・複数文をつなげて読む問題を入れる ----
+// multiSentence は、人が本文を読み、複数の文がそろわないと答えを特定できない問題だけに付ける。
+// evidence は、その答えに必要な最小限の文番号。複数文の指定と multiSentence の食い違いを検査する。
+// このフラグは内容の正しさを自動判定するものではないため、問題ごとの目視確認も続ける。
 // 質問の最初の語（What・Who・Where・When・Why・How など）で種類を数える。
 const MAX_ONE_KIND = 0.5;   // 1つの種類は、その級の問題の半分まで
 const MIN_MULTI = 0.15;     // 根拠が2文以上の問題を、その級の15%以上
@@ -126,9 +129,15 @@ for (const g of ["5", "4", "3"]) {
   for (const q of qs) kinds[kindOf(q)] = (kinds[kindOf(q)] || 0) + 1;
   const [top, topN] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0];
   if (topN > qs.length * MAX_ONE_KIND) err(`${g}級`, `質問の${Math.round(topN / qs.length * 100)}%（${topN}問）が ${top} です。1つの種類は半分までにしてください`);
-  const multi = qs.filter(q => Array.isArray(q.evidence) && q.evidence.length > 1).length;
-  if (multi < Math.ceil(qs.length * MIN_MULTI)) err(`${g}級`, `根拠が2文以上の問題が${multi}問です（${Math.ceil(qs.length * MIN_MULTI)}問以上にしてください）`);
-  kindSummary.push(`${g}級：${Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join("・")}（2文以上の根拠 ${multi}問）`);
+  for (const q of qs) {
+    const evidenceCount = Array.isArray(q.evidence) ? q.evidence.length : 0;
+    if (q.multiSentence !== undefined && typeof q.multiSentence !== "boolean") err(q.id, "multiSentence は true / false で指定してください");
+    if (evidenceCount > 1 && q.multiSentence !== true) err(q.id, "根拠が複数文ですが multiSentence: true がありません。複数文が本当に必要か確認してください");
+    if (q.multiSentence === true && evidenceCount < 2) err(q.id, "multiSentence: true ですが、根拠が2文未満です");
+  }
+  const multi = qs.filter(q => q.multiSentence === true).length;
+  if (multi < Math.ceil(qs.length * MIN_MULTI)) err(`${g}級`, `複数文をつなげて読む問題が${multi}問です（${Math.ceil(qs.length * MIN_MULTI)}問以上にしてください）`);
+  kindSummary.push(`${g}級：${Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join("・")}（複数文をつなげて読む問題 ${multi}問）`);
 }
 
 // ---- 全体：問題数と id のつながり ----

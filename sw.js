@@ -11,7 +11,7 @@ const VERSION = "2026121315";
 const CACHE = `studydesk-${VERSION}`;
 const SHARED = ["base.css", "store.js", "ui.js", "rand.js", "words.js", "study.js", "study-ui.js", "speech.js", "sfx.js", "word-cards.js", "series-nav.js", "ai-consult.js", "result-share.js"];
 const PRECACHE = [
-  "./", "reading/", "sphere/", "nexus/", "bundle/", "reading/questions.js", "bundle/themes.js",
+  "./", "reading/", "sphere/", "nexus/", "bundle/", "reading/questions.js", "reading/thinktrace-links.js", "bundle/themes.js",
   "manifest.webmanifest", "reading/manifest.webmanifest", "sphere/manifest.webmanifest", "nexus/manifest.webmanifest", "bundle/manifest.webmanifest",
   ...["thinktrace", "threestep", "wordsphere", "wordnexus", "groupbundle"].map(a => `icons/${a}-192.png`),
   ...SHARED.map(f => `shared/${f}?v=${VERSION}`),

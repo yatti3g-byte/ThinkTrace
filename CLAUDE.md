@@ -10,7 +10,7 @@
 | WordNexus | `nexus/` | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字で最長の単語を作るパズル |
 | GroupBundle | `bundle/` | https://yatti3g-byte.github.io/ThinkTrace/bundle/ | 16個の英単語を4つのなかまに分けるパズル |
 
-共通の部品は `shared/` にあります（共通の見た目 `base.css`、保存と読み込み `store.js`、短いお知らせとダイアログ `ui.js`、乱数とシャッフル `rand.js`、単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、単語カード `word-cards.js`、ロゴ・アプリ名・フッターのアプリ一覧 `series-nav.js`、外部AI相談 `ai-consult.js`、SNS投稿用の結果コピー `result-share.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。5つのアプリはどれも、ヘッダーにアプリのロゴと名前（`<div id="seriesBrand">`）と🔥連続記録・🛡️シールドのボタン、フッター（`<footer id="seriesFoot">`）にアプリの一覧を置く。ほかのアプリへのリンクはフッターの一覧だけにする。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
+共通の部品は `shared/` にあります（共通の見た目 `base.css`、保存と読み込み `store.js`、短いお知らせとダイアログ `ui.js`、乱数とシャッフル `rand.js`、単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、単語カード `word-cards.js`、ロゴ・アプリ名・フッターのアプリ一覧 `series-nav.js`、外部AI相談 `ai-consult.js`、SNS投稿用の結果コピー `result-share.js`、英語の読み上げ `speech.js`、効果音 `sfx.js`）。5つのアプリはどれも、ヘッダーにアプリのロゴと名前（`<div id="seriesBrand">`）と🔥連続記録・🛡️シールドのボタン、フッター（`<footer id="seriesFoot">`）にアプリの一覧を置く。ほかのアプリへのリンクはフッターの一覧だけにする。ただし、ThreeStep の結果画面と英文カードから ThinkTrace の考え方の練習へ進むリンクだけは例外として認める。このリンクは JavaScript で生成し、HTML に他アプリへの href を直接書かない。GitHub Actions のリンクチェックは残す。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
 
 ## 作り方のルール
 

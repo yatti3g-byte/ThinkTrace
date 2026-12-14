@@ -101,6 +101,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 /* ヒーローの見出しに十分な横幅を確保する（並べ方は各ページで指定） */
 .hero>div:first-child{flex:1;min-width:0}
 @media(max-width:600px){.hero-stat{flex:0 1 96px;min-width:0}.hero-stat span{white-space:normal}}
+
+  .thinktrace-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-width:0}
+  .thinktrace-link{display:inline-flex;align-items:center;max-width:100%;padding:9px 12px;border:1px solid var(--blue);border-radius:10px;color:var(--blue);font-weight:700;text-decoration:none;overflow-wrap:anywhere;white-space:normal}
+  .thinktrace-link:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -170,7 +174,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
         <div id="chunks"></div>
       </div>
       <div class="fb-step"><h4>カギになる単語</h4><div class="chips" id="keywords"></div></div>
-      <div class="fb-step"><h4>文法のポイント</h4><div class="chips" id="grammar"></div></div>
+      <div class="fb-step"><h4>文法のポイント</h4><div class="chips" id="grammar"></div><div class="thinktrace-links" id="grammarLinks"></div></div>
       <div class="fb-foot"><button class="btn secondary" id="copyResultBtn" hidden>📋 結果をコピー</button><button class="btn big" id="nextBtn">次の問題へ →</button></div>
     </div>
   </section>
@@ -219,7 +223,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
     <div class="card-acts"><button class="btn navy" id="cardPlay">🔊 まとめて聞く</button><button class="btn secondary" id="cardTrans" aria-pressed="false">和訳をすべて表示</button></div>
     <div id="cardChunks"></div>
     <div><h4 class="subtle" style="margin:0 0 6px">カギになる単語（押すと発音）</h4><div class="chips" id="cardKw"></div></div>
-    <div><h4 class="subtle" style="margin:0 0 6px">文法のポイント</h4><div class="chips" id="cardGr"></div></div>
+    <div><h4 class="subtle" style="margin:0 0 6px">文法のポイント</h4><div class="chips" id="cardGr"></div><div class="thinktrace-links" id="cardGrLinks"></div></div>
     <button class="btn big" id="cardRetry">この問題をもう一度解く →</button>
   </div>
 </dialog>
@@ -235,6 +239,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 <script src="../shared/ai-consult.js?v=2026121315" data-app="threestep"></script>
 <script src="../shared/result-share.js?v=2026121315"></script>
 <script src="questions.js"></script>
+<script src="thinktrace-links.js"></script>
 <script>
 
 const GRADES = {
@@ -399,6 +404,21 @@ function renderChunks() {
   $("thinkFirst").hidden = st.transAlways || revealed.size === q.sentences.length;
 }
 
+function renderThinkTraceLinks(q, container, enabled) {
+  if (!container) return;
+  const seen = new Set(), links = [];
+  if (enabled && q && Array.isArray(q.grammar)) for (const tag of q.grammar) {
+    const dest = THINKTRACE_LINKS[tag] && THINKTRACE_LINKS[tag][q.grade];
+    if (!dest) continue;
+    const key = JSON.stringify(dest); if (seen.has(key)) continue; seen.add(key);
+    const [g, skill] = dest;
+    const href = `../?g=${encodeURIComponent(g)}&skill=${encodeURIComponent(skill)}`;
+    links.push(`<a class="thinktrace-link" href="${href}">この文法を ThinkTrace で練習する → ${esc(skill)}（3問）</a>`);
+    if (links.length >= 2) break;
+  }
+  container.innerHTML = links.join("");
+}
+
 function answer(choice) {
   if (answered) return;
   answered = true; aiConsultSelectedChoice = choice;
@@ -447,6 +467,7 @@ function answer(choice) {
   renderChunks();
   $("keywords").innerHTML = q.keywords.map(k => `<span class="chip kw"><b lang="en">${esc(k.word)}</b>${esc(k.meaning)}</span>`).join("");
   $("grammar").innerHTML = q.grammar.map(g => `<span class="chip"># ${esc(g)}</span>`).join("");
+  renderThinkTraceLinks(q, $("grammarLinks"), !ok);
   fb.hidden = false;
   renderStatus();
   setTimeout(() => fb.scrollIntoView({ behavior: "smooth", block: "nearest" }), 80);
@@ -571,6 +592,7 @@ function renderCard() {
   $("cardPlay").hidden = $("cardTrans").hidden = !open;
   $("cardKw").innerHTML = q.keywords.map(k => `<button class="chip kw kw-btn" data-word="${esc(k.word)}" data-g="${q.grade}"><b lang="en">${esc(k.word)}</b>${esc(k.meaning)}</button>`).join("");
   $("cardGr").innerHTML = q.grammar.map(g => `<span class="chip"># ${esc(g)}</span>`).join("");
+  renderThinkTraceLinks(q, $("cardGrLinks"), isMissed(q.id));
 }
 function openCard(id) {
   cardId = id; cardRevealed = new Set(); cardTransAll = false;

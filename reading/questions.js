@@ -11,7 +11,8 @@
 //   question     英語の質問
 //   choices      選択肢3つ（表示順は毎回シャッフルされる）
 //   answerIndex  正解の位置（0〜2）
-//   evidence     答えの根拠になる文の番号（0〜2、複数可）
+//   evidence     答えの根拠になる文の番号（0〜2、必要最小限）
+//   multiSentence 複数の文をつなげないと答えを決められない問題だけ true（省略時は false）
 //   keywords     カギになる単語 { word, meaning }
 //
 // 変更したら、リポジトリのルートで node tools/check-questions.mjs を実行して確認する。
@@ -2265,7 +2266,7 @@ const QUESTIONS = [
       "一人ひとりによる小さな選択が海の生き物を守ることができます。"
     ],
     question: "How can the ocean recover?",
-    choices: ["By reducing single-use items.", "By using more traditional fuels.", "By moving marine life to rivers."],
+    choices: ["By reducing single-use items.", "By throwing away more plastic.", "By moving marine life to rivers."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "throw away", meaning: "捨てる" }, { word: "recover", meaning: "回復する" }]

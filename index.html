@@ -661,7 +661,7 @@ let grade="3";
 {const sg=Store.grade(),gs=Store.readText("thinkTraceGrade");if(sg)grade=sg.grade;else if(GRADES[gs])grade=gs} /* 選んだ級は全アプリ共通（Store.grade） */
 let groups,SK,QS;
 function setGrade(g,keep=true){grade=g;groups=GRADES[g].groups;SK=groups.flatMap(x=>x.items);QS=ALLQ.filter(q=>q.g===g);if(keep)Store.writeText("thinkTraceGrade",g)} /* keep=false：カードから別の級の問題を開いたときは保存しない */
-setGrade(grade);
+setGrade(grade, false);
 const groupOf=s=>groups.find(g=>g.items.includes(s));
 const qCount=s=>QS.filter(q=>q.s===s).length;
 
@@ -1062,6 +1062,17 @@ StudyDeskAIConsult.setContext(() => {
   return lines.filter(Boolean).join("\n");
 });
 render();
+// ThreeStep から届いた案内：正しい級・考え方・問題がある場合だけ、最大3問の練習を始める。
+{
+ const params = new URLSearchParams(location.search);
+ const incomingGrade = params.get("g"), incomingSkill = params.get("skill");
+ if (incomingGrade && incomingSkill && GRADES[incomingGrade] && GRADES[incomingGrade].groups.some(g => g.items.includes(incomingSkill)) && ALLQ.some(q => q.g === incomingGrade && q.s === incomingSkill)) {
+  setGrade(incomingGrade, false);
+  history.replaceState(null, "", location.pathname + location.hash);
+  startSession("s:" + incomingSkill);
+  UI.toast("ThreeStep から：" + incomingSkill + "の練習");
+ }
+}
 }
 </script>
 </body>

@@ -372,8 +372,8 @@ const THINKTRACE_LINKS = {
   },
   "can": {
     "3": [
-      "5",
-      "can・進行形・命令文の形を判断する"
+      "3",
+      "助動詞の後ろを判断する"
     ],
     "4": [
       "5",
@@ -534,19 +534,15 @@ const THINKTRACE_LINKS = {
       "「人＋物」の順（give・show・teach）で並べる"
     ]
   },
-  "現在形": null,
-  "let's": null,
-  "help＋人＋動詞": null,
-  "start": {
-    "3": [
-      "3",
-      "不定詞・動名詞を見分ける"
-    ],
-    "4": [
-      "4",
-      "不定詞と動名詞を見分ける"
+  "現在形": {
+    "5": [
+      "5",
+      "be動詞と一般動詞を見分ける"
     ]
   },
+  "let's": null,
+  "help＋人＋動詞": null,
+  "start": null,
   "前置詞": null,
   "with": null,
   "for": null,
@@ -555,11 +551,26 @@ const THINKTRACE_LINKS = {
   "each": null,
   "and": null,
   "so": null,
-  "because of": null,
+  "because of": {
+    "4": [
+      "4",
+      "理由を本文から特定する"
+    ]
+  },
   "even": null,
   "副詞": null,
-  "That is why": null,
-  "That is the reason": null,
+  "That is why": {
+    "3": [
+      "3",
+      "前後の文のつながりを考える"
+    ]
+  },
+  "That is the reason": {
+    "3": [
+      "3",
+      "前後の文のつながりを考える"
+    ]
+  },
   "in order to": {
     "3": [
       "3",

@@ -33,5 +33,6 @@ GitHub Actions：
 - [ ] 単語を追加・変更したとき、CEFR-J だけで級を決めず、基本語とGroupBundleのなかまの級をそろえた
 - [ ] 5級に置くA1語は `tools/check-words.mjs` の許可リストに反映した
 - [ ] ThreeStep の問題を変えたとき、文法のタグは `GRAMMAR_TAGS` の言い方を使い、複数文が必要な問題だけ `multiSentence: true` を付け、`evidence` を目視確認した。公開した問題の id と本文（`sentences`）は変えていない
+- [ ] 他アプリへのリンクはフッター一覧だけ（例外：ThreeStep の不正解結果・要復習カードから ThinkTrace への案内。JavaScript で生成し、HTML に href を直接書かない。リンクチェックは維持）
 - [ ] 画面の文言は、中学生が読みやすい日本語で、事実と違う説明・数がない
 - [ ] コミットメッセージは日本語

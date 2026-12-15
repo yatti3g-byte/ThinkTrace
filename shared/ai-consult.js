@@ -14,7 +14,32 @@
     wordsphere: "wordSphereV1", wordnexus: "wordNexusV1", groupbundle: "groupBundleV1", cards: "wordCardsV1",
   };
   const APP_NAMES_BY_ID = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle" };
-  let contextProvider = null, dialog = null;
+  let contextProvider = null, dialog = null, personaDialog = null;
+  const PERSONA_KEY = "studyDeskAIPersona";
+  const PERSONA_DEFAULT = { relation: "先生", personality: "やさしい", tone: "標準語", name: "" };
+  const PERSONA_OPTIONS = {
+    relation: ["先生", "同級生", "先輩", "ライバル"],
+    personality: ["やさしい", "厳しめ", "毒舌だけど褒め上手", "熱血", "冷静・論理的", "褒め上手"],
+    tone: ["標準語", "関西弁", "友達のようなタメ口", "丁寧な敬語", "ギャル口調"],
+  };
+  function getPersona() {
+    const saved = root.Store && root.Store.read ? root.Store.read(PERSONA_KEY, {}) : {};
+    const p = Object.assign({}, PERSONA_DEFAULT, saved && typeof saved === "object" ? saved : {});
+    for (const key of Object.keys(PERSONA_OPTIONS)) if (!PERSONA_OPTIONS[key].includes(p[key])) p[key] = PERSONA_DEFAULT[key];
+    p.name = String(p.name || "").replace(/[<>\u0000-\u001f]/g, "").trim().slice(0, 16);
+    return p;
+  }
+  function personaInstruction() {
+    const p = getPersona();
+    const label = p.name ? p.name : p.relation;
+    return [
+      "【AIパートナーのキャラクター設定】",
+      "あなたは「" + label + "」として会話してください。",
+      "関係性：" + p.relation + "。性格：" + p.personality + "。話し方：" + p.tone + "。",
+      "この設定は会話の雰囲気だけに反映し、学習内容の正確さ・説明の根拠・学習者への安全な対応は変えないでください。",
+      "厳しめ・毒舌の設定でも、人格否定、侮辱、脅し、過度な競争心をあおる表現は使わないでください。"
+    ].join("\n");
+  }
 
   const CSS = `
   .ai-dialog{width:min(520px,calc(100% - 24px));max-width:520px;padding:0;border:0;border-radius:18px;overflow:hidden;color:var(--ink,#172238);background:#fff;box-shadow:0 18px 60px #101a2c40}
@@ -27,6 +52,10 @@
   .ai-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:18px}
   .ai-action{min-height:44px;padding:10px 18px;border:1px solid var(--line,#dce3ef);border-radius:12px;background:#fff;color:var(--ink,#172238);font-family:inherit;font-size:14px;font-weight:700;line-height:1.3;cursor:pointer}
   .ai-action-primary{border-color:var(--blue,#315fce);background:var(--blue,#315fce);color:#fff}
+  .ai-fields{display:grid;gap:12px;margin-top:16px}
+  .ai-field{display:grid;gap:6px;font-size:13px;font-weight:700}
+  .ai-field select,.ai-field input{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line,#dce3ef);border-radius:10px;background:#fff;color:var(--ink,#172238);font:inherit;font-weight:500}
+  .ai-hint{margin-top:12px!important;font-size:12px!important;color:#58677d!important}
   @media(max-width:420px){.ai-head{padding:14px 16px}.ai-body{padding:14px 16px 16px}.ai-head h2{font-size:16px}}
   `;
   function installCss() {
@@ -193,7 +222,7 @@
       "学習者は英検5級・4級・3級を学ぶ中学生を想定し、難しい言葉を避けて説明してください。",
       "学習者が自分で考えることを大切にしてください。すぐに正解だけを伝えるのではなく、必要なら小さなヒントや問いかけから始めてください。ただし、説明を求められたら、理由も含めてきちんと答えてください。",
       "間違いを責めず、できている点を認めてください。記録にない情報を知っているふりはせず、不明な点は質問してください。",
-      "", "【相談を始めたアプリ】" + appName,
+      "", personaInstruction(), "", "【相談を始めたアプリ】" + appName,
       "【今の学習内容】", learningContext(),
       "", "【StudyDesk全5アプリの学習記録のまとめ】",
       "以下は端末に保存されている学習記録のまとめです。アプリをまたいだ得意・苦手、学習の変化、継続状況を踏まえて相談に乗ってください。記録にないことは推測で断定しないでください。",
@@ -234,12 +263,47 @@
     return dialog;
   }
   function consult() { const d = buildDialog(); if (root.UI && typeof root.UI.open === "function") root.UI.open(d); else d.showModal(); }
+  function buildPersonaDialog() {
+    if (personaDialog) return personaDialog;
+    installCss();
+    personaDialog = document.createElement("dialog");
+    personaDialog.id = "aiPersonaDialog"; personaDialog.className = "sd-dialog ai-dialog";
+    personaDialog.setAttribute("aria-labelledby", "aiPersonaTitle");
+    const p = getPersona();
+    const select = (id, label, options, value) => '<label class="ai-field">' + label + '<select id="' + id + '">' + options.map(x => '<option' + (x === value ? ' selected' : '') + '>' + x + '</option>').join("") + '</select></label>';
+    personaDialog.innerHTML = '<div class="ai-head"><h2 id="aiPersonaTitle">AIパートナーをカスタマイズ</h2><button class="ai-x" type="button" data-close aria-label="閉じる">✕</button></div><div class="ai-body"><p>好きな先生や相棒に変えてみよう。設定はこの端末に保存されます。</p><div class="ai-fields">' +
+      select("aiPersonaRelation", "関係性", PERSONA_OPTIONS.relation, p.relation) +
+      select("aiPersonaPersonality", "性格", PERSONA_OPTIONS.personality, p.personality) +
+      select("aiPersonaTone", "話し方", PERSONA_OPTIONS.tone, p.tone) +
+      '<label class="ai-field">呼び名（なくてもOK）<input id="aiPersonaName" maxlength="16" placeholder="例：ミライ先生" value="' + p.name.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;") + '"></label></div><p class="ai-hint">キャラクターが変わっても、答えの正しさや学習の方針は変わりません。</p><div class="ai-actions"><button class="ai-action" type="button" data-close>キャンセル</button><button class="ai-action ai-action-primary" type="button" id="aiPersonaSave">保存する</button></div></div>';
+    document.body.appendChild(personaDialog);
+    personaDialog.querySelector("#aiPersonaSave").addEventListener("click", () => {
+      const next = {
+        relation: personaDialog.querySelector("#aiPersonaRelation").value,
+        personality: personaDialog.querySelector("#aiPersonaPersonality").value,
+        tone: personaDialog.querySelector("#aiPersonaTone").value,
+        name: personaDialog.querySelector("#aiPersonaName").value.replace(/[<>\u0000-\u001f]/g, "").trim().slice(0, 16)
+      };
+      if (root.Store && root.Store.write && !root.Store.write(PERSONA_KEY, next)) { toast("設定を保存できませんでした。"); return; }
+      if (root.UI) root.UI.close(personaDialog); else personaDialog.close();
+      toast("AIパートナーの設定を保存しました。");
+    });
+    return personaDialog;
+  }
+  function customize() {
+    const d = buildPersonaDialog(), p = getPersona();
+    d.querySelector("#aiPersonaRelation").value = p.relation;
+    d.querySelector("#aiPersonaPersonality").value = p.personality;
+    d.querySelector("#aiPersonaTone").value = p.tone;
+    d.querySelector("#aiPersonaName").value = p.name;
+    if (root.UI && typeof root.UI.open === "function") root.UI.open(d); else d.showModal();
+  }
   function mount() {
     const headerRight = document.querySelector("header .header-right");
     if (!headerRight || headerRight.querySelector("#aiConsultBtn")) return;
     const button = document.createElement("button"); button.type = "button"; button.className = "pill";
     button.id = "aiConsultBtn"; button.textContent = "AIに相談"; button.setAttribute("aria-label", "学習内容を使ってAIに相談する");
-    button.addEventListener("click", consult); headerRight.appendChild(button);
+    button.addEventListener("click", consult); headerRight.appendChild(button);\n    const settings = document.createElement("button"); settings.type = "button"; settings.className = "pill"; settings.id = "aiPersonaBtn"; settings.textContent = "キャラ設定"; settings.setAttribute("aria-label", "AIパートナーのキャラクターを設定する"); settings.addEventListener("click", customize); headerRight.appendChild(settings);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once:true }); else mount();
   root.StudyDeskAIConsult = { makePrompt, learningSummary, setContext(fn) { contextProvider = typeof fn === "function" ? fn : null; } };

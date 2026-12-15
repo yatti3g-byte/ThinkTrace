@@ -241,7 +241,6 @@ const WORDS = [
   { word: "zero", grade: "5", pos: "数詞", ja: "数字の「0」" },
   { word: "zoo", grade: "5", pos: "名詞", ja: "動物園" },
 
-
   // ==================== 英検4級（160語） ====================
   { word: "address", grade: "4", pos: "名詞・動詞", ja: "住所、話しかける", cefr: "A1" },
   { word: "airport", grade: "4", pos: "名詞", ja: "空港" },
@@ -391,7 +390,6 @@ const WORDS = [
   { word: "ticket", grade: "4", pos: "名詞", ja: "チケット、切符" },
   { word: "tired", grade: "4", pos: "形容詞", ja: "疲れた" },
   { word: "together", grade: "4", pos: "副詞", ja: "一緒に" },
-
   { word: "travel", grade: "4", pos: "動詞・名詞", ja: "旅行する、旅行" },
   { word: "under", grade: "4", pos: "前置詞", ja: "〜の下に" },
   { word: "understand", grade: "4", pos: "動詞", ja: "理解する、わかる" },

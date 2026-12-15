@@ -202,6 +202,28 @@ async function checkLayout(app, page, view) {
   const consent = page.locator("#aiConsultDialog");
   const consentText = await consent.textContent();
   ok(await consent.isVisible() && consentText.includes("学習記録のまとめ") && consentText.includes("共有したあと、送る前に共有先で内容を確かめられます") && consentText.includes("送るかどうかは自分で決めます") && consentText.includes("年齢のルール") && consentText.includes("おうちの人"), `${app.name}：学習記録のまとめと共有先で確認できることを説明する`);
+  const headerHeightBeforePersona = await page.locator("header").evaluate(el => el.getBoundingClientRect().height);
+  ok(await page.locator("#aiPersonaBtn").count() === 0, app.name + "：ヘッダーにキャラ設定ボタンを置かない");
+  await consent.locator("#aiPersonaChange").click();
+  const personaDialog = page.locator("#aiPersonaDialog");
+  ok(await personaDialog.isVisible() && await consent.isVisible(), app.name + "：AI相談画面からキャラ設定を開き、相談画面を残す");
+  await personaDialog.locator("#aiPersonaRelation").selectOption("先輩");
+  await personaDialog.locator("#aiPersonaPersonality").selectOption("熱血");
+  await personaDialog.locator("#aiPersonaTone").selectOption("関西弁");
+  await personaDialog.locator("#aiPersonaSave").click();
+  ok(!await personaDialog.isVisible() && await consent.isVisible(), app.name + "：キャラ設定を閉じるとAI相談画面にもどる");
+  const chosenPersona = await page.evaluate(() => ({ saved: Store.read("thinkTraceAIPersonaV1", {}), prompt: StudyDeskAIConsult.makePrompt() }));
+  ok(chosenPersona.saved.relation === "先輩" && chosenPersona.saved.personality === "熱血" && chosenPersona.saved.tone === "関西弁", app.name + "：選んだ設定を thinkTraceAIPersonaV1 に保存する");
+  ok(chosenPersona.prompt.includes("【AIパートナーのキャラクター設定】") && chosenPersona.prompt.includes("関係性：先輩。性格：熱血。話し方：関西弁。"), app.name + "：相談文に選んだ関係性・性格・話し方を含める");
+  await page.evaluate(() => Store.write("thinkTraceAIPersonaV1", { relation: "知らない関係性", personality: "知らない性格", tone: "知らない話し方", name: "" }));
+  const fallbackPrompt = await page.evaluate(() => StudyDeskAIConsult.makePrompt());
+  ok(fallbackPrompt.includes("関係性：先生。性格：やさしい。話し方：標準語。"), app.name + "：知らない設定は先生・やさしい・標準語にもどす");
+  await page.evaluate(() => Store.write("thinkTraceAIPersonaV1", { relation: "先輩", personality: "熱血", tone: "関西弁", name: "" }));
+  if (view.width === 390) {
+    const headerHeightAfterPersona = await page.locator("header").evaluate(el => el.getBoundingClientRect().height);
+    ok(headerHeightAfterPersona === headerHeightBeforePersona, app.name + "：390pxで操作後もヘッダーの高さが変わらない");
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), app.name + "：キャラ設定の操作後も390pxで横にはみ出さない");
+  }
   if (view.width === 390) {
     const dialogLayout = await page.evaluate(() => {
       const title = document.querySelector("#aiConsultTitle").getBoundingClientRect();

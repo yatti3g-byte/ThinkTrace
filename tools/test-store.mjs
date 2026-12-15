@@ -44,10 +44,10 @@ test("書いて読める。ないときは fallback", () => {
 test("AIパートナーの設定を保存・読み込みでき、バックアップにも含まれる", () => {
   const S = create(memStorage());
   const persona = { relation: "同級生", personality: "熱血", tone: "関西弁", name: "ミライ" };
-  assert.equal(S.write("studyDeskAIPersona", persona), true);
-  assert.equal(JSON.stringify(S.read("studyDeskAIPersona", {})), JSON.stringify(persona));
+  assert.equal(S.write("thinkTraceAIPersonaV1", persona), true);
+  assert.equal(JSON.stringify(S.read("thinkTraceAIPersonaV1", {})), JSON.stringify(persona));
   const backup = S.exportAll();
-  assert.equal(backup.data.studyDeskAIPersona, JSON.stringify(persona));
+  assert.equal(backup.data.thinkTraceAIPersonaV1, JSON.stringify(persona));
 });
 
 test("こわれた記録は消さずに「キー名_broken」に残す（最初のものだけ）", () => {
@@ -221,7 +221,7 @@ const sources = ["index.html", "reading/index.html", "sphere/index.html", "nexus
 test("ページと shared/ で使っているキーは、すべて Store.KEYS か LEGACY_KEYS にある", () => {
   const unknown = [];
   for (const f of sources) {
-    for (const m of read(f).matchAll(/["'`]((?:thinkTrace|thinkEnglish|threeStep|wordSphere|wordNexus|groupBundle|wordCards|studyDesk)[A-Za-z0-9]*)["'`]/g)) {
+    for (const m of read(f).matchAll(/["'`]((?:thinkTrace|thinkEnglish|threeStep|wordSphere|wordNexus|groupBundle|wordCards)[A-Za-z0-9]*)["'`]/g)) {
       if (!known.has(m[1])) unknown.push(`${f}: ${m[1]}`);
     }
   }

@@ -15,7 +15,7 @@
   };
   const APP_NAMES_BY_ID = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle" };
   let contextProvider = null, dialog = null, personaDialog = null;
-  const PERSONA_KEY = "studyDeskAIPersona";
+  const PERSONA_KEY = "thinkTraceAIPersonaV1";
   const PERSONA_DEFAULT = { relation: "先生", personality: "やさしい", tone: "標準語", name: "" };
   const PERSONA_OPTIONS = {
     relation: ["先生", "同級生", "先輩", "ライバル"],
@@ -256,9 +256,11 @@
     dialog.innerHTML = `<div class="ai-head"><h2 id="aiConsultTitle">AIに相談する前に</h2><button class="ai-x" type="button" data-close aria-label="閉じる">✕</button></div>
       <div class="ai-body"><p class="ai-consult-consent"></p>
       <div class="ai-actions">
+      <button class="ai-action" type="button" id="aiPersonaChange">キャラを変える</button>
       <button class="ai-action" type="button" id="aiConsultCancel" data-close>やめる</button>
       <button class="ai-action ai-action-primary" type="button" id="aiConsultShare">共有する</button></div></div>`;
     dialog.querySelector(".ai-consult-consent").textContent = CONSENT_TEXT; document.body.appendChild(dialog);
+    dialog.querySelector("#aiPersonaChange").addEventListener("click", customize);
     dialog.querySelector("#aiConsultShare").addEventListener("click", () => { if (root.UI) root.UI.close(dialog); else dialog.close(); share(); });
     return dialog;
   }
@@ -304,7 +306,7 @@
     const button = document.createElement("button"); button.type = "button"; button.className = "pill";
     button.id = "aiConsultBtn"; button.textContent = "AIに相談"; button.setAttribute("aria-label", "学習内容を使ってAIに相談する");
     button.addEventListener("click", consult); headerRight.appendChild(button);
-    const settings = document.createElement("button"); settings.type = "button"; settings.className = "pill"; settings.id = "aiPersonaBtn"; settings.textContent = "キャラ設定"; settings.setAttribute("aria-label", "AIパートナーのキャラクターを設定する"); settings.addEventListener("click", customize); headerRight.appendChild(settings);
+
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once:true }); else mount();
   root.StudyDeskAIConsult = { makePrompt, learningSummary, setContext(fn) { contextProvider = typeof fn === "function" ? fn : null; } };

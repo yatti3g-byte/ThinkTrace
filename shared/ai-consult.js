@@ -303,7 +303,8 @@
     if (!headerRight || headerRight.querySelector("#aiConsultBtn")) return;
     const button = document.createElement("button"); button.type = "button"; button.className = "pill";
     button.id = "aiConsultBtn"; button.textContent = "AIに相談"; button.setAttribute("aria-label", "学習内容を使ってAIに相談する");
-    button.addEventListener("click", consult); headerRight.appendChild(button);\n    const settings = document.createElement("button"); settings.type = "button"; settings.className = "pill"; settings.id = "aiPersonaBtn"; settings.textContent = "キャラ設定"; settings.setAttribute("aria-label", "AIパートナーのキャラクターを設定する"); settings.addEventListener("click", customize); headerRight.appendChild(settings);
+    button.addEventListener("click", consult); headerRight.appendChild(button);
+    const settings = document.createElement("button"); settings.type = "button"; settings.className = "pill"; settings.id = "aiPersonaBtn"; settings.textContent = "キャラ設定"; settings.setAttribute("aria-label", "AIパートナーのキャラクターを設定する"); settings.addEventListener("click", customize); headerRight.appendChild(settings);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once:true }); else mount();
   root.StudyDeskAIConsult = { makePrompt, learningSummary, setContext(fn) { contextProvider = typeof fn === "function" ? fn : null; } };

@@ -1035,14 +1035,20 @@ for (const app of APPS) {
     window.__copyResult = await StudyDeskResultShare.copy({ app: "threestep", result: "5級・おすすめ3問\\n3問中2問正解" });
   });
   ok(await page.evaluate(() => !!window.__copyResult.copied && window.__resultCopied === window.__copyResult.text), "共通コピー：Clipboard APIで結果をコピーする");
-  ok((await page.locator("#sdToast").textContent()).includes("X用にコピーしました（") && (await page.locator("#sdToast").textContent()).endsWith("/280）"), "共通コピー：X用の文字数をお知らせする");
+  ok((await page.locator("#sdToast").textContent()) === "結果をコピーしました", "共通コピー：短い結果でも「結果をコピーしました」とお知らせする");
+  await page.evaluate(async () => {
+    window.__copyResult = await StudyDeskResultShare.copy({ app: "threestep", result: "とても長い学習結果です。".repeat(100) });
+  });
+  ok(!!(await page.evaluate(() => window.__copyResult.truncated)) &&
+    (await page.locator("#sdToast").textContent()) === "結果をコピーしました",
+    "共通コピー：短くした場合も「結果をコピーしました」とお知らせする");
   const fallback = await page.evaluate(async () => {
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async () => { throw new Error("not available"); } } });
     document.execCommand = () => true;
     return await StudyDeskResultShare.copy({ app: "thinktrace", result: "テスト結果" });
   });
   ok(fallback.copied && fallback.text.includes("https://yatti3g-byte.github.io/ThinkTrace/"), "共通コピー：Clipboard APIが使えないときは代替コピーを使う");
-  ok((await page.locator("#sdToast").textContent()).includes("X用にコピーしました（"), "共通コピー：代替コピーでもX用のお知らせを表示する");
+  ok((await page.locator("#sdToast").textContent()) === "結果をコピーしました", "共通コピー：代替コピーでも「結果をコピーしました」とお知らせする");
   await ctx.close();
 }
 

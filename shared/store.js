@@ -35,7 +35,8 @@
     groupBundleV1: "GroupBundle の記録（級ごとのクリア数など）",
     wordCardsV1: "単語カード（WordSphere・WordNexus・GroupBundle で共通）",
     thinkTraceSfxMuted: "効果音を消しているか（全アプリ共通）",
-    thinkTraceSharedGrade: "選んだ級（全アプリ共通）",\n    studyDeskAIPersona: "AIパートナーのキャラクター設定",
+    thinkTraceSharedGrade: "選んだ級（全アプリ共通）",
+    studyDeskAIPersona: "AIパートナーのキャラクター設定",
     thinkTraceBeforeRestore: "バックアップを読み込む前の記録（もとにもどす用。バックアップには入れない）",
   };
   // 昔の ThinkTrace のキー。新しい形に引き継ぐために読むだけで、書かない
@@ -136,7 +137,8 @@
       wordNexusV1: json(v => isObj(v) && (v.best === undefined || isObj(v.best))),
       wordCardsV1: json(v => isObj(v) && (v.words === undefined || isObj(v.words))),
       groupBundleV1: json(v => isObj(v) && ["played", "cleared", "perfect", "daily"].every(k => v[k] === undefined || isObj(v[k]))),
-      thinkTraceSharedGrade: json(v => isObj(v) && ["5", "4", "3"].includes(v.grade)),\n      studyDeskAIPersona: json(v => isObj(v) && ["先生", "同級生", "先輩", "ライバル"].includes(v.relation) && ["やさしい", "厳しめ", "毒舌だけど褒め上手", "熱血", "冷静・論理的", "褒め上手"].includes(v.personality) && ["標準語", "関西弁", "友達のようなタメ口", "丁寧な敬語", "ギャル口調"].includes(v.tone) && typeof v.name === "string" && v.name.length <= 16),
+      thinkTraceSharedGrade: json(v => isObj(v) && ["5", "4", "3"].includes(v.grade)),
+      studyDeskAIPersona: json(v => isObj(v) && ["先生", "同級生", "先輩", "ライバル"].includes(v.relation) && ["やさしい", "厳しめ", "毒舌だけど褒め上手", "熱血", "冷静・論理的", "褒め上手"].includes(v.personality) && ["標準語", "関西弁", "友達のようなタメ口", "丁寧な敬語", "ギャル口調"].includes(v.tone) && typeof v.name === "string" && v.name.length <= 16),
       thinkTraceGrade: raw => ["5", "4", "3"].includes(raw),
       thinkTraceSfxMuted: raw => raw === "0" || raw === "1",
     };

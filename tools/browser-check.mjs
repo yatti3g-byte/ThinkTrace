@@ -215,6 +215,7 @@ async function checkLayout(app, page, view) {
   const chosenPersona = await page.evaluate(() => ({ saved: Store.read("thinkTraceAIPersonaV1", {}), prompt: StudyDeskAIConsult.makePrompt() }));
   ok(chosenPersona.saved.relation === "先輩" && chosenPersona.saved.personality === "熱血" && chosenPersona.saved.tone === "関西弁", app.name + "：選んだ設定を thinkTraceAIPersonaV1 に保存する");
   ok(chosenPersona.prompt.includes("【AIパートナーのキャラクター設定】") && chosenPersona.prompt.includes("関係性：先輩。性格：熱血。話し方：関西弁。"), app.name + "：相談文に選んだ関係性・性格・話し方を含める");
+  ok(!chosenPersona.prompt.includes("先生にも、一緒に考える同級生にも") && chosenPersona.prompt.includes("中学生を想定し") && chosenPersona.prompt.includes("自分で考えることを大切に"), app.name + "：共通プロンプトは役割を固定せず、学習方針だけを指定する");
   await page.evaluate(() => Store.write("thinkTraceAIPersonaV1", { relation: "知らない関係性", personality: "知らない性格", tone: "知らない話し方", name: "" }));
   const fallbackPrompt = await page.evaluate(() => StudyDeskAIConsult.makePrompt());
   ok(fallbackPrompt.includes("関係性：先生。性格：やさしい。話し方：標準語。"), app.name + "：知らない設定は先生・やさしい・標準語にもどす");

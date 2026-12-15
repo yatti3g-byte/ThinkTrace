@@ -89,10 +89,7 @@
       area.remove();
     }
     if (root.UI && typeof root.UI.toast === "function") {
-      const message = post.truncated
-        ? "長い結果を短くしてX用にコピーしました（" + post.weightedLength + "/" + MAX_X_LENGTH + "）"
-        : "X用にコピーしました（" + post.weightedLength + "/" + MAX_X_LENGTH + "）";
-      root.UI.toast(copied ? message : "コピーできませんでした。もう一度お試しください。");
+      root.UI.toast(copied ? "結果をコピーしました" : "コピーできませんでした。もう一度お試しください。");
     }
     return { copied, ...post };
   }

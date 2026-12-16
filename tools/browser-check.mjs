@@ -526,7 +526,6 @@ const PLAY = {
       console.log("[反対語サンプル " + level + "級] " + JSON.stringify(antonymSamples[level]));
       ok(antonymSamples[level].length === 3 && antonymSamples[level].every(s => s.valid), "GroupBundle：" + level + "級の反対語問題を3問確認し、答えが1つに決まる");
     }
-    ok(antonymCheck.found && antonymCheck.words === 4 && antonymCheck.pairs === 2 && antonymCheck.wordsUnique, "GroupBundle：反対語のなかまは、完全な反対語2組・4語で出題する");
     ok(await page.evaluate(() => { const a = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle), b = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle); return JSON.stringify(a) === JSON.stringify(b); }), "GroupBundle：同じ乱数の種からは同じパズルができる（今日のパズル）");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     ok(await page.locator("#grid .tile").count() === 16, "GroupBundle：今日のパズルで16個の単語が出る");

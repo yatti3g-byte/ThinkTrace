@@ -1,4 +1,4 @@
-// StudyDesk 共通の単語リスト（全554語）
+// StudyDesk 共通の単語リスト（全558語）
 // WordSphere・WordNexus・GroupBundle が使う単語リスト。級と訳はここだけで決める。
 // ja には答えの単語を書かない。区別しにくい語は、空らん（___）つきの短い英語の例文を添える。
 //
@@ -156,6 +156,7 @@ const WORDS = [
   { word: "or", grade: "5", pos: "接続詞", ja: "または：tea ___ coffee", cefr: "A1" },
   { word: "orange", grade: "5", pos: "名詞", ja: "オレンジ" },
   { word: "park", grade: "5", pos: "名詞", ja: "公園" },
+  { word: "photo", grade: "4", pos: "名詞", ja: "写真（カメラで撮ったもの）", cefr: "A1" },
   { word: "peach", grade: "5", pos: "名詞", ja: "もも" },
   { word: "pen", grade: "5", pos: "名詞", ja: "ペン" },
   { word: "pencil", grade: "5", pos: "名詞", ja: "えんぴつ" },
@@ -213,6 +214,7 @@ const WORDS = [
   { word: "town", grade: "5", pos: "名詞", ja: "町" },
   { word: "tree", grade: "5", pos: "名詞", ja: "木" },
   { word: "train", grade: "5", pos: "名詞", ja: "電車、列車" },
+  { word: "trip", grade: "4", pos: "名詞", ja: "旅行、短い旅", cefr: "A1" },
   { word: "tuesday", grade: "5", pos: "名詞", ja: "火曜日", proper: true, cefr: "A1" },
   { word: "two", grade: "5", pos: "数詞", ja: "数字の「2」", cefr: "A1" },
   { word: "umbrella", grade: "5", pos: "名詞", ja: "かさ（雨具）" },
@@ -296,6 +298,7 @@ const WORDS = [
   { word: "fast", grade: "4", pos: "形容詞・副詞", ja: "速い、速く" },
   { word: "favorite", grade: "4", pos: "形容詞", ja: "お気に入りの" },
   { word: "feeling", grade: "4", pos: "名詞", ja: "感情、気持ち", cefr: "A1" },
+  { word: "film", grade: "4", pos: "名詞", ja: "映画" },
   { word: "finish", grade: "4", pos: "動詞・名詞", ja: "終える、終わり" },
   { word: "forest", grade: "4", pos: "名詞", ja: "森、森林" },
   { word: "forget", grade: "4", pos: "動詞", ja: "忘れる" },
@@ -363,6 +366,7 @@ const WORDS = [
   { word: "salad", grade: "4", pos: "名詞", ja: "サラダ" },
   { word: "same", grade: "4", pos: "形容詞", ja: "同じ" },
   { word: "science", grade: "4", pos: "名詞", ja: "科学、理科" },
+  { word: "sea", grade: "4", pos: "名詞", ja: "海" },
   { word: "send", grade: "4", pos: "動詞", ja: "送る" },
   { word: "ship", grade: "4", pos: "名詞", ja: "（大きな）船", cefr: "A1" },
   { word: "shirt", grade: "4", pos: "名詞", ja: "シャツ", cefr: "A1" },

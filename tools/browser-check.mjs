@@ -530,11 +530,15 @@ const PLAY = {
       const samples = {};
       for (const level of ["4", "3"]) {
         samples[level] = [];
+        const seen = new Set();
         for (let i = 0; i < 5000 && samples[level].length < 3; i++) {
           const puzzle = BUNDLE.make(level, Rand.seeded("synonym-" + level + "-" + i), WORDS, Rand.shuffle);
           const group = puzzle && puzzle.groups.find(g => g.id === "synonyms");
           if (!group) continue;
           const chosen = new Set(group.words.map(w => w.word));
+          const key = [...chosen].sort().join(",");
+          if (seen.has(key)) continue;
+          seen.add(key);
           const theme = BUNDLE.THEMES.find(t => t.id === "synonyms");
           const pairs = theme.pairs.filter(pair => pair.every(word => chosen.has(word)));
           const otherWords = puzzle.groups.filter(g => g.id !== "synonyms").flatMap(g => g.words.map(w => w.word));
@@ -549,7 +553,7 @@ const PLAY = {
     });
     for (const level of ["4", "3"]) {
       console.log("[似た意味の名詞サンプル " + level + "級] " + JSON.stringify(synonymSamples[level]));
-      ok(synonymSamples[level].length === 3 && synonymSamples[level].every(s => s.valid), "GroupBundle：" + level + "級の似た意味の名詞を3問確認し、答えが1つに決まる");
+      ok(synonymSamples[level].length === 3 && new Set(synonymSamples[level].map(s => s.groups.find(g => g.name === "似た意味の名詞（2組）").words.sort().join(","))).size === 3 && synonymSamples[level].every(s => s.valid), "GroupBundle：" + level + "級で異なる3組の似た意味の名詞を確認し、答えが1つに決まる");
     }
     ok(await page.evaluate(() => { const a = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle), b = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle); return JSON.stringify(a) === JSON.stringify(b); }), "GroupBundle：同じ乱数の種からは同じパズルができる（今日のパズル）");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);

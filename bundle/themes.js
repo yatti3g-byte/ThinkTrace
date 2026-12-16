@@ -52,7 +52,7 @@ const BUNDLE = (function () {
     { id: "wonderful", name: "「すばらしい」という意味のことば", core: ["wonderful", "excellent", "amazing", "fantastic", "great"], maybe: ["nice", "good", "perfect", "special", "interesting", "popular", "famous", "delicious"] },
     { id: "safety", name: "安全と危険", core: ["danger", "dangerous", "safe", "safety"], maybe: ["protect", "trouble", "problem"] },
     // 反対語は2組ずつ選ぶ。1つの4語グループが「2組の反対語」になる。
-    { id: "opposites", name: "反対の意味のペア", pairs: [["hot", "cold"], ["large", "small"], ["long", "short"], ["new", "old"], ["fast", "slow"], ["easy", "difficult"], ["clean", "dirty"], ["early", "late"], ["same", "different"]] },
+    { id: "opposites", name: "反対の意味の形容詞（2組）", pairs: [["hot", "cold"], ["large", "small"], ["long", "short"], ["new", "old"], ["fast", "slow"], ["easy", "difficult"], ["clean", "dirty"], ["early", "late"], ["same", "different"], ["open", "close"], ["safe", "dangerous"], ["ancient", "modern"]], maybe: ["young", "tall", "warm", "simple", "traditional", "local", "international", "foreign"] },
     // ---- つづりのなかま（1つのパズルに1つまで） ----
     { id: "two", name: "2文字の単語", test: w => w.length === 2 },
     { id: "double", name: "同じ文字が2つ続く単語", test: w => /(.)\1/.test(w) },

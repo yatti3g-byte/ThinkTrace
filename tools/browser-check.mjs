@@ -504,6 +504,18 @@ const PLAY = {
     ok(await page.evaluate(() => Study.state().today.n) === before + 1, "WordSphere：まちがえても答えを確定した1文字が今日の学習1回分になる");
   },
   async groupbundle(page) {
+    const antonymCheck = await page.evaluate(() => {
+      for (let i = 0; i < 300; i++) {
+        const puzzle = BUNDLE.make("5", Rand.seeded("antonym-" + i), WORDS, Rand.shuffle);
+        const group = puzzle && puzzle.groups.find(g => g.id === "opposites");
+        if (!group) continue;
+        const chosen = new Set(group.words.map(w => w.word));
+        const pairs = BUNDLE.THEMES.find(t => t.id === "opposites").pairs.filter(pair => pair.every(word => chosen.has(word)));
+        return { found: true, words: group.words.length, pairs: pairs.length, wordsUnique: chosen.size === 4 };
+      }
+      return { found: false };
+    });
+    ok(antonymCheck.found && antonymCheck.words === 4 && antonymCheck.pairs === 2 && antonymCheck.wordsUnique, "GroupBundle：反対語のなかまは、完全な反対語2組・4語で出題する");
     ok(await page.evaluate(() => { const a = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle), b = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle); return JSON.stringify(a) === JSON.stringify(b); }), "GroupBundle：同じ乱数の種からは同じパズルができる（今日のパズル）");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     ok(await page.locator("#grid .tile").count() === 16, "GroupBundle：今日のパズルで16個の単語が出る");

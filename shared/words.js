@@ -241,7 +241,7 @@ const WORDS = [
   { word: "zero", grade: "5", pos: "数詞", ja: "数字の「0」" },
   { word: "zoo", grade: "5", pos: "名詞", ja: "動物園" },
 
-  // ==================== 英検4級（160語） ====================
+  // ==================== 英検4級（164語） ====================
   { word: "address", grade: "4", pos: "名詞・動詞", ja: "住所、話しかける", cefr: "A1" },
   { word: "airport", grade: "4", pos: "名詞", ja: "空港" },
   { word: "answer", grade: "4", pos: "名詞・動詞", ja: "答え、答える" },
@@ -343,12 +343,12 @@ const WORDS = [
   { word: "ocean", grade: "4", pos: "名詞", ja: "海、大洋" },
   { word: "office", grade: "4", pos: "名詞", ja: "事務所、会社", cefr: "A1" },
   { word: "outside", grade: "4", pos: "前置詞", ja: "〜の外に" },
+  { word: "photo", grade: "4", pos: "名詞", ja: "写真（カメラで撮ったもの）", cefr: "A1" },
   { word: "piano", grade: "4", pos: "名詞", ja: "ピアノ" },
   { word: "place", grade: "4", pos: "名詞", ja: "場所" },
   { word: "plane", grade: "4", pos: "名詞", ja: "飛行機", cefr: "A1" },
   { word: "plate", grade: "4", pos: "名詞", ja: "（平らな）皿", cefr: "A1" },
   { word: "player", grade: "4", pos: "名詞", ja: "選手、演奏者" },
-  { word: "photo", grade: "4", pos: "名詞", ja: "写真（カメラで撮ったもの）", cefr: "A1" },
   { word: "pocket", grade: "4", pos: "名詞", ja: "ポケット", cefr: "A1" },
   { word: "popular", grade: "4", pos: "形容詞", ja: "人気のある" },
   { word: "practice", grade: "4", pos: "動詞", ja: "練習する" },

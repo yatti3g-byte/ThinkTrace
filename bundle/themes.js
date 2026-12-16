@@ -81,11 +81,12 @@ const BUNDLE = (function () {
     const byWord = new Map(pool.map(w => [w.word, w]));
     const members = t => (t.test ? pool.filter(w => t.test(w.word)) : t.pairs ? t.pairs.flat().filter(x => byWord.has(x)).map(x => byWord.get(x)) : t.core.filter(x => byWord.has(x)).map(x => byWord.get(x)));
     // ほかのなかまにも当てはまる単語は使わない（答えが2つにならないように）。
-    // 反対語テーマは、片方だけにならないようペアごとに選ぶ。
-    const eligiblePairs = (t, chosen) => (t.pairs || []).filter(pair => pair.every(word => byWord.has(word) && chosen.every(o => o === t || !fits(o, word))));
+    // ペア形式のなかまは、pairs と maybe の関連語が別グループに入らないようにする。
+    const blocksFromPairTheme = (theme, word) => !!theme.pairs && [...theme.pairs.flat(), ...(theme.maybe || [])].includes(word);
+    const eligiblePairs = (t, chosen) => (t.pairs || []).filter(pair => pair.every(word => byWord.has(word) && chosen.every(o => o === t || (!fits(o, word) && !blocksFromPairTheme(o, word)))));
     const eligible = (t, chosen) => t.pairs
       ? eligiblePairs(t, chosen).flat().map(word => byWord.get(word))
-      : members(t).filter(w => chosen.every(o => o === t || !fits(o, w.word)));
+      : members(t).filter(w => chosen.every(o => o === t || (!fits(o, w.word) && !blocksFromPairTheme(o, w.word))));
 
     for (let attempt = 0; attempt < 60; attempt++) {
       const chosen = [];

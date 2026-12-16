@@ -103,8 +103,7 @@ for (const g of GRADES) {
     for (const w of [...(t.core || []), ...(t.maybe || [])]) if (!have.has(w)) err(id, `「${w}」は共通の単語リスト（shared/words.js）にありません`);
     for (const w of t.core || []) if ((t.maybe || []).includes(w)) err(id, `「${w}」が core と maybe の両方にあります`);
   }
-  const oppositesTheme = BUNDLE.THEMES.find(t => t.id === "opposites");
-  const oppositeWords = new Set([...(oppositesTheme?.pairs || []).flat(), ...(oppositesTheme?.maybe || [])]);
+  const pairThemeWords = new Map(BUNDLE.THEMES.filter(t => t.pairs).map(t => [t.id, new Set([...t.pairs.flat(), ...(t.maybe || [])])]));
   // 基本語のなかまは、指定級と同じか、よりやさしい級に置く。
   // 5級のなかまは5級だけ。4級のなかまは4級または5級を認める。
   const GRADE5_THEMES = new Set(["body", "number", "weekday", "month", "stationery"]);
@@ -142,9 +141,9 @@ for (const g of GRADES) {
         if (theme.pairs) {
           const selected = new Set(g.words.map(w => w.word));
           const complete = theme.pairs.filter(pair => pair.every(word => selected.has(word)));
-          if (complete.length !== 2 || g.words.length !== 4) err(`GroupBundle ${level}級`, "反対語のなかまは、そろった2組（4語）になっていません");
+          if (complete.length !== 2 || g.words.length !== 4) err(`GroupBundle ${level}級`, "ペアのなかまは、そろった2組（4語）になっていません");
         }
-        if (g.id === "opposites") for (const other of p.groups.filter(x => x.id !== "opposites")) for (const w of other.words) if (oppositeWords.has(w.word)) err(`GroupBundle ${level}級`, `反対語のなかまが出た問題の別グループに「${w.word}」が入っています`);
+        if (theme.pairs) for (const other of p.groups.filter(x => x.id !== g.id)) for (const w of other.words) if (pairThemeWords.get(g.id).has(w.word)) err(`GroupBundle ${level}級`, `「${theme.name}」が出た問題の別グループに関係語「${w.word}」が入っています`);
         themeCounts.set(g.id, (themeCounts.get(g.id) || 0) + 1);
       }
       variety.add(all.map(w => w.word).sort().join(","));
@@ -171,9 +170,9 @@ for (const g of GRADES) {
       if (theme.pairs) {
         const selected = new Set(g.words.map(w => w.word));
         const complete = theme.pairs.filter(pair => pair.every(word => selected.has(word)));
-        if (complete.length !== 2 || g.words.length !== 4) err("GroupBundle 全級ミックス", "反対語のなかまは、そろった2組（4語）になっていません");
+        if (complete.length !== 2 || g.words.length !== 4) err("GroupBundle 全級ミックス", "ペアのなかまは、そろった2組（4語）になっていません");
       }
-      if (g.id === "opposites") for (const other of p.groups.filter(x => x.id !== "opposites")) for (const w of other.words) if (oppositeWords.has(w.word)) err("GroupBundle 全級ミックス", `反対語のなかまが出た問題の別グループに「${w.word}」が入っています`);
+      if (theme.pairs) for (const other of p.groups.filter(x => x.id !== g.id)) for (const w of other.words) if (pairThemeWords.get(g.id).has(w.word)) err("GroupBundle 全級ミックス", `「${theme.name}」が出た問題の別グループに関係語「${w.word}」が入っています`);
     }
   }
 

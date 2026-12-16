@@ -10,6 +10,8 @@
 //   core   このなかまとして出してよい単語
 //   maybe  このなかまとは言い切れないが、そう思う子もいる単語。出題はしないが、
 //          ほかのなかまの単語として出すと答えが2つになるので、同じパズルには入れない
+//   pairs  反対の意味の形容詞を2語ずつ組にする。出題時は完全な組を2組選ぶ
+//   maybe  反対語や似た意味の形容詞。出題しないが、ほかのなかまに入れない
 //   test   つづりで決まるなかま（word を受け取って true / false）。core と maybe は書かない
 //
 // 答えが1つに決まるように、パズルの16語は、どれも「選んだ4つのなかまのうち1つだけ」に当てはまる語にする。
@@ -51,6 +53,8 @@ const BUNDLE = (function () {
     { id: "month", name: "月の名前", core: ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"], maybe: ["month", "year", "holiday", "birthday"] },
     { id: "wonderful", name: "「すばらしい」という意味のことば", core: ["wonderful", "excellent", "amazing", "fantastic", "great"], maybe: ["nice", "good", "perfect", "special", "interesting", "popular", "famous", "delicious"] },
     { id: "safety", name: "安全と危険", core: ["danger", "dangerous", "safe", "safety"], maybe: ["protect", "trouble", "problem"] },
+    // 反対語は2組ずつ選ぶ。1つの4語グループが「2組の反対語」になる。
+    { id: "opposites", name: "反対の意味の形容詞（2組）", pairs: [["hot", "cold"], ["large", "small"], ["long", "short"], ["new", "old"], ["fast", "slow"], ["easy", "difficult"], ["clean", "dirty"], ["early", "late"], ["same", "different"], ["open", "close"], ["safe", "dangerous"], ["ancient", "modern"]], maybe: ["young", "tall", "warm", "simple", "traditional", "local", "international", "foreign"] },
     // ---- つづりのなかま（1つのパズルに1つまで） ----
     { id: "two", name: "2文字の単語", test: w => w.length === 2 },
     { id: "double", name: "同じ文字が2つ続く単語", test: w => /(.)\1/.test(w) },
@@ -63,7 +67,7 @@ const BUNDLE = (function () {
   // その級の単語を、16語のうち少なくともこれだけ入れる
   const MIN_OWN = { "5": 16, "4": 5, "3": 4 };
 
-  const sets = new Map(THEMES.filter(t => !t.test).map(t => [t.id, { core: new Set(t.core), maybe: new Set(t.maybe || []) }]));
+  const sets = new Map(THEMES.filter(t => !t.test).map(t => [t.id, { core: new Set(t.pairs ? t.pairs.flat() : t.core), maybe: new Set(t.maybe || []) }]));
   const fits = (t, word) => (t.test ? t.test(word) : sets.get(t.id).core.has(word) || sets.get(t.id).maybe.has(word));
 
   // パズルを1つ作る。level は "5" | "4" | "3"、rnd は乱数（Rand.seeded など）、words は共通の単語リスト
@@ -73,9 +77,13 @@ const BUNDLE = (function () {
     if (!grades) return null;
     const pool = words.filter(w => grades.includes(w.grade));
     const byWord = new Map(pool.map(w => [w.word, w]));
-    const members = t => (t.test ? pool.filter(w => t.test(w.word)) : t.core.filter(x => byWord.has(x)).map(x => byWord.get(x)));
-    // ほかのなかまにも当てはまる単語は使わない（答えが2つにならないように）
-    const eligible = (t, chosen) => members(t).filter(w => chosen.every(o => o === t || !fits(o, w.word)));
+    const members = t => (t.test ? pool.filter(w => t.test(w.word)) : t.pairs ? t.pairs.flat().filter(x => byWord.has(x)).map(x => byWord.get(x)) : t.core.filter(x => byWord.has(x)).map(x => byWord.get(x)));
+    // ほかのなかまにも当てはまる単語は使わない（答えが2つにならないように）。
+    // 反対語テーマは、片方だけにならないようペアごとに選ぶ。
+    const eligiblePairs = (t, chosen) => (t.pairs || []).filter(pair => pair.every(word => byWord.has(word) && chosen.every(o => o === t || !fits(o, word))));
+    const eligible = (t, chosen) => t.pairs
+      ? eligiblePairs(t, chosen).flat().map(word => byWord.get(word))
+      : members(t).filter(w => chosen.every(o => o === t || !fits(o, w.word)));
 
     for (let attempt = 0; attempt < 60; attempt++) {
       const chosen = [];
@@ -87,11 +95,19 @@ const BUNDLE = (function () {
       }
       if (chosen.length < 4) continue;
       const groups = chosen.map(t => {
-        const list = shuffle(eligible(t, chosen), rnd);
+        let list;
+        if (t.pairs) {
+          const pairs = shuffle(eligiblePairs(t, chosen), rnd).slice(0, 2);
+          if (pairs.length < 2) return null;
+          list = pairs.flat().map(word => byWord.get(word));
+        } else {
+          list = shuffle(eligible(t, chosen), rnd).slice(0, 4);
+        }
         // 標準・チャレンジは選んだ級の単語を先に。全級ミックスは級を混ぜたままにする
         if (mode !== "mix") list.sort((a, b) => (a.grade === level ? 0 : 1) - (b.grade === level ? 0 : 1));
-        return { id: t.id, name: t.name, spelling: !!t.test, words: list.slice(0, 4) };
+        return { id: t.id, name: t.name, spelling: !!t.test, words: list };
       });
+      if (groups.some(g => !g)) continue;
       const own = groups.reduce((n, g) => n + g.words.filter(w => w.grade === level).length, 0);
       if (mode === "mix" && new Set(groups.flatMap(g => g.words.map(w => w.grade))).size !== 3) continue;
       if (mode !== "mix" && own < MIN_OWN[level]) continue;

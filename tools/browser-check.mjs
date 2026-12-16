@@ -504,6 +504,28 @@ const PLAY = {
     ok(await page.evaluate(() => Study.state().today.n) === before + 1, "WordSphere：まちがえても答えを確定した1文字が今日の学習1回分になる");
   },
   async groupbundle(page) {
+    const antonymSamples = await page.evaluate(() => {
+      const samples = {};
+      for (const level of ["5", "4", "3"]) {
+        samples[level] = [];
+        for (let i = 0; i < 2000 && samples[level].length < 3; i++) {
+          const puzzle = BUNDLE.make(level, Rand.seeded("antonym-" + level + "-" + i), WORDS, Rand.shuffle);
+          const group = puzzle && puzzle.groups.find(g => g.id === "opposites");
+          if (!group) continue;
+          const chosen = new Set(group.words.map(w => w.word));
+          const theme = BUNDLE.THEMES.find(t => t.id === "opposites");
+          const pairs = theme.pairs.filter(pair => pair.every(word => chosen.has(word)));
+          const otherWords = puzzle.groups.filter(g => g.id !== "opposites").flatMap(g => g.words.map(w => w.word));
+          const blocked = new Set([...theme.pairs.flat(), ...theme.maybe]);
+          samples[level].push({ groups: puzzle.groups.map(g => ({ name: g.name, words: g.words.map(w => w.word) })), valid: group.words.length === 4 && pairs.length === 2 && chosen.size === 4 && otherWords.every(w => !blocked.has(w)) });
+        }
+      }
+      return samples;
+    });
+    for (const level of ["5", "4", "3"]) {
+      console.log("[反対語サンプル " + level + "級] " + JSON.stringify(antonymSamples[level]));
+      ok(antonymSamples[level].length === 3 && antonymSamples[level].every(s => s.valid), "GroupBundle：" + level + "級の反対語問題を3問確認し、答えが1つに決まる");
+    }
     ok(await page.evaluate(() => { const a = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle), b = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle); return JSON.stringify(a) === JSON.stringify(b); }), "GroupBundle：同じ乱数の種からは同じパズルができる（今日のパズル）");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     ok(await page.locator("#grid .tile").count() === 16, "GroupBundle：今日のパズルで16個の単語が出る");

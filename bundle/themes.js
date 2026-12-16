@@ -10,8 +10,8 @@
 //   core   このなかまとして出してよい単語
 //   maybe  このなかまとは言い切れないが、そう思う子もいる単語。出題はしないが、
 //          ほかのなかまの単語として出すと答えが2つになるので、同じパズルには入れない
-//   pairs  反対の意味の形容詞を2語ずつ組にする。出題時は完全な組を2組選ぶ
-//   maybe  反対語や似た意味の形容詞。出題しないが、ほかのなかまに入れない
+//   pairs  同じ意味・反対の意味など、関係のある語を2語ずつ組にする。出題時は完全な組を2組選ぶ
+//   maybe  ペアに近い意味や関係があり、ほかのなかまに入れるとまぎらわしい語
 //   test   つづりで決まるなかま（word を受け取って true / false）。core と maybe は書かない
 //
 // 答えが1つに決まるように、パズルの16語は、どれも「選んだ4つのなかまのうち1つだけ」に当てはまる語にする。
@@ -55,6 +55,8 @@ const BUNDLE = (function () {
     { id: "safety", name: "安全と危険", core: ["danger", "dangerous", "safe", "safety"], maybe: ["protect", "trouble", "problem"] },
     // 反対語は2組ずつ選ぶ。1つの4語グループが「2組の反対語」になる。
     { id: "opposites", name: "反対の意味の形容詞（2組）", pairs: [["hot", "cold"], ["large", "small"], ["long", "short"], ["new", "old"], ["fast", "slow"], ["easy", "difficult"], ["clean", "dirty"], ["early", "late"], ["same", "different"], ["open", "close"], ["safe", "dangerous"], ["ancient", "modern"]], maybe: ["young", "tall", "warm", "simple", "traditional", "local", "international", "foreign"] },
+    // 同じ意味の語を2語ずつ組にする（gift / present、shop / store）。
+    { id: "synonyms", name: "似た意味の名詞（2組）", pairs: [["gift", "present"], ["shop", "store"]], maybe: ["market"] },
     // ---- つづりのなかま（1つのパズルに1つまで） ----
     { id: "two", name: "2文字の単語", test: w => w.length === 2 },
     { id: "double", name: "同じ文字が2つ続く単語", test: w => /(.)\1/.test(w) },

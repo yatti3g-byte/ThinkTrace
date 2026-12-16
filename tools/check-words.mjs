@@ -92,16 +92,19 @@ for (const g of GRADES) {
     if (typeof t.name !== "string" || !t.name.trim()) err(id, "name がありません");
     if (t.test) { if (t.core || t.maybe || t.pairs) err(id, "つづりのなかま（test）には core・maybe・pairs を書きません"); continue; }
     if (t.pairs) {
-      if (t.core || t.maybe || !Array.isArray(t.pairs) || t.pairs.length < 2 || t.pairs.some(p => !Array.isArray(p) || p.length !== 2 || p[0] === p[1])) err(id, "pairs は重ならない2語組を2組以上書いてください");
+      if (t.core || !Array.isArray(t.pairs) || t.pairs.length < 2 || t.pairs.some(p => !Array.isArray(p) || p.length !== 2 || p[0] === p[1])) err(id, "pairs は重ならない2語組を2組以上書いてください");
       const pairWords = (t.pairs || []).flat();
       if (new Set(pairWords).size !== pairWords.length) err(id, "pairs の単語は重ねて使わないでください");
-      for (const w of pairWords) if (!have.has(w)) err(id, `「${w}」は共通の単語リスト（shared/words.js）にありません`);
+      for (const w of [...pairWords, ...(t.maybe || [])]) if (!have.has(w)) err(id, `「${w}」は共通の単語リスト（shared/words.js）にありません`);
+      for (const w of t.maybe || []) if (pairWords.includes(w)) err(id, `「${w}」が pairs と maybe の両方にあります`);
       continue;
     }
     if (!Array.isArray(t.core) || t.core.length < 4) err(id, "core に4語以上書いてください");
     for (const w of [...(t.core || []), ...(t.maybe || [])]) if (!have.has(w)) err(id, `「${w}」は共通の単語リスト（shared/words.js）にありません`);
     for (const w of t.core || []) if ((t.maybe || []).includes(w)) err(id, `「${w}」が core と maybe の両方にあります`);
   }
+  const oppositesTheme = BUNDLE.THEMES.find(t => t.id === "opposites");
+  const oppositeWords = new Set([...(oppositesTheme?.pairs || []).flat(), ...(oppositesTheme?.maybe || [])]);
   // 基本語のなかまは、指定級と同じか、よりやさしい級に置く。
   // 5級のなかまは5級だけ。4級のなかまは4級または5級を認める。
   const GRADE5_THEMES = new Set(["body", "number", "weekday", "month", "stationery"]);
@@ -141,6 +144,7 @@ for (const g of GRADES) {
           const complete = theme.pairs.filter(pair => pair.every(word => selected.has(word)));
           if (complete.length !== 2 || g.words.length !== 4) err(`GroupBundle ${level}級`, "反対語のなかまは、そろった2組（4語）になっていません");
         }
+        if (g.id === "opposites") for (const other of p.groups.filter(x => x.id !== "opposites")) for (const w of other.words) if (oppositeWords.has(w.word)) err(`GroupBundle ${level}級`, `反対語のなかまが出た問題の別グループに「${w.word}」が入っています`);
         themeCounts.set(g.id, (themeCounts.get(g.id) || 0) + 1);
       }
       variety.add(all.map(w => w.word).sort().join(","));
@@ -169,6 +173,7 @@ for (const g of GRADES) {
         const complete = theme.pairs.filter(pair => pair.every(word => selected.has(word)));
         if (complete.length !== 2 || g.words.length !== 4) err("GroupBundle 全級ミックス", "反対語のなかまは、そろった2組（4語）になっていません");
       }
+      if (g.id === "opposites") for (const other of p.groups.filter(x => x.id !== "opposites")) for (const w of other.words) if (oppositeWords.has(w.word)) err("GroupBundle 全級ミックス", `反対語のなかまが出た問題の別グループに「${w.word}」が入っています`);
     }
   }
 

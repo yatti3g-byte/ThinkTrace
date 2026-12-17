@@ -1,4 +1,4 @@
-// StudyDesk 共通の単語リスト（全554語）
+// StudyDesk 共通の単語リスト（全558語）
 // WordSphere・WordNexus・GroupBundle が使う単語リスト。級と訳はここだけで決める。
 // ja には答えの単語を書かない。区別しにくい語は、空らん（___）つきの短い英語の例文を添える。
 //
@@ -241,7 +241,7 @@ const WORDS = [
   { word: "zero", grade: "5", pos: "数詞", ja: "数字の「0」" },
   { word: "zoo", grade: "5", pos: "名詞", ja: "動物園" },
 
-  // ==================== 英検4級（160語） ====================
+  // ==================== 英検4級（164語） ====================
   { word: "address", grade: "4", pos: "名詞・動詞", ja: "住所、話しかける", cefr: "A1" },
   { word: "airport", grade: "4", pos: "名詞", ja: "空港" },
   { word: "answer", grade: "4", pos: "名詞・動詞", ja: "答え、答える" },
@@ -296,6 +296,7 @@ const WORDS = [
   { word: "fast", grade: "4", pos: "形容詞・副詞", ja: "速い、速く" },
   { word: "favorite", grade: "4", pos: "形容詞", ja: "お気に入りの" },
   { word: "feeling", grade: "4", pos: "名詞", ja: "感情、気持ち", cefr: "A1" },
+  { word: "film", grade: "4", pos: "名詞", ja: "映画作品、フィルム" },
   { word: "finish", grade: "4", pos: "動詞・名詞", ja: "終える、終わり" },
   { word: "forest", grade: "4", pos: "名詞", ja: "森、森林" },
   { word: "forget", grade: "4", pos: "動詞", ja: "忘れる" },
@@ -342,6 +343,7 @@ const WORDS = [
   { word: "ocean", grade: "4", pos: "名詞", ja: "海、大洋" },
   { word: "office", grade: "4", pos: "名詞", ja: "事務所、会社", cefr: "A1" },
   { word: "outside", grade: "4", pos: "前置詞", ja: "〜の外に" },
+  { word: "photo", grade: "4", pos: "名詞", ja: "写真（カメラで撮ったもの）", cefr: "A1" },
   { word: "piano", grade: "4", pos: "名詞", ja: "ピアノ" },
   { word: "place", grade: "4", pos: "名詞", ja: "場所" },
   { word: "plane", grade: "4", pos: "名詞", ja: "飛行機", cefr: "A1" },
@@ -363,6 +365,7 @@ const WORDS = [
   { word: "salad", grade: "4", pos: "名詞", ja: "サラダ" },
   { word: "same", grade: "4", pos: "形容詞", ja: "同じ" },
   { word: "science", grade: "4", pos: "名詞", ja: "科学、理科" },
+  { word: "sea", grade: "4", pos: "名詞", ja: "海" },
   { word: "send", grade: "4", pos: "動詞", ja: "送る" },
   { word: "ship", grade: "4", pos: "名詞", ja: "（大きな）船", cefr: "A1" },
   { word: "shirt", grade: "4", pos: "名詞", ja: "シャツ", cefr: "A1" },
@@ -391,6 +394,7 @@ const WORDS = [
   { word: "tired", grade: "4", pos: "形容詞", ja: "疲れた" },
   { word: "together", grade: "4", pos: "副詞", ja: "一緒に" },
   { word: "travel", grade: "4", pos: "動詞・名詞", ja: "旅行する、旅行" },
+  { word: "trip", grade: "4", pos: "名詞", ja: "旅行、短い旅", cefr: "A1" },
   { word: "under", grade: "4", pos: "前置詞", ja: "〜の下に" },
   { word: "understand", grade: "4", pos: "動詞", ja: "理解する、わかる" },
   { word: "uniform", grade: "4", pos: "名詞", ja: "制服、ユニフォーム", cefr: "A1" },

@@ -10,8 +10,8 @@
 //   core   このなかまとして出してよい単語
 //   maybe  このなかまとは言い切れないが、そう思う子もいる単語。出題はしないが、
 //          ほかのなかまの単語として出すと答えが2つになるので、同じパズルには入れない
-//   pairs  反対の意味の形容詞を2語ずつ組にする。出題時は完全な組を2組選ぶ
-//   maybe  反対語や似た意味の形容詞。出題しないが、ほかのなかまに入れない
+//   pairs  同じ意味・反対の意味など、関係のある語を2語ずつ組にする。出題時は完全な組を2組選ぶ
+//   maybe  ペアに近い意味や関係があり、ほかのなかまに入れるとまぎらわしい語
 //   test   つづりで決まるなかま（word を受け取って true / false）。core と maybe は書かない
 //
 // 答えが1つに決まるように、パズルの16語は、どれも「選んだ4つのなかまのうち1つだけ」に当てはまる語にする。
@@ -49,12 +49,14 @@ const BUNDLE = (function () {
     { id: "tableware", name: "食器（食べるときに使うもの）", core: ["cup", "dish", "fork", "knife", "spoon", "plate", "bowl"], maybe: ["bottle", "table", "kitchen"] },
     { id: "stationery", name: "筆箱に入れるもの（文ぼう具）", core: ["pen", "pencil", "eraser", "ruler"], maybe: ["notebook", "book", "bag"] },
     { id: "number", name: "数（0〜10）", core: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], maybe: [] },
-    { id: "weekday", name: "曜日", core: ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"], maybe: ["week", "weekend", "today", "yesterday", "holiday", "day"] },
+    { id: "weekday", name: "曜日", core: ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"], maybe: ["week", "weekend", "holiday", "today", "yesterday", "day"] },
     { id: "month", name: "月の名前", core: ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"], maybe: ["month", "year", "holiday", "birthday"] },
     { id: "wonderful", name: "「すばらしい」という意味のことば", core: ["wonderful", "excellent", "amazing", "fantastic", "great"], maybe: ["nice", "good", "perfect", "special", "interesting", "popular", "famous", "delicious"] },
     { id: "safety", name: "安全と危険", core: ["danger", "dangerous", "safe", "safety"], maybe: ["protect", "trouble", "problem"] },
     // 反対語は2組ずつ選ぶ。1つの4語グループが「2組の反対語」になる。
     { id: "opposites", name: "反対の意味の形容詞（2組）", pairs: [["hot", "cold"], ["large", "small"], ["long", "short"], ["new", "old"], ["fast", "slow"], ["easy", "difficult"], ["clean", "dirty"], ["early", "late"], ["same", "different"], ["open", "close"], ["safe", "dangerous"], ["ancient", "modern"]], maybe: ["young", "tall", "warm", "simple", "traditional", "local", "international", "foreign"] },
+    // 似た意味の名詞を2語ずつ組にする。出題時は完全な組を2組選ぶ。
+    { id: "synonyms", name: "似た意味の名詞（2組）", pairs: [["gift", "present"], ["shop", "store"], ["holiday", "vacation"], ["problem", "trouble"], ["picture", "photo"], ["sea", "ocean"], ["movie", "film"], ["trip", "travel"], ["idea", "thought"]], maybe: ["opinion", "market", "customer", "product", "price", "money", "restaurant", "prize", "weekend", "festival", "camera", "beach", "river", "island", "theater", "story", "audience", "ticket", "journey", "passenger", "airport"] },
     // ---- つづりのなかま（1つのパズルに1つまで） ----
     { id: "two", name: "2文字の単語", test: w => w.length === 2 },
     { id: "double", name: "同じ文字が2つ続く単語", test: w => /(.)\1/.test(w) },
@@ -79,11 +81,12 @@ const BUNDLE = (function () {
     const byWord = new Map(pool.map(w => [w.word, w]));
     const members = t => (t.test ? pool.filter(w => t.test(w.word)) : t.pairs ? t.pairs.flat().filter(x => byWord.has(x)).map(x => byWord.get(x)) : t.core.filter(x => byWord.has(x)).map(x => byWord.get(x)));
     // ほかのなかまにも当てはまる単語は使わない（答えが2つにならないように）。
-    // 反対語テーマは、片方だけにならないようペアごとに選ぶ。
-    const eligiblePairs = (t, chosen) => (t.pairs || []).filter(pair => pair.every(word => byWord.has(word) && chosen.every(o => o === t || !fits(o, word))));
+    // ペア形式のなかまは、pairs と maybe の関連語が別グループに入らないようにする。
+    const blocksFromPairTheme = (theme, word) => !!theme.pairs && [...theme.pairs.flat(), ...(theme.maybe || [])].includes(word);
+    const eligiblePairs = (t, chosen) => (t.pairs || []).filter(pair => pair.every(word => byWord.has(word) && chosen.every(o => o === t || (!fits(o, word) && !blocksFromPairTheme(o, word)))));
     const eligible = (t, chosen) => t.pairs
       ? eligiblePairs(t, chosen).flat().map(word => byWord.get(word))
-      : members(t).filter(w => chosen.every(o => o === t || !fits(o, w.word)));
+      : members(t).filter(w => chosen.every(o => o === t || (!fits(o, w.word) && !blocksFromPairTheme(o, w.word))));
 
     for (let attempt = 0; attempt < 60; attempt++) {
       const chosen = [];

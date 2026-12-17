@@ -92,6 +92,7 @@ for (const g of GRADES) {
     if (typeof t.name !== "string" || !t.name.trim()) err(id, "name がありません");
     if (t.test) { if (t.core || t.maybe || t.pairs) err(id, "つづりのなかま（test）には core・maybe・pairs を書きません"); continue; }
     if (t.pairs) {
+      if (t.id === "synonyms" && Array.isArray(t.pairs) && t.pairs.length < 6) err(id, "似た意味の名詞は6組以上書いてください");
       if (t.core || !Array.isArray(t.pairs) || t.pairs.length < 2 || t.pairs.some(p => !Array.isArray(p) || p.length !== 2 || p[0] === p[1])) err(id, "pairs は重ならない2語組を2組以上書いてください");
       const pairWords = (t.pairs || []).flat();
       if (new Set(pairWords).size !== pairWords.length) err(id, "pairs の単語は重ねて使わないでください");
@@ -103,8 +104,7 @@ for (const g of GRADES) {
     for (const w of [...(t.core || []), ...(t.maybe || [])]) if (!have.has(w)) err(id, `「${w}」は共通の単語リスト（shared/words.js）にありません`);
     for (const w of t.core || []) if ((t.maybe || []).includes(w)) err(id, `「${w}」が core と maybe の両方にあります`);
   }
-  const oppositesTheme = BUNDLE.THEMES.find(t => t.id === "opposites");
-  const oppositeWords = new Set([...(oppositesTheme?.pairs || []).flat(), ...(oppositesTheme?.maybe || [])]);
+  const pairThemeWords = new Map(BUNDLE.THEMES.filter(t => t.pairs).map(t => [t.id, new Set([...t.pairs.flat(), ...(t.maybe || [])])]));
   // 基本語のなかまは、指定級と同じか、よりやさしい級に置く。
   // 5級のなかまは5級だけ。4級のなかまは4級または5級を認める。
   const GRADE5_THEMES = new Set(["body", "number", "weekday", "month", "stationery"]);
@@ -122,6 +122,7 @@ for (const g of GRADES) {
   }
   // 決まった乱数で、級ごとに200問作って確かめる：作れるか・16語がちがうか・どの語も選んだなかまの1つだけに当てはまるか
   const TRIES = 200;
+  const synonymStats = new Map(["4", "3"].map(level => [level, { count: 0, examples: [] }]));
   for (const level of GRADES) {
     const variety = new Set();
     const themeCounts = new Map(BUNDLE.THEMES.map(t => [t.id, 0]));
@@ -142,9 +143,18 @@ for (const g of GRADES) {
         if (theme.pairs) {
           const selected = new Set(g.words.map(w => w.word));
           const complete = theme.pairs.filter(pair => pair.every(word => selected.has(word)));
-          if (complete.length !== 2 || g.words.length !== 4) err(`GroupBundle ${level}級`, "反対語のなかまは、そろった2組（4語）になっていません");
+          if (complete.length !== 2 || g.words.length !== 4) err(`GroupBundle ${level}級`, "ペアのなかまは、そろった2組（4語）になっていません");
+          // ペアの単語が、同じ問題の別のなかまの core / maybe に当てはまらないことを fits で確認する。
+          for (const word of g.words) for (const other of themes.filter(t => t.id !== g.id)) {
+            if (BUNDLE.fits(other, word.word)) err(`GroupBundle ${level}級`, `ペアの単語「${word.word}」が別のなかま「${other.name}」にも当てはまります`);
+          }
+          if (theme.id === "synonyms" && synonymStats.has(level)) {
+            const stats = synonymStats.get(level);
+            stats.count++;
+            if (stats.examples.length < 6) stats.examples.push(complete.map(pair => pair.join(" / ")).join(" ＋ "));
+          }
         }
-        if (g.id === "opposites") for (const other of p.groups.filter(x => x.id !== "opposites")) for (const w of other.words) if (oppositeWords.has(w.word)) err(`GroupBundle ${level}級`, `反対語のなかまが出た問題の別グループに「${w.word}」が入っています`);
+        if (theme.pairs) for (const other of p.groups.filter(x => x.id !== g.id)) for (const w of other.words) if (pairThemeWords.get(g.id).has(w.word)) err(`GroupBundle ${level}級`, `「${theme.name}」が出た問題の別グループに関係語「${w.word}」が入っています`);
         themeCounts.set(g.id, (themeCounts.get(g.id) || 0) + 1);
       }
       variety.add(all.map(w => w.word).sort().join(","));
@@ -153,6 +163,11 @@ for (const g of GRADES) {
       if (!themeCounts.get(id)) err("GroupBundle 5級", `基本のなかま「${id}」が200問に1回も出ません`);
     }
     if (variety.size < TRIES * 0.9) err(`GroupBundle ${level}級`, `${TRIES}問のうち、ちがうパズルが${variety.size}問しかありません`);
+  }
+  for (const [level, stats] of synonymStats) {
+    console.log(`GroupBundle ${level}級：似た意味の名詞 ${stats.count}/${TRIES}問（${Math.round(stats.count / TRIES * 100)}%）`);
+    console.log(`  出題例：${stats.examples.length ? [...new Set(stats.examples)].join("；") : "なし"}`);
+    if (stats.count < 20) err(`GroupBundle ${level}級`, `似た意味の名詞が${stats.count}/${TRIES}問しか出ません（20問以上必要）`);
   }
   // 全級ミックス：選んだ級に関係なく、3つの級すべてから出題できる
   for (let i = 0; i < TRIES; i++) {
@@ -171,9 +186,9 @@ for (const g of GRADES) {
       if (theme.pairs) {
         const selected = new Set(g.words.map(w => w.word));
         const complete = theme.pairs.filter(pair => pair.every(word => selected.has(word)));
-        if (complete.length !== 2 || g.words.length !== 4) err("GroupBundle 全級ミックス", "反対語のなかまは、そろった2組（4語）になっていません");
+        if (complete.length !== 2 || g.words.length !== 4) err("GroupBundle 全級ミックス", "ペアのなかまは、そろった2組（4語）になっていません");
       }
-      if (g.id === "opposites") for (const other of p.groups.filter(x => x.id !== "opposites")) for (const w of other.words) if (oppositeWords.has(w.word)) err("GroupBundle 全級ミックス", `反対語のなかまが出た問題の別グループに「${w.word}」が入っています`);
+      if (theme.pairs) for (const other of p.groups.filter(x => x.id !== g.id)) for (const w of other.words) if (pairThemeWords.get(g.id).has(w.word)) err("GroupBundle 全級ミックス", `「${theme.name}」が出た問題の別グループに関係語「${w.word}」が入っています`);
     }
   }
 

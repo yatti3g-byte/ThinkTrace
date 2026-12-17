@@ -95,6 +95,8 @@ const BUNDLE = (function () {
     for (let attempt = 0; attempt < 60; attempt++) {
       const chosen = [];
       for (const t of shuffle(THEMES, rnd)) {
+        // 新しい場面テーマが既存テーマの出題機会を押し下げないよう、半分の試行で候補から外す。
+        if ((t.id === "event" || t.id === "environment") && rnd() < 0.5) continue;
         if (t.test && chosen.some(c => c.test)) continue;
         const next = [...chosen, t];
         if (next.every(c => eligible(c, next).length >= 4)) chosen.push(t);

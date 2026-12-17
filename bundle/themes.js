@@ -56,7 +56,7 @@ const BUNDLE = (function () {
     // 反対語は2組ずつ選ぶ。1つの4語グループが「2組の反対語」になる。
     { id: "opposites", name: "反対の意味の形容詞（2組）", pairs: [["hot", "cold"], ["large", "small"], ["long", "short"], ["new", "old"], ["fast", "slow"], ["easy", "difficult"], ["clean", "dirty"], ["early", "late"], ["same", "different"], ["open", "close"], ["safe", "dangerous"], ["ancient", "modern"]], maybe: ["young", "tall", "warm", "simple", "traditional", "local", "international", "foreign"] },
     // 似た意味の名詞を2語ずつ組にする。出題時は完全な組を2組選ぶ。
-    { id: "synonyms", name: "似た意味の名詞（2組）", pairs: [["gift", "present"], ["shop", "store"], ["holiday", "vacation"], ["problem", "trouble"], ["picture", "photo"], ["sea", "ocean"], ["movie", "film"], ["trip", "travel"]], maybe: ["market", "customer", "product", "price", "money", "restaurant", "prize", "weekend", "festival", "camera", "beach", "river", "island", "theater", "story", "audience", "ticket", "journey", "passenger", "airport"] },
+    { id: "synonyms", name: "似た意味の名詞（2組）", pairs: [["gift", "present"], ["shop", "store"], ["holiday", "vacation"], ["problem", "trouble"], ["picture", "photo"], ["sea", "ocean"], ["movie", "film"], ["trip", "travel"], ["idea", "thought"]], maybe: ["opinion", "market", "customer", "product", "price", "money", "restaurant", "prize", "weekend", "festival", "camera", "beach", "river", "island", "theater", "story", "audience", "ticket", "journey", "passenger", "airport"] },
     // ---- つづりのなかま（1つのパズルに1つまで） ----
     { id: "two", name: "2文字の単語", test: w => w.length === 2 },
     { id: "double", name: "同じ文字が2つ続く単語", test: w => /(.)\1/.test(w) },

@@ -123,6 +123,7 @@ for (const g of GRADES) {
   // 決まった乱数で、級ごとに200問作って確かめる：作れるか・16語がちがうか・どの語も選んだなかまの1つだけに当てはまるか
   const TRIES = 200;
   const synonymStats = new Map(["4", "3"].map(level => [level, { count: 0, examples: [] }]));
+  const contextStats = new Map(["event", "environment"].map(id => [id, { count: 0, examples: [] }]));
   for (const level of GRADES) {
     const variety = new Set();
     const themeCounts = new Map(BUNDLE.THEMES.map(t => [t.id, 0]));
@@ -135,6 +136,11 @@ for (const g of GRADES) {
       const allowed = BUNDLE.LEVELS[level];
       for (const g of p.groups) {
         const theme = BUNDLE.THEMES.find(t => t.id === g.id);
+        if (contextStats.has(g.id) && level === "3") {
+          const stats = contextStats.get(g.id);
+          stats.count++;
+          if (stats.examples.length < 6) stats.examples.push(g.words.map(w => w.word).join(" / "));
+        }
         for (const w of g.words) {
           if (!allowed.includes(w.grade)) err(`GroupBundle ${level}級`, `${w.word}（${w.grade}級）は${level}級のパズルに出せません`);
           const n = themes.filter(t => BUNDLE.fits(t, w.word)).length;
@@ -163,6 +169,11 @@ for (const g of GRADES) {
       if (!themeCounts.get(id)) err("GroupBundle 5級", `基本のなかま「${id}」が200問に1回も出ません`);
     }
     if (variety.size < TRIES * 0.9) err(`GroupBundle ${level}級`, `${TRIES}問のうち、ちがうパズルが${variety.size}問しかありません`);
+  }
+  for (const [id, stats] of contextStats) {
+    console.log(`GroupBundle 3級：${id} ${stats.count}/${TRIES}問（${Math.round(stats.count / TRIES * 100)}%）`);
+    console.log(`  出題例：${stats.examples.length ? [...new Set(stats.examples)].join("；") : "なし"}`);
+    if (stats.count < 8) err(`GroupBundle 3級`, `場面のなかま「${id}」が${stats.count}/${TRIES}問しか出ません（8問以上必要）`);
   }
   for (const [level, stats] of synonymStats) {
     console.log(`GroupBundle ${level}級：似た意味の名詞 ${stats.count}/${TRIES}問（${Math.round(stats.count / TRIES * 100)}%）`);

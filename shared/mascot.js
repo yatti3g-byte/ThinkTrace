@@ -1,5 +1,5 @@
 // StudyDesk 共通：結果画面に出すキャラクター（子犬）
-// - 画像は shared/mascot/ の3つ。happy（笑顔でボール）・sit（おすわり）・rest（おなかを出してひと休み）。
+// - 画像は shared/mascot/ の3つ。happy（手をあげてにっこり）・sit（おすわり）・rest（伏せてひと休み）。
 // - 画像はこのファイルと同じ版の番号（?v=）で読み込む。画像を変えたら、版の番号を上げる。
 // - かざりなので、読み上げには出さない（alt=""）。名前は出さない。
 (function (root) {
@@ -8,9 +8,9 @@
   const src = script && script.src ? new URL(script.src) : new URL("shared/mascot.js", location.href);
   const version = src.searchParams.get("v") || "";
   const POSES = {
-    happy: { w: 366, h: 320 },
-    sit: { w: 224, h: 320 },
-    rest: { w: 693, h: 320 },
+    happy: { w: 320, h: 320 },
+    sit: { w: 320, h: 320 },
+    rest: { w: 320, h: 320 },
   };
   const url = pose => {
     const u = new URL(`mascot/${pose}.webp`, src);

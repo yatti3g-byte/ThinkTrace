@@ -119,7 +119,7 @@ async function checkMascot(page, sel, label, pose) {
     return { visible: !box.hidden && r.height > 0, loaded: img.complete && img.naturalWidth > 0, alt: img.getAttribute("alt"), pose: img.dataset.pose, src: img.getAttribute("src"), left: r.left, right: r.right, vw: innerWidth };
   }, sel);
   ok(!!m && m.visible && m.loaded, `${label}：結果画面にキャラクターの画像が出る`);
-  ok(!!m && m.alt === "" && /\/shared\/mascot\/(happy|sit|rest)\.webp\?v=\d+$/.test(m.src), `${label}：キャラクターは版の番号つきで読みこみ、読み上げには出さない（alt=""）`);
+  ok(!!m && m.alt === "" && /\/shared\/mascot\/(happy|sit|rest)\.svg\?v=\d+$/.test(m.src), `${label}：キャラクターは版の番号つきで読みこみ、読み上げには出さない（alt=""）`);
   ok(!!m && m.left >= 0 && m.right <= m.vw, `${label}：キャラクターが画面からはみ出さない`);
   if (pose) ok(!!m && m.pose === pose, `${label}：結果に合ったポーズ（${pose}）になる（いま: ${m && m.pose}）`);
 }

@@ -33,8 +33,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* 結果画面のキャラクター（shared/mascot.js の StudyDeskMascot.show） */
 .sd-mascot-box{display:flex;justify-content:center;margin:0 auto 6px}
 .sd-mascot-box[hidden]{display:none}
-.sd-mascot{display:block;width:auto;height:120px;max-width:100%;object-fit:contain;animation:sd-mascot-in .45s ease-out both}
-.sd-mascot-rest{height:96px}
+.sd-mascot{display:block;width:120px;height:120px;max-width:100%;object-fit:contain;animation:sd-mascot-in .45s ease-out both}
 .sd-mascot-happy{animation:sd-mascot-in .45s ease-out both,sd-mascot-hop .7s .45s ease-in-out 2}
 @keyframes sd-mascot-in{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes sd-mascot-hop{50%{transform:translateY(-6px)}}

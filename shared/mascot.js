@@ -13,7 +13,7 @@
     rest: { w: 320, h: 320 },
   };
   const url = pose => {
-    const u = new URL(`mascot/${pose}.webp`, src);
+    const u = new URL(`mascot/${pose}.svg`, src);
     u.search = version ? `v=${version}` : "";
     return u.href;
   };

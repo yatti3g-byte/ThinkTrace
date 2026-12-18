@@ -21,51 +21,51 @@ const BUNDLE = (function () {
 
   const THEMES = [
     // ---- 意味のなかま ----
-    { id: "animal", name: "動物", core: ["bear", "bird", "cat", "dog", "fish", "horse", "lion", "monkey", "rabbit", "tiger", "chicken"], maybe: ["animal", "zoo"] },
-    { id: "fruit", name: "くだもの", core: ["apple", "banana", "grape", "lemon", "peach"], maybe: ["orange", "juice"] },
-    { id: "food", name: "食べ物", core: ["bread", "cake", "egg", "meat", "rice", "cheese", "cookie", "candy", "salad", "soup", "vegetable"], maybe: ["chicken", "fish", "apple", "banana", "grape", "lemon", "peach", "orange", "ice", "breakfast", "lunch", "dinner", "dish"] },
-    { id: "drink", name: "飲み物", core: ["milk", "juice", "water", "coffee"], maybe: ["drink", "soup", "ice", "cup", "bottle"] },
-    { id: "color", name: "色", core: ["black", "blue", "brown", "green", "pink", "white", "yellow", "purple"], maybe: ["orange", "peach", "lemon"] },
-    { id: "family", name: "家族", core: ["brother", "father", "mother", "sister", "uncle", "cousin"], maybe: ["family", "child"] },
-    { id: "job", name: "仕事（職業）", core: ["teacher", "doctor", "nurse", "singer", "artist", "author", "scientist", "judge"], maybe: ["player", "leader", "guide", "volunteer", "king", "queen", "job", "student"] },
-    { id: "guest", name: "お客さん・見に来た人", core: ["customer", "guest", "visitor", "passenger", "audience"], maybe: ["member", "citizen", "neighbor", "people", "friend", "volunteer"] },
-    { id: "season", name: "季節", core: ["spring", "summer", "autumn", "winter"], maybe: ["season", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december", "month", "year"] },
-    { id: "daytime", name: "1日の時間帯", core: ["morning", "evening", "night", "day"], maybe: ["today", "yesterday", "time", "week", "breakfast", "lunch", "dinner", "moment", "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"] },
-    { id: "weather", name: "天気", core: ["rain", "snow", "wind", "sunny", "cloudy", "rainy"], maybe: ["sun", "sky", "cold", "hot", "warm", "weather"] },
-    { id: "play", name: "play のあとに来ることば（〜をする・〜をひく）", core: ["baseball", "soccer", "tennis", "guitar", "piano", "violin"], maybe: ["game", "music", "sport"] },
-    { id: "subject", name: "学校の教科", core: ["english", "science", "history", "music"], maybe: ["subject", "language"] },
-    { id: "house", name: "家の部分", core: ["door", "window", "kitchen", "room"], maybe: ["house", "garden", "table", "chair", "desk", "corner"] },
-    { id: "place", name: "町にある場所（建物・しせつ）", core: ["library", "hospital", "museum", "station", "airport", "restaurant", "theater", "office", "school", "zoo", "market", "store"], maybe: ["park", "shop", "college", "bridge", "house", "garden", "beach", "city", "town", "village", "country", "place", "room", "kitchen"] },
-    { id: "nature", name: "自然の地形（山・川・海など）", core: ["mountain", "river", "ocean", "forest", "island", "beach"], maybe: ["nature", "tree", "park", "garden", "sky", "environment"] },
-    { id: "feeling", name: "気持ち・体のようす", core: ["happy", "hungry", "thirsty", "tired", "excited", "surprised", "nervous", "proud", "afraid", "interested"], maybe: ["kind", "busy", "alone", "good", "great", "nice", "quiet", "love", "feeling", "worry", "sleep", "healthy", "cold", "hot", "warm", "wonderful", "amazing", "excellent", "fantastic"] },
-    { id: "size", name: "大きさ・長さ・高さ", core: ["large", "small", "long", "short", "tall"], maybe: ["size", "great"] },
-    { id: "move", name: "体を動かす動作", core: ["run", "swim", "jump", "walk"], maybe: ["go", "come", "play", "travel", "carry", "exercise", "sport", "arrive", "movement"] },
-    { id: "word", name: "ことばを使う動作（話す・聞く・読む・書く）", core: ["speak", "listen", "read", "write"], maybe: ["study", "learn", "teach", "explain", "describe", "answer", "introduce", "announce", "report", "send"] },
-    { id: "mind", name: "頭や心でする動作（知る・思う）", core: ["believe", "forget", "remember", "know", "imagine", "understand", "decide", "wonder"], maybe: ["worry", "learn", "choose", "dream", "like", "love", "compare", "study", "idea", "memory", "thought"] },
-    { id: "reading", name: "読むもの", core: ["book", "magazine", "newspaper", "letter", "dictionary"], maybe: ["story", "article", "message", "notebook", "report", "picture"] },
-    { id: "body", name: "体の部分", core: ["head", "hand", "eye", "ear", "nose", "mouth", "face", "foot", "leg", "arm", "hair"], maybe: [] },
-    { id: "clothes", name: "身につけるもの（服・ぼうし）", core: ["shirt", "cap", "hat", "jacket", "coat", "skirt", "dress", "sweater", "uniform"], maybe: ["bag", "umbrella", "button", "pocket", "wear"] },
-    { id: "vehicle", name: "乗り物", core: ["bus", "car", "bike", "bicycle", "train", "taxi", "plane", "ship", "boat"], maybe: ["engine", "machine", "travel", "station", "airport", "passenger"] },
-    { id: "tableware", name: "食器（食べるときに使うもの）", core: ["cup", "dish", "fork", "knife", "spoon", "plate", "bowl"], maybe: ["bottle", "table", "kitchen"] },
-    { id: "stationery", name: "筆箱に入れるもの（文ぼう具）", core: ["pen", "pencil", "eraser", "ruler"], maybe: ["notebook", "book", "bag"] },
-    { id: "number", name: "数（0〜10）", core: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], maybe: [] },
-    { id: "weekday", name: "曜日", core: ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"], maybe: ["week", "weekend", "holiday", "today", "yesterday", "day"] },
-    { id: "month", name: "月の名前", core: ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"], maybe: ["month", "year", "holiday", "birthday"] },
-    { id: "wonderful", name: "「すばらしい」という意味のことば", core: ["wonderful", "excellent", "amazing", "fantastic", "great"], maybe: ["nice", "good", "perfect", "special", "interesting", "popular", "famous", "delicious"] },
-    { id: "safety", name: "安全と危険", core: ["danger", "dangerous", "safe", "safety"], maybe: ["protect", "trouble", "problem"] },
+    { id: "animal", name: "動物", core: ["bear", "bird", "cat", "dog", "fish", "horse", "lion", "monkey", "rabbit", "tiger", "chicken"], maybe: ["animal", "zoo"] , rate: 1},
+    { id: "fruit", name: "くだもの", core: ["apple", "banana", "grape", "lemon", "peach"], maybe: ["orange", "juice"] , rate: 1},
+    { id: "food", name: "食べ物", core: ["bread", "cake", "egg", "meat", "rice", "cheese", "cookie", "candy", "salad", "soup", "vegetable"], maybe: ["chicken", "fish", "apple", "banana", "grape", "lemon", "peach", "orange", "ice", "breakfast", "lunch", "dinner", "dish"] , rate: 1},
+    { id: "drink", name: "飲み物", core: ["milk", "juice", "water", "coffee"], maybe: ["drink", "soup", "ice", "cup", "bottle"] , rate: 1},
+    { id: "color", name: "色", core: ["black", "blue", "brown", "green", "pink", "white", "yellow", "purple"], maybe: ["orange", "peach", "lemon"] , rate: 1},
+    { id: "family", name: "家族", core: ["brother", "father", "mother", "sister", "uncle", "cousin"], maybe: ["family", "child"] , rate: 1},
+    { id: "job", name: "仕事（職業）", core: ["teacher", "doctor", "nurse", "singer", "artist", "author", "scientist", "judge"], maybe: ["player", "leader", "guide", "volunteer", "king", "queen", "job", "student"] , rate: 1},
+    { id: "guest", name: "お客さん・見に来た人", core: ["customer", "guest", "visitor", "passenger", "audience"], maybe: ["member", "citizen", "neighbor", "people", "friend", "volunteer"] , rate: 1},
+    { id: "season", name: "季節", core: ["spring", "summer", "autumn", "winter"], maybe: ["season", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december", "month", "year"] , rate: 1},
+    { id: "daytime", name: "1日の時間帯", core: ["morning", "evening", "night", "day"], maybe: ["today", "yesterday", "time", "week", "breakfast", "lunch", "dinner", "moment", "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"] , rate: 1},
+    { id: "weather", name: "天気", core: ["rain", "snow", "wind", "sunny", "cloudy", "rainy"], maybe: ["sun", "sky", "cold", "hot", "warm", "weather"] , rate: 1},
+    { id: "play", name: "play のあとに来ることば（〜をする・〜をひく）", core: ["baseball", "soccer", "tennis", "guitar", "piano", "violin"], maybe: ["game", "music", "sport"] , rate: 1},
+    { id: "subject", name: "学校の教科", core: ["english", "science", "history", "music"], maybe: ["subject", "language"] , rate: 1},
+    { id: "house", name: "家の部分", core: ["door", "window", "kitchen", "room"], maybe: ["house", "garden", "table", "chair", "desk", "corner"] , rate: 1},
+    { id: "place", name: "町にある場所（建物・しせつ）", core: ["library", "hospital", "museum", "station", "airport", "restaurant", "theater", "office", "school", "zoo", "market", "store"], maybe: ["park", "shop", "college", "bridge", "house", "garden", "beach", "city", "town", "village", "country", "place", "room", "kitchen"] , rate: 1},
+    { id: "nature", name: "自然の地形（山・川・海など）", core: ["mountain", "river", "ocean", "forest", "island", "beach"], maybe: ["nature", "tree", "park", "garden", "sky", "environment"] , rate: 1},
+    { id: "feeling", name: "気持ち・体のようす", core: ["happy", "hungry", "thirsty", "tired", "excited", "surprised", "nervous", "proud", "afraid", "interested"], maybe: ["kind", "busy", "alone", "good", "great", "nice", "quiet", "love", "feeling", "worry", "sleep", "healthy", "cold", "hot", "warm", "wonderful", "amazing", "excellent", "fantastic"] , rate: 1},
+    { id: "size", name: "大きさ・長さ・高さ", core: ["large", "small", "long", "short", "tall"], maybe: ["size", "great"] , rate: 1},
+    { id: "move", name: "体を動かす動作", core: ["run", "swim", "jump", "walk"], maybe: ["go", "come", "play", "travel", "carry", "exercise", "sport", "arrive", "movement"] , rate: 1},
+    { id: "word", name: "ことばを使う動作（話す・聞く・読む・書く）", core: ["speak", "listen", "read", "write"], maybe: ["study", "learn", "teach", "explain", "describe", "answer", "introduce", "announce", "report", "send"] , rate: 1},
+    { id: "mind", name: "頭や心でする動作（知る・思う）", core: ["believe", "forget", "remember", "know", "imagine", "understand", "decide", "wonder"], maybe: ["worry", "learn", "choose", "dream", "like", "love", "compare", "study", "idea", "memory", "thought"] , rate: 1},
+    { id: "reading", name: "読むもの", core: ["book", "magazine", "newspaper", "letter", "dictionary"], maybe: ["story", "article", "message", "notebook", "report", "picture"] , rate: 1},
+    { id: "body", name: "体の部分", core: ["head", "hand", "eye", "ear", "nose", "mouth", "face", "foot", "leg", "arm", "hair"], maybe: [] , rate: 1},
+    { id: "clothes", name: "身につけるもの（服・ぼうし）", core: ["shirt", "cap", "hat", "jacket", "coat", "skirt", "dress", "sweater", "uniform"], maybe: ["bag", "umbrella", "button", "pocket", "wear"] , rate: 1},
+    { id: "vehicle", name: "乗り物", core: ["bus", "car", "bike", "bicycle", "train", "taxi", "plane", "ship", "boat"], maybe: ["engine", "machine", "travel", "station", "airport", "passenger"] , rate: 1},
+    { id: "tableware", name: "食器（食べるときに使うもの）", core: ["cup", "dish", "fork", "knife", "spoon", "plate", "bowl"], maybe: ["bottle", "table", "kitchen"] , rate: 1},
+    { id: "stationery", name: "筆箱に入れるもの（文ぼう具）", core: ["pen", "pencil", "eraser", "ruler"], maybe: ["notebook", "book", "bag"] , rate: 1},
+    { id: "number", name: "数（0〜10）", core: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], maybe: [] , rate: 1},
+    { id: "weekday", name: "曜日", core: ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"], maybe: ["week", "weekend", "holiday", "today", "yesterday", "day"] , rate: 1},
+    { id: "month", name: "月の名前", core: ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"], maybe: ["month", "year", "holiday", "birthday"] , rate: 1},
+    { id: "wonderful", name: "「すばらしい」という意味のことば", core: ["wonderful", "excellent", "amazing", "fantastic", "great"], maybe: ["nice", "good", "perfect", "special", "interesting", "popular", "famous", "delicious"] , rate: 1},
+    { id: "safety", name: "安全と危険", core: ["danger", "dangerous", "safe", "safety"], maybe: ["protect", "trouble", "problem"] , rate: 1},
     // 反対語は2組ずつ選ぶ。1つの4語グループが「2組の反対語」になる。
-    { id: "opposites", name: "反対の意味の形容詞（2組）", pairs: [["hot", "cold"], ["large", "small"], ["long", "short"], ["new", "old"], ["fast", "slow"], ["easy", "difficult"], ["clean", "dirty"], ["early", "late"], ["same", "different"], ["open", "close"], ["safe", "dangerous"], ["ancient", "modern"]], maybe: ["young", "tall", "warm", "simple", "traditional", "local", "international", "foreign"] },
+    { id: "opposites", name: "反対の意味の形容詞（2組）", pairs: [["hot", "cold"], ["large", "small"], ["long", "short"], ["new", "old"], ["fast", "slow"], ["easy", "difficult"], ["clean", "dirty"], ["early", "late"], ["same", "different"], ["open", "close"], ["safe", "dangerous"], ["ancient", "modern"]], maybe: ["young", "tall", "warm", "simple", "traditional", "local", "international", "foreign"] , rate: 1},
     // 似た意味の名詞を2語ずつ組にする。出題時は完全な組を2組選ぶ。
-    { id: "synonyms", name: "似た意味の名詞（2組）", pairs: [["gift", "present"], ["shop", "store"], ["holiday", "vacation"], ["problem", "trouble"], ["picture", "photo"], ["sea", "ocean"], ["movie", "film"], ["trip", "travel"], ["idea", "thought"]], maybe: ["opinion", "market", "customer", "product", "price", "money", "restaurant", "prize", "weekend", "festival", "camera", "beach", "river", "island", "theater", "story", "audience", "ticket", "journey", "passenger", "airport"] },
+    { id: "synonyms", name: "似た意味の名詞（2組）", pairs: [["gift", "present"], ["shop", "store"], ["holiday", "vacation"], ["problem", "trouble"], ["picture", "photo"], ["sea", "ocean"], ["movie", "film"], ["trip", "travel"], ["idea", "thought"]], maybe: ["opinion", "market", "customer", "product", "price", "money", "restaurant", "prize", "weekend", "festival", "camera", "beach", "river", "island", "theater", "story", "audience", "ticket", "journey", "passenger", "airport"] , rate: 1},
     // 同じ場面で使う語をまとめる。関係が深い語は maybe に置き、別のなかまとの重なりを防ぐ。
-    { id: "event", name: "イベント・大会に関係する語", core: ["festival", "program", "prize", "challenge", "announce"], maybe: ["ticket", "visitor", "audience", "singer", "artist", "theater", "game", "player", "guide", "volunteer"] },
-    { id: "environment", name: "環境を守る活動に関係する語", core: ["recycle", "reduce", "waste", "protect"], maybe: ["environment", "resource", "nature", "natural", "community", "activity", "behavior", "research", "technology"] },
+    { id: "event", name: "イベント・大会に関係する語", core: ["event", "contest", "competition", "tournament", "performance", "ceremony", "stage"], maybe: ["soccer", "tennis", "baseball", "sport", "music", "song", "team", "practice", "club", "game", "player", "ticket", "visitor", "audience", "singer", "artist", "theater", "guide", "volunteer", "program", "prize", "challenge", "announce"] , rate: 0.5},
+    { id: "environment", name: "環境を守る活動に関係する語", core: ["environment", "recycle", "reduce", "waste", "resource", "pollution", "reuse", "protect"], maybe: ["clean", "dirty", "tree", "forest", "river", "ocean", "sea", "water", "nature", "natural", "community", "activity", "behavior", "research", "technology", "park", "beach", "island", "garden", "mountain"] , rate: 0.5},
 
     // ---- つづりのなかま（1つのパズルに1つまで） ----
-    { id: "two", name: "2文字の単語", test: w => w.length === 2 },
-    { id: "double", name: "同じ文字が2つ続く単語", test: w => /(.)\1/.test(w) },
-    { id: "tion", name: "tion で終わる単語", test: w => /tion$/.test(w) },
-    { id: "ly", name: "ly で終わる単語", test: w => /ly$/.test(w) },
+    { id: "two", name: "2文字の単語", test: w => w.length === 2 , rate: 1},
+    { id: "double", name: "同じ文字が2つ続く単語", test: w => /(.)\1/.test(w) , rate: 1},
+    { id: "tion", name: "tion で終わる単語", test: w => /tion$/.test(w) , rate: 1},
+    { id: "ly", name: "ly で終わる単語", test: w => /ly$/.test(w) , rate: 1},
   ];
 
   // 級ごとに使う単語（その級までの単語。むずかしい級の単語を先に選ぶ）
@@ -95,8 +95,8 @@ const BUNDLE = (function () {
     for (let attempt = 0; attempt < 60; attempt++) {
       const chosen = [];
       for (const t of shuffle(THEMES, rnd)) {
-        // 新しい場面テーマが既存テーマの出題機会を押し下げないよう、半分の試行で候補から外す。
-        if ((t.id === "event" || t.id === "environment") && rnd() < 0.5) continue;
+        // 出題率はテーマごとに設定する。通常は1、新しい場面テーマは0.5。
+        if (rnd() >= t.rate) continue;
         if (t.test && chosen.some(c => c.test)) continue;
         const next = [...chosen, t];
         if (next.every(c => eligible(c, next).length >= 4)) chosen.push(t);

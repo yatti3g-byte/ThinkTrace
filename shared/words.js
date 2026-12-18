@@ -575,4 +575,14 @@ const WORDS = [
   { word: "behavior", grade: "3", pos: "名詞", ja: "行動、ふるまい", cefr: "A2" },
   // GroupBundle のなかま（「すばらしい」という意味のことば）のために追加した語
   { word: "fantastic", grade: "3", pos: "形容詞", ja: "すてきな、最高の", cefr: "A2" },
+  // GroupBundleの「イベント・大会」「環境を守る活動」のために追加した語
+  { word: "event", grade: "3", pos: "名詞", ja: "行事、イベント", cefr: "A2" },
+  { word: "contest", grade: "3", pos: "名詞", ja: "コンテスト、競技会", cefr: "A2" },
+  { word: "competition", grade: "3", pos: "名詞", ja: "競争、競技会", cefr: "B1" },
+  { word: "tournament", grade: "3", pos: "名詞", ja: "トーナメント、勝ち抜き大会", cefr: "B1" },
+  { word: "performance", grade: "3", pos: "名詞", ja: "公演、演技、演奏", cefr: "B1" },
+  { word: "ceremony", grade: "3", pos: "名詞", ja: "式典、儀式", cefr: "B1" },
+  { word: "stage", grade: "3", pos: "名詞", ja: "舞台、ステージ", cefr: "A2" },
+  { word: "pollution", grade: "3", pos: "名詞", ja: "汚染、公害", cefr: "B1" },
+  { word: "reuse", grade: "3", pos: "動詞・名詞", ja: "再利用する、再利用", cefr: "B1" },
 ];

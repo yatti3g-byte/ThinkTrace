@@ -96,7 +96,7 @@ const BUNDLE = (function () {
       const chosen = [];
       for (const t of shuffle(THEMES, rnd)) {
         // 出題率はテーマごとに設定する。通常は1、新しい場面テーマは0.5。
-        if (rnd() >= t.rate) continue;
+        if (t.rate < 1 && rnd() < 1 - t.rate) continue;
         if (t.test && chosen.some(c => c.test)) continue;
         const next = [...chosen, t];
         if (next.every(c => eligible(c, next).length >= 4)) chosen.push(t);

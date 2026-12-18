@@ -110,7 +110,7 @@ jobs:
           need index.html "<script src=\"shared/series-nav.js?v=$V\" data-app="
           # 結果画面のキャラクター（shared/mascot.js）は5つのページで読み込む
           for page in $PAGES; do grep -qE "shared/mascot\.js\?v=$V\"" "$page" || { echo "$page に shared/mascot.js がありません"; exit 1; }; done
-          for p in happy sit rest; do [ -f "shared/mascot/$p.webp" ] || { echo "shared/mascot/$p.webp がありません"; exit 1; }; done
+          for p in happy sit rest; do [ -f "shared/mascot/$p.svg" ] || { echo "shared/mascot/$p.svg がありません"; exit 1; }; done
           for page in $PAGES; do
             for f in '<div id="seriesBrand"></div>' 'id="seriesFoot"' '日本英語検定協会の登録商標です' 'rel="icon"' 'rel="manifest"' 'rel="apple-touch-icon"'; do need "$page" "$f"; done
           done

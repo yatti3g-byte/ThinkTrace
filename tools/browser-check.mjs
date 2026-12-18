@@ -109,6 +109,21 @@ async function open(app, view, { blockStorage = false } = {}) {
   return { ctx, page, problems };
 }
 
+// 結果画面のキャラクター（shared/mascot.js）：画像が読みこめて、かざり扱い（alt=""）で、はみ出さない
+async function checkMascot(page, sel, label, pose) {
+  await page.waitForFunction(s => { const i = document.querySelector(s + " img.sd-mascot"); return !!i && i.complete; }, sel, { timeout: 3000 }).catch(() => {});
+  const m = await page.evaluate(s => {
+    const box = document.querySelector(s), img = box && box.querySelector("img.sd-mascot");
+    if (!img) return null;
+    const r = img.getBoundingClientRect();
+    return { visible: !box.hidden && r.height > 0, loaded: img.complete && img.naturalWidth > 0, alt: img.getAttribute("alt"), pose: img.dataset.pose, src: img.getAttribute("src"), left: r.left, right: r.right, vw: innerWidth };
+  }, sel);
+  ok(!!m && m.visible && m.loaded, `${label}：結果画面にキャラクターの画像が出る`);
+  ok(!!m && m.alt === "" && /\/shared\/mascot\/(happy|sit|rest)\.webp\?v=\d+$/.test(m.src), `${label}：キャラクターは版の番号つきで読みこみ、読み上げには出さない（alt=""）`);
+  ok(!!m && m.left >= 0 && m.right <= m.vw, `${label}：キャラクターが画面からはみ出さない`);
+  if (pose) ok(!!m && m.pose === pose, `${label}：結果に合ったポーズ（${pose}）になる（いま: ${m && m.pose}）`);
+}
+
 async function checkLayout(app, page, view) {
   const r = await page.evaluate(() => {
     const brand = document.getElementById("seriesBrand");
@@ -337,6 +352,7 @@ const PLAY = {
     }
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     ok(await page.locator("#sumCard").isVisible(), "ThinkTrace：3問目のあとに結果画面が出る");
+    await checkMascot(page, "#sumMascot", "ThinkTrace", await page.evaluate(() => { const [n, all] = document.querySelector("#sumCard .big").textContent.split("/").map(Number); return StudyDeskMascot.byRate(n / all); }));
     ok(await page.locator("#sumCard [data-share-result]").count() === 1, "ThinkTrace：3問セットの結果画面に共通の結果コピーがある");
     ok((await page.locator("#sumCard").textContent()).includes("おすすめの3問が終わりました"), "ThinkTrace：おすすめ3問のセット終了が明確に表示される");
     ok(await page.locator('#sumCard button[data-mode="rec"]').count() === 1 && await page.locator('#sumCard button[data-mode="rec"]').textContent() === "次のおすすめ3問へ", "ThinkTrace：おすすめ結果に同じ動きのボタンを重ねて出さない");
@@ -434,12 +450,15 @@ const PLAY = {
     const thirdCorrect = await page.evaluate(() => cur().answerIndex);
     await page.click(`[data-choice="${thirdCorrect}"]`); await page.waitForTimeout(200);
     ok(await page.locator("#copyResultBtn").isVisible(), "ThreeStep：おすすめ3問の最後にだけ結果コピーを表示する");
+    ok((await page.textContent("#setEndText")).includes("3問中2問正解"), "ThreeStep：3問の最後に正解数を表示する");
+    await checkMascot(page, "#setMascot", "ThreeStep", "sit");
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__threeStepCopied = text; } } }));
     await page.click("#copyResultBtn"); await page.waitForTimeout(100);
     const copied = await page.evaluate(() => window.__threeStepCopied || "");
     ok(copied.includes("5級・おすすめ3問") && copied.includes("3問中2問正解") && !copied.includes("質問：") && !copied.includes("選んだ答え：") && !copied.includes("正解："), "ThreeStep：コピーは級・3問の正解数だけで、問題文や答えを含めない");
     await page.click("#nextBtn"); await page.waitForTimeout(150);
     ok(await page.locator("#copyResultBtn").isHidden(), "ThreeStep：次のセットでは結果コピーを隠す");
+    ok(await page.locator("#setEnd").isHidden(), "ThreeStep：次のセットではキャラクターと正解数を隠す");
     ok(await page.locator("[data-choice]").count() > 0, "ThreeStep：次の問題に進める");
     // ランダム3問の結果コピーは「ランダム3問」と表記する。
     await page.click('[data-mode="random10"]'); await page.waitForTimeout(150);
@@ -502,6 +521,9 @@ const PLAY = {
     ok(afterPrompt.includes("さっき答えた問題") && afterPrompt.includes("文字目") && afterPrompt.includes("自分の答え：wronganswer"),
       "WordSphere：回答後は見出し・文字の位置・自分の答えが相談文に入る");
     ok(await page.evaluate(() => Study.state().today.n) === before + 1, "WordSphere：まちがえても答えを確定した1文字が今日の学習1回分になる");
+    await page.evaluate(() => endGame("quit")); await page.waitForTimeout(200);
+    ok(await page.locator("#result").isVisible(), "WordSphere：おわると結果画面が出る");
+    await checkMascot(page, "#resMascot", "WordSphere", await page.evaluate(() => StudyDeskMascot.byRate(game.deck.filter(d => d.status === "correct").length / 26)));
   },
   async groupbundle(page) {
     const antonymSamples = await page.evaluate(() => {
@@ -577,6 +599,7 @@ const PLAY = {
     // 4つのなかまを全部見つける
     for (let g = 0; g < 4; g++) { await tap(await groupIdx(g)); await page.click("#submitBtn"); await page.waitForTimeout(150); }
     ok(await page.locator("#solved .group").count() === 4 && await page.locator("#result").isVisible(), "GroupBundle：4つのなかまを見つけるとクリアになる");
+    await checkMascot(page, "#resMascot", "GroupBundle（クリア）", "happy");
     ok(await page.evaluate(() => Study.state().today.n) === 1, "GroupBundle：パズルをクリアしても最初の回答分だけを数える");
     ok(await page.evaluate(() => { const v = Store.read("groupBundleV1", {}); return v.cleared["5"] === 1 && v.played["5"] === 1 && v.daily["5"] === Study.today(); }), "GroupBundle：クリアした数を記録する");
     // 新しいパズルで4回まちがえる → 答えが出ておわる
@@ -589,6 +612,7 @@ const PLAY = {
     }
     await page.waitForTimeout(600);
     ok(await page.locator("#result").isVisible() && await page.locator("#solved .group").count() === 4, "GroupBundle：4回まちがえると、答えが全部出ておわる");
+    await checkMascot(page, "#resMascot", "GroupBundle（1組も見つけずにおわる）", "rest");
     ok(await page.evaluate(() => Study.state().today.n) === 2, "GroupBundle：クリアできなくても、最初の回答で学習1回分だけを数える");
     await page.click("#backBtn");
     ok((await page.textContent("#stats")).includes("クリア 1回") && (await page.textContent("#stats")).includes("遊んだ 2回"), "GroupBundle：はじめの画面に級ごとの記録が出る");
@@ -669,6 +693,9 @@ const PLAY = {
       await page.click("#submitBtn"); await page.waitForTimeout(200);
       ok(await page.evaluate(() => Study.state().today.n) === 2, "WordNexus：正解のラウンドも今日の学習1回分になる");
     }
+    await page.evaluate(() => showFinal()); await page.waitForTimeout(200);
+    ok(await page.locator("#final").isVisible(), "WordNexus：さいごの結果画面が出る");
+    await checkMascot(page, "#finalMascot", "WordNexus", await page.evaluate(() => { const a = s.history.length ? s.total / s.history.length : 0; return a >= 8 ? "happy" : a >= 4 ? "sit" : "rest"; }));
   },
 };
 

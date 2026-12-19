@@ -106,7 +106,7 @@
       q("[data-sui-today]").textContent = s.today.n ? `${s.today.n}回` : "まだ学習していません";
       // キャラクター（shared/mascot.js）：今日学習したらばんざい、まだなら「今日もやろう」の応援。同じポーズなら出し直さない
       const pose = s.today.n ? "happy" : "cheer";
-      q("[data-sui-cheer]").textContent = s.today.n ? "今日の学習、できたね！" : "1問だけでも、連続記録がつながるよ";
+      q("[data-sui-cheer]").textContent = s.today.n ? "今日の学習、できたね！" : "まずは1問、やってみよう！";
       if (root.StudyDeskMascot && lastPose !== pose) { root.StudyDeskMascot.show(q("[data-sui-mascot]"), pose); lastPose = pose; }
       if (s.shields >= s.maxShields) { q("[data-sui-shieldtext]").textContent = "最大の3個まであります"; q("[data-sui-shieldbar]").style.width = "100%"; }
       else { q("[data-sui-shieldtext]").textContent = `学習した日 あと${s.studyDaysPerShield - s.shieldDays}日`; q("[data-sui-shieldbar]").style.width = `${s.shieldDays / s.studyDaysPerShield * 100}%`; }

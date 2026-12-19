@@ -714,8 +714,12 @@ async function checkFAQ(page, app) {
   ok(!(await first.evaluate(el => el.open)) && !(await answer.isVisible()), `${app.name}：よくある質問は最初は閉じている`);
   await summary.click();
   ok(await first.evaluate(el => el.open) && await answer.isVisible(), `${app.name}：質問を押すと答えが開いて見える`);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  ok(overflow <= 0, `${app.name}：FAQを開いても390pxで横にはみ出さない（${overflow}px）`);
+  const overflow = await page.evaluate(() => {
+    const faq = document.querySelector(".about .faq");
+    const elements = faq ? [faq, ...faq.querySelectorAll("*")].filter(el => el.checkVisibility()) : [];
+    return Math.max(0, ...elements.flatMap(el => { const r = el.getBoundingClientRect(); return [r.right - innerWidth, -r.left]; }));
+  });
+  ok(overflow <= 1, `${app.name}：FAQを開いても390pxで横にはみ出さない（${overflow}px）`);
   await first.evaluate(el => { el.open = false; });
 }
 

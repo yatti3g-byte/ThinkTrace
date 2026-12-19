@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../icons/wordsphere-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="WordSphere">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026121903">
+<link rel="stylesheet" href="../shared/base.css?v=2026121904">
 <style>
 
 a{color:var(--blue)}
@@ -75,7 +75,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}.dlg-head h2{margin:0;font-size:16px}.x{border:0;background:#eef2fa;border-radius:50%;width:34px;height:34px;font-weight:800;color:#45536b;flex:none}
 .dlg-body{padding:14px 18px 18px;font-size:13px;color:#45536b}.dlg-body ul{padding-left:0;list-style:none;display:grid;gap:8px;margin:0}.dlg-body li{display:flex;gap:10px;align-items:center}.dot{width:18px;height:18px;border-radius:50%;flex:none}
 
-.about p{margin:0 0 8px}
+
 [hidden]{display:none!important}
 @media(max-width:600px){.app{padding:14px 12px 50px}header{margin-bottom:14px}.hero{padding:22px 20px 20px}.status{margin-bottom:8px}.stage{padding:8px}.ring{width:min(100%,330px)}.node{width:23px;height:23px;font-size:12px}.slots span{width:17px;height:21px;font-size:13px}.core{inset:15%;gap:4px;padding:8px}.core .clue{font-size:16px;line-height:1.25}.feedback{margin:6px 0 2px;min-height:22px}.key{min-height:44px}}
 </style>
@@ -89,7 +89,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
     <button class="pill" id="cardsBtn" aria-label="単語カード">📖 <b data-cards>0</b></button>
     <button class="pill" id="soundBtn" aria-pressed="true" aria-label="効果音">🔊</button>
     <button class="pill" id="voiceBtn" aria-pressed="true" aria-label="答えの英単語を読み上げる">🗣️</button>
-    <button class="pill" id="helpBtn">遊び方</button>
+    <button class="pill" id="helpBtn">使い方</button>
   </div>
 </header>
 
@@ -179,14 +179,28 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
   <h2>WordSphereについて</h2>
   <p>WordSphere（ワードスフィア）は、英検5級・4級・3級の英単語を、日本語の意味から思い出してつづる無料のスペリングクイズです。A〜Zの26文字それぞれについて1語ずつ出ます。Q・X・Y・Z のように、その文字で始まる単語が少ない文字は「その文字を含む単語」も出ます。</p>
   <p>単語はStudyDesk共通の単語リスト（<span id="wordCount"></span>）から出ます。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
+  <h3>こんな人におすすめ</h3>
+  <p>英単語の意味は分かるのにつづりをまちがえる人や、英検の単語をゲーム感覚で覚えたい人、ライティングで正しく書ける単語を増やしたい人に向いています。「今日のチャレンジ」は毎日問題が変わるので、毎日の単語練習にも使えます。</p>
+  <h3>よくある質問</h3>
+  <dl class="faq">
+    <dt>無料ですか？ 登録は必要ですか？</dt><dd>無料で、会員登録もいりません。ページを開けばすぐに始められます。</dd>
+    <dt>スマートフォンでも使えますか？</dt><dd>はい。スマートフォン・タブレット・パソコンのブラウザで使えます。ホーム画面に追加すると、アプリのように開けます。</dd>
+    <dt>学習の記録はどこに保存されますか？</dt><dd>使っているブラウザの中だけに保存され、外には送られません。そのため、別の端末とは記録を共有できません。端末を変えるときは、🔥のボタンの画面にある「記録のバックアップ」を使ってください。</dd>
+    <dt>どの級から始めればいいですか？</dt><dd>受ける級を選ぶのが基本です。むずかしいと感じたら、1つやさしい級から始めましょう。スタート画面で5級・4級・3級を選べます。</dd>
+    <dt>Q・X・Y・Z の単語は？</dt><dd>その文字で始まる単語が少ない文字は、「その文字を含む単語」が出ます。問題に「X を含む」のように出るので、見分けられます。</dd>
+    <dt>英検の公式アプリですか？</dt><dd>いいえ。個人が作った学習アプリで、公益財団法人 日本英語検定協会とは関係ありません。</dd>
+  </dl>
   <p class="ai-consult-note">AIに相談すると、いまの問題と、5つのアプリの保存済み学習記録のまとめを含む相談文を作ります。共有したあと、送る前に共有先で内容を確かめられます。AIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使いましょう。</p>
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
 
-<dialog class="help sd-dialog" id="helpDlg" aria-labelledby="helpTitle">
-  <div class="dlg-head"><h2 id="helpTitle">📖 WordSphereの遊び方</h2><button class="x" data-close aria-label="閉じる">✕</button></div>
+<dialog class="help sd-help sd-dialog" id="helpDlg" aria-labelledby="helpTitle">
+  <div class="dlg-head"><h2 id="helpTitle">📖 WordSphereの使い方</h2><button class="x" data-close aria-label="閉じる">✕</button></div>
   <div class="dlg-body">
+    <h3>やること</h3>
+    <p>日本語の意味を見て、その文字で始まる（または、その文字を含む）英単語をつづります。わからないときは「あとで」で、あとに回せます。</p>
+    <h3>円の色</h3>
     <ul>
       <li><span class="dot" style="background:var(--blue)"></span>いま答える文字</li>
       <li><span class="dot" style="background:#2a3d63"></span>まだ答えていない文字</li>
@@ -195,24 +209,25 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
       <li><span class="dot" style="background:var(--red)"></span>まちがい（答えは結果の画面で確かめられます）</li>
     </ul>
     <p>26文字すべてに答えるか、時間が0になるとおわりです。結果の画面で、全部の単語の意味と発音を確かめられます。</p>
+    <h3>今日の学習</h3>
     <p>答えを入力して「答える」を押すと、1文字につき今日の学習1回分になります。正解・不正解は関係なく、同じ級・文字は1日1回までです。</p>
   </div>
 </dialog>
 
 
-<script src="../shared/store.js?v=2026121903"></script>
-<script src="../shared/ui.js?v=2026121903"></script>
-<script src="../shared/rand.js?v=2026121903"></script>
-<script src="../shared/words.js?v=2026121903"></script>
-<script src="../shared/study.js?v=2026121903"></script>
-<script src="../shared/study-ui.js?v=2026121903"></script>
-<script src="../shared/speech.js?v=2026121903"></script>
-<script src="../shared/sfx.js?v=2026121903"></script>
-<script src="../shared/word-cards.js?v=2026121903"></script>
-<script src="../shared/series-nav.js?v=2026121903" data-app="wordsphere"></script>
-<script src="../shared/ai-consult.js?v=2026121903" data-app="wordsphere"></script>
-<script src="../shared/result-share.js?v=2026121903"></script>
-<script src="../shared/mascot.js?v=2026121903"></script>
+<script src="../shared/store.js?v=2026121904"></script>
+<script src="../shared/ui.js?v=2026121904"></script>
+<script src="../shared/rand.js?v=2026121904"></script>
+<script src="../shared/words.js?v=2026121904"></script>
+<script src="../shared/study.js?v=2026121904"></script>
+<script src="../shared/study-ui.js?v=2026121904"></script>
+<script src="../shared/speech.js?v=2026121904"></script>
+<script src="../shared/sfx.js?v=2026121904"></script>
+<script src="../shared/word-cards.js?v=2026121904"></script>
+<script src="../shared/series-nav.js?v=2026121904" data-app="wordsphere"></script>
+<script src="../shared/ai-consult.js?v=2026121904" data-app="wordsphere"></script>
+<script src="../shared/result-share.js?v=2026121904"></script>
+<script src="../shared/mascot.js?v=2026121904"></script>
 <script>
 const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");

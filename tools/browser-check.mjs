@@ -919,7 +919,7 @@ for (const app of APPS) {
   const go = async p => { await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(300); await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); };
   const isOpen = id => page.evaluate(id => document.getElementById(id).open, id);
   const focused = () => page.evaluate(() => document.activeElement && document.activeElement.id);
-  for (const [name, p, btn, dlg] of [["WordSphere", "sphere/", "helpBtn", "helpDlg"], ["WordNexus", "nexus/", "helpBtn", "helpDlg"], ["GroupBundle", "bundle/", "helpBtn", "helpDlg"], ["ThreeStep", "reading/", "colBtn", "colDlg"]]) {
+  for (const [name, p, btn, dlg] of [["ThinkTrace", "", "helpBtn", "helpDlg"], ["ThreeStep（使い方）", "reading/", "helpBtn", "helpDlg"], ["WordSphere", "sphere/", "helpBtn", "helpDlg"], ["WordNexus", "nexus/", "helpBtn", "helpDlg"], ["GroupBundle", "bundle/", "helpBtn", "helpDlg"], ["ThreeStep", "reading/", "colBtn", "colDlg"]]) {
     await go(p); if (await page.isVisible("#introOk")) await page.click("#introOk");
     await page.focus(`#${btn}`); await page.keyboard.press("Enter"); await page.waitForTimeout(100);
     ok(await isOpen(dlg), `${name}：ボタンでダイアログが開く`);
@@ -932,6 +932,10 @@ for (const app of APPS) {
     const closeBtn = page.locator(`#${dlg} [data-close]`).first();
     if (await closeBtn.count()) { await closeBtn.click(); await page.waitForTimeout(100); ok(!(await isOpen(dlg)), `${name}：閉じるボタンで閉じる`); }
   }
+  await go("reading/"); if (await page.isVisible("#introOk")) await page.click("#introOk");
+  await page.click("#introShow"); await page.waitForTimeout(100);
+  ok(await isOpen("helpDlg"), "ThreeStep：英文の下の「使い方を見る」でも、使い方のダイアログが開く");
+  await page.keyboard.press("Escape"); await page.waitForTimeout(100);
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
   console.log(`  WordSphere・WordNexus・GroupBundle のヘルプ、ThreeStep のカード${failures > f0 ? "" : " ✓"}`);
   await ctx.close();

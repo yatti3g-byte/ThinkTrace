@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../icons/wordnexus-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="WordNexus">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026121903">
+<link rel="stylesheet" href="../shared/base.css?v=2026121904">
 <style>
 
 a{color:var(--blue)}
@@ -77,7 +77,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}.dlg-head h2{margin:0;font-size:16px}.x{border:0;background:#eef2fa;border-radius:50%;width:34px;height:34px;font-weight:800;color:#45536b;flex:none}
 .dlg-body{padding:14px 18px 18px;font-size:13px;color:#45536b}.dlg-body h3{font-size:13px;color:var(--ink);margin:10px 0 4px}.dlg-body ul{margin:0;padding-left:18px;display:grid;gap:4px}
 
-.about p{margin:0 0 8px}
+
 [hidden]{display:none!important}
 </style>
 </head>
@@ -89,7 +89,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
     <button class="pill" id="streakBtn">🔥 <b data-streak>0</b>日 <span aria-hidden="true">·</span> 🛡️ <b data-shields>1</b></button>
     <button class="pill" id="cardsBtn" aria-label="単語カード">📖 <b data-cards>0</b></button>
     <button class="pill" id="soundBtn" aria-pressed="true" aria-label="効果音">🔊</button>
-    <button class="pill" id="helpBtn">遊び方</button>
+    <button class="pill" id="helpBtn">使い方</button>
   </div>
 </header>
 
@@ -178,15 +178,26 @@ dialog.help{width:min(460px,calc(100% - 32px))}
   <h2>WordNexusについて</h2>
   <p>WordNexus（ワードネクサス）は、配られた9枚のアルファベットで、できるだけ長い英単語を作る無料の単語パズルです。WordSphere と共通の単語リストで判定し、ラウンドのあとには、その9枚で作れたいちばん長い単語を、意味と発音つきで確かめられます。</p>
   <p>判定に使う単語は、WordSphere と共通の単語リストにある2〜9文字の<span id="wordCount"></span>です。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
+  <h3>こんな人におすすめ</h3>
+  <p>英単語のつづりに強くなりたい人や、知っている単語を増やしたい人、ちょっとした時間に頭の体操をしたい人に向いています。ラウンドのあとに、その9枚で作れた単語を意味と発音つきで確かめられるので、遊びながら新しい単語に出会えます。</p>
+  <h3>よくある質問</h3>
+  <dl class="faq">
+    <dt>無料ですか？ 登録は必要ですか？</dt><dd>無料で、会員登録もいりません。ページを開けばすぐに始められます。</dd>
+    <dt>スマートフォンでも使えますか？</dt><dd>はい。スマートフォン・タブレット・パソコンのブラウザで使えます。ホーム画面に追加すると、アプリのように開けます。</dd>
+    <dt>学習の記録はどこに保存されますか？</dt><dd>使っているブラウザの中だけに保存され、外には送られません。そのため、別の端末とは記録を共有できません。端末を変えるときは、🔥のボタンの画面にある「記録のバックアップ」を使ってください。</dd>
+    <dt>級は選べますか？</dt><dd>WordNexus は級を選びません。英検5級・4級・3級の単語がまざって出てきます。3級の単語は+2点、4級の単語は+1点のボーナスがあります。</dd>
+    <dt>どんな単語が点になりますか？</dt><dd>共通の単語リストにある2〜9文字の単語です。リストにない文字の並びは点になりません。</dd>
+    <dt>英検の公式アプリですか？</dt><dd>いいえ。個人が作った学習アプリで、公益財団法人 日本英語検定協会とは関係ありません。</dd>
+  </dl>
   <p class="ai-consult-note">AIに相談すると、いまの問題と、5つのアプリの保存済み学習記録のまとめを含む相談文を作ります。共有したあと、送る前に共有先で内容を確かめられます。AIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使いましょう。</p>
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
 
-<dialog class="help sd-dialog" id="helpDlg" aria-labelledby="helpTitle">
-  <div class="dlg-head"><h2 id="helpTitle">📖 WordNexusの遊び方</h2><button class="x" data-close aria-label="閉じる">✕</button></div>
+<dialog class="help sd-help sd-dialog" id="helpDlg" aria-labelledby="helpTitle">
+  <div class="dlg-head"><h2 id="helpTitle">📖 WordNexusの使い方</h2><button class="x" data-close aria-label="閉じる">✕</button></div>
   <div class="dlg-body">
-    <h3>ルール</h3>
+    <h3>やること</h3>
     <ul>
       <li>配られた9枚のアルファベットを1回ずつ使って、英単語を1つ作ります。</li>
       <li>「母音」「子音」を1枚ずつ選ぶか、「おまかせ」で9枚まとめて配ります。「おまかせ」なら、6〜9文字の単語を必ず1つ含み、作れる単語が多い組み合わせを探します。</li>
@@ -205,19 +216,19 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 </dialog>
 
 
-<script src="../shared/store.js?v=2026121903"></script>
-<script src="../shared/ui.js?v=2026121903"></script>
-<script src="../shared/rand.js?v=2026121903"></script>
-<script src="../shared/words.js?v=2026121903"></script>
-<script src="../shared/study.js?v=2026121903"></script>
-<script src="../shared/study-ui.js?v=2026121903"></script>
-<script src="../shared/speech.js?v=2026121903"></script>
-<script src="../shared/sfx.js?v=2026121903"></script>
-<script src="../shared/word-cards.js?v=2026121903"></script>
-<script src="../shared/series-nav.js?v=2026121903" data-app="wordnexus"></script>
-<script src="../shared/ai-consult.js?v=2026121903" data-app="wordnexus"></script>
-<script src="../shared/result-share.js?v=2026121903"></script>
-<script src="../shared/mascot.js?v=2026121903"></script>
+<script src="../shared/store.js?v=2026121904"></script>
+<script src="../shared/ui.js?v=2026121904"></script>
+<script src="../shared/rand.js?v=2026121904"></script>
+<script src="../shared/words.js?v=2026121904"></script>
+<script src="../shared/study.js?v=2026121904"></script>
+<script src="../shared/study-ui.js?v=2026121904"></script>
+<script src="../shared/speech.js?v=2026121904"></script>
+<script src="../shared/sfx.js?v=2026121904"></script>
+<script src="../shared/word-cards.js?v=2026121904"></script>
+<script src="../shared/series-nav.js?v=2026121904" data-app="wordnexus"></script>
+<script src="../shared/ai-consult.js?v=2026121904" data-app="wordnexus"></script>
+<script src="../shared/result-share.js?v=2026121904"></script>
+<script src="../shared/mascot.js?v=2026121904"></script>
 <script>
 const MODES = { standard: { label: "4ラウンド", rounds: 4 }, endless: { label: "エンドレス", rounds: Infinity }, practice: { label: "1ラウンド", rounds: 1 } };
 const VOWELS = "AEIOUAEIOEA".split("");

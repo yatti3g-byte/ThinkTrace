@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../icons/threestep-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="ThreeStep">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=2026121903">
+<link rel="stylesheet" href="../shared/base.css?v=2026121904">
 <style>
 
 a{color:var(--blue)}
@@ -97,7 +97,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .card-acts{display:flex;gap:8px;flex-wrap:wrap}.card-acts .btn{flex:1}
 .kw-btn{cursor:pointer}.kw-btn:hover{border-color:#9db4ef}
 
-.about h3{font-size:13px;color:var(--ink);margin:16px 0 4px}.about p{margin:0}.faq{margin:4px 0 0}.faq dt{font-weight:700;color:var(--ink);margin-top:10px}.faq dd{margin:2px 0 0}
+
 .intro{border:1.5px solid #cbd8fb;background:#f7f9ff;border-radius:14px;padding:16px 18px;margin-bottom:18px}.intro strong{display:block;font-size:14px}.intro ol{margin:10px 0 14px;padding-left:20px;font-size:13px;display:grid;gap:6px}.intro li b{color:var(--blue)}
 .howto{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:11.5px;color:var(--muted);margin:10px 0 0;align-items:center}.howto b{color:#45536b;font-weight:750;white-space:nowrap}.linkbtn{border:0;background:none;padding:0;color:var(--blue);font-weight:700;font-size:11.5px;text-decoration:underline}
 .think-first{background:var(--amberbg);border-radius:10px;padding:9px 12px;font-size:12px;color:#5c4a24;margin-bottom:6px}.reveal{border:1px dashed #b9c6e4;background:#fff;color:var(--blue);border-radius:8px;padding:4px 10px;font-size:11.5px;font-weight:750;margin-top:6px;min-height:30px}
@@ -120,6 +120,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
     <div class="grades" id="grades" role="group" aria-label="級を選ぶ"></div>
     <button class="pill" id="streakBtn" aria-label="連続記録とシールド">🔥 <b data-streak>0</b>日 <span aria-hidden="true">·</span> 🛡️ <b data-shields>1</b></button>
     <button class="pill" id="colBtn" aria-label="英文カード">🏆 <b id="colNum">0</b></button>
+    <button class="pill" id="helpBtn">使い方</button>
   </div>
 </header>
 
@@ -197,8 +198,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 <section class="about" aria-labelledby="aboutTitle">
   <h2 id="aboutTitle">ThreeStepについて</h2>
   <p>ThreeStep（スリーステップ）は、英検5級・4級・3級の長文が苦手な人のための無料リーディング練習です。1回に読むのは3文だけです。読み終えたら内容に関する質問に答え、スラッシュで区切った「意味のまとまり」と和訳で読み直します。音声読み上げで、英語の語順のまま聞いて理解する練習もできます。全100問（5級30問・4級30問・3級40問）を収録しています。</p>
+  <h3>こんな人におすすめ</h3>
+  <p>英検の長文を読むと途中で止まってしまう人や、英語を日本語の順番に並べかえないと読めない人、リスニングで英語の語順のまま聞きとりたい人に向いています。1回3文なので、毎日少しずつ続けられます。</p>
   <h3>よくある質問</h3>
   <dl class="faq">
+    <dt>無料ですか？ 登録は必要ですか？</dt><dd>無料で、会員登録もいりません。ページを開けばすぐに始められます。</dd>
+    <dt>スマートフォンでも使えますか？</dt><dd>はい。スマートフォン・タブレット・パソコンのブラウザで使えます。ホーム画面に追加すると、アプリのように開けます。</dd>
+    <dt>学習の記録はどこに保存されますか？</dt><dd>使っているブラウザの中だけに保存され、外には送られません。そのため、別の端末とは記録を共有できません。端末を変えるときは、🔥のボタンの画面にある「記録のバックアップ」を使ってください。</dd>
     <dt>スラッシュリーディングとは何ですか？</dt><dd>英文を意味のまとまりごとに「/」で区切り、前から順に意味をとる読み方です。日本語の語順に並べかえずに読めるので、長い英文でも止まらずに読み進められます。</dd>
     <dt>どの級から始めればいいですか？</dt><dd>長文が苦手なら、受ける級より1つやさしい級から始めると、読むリズムがつかみやすくなります。画面の右上で切りかえられます。</dd>
     <dt>ThinkTraceとのちがいは？</dt><dd>ThinkTraceは1問ごとに「どこに注目すれば解けるか」を考える練習、ThreeStepは続けて読む量に慣れる練習です。組み合わせて使えます。</dd>
@@ -208,6 +214,25 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
+
+<dialog class="help sd-help sd-dialog" id="helpDlg" aria-labelledby="helpTitle">
+  <div class="dlg-head"><h2 id="helpTitle">📖 ThreeStepの使い方</h2><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div class="dlg-body">
+    <h3>やること</h3>
+    <ol>
+      <li><b>まず英文を読んでみよう。</b>わからない単語があっても大丈夫。最後まで目を通そう。</li>
+      <li><b>質問に答えよう。</b>答えると、答えの手がかりになる文が緑の枠で示されます。</li>
+      <li><b>自分で意味を考えてから、スラッシュと和訳で確かめよう。</b></li>
+    </ol>
+    <h3>音声</h3>
+    <ul class="sd-help-list">
+      <li>「🔊 まとめて聞く」で、英文を続けて聞けます。速さは「ふつう」「ゆっくり」で切りかえられます。</li>
+      <li>英文を押すと、その1文だけ聞けます。</li>
+    </ul>
+    <h3>今日の学習</h3>
+    <p>答えた問題ごとに、正解・不正解に関係なく今日の学習1回分になります。同じ問題は1日1回分までです。正解した問題は、🏆の英文カードになります。</p>
+  </div>
+</dialog>
 
 <dialog class="sd-dialog" id="colDlg" aria-labelledby="colTitle">
   <div class="dlg-head"><div><h2 id="colTitle">🏆 英文カード</h2><p>正解した問題がカードになります。別の日にもう一度正解すると★が増えます。</p></div><button class="x" data-close aria-label="閉じる">✕</button></div>
@@ -234,16 +259,16 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 </dialog>
 
 
-<script src="../shared/store.js?v=2026121903"></script>
-<script src="../shared/ui.js?v=2026121903"></script>
-<script src="../shared/rand.js?v=2026121903"></script>
-<script src="../shared/study.js?v=2026121903"></script>
-<script src="../shared/study-ui.js?v=2026121903"></script>
-<script src="../shared/speech.js?v=2026121903"></script>
-<script src="../shared/series-nav.js?v=2026121903" data-app="threestep"></script>
-<script src="../shared/ai-consult.js?v=2026121903" data-app="threestep"></script>
-<script src="../shared/result-share.js?v=2026121903"></script>
-<script src="../shared/mascot.js?v=2026121903"></script>
+<script src="../shared/store.js?v=2026121904"></script>
+<script src="../shared/ui.js?v=2026121904"></script>
+<script src="../shared/rand.js?v=2026121904"></script>
+<script src="../shared/study.js?v=2026121904"></script>
+<script src="../shared/study-ui.js?v=2026121904"></script>
+<script src="../shared/speech.js?v=2026121904"></script>
+<script src="../shared/series-nav.js?v=2026121904" data-app="threestep"></script>
+<script src="../shared/ai-consult.js?v=2026121904" data-app="threestep"></script>
+<script src="../shared/result-share.js?v=2026121904"></script>
+<script src="../shared/mascot.js?v=2026121904"></script>
 <script src="questions.js"></script>
 <script src="thinktrace-links.js"></script>
 <script>
@@ -648,7 +673,8 @@ $("speedBtn").onclick = () => { st.slow = !st.slow; save(); renderStatus(); };
 $("slashBtn").onclick = () => { st.slash = !st.slash; save(); renderStatus(); renderChunks(); };
 $("transBtn").onclick = () => { st.transAlways = !st.transAlways; save(); renderStatus(); renderChunks(); };
 $("introOk").onclick = () => { st.introSeen = true; save(); $("intro").hidden = true; $("sents").querySelector(".sent").focus(); };
-$("introShow").onclick = () => { $("intro").hidden = false; $("intro").scrollIntoView({ behavior: "smooth", block: "center" }); };
+$("introShow").onclick = () => UI.open("helpDlg");
+$("helpBtn").onclick = () => UI.open("helpDlg");
 $("nextBtn").onclick = next;
 $("copyResultBtn").onclick = () => {
   if (!["recommended", "random10"].includes(mode) || setAnswered !== 3) return;

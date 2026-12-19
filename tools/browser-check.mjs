@@ -27,7 +27,7 @@ try { ({ chromium } = await import("playwright")); } catch (e) { try { ({ chromi
 } }
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".xml": "application/xml", ".txt": "text/plain" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".xml": "application/xml", ".txt": "text/plain" };
 
 // リポジトリのルートをそのまま配る小さなサーバー（GitHub Pages と同じく /ThinkTrace/ の下に置く）
 const BASE = "/ThinkTrace/";
@@ -119,7 +119,7 @@ async function checkMascot(page, sel, label, pose) {
     return { visible: !box.hidden && r.height > 0, loaded: img.complete && img.naturalWidth > 0, alt: img.getAttribute("alt"), pose: img.dataset.pose, src: img.getAttribute("src"), left: r.left, right: r.right, vw: innerWidth };
   }, sel);
   ok(!!m && m.visible && m.loaded, `${label}：結果画面にキャラクターの画像が出る`);
-  ok(!!m && m.alt === "" && /\/shared\/mascot\/(happy|sit|rest)\.svg\?v=\d+$/.test(m.src), `${label}：キャラクターは版の番号つきで読みこみ、読み上げには出さない（alt=""）`);
+  ok(!!m && m.alt === "" && /\/shared\/mascot\/(happy|sit|cheer)\.webp\?v=\d+$/.test(m.src), `${label}：キャラクターは版の番号つきで読みこみ、読み上げには出さない（alt=""）`);
   ok(!!m && m.left >= 0 && m.right <= m.vw, `${label}：キャラクターが画面からはみ出さない`);
   if (pose) ok(!!m && m.pose === pose, `${label}：結果に合ったポーズ（${pose}）になる（いま: ${m && m.pose}）`);
 }
@@ -612,7 +612,7 @@ const PLAY = {
     }
     await page.waitForTimeout(600);
     ok(await page.locator("#result").isVisible() && await page.locator("#solved .group").count() === 4, "GroupBundle：4回まちがえると、答えが全部出ておわる");
-    await checkMascot(page, "#resMascot", "GroupBundle（1組も見つけずにおわる）", "rest");
+    await checkMascot(page, "#resMascot", "GroupBundle（1組も見つけずにおわる）", "cheer");
     ok(await page.evaluate(() => Study.state().today.n) === 2, "GroupBundle：クリアできなくても、最初の回答で学習1回分だけを数える");
     await page.click("#backBtn");
     ok((await page.textContent("#stats")).includes("クリア 1回") && (await page.textContent("#stats")).includes("遊んだ 2回"), "GroupBundle：はじめの画面に級ごとの記録が出る");
@@ -695,7 +695,7 @@ const PLAY = {
     }
     await page.evaluate(() => showFinal()); await page.waitForTimeout(200);
     ok(await page.locator("#final").isVisible(), "WordNexus：さいごの結果画面が出る");
-    await checkMascot(page, "#finalMascot", "WordNexus", await page.evaluate(() => { const a = s.history.length ? s.total / s.history.length : 0; return a >= 8 ? "happy" : a >= 4 ? "sit" : "rest"; }));
+    await checkMascot(page, "#finalMascot", "WordNexus", await page.evaluate(() => { const a = s.history.length ? s.total / s.history.length : 0; return a >= 8 ? "happy" : a >= 4 ? "sit" : "cheer"; }));
   },
 };
 

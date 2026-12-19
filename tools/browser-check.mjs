@@ -116,11 +116,15 @@ async function checkMascot(page, sel, label, pose) {
     const box = document.querySelector(s), img = box && box.querySelector("img.sd-mascot");
     if (!img) return null;
     const r = img.getBoundingClientRect();
-    return { visible: !box.hidden && r.height > 0, loaded: img.complete && img.naturalWidth > 0, alt: img.getAttribute("alt"), pose: img.dataset.pose, src: img.getAttribute("src"), left: r.left, right: r.right, vw: innerWidth };
+    const head = box.closest(".sd-result-head"), text = head && head.querySelector(".sd-result-text");
+    const t = text && text.getBoundingClientRect();
+    const beside = !!t && t.left >= r.right - 1 && t.top < r.bottom && t.bottom > r.top;
+    return { beside, visible: !box.hidden && r.height > 0, loaded: img.complete && img.naturalWidth > 0, alt: img.getAttribute("alt"), pose: img.dataset.pose, src: img.getAttribute("src"), left: r.left, right: r.right, vw: innerWidth };
   }, sel);
   ok(!!m && m.visible && m.loaded, `${label}：結果画面にキャラクターの画像が出る`);
   ok(!!m && m.alt === "" && /\/shared\/mascot\/(happy|sit|cheer)\.webp\?v=\d+$/.test(m.src), `${label}：キャラクターは版の番号つきで読みこみ、読み上げには出さない（alt=""）`);
   ok(!!m && m.left >= 0 && m.right <= m.vw, `${label}：キャラクターが画面からはみ出さない`);
+  ok(!!m && m.beside, `${label}：キャラクターは結果の文の横にならぶ（上に大きく置かない）`);
   if (pose) ok(!!m && m.pose === pose, `${label}：結果に合ったポーズ（${pose}）になる（いま: ${m && m.pose}）`);
 }
 

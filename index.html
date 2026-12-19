@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="./icons/thinktrace-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="ThinkTrace">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="shared/base.css?v=20261219">
+<link rel="stylesheet" href="shared/base.css?v=2026121902">
 <style>
 
 .app{max-width:1120px;margin:auto;padding:22px 24px 60px}
@@ -46,7 +46,7 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 .method-title{font-size:14px;font-weight:800;margin:22px 0 4px}.method-help{font-size:11px;color:var(--muted);margin:0 0 12px}.methods{display:grid;gap:8px}.method{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;text-align:left;color:var(--ink);font-size:12.5px;line-height:1.55;min-height:44px}.method:hover:not(:disabled){border-color:#9db4ef;background:#fbfcff}.method.selected{border:1.5px solid var(--blue);background:#f3f6ff}.method.best{border:1.5px solid #7fcca5;background:var(--greenbg)}.method:disabled{cursor:default}.radio{width:16px;height:16px;border:1.5px solid #b9c3d2;border-radius:50%;flex:0 0 16px;margin-top:2px}.method.selected .radio{border:5px solid var(--blue)}.method.best .radio{border:5px solid var(--green)}
 .method-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}.feedback{display:none;border-radius:12px;padding:15px;margin-top:15px;font-size:12.5px}.feedback.show{display:block}.feedback.good{background:var(--greenbg);border:1px solid #ccebd9}.feedback.neutral{background:var(--amberbg);border:1px solid #f3dfb6}.feedback strong{display:block;margin-bottom:5px}.feedback p{margin:5px 0}.feedback .answer{font-size:14px;font-weight:800;margin-top:9px}.next-row{display:none;justify-content:flex-end;margin-top:14px}.next-row.show{display:flex}
 .side-card{height:max-content}.side-card h3{margin-bottom:7px}.side-card p{font-size:11px;color:var(--muted);margin:0 0 13px}.skill-label{display:flex;justify-content:space-between;gap:8px;font-size:11px;margin:12px 0 6px}.skill-label span:last-child{color:var(--muted);white-space:nowrap}.side-note{margin-top:14px;padding:12px;background:#f7f8fb;border-radius:11px;color:var(--muted);font-size:10.5px}.dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.dots i{width:14px;height:6px;border-radius:3px;background:#e3e8f0}.dots i.good{background:var(--green)}.dots i.neutral{background:#d69a35}.dots i.now{background:var(--blue)}
-.summary h3{font-size:18px;margin:0 0 6px}.summary .big{font-size:40px;font-weight:800;line-height:1.1;margin:10px 0}.sum-list{margin:14px 0;display:grid;gap:6px}.sum-item{display:flex;justify-content:space-between;gap:10px;font-size:12px;border-top:1px solid #f0f2f6;padding-top:7px}.sum-actions{display:flex;gap:8px;flex-wrap:wrap}
+.summary h3{font-size:18px;margin:0 0 6px}.summary .sd-result-head .big{margin:0 0 4px}.summary .sd-result-head p{margin:0}.summary .big{font-size:40px;font-weight:800;line-height:1.1;margin:10px 0}.sum-list{margin:14px 0;display:grid;gap:6px}.sum-item{display:flex;justify-content:space-between;gap:10px;font-size:12px;border-top:1px solid #f0f2f6;padding-top:7px}.sum-actions{display:flex;gap:8px;flex-wrap:wrap}
 .map-intro{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0;flex-wrap:wrap}.legend{display:flex;gap:12px;flex-wrap:wrap}.legend span{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.dot.green{background:var(--green)}.dot.blue{background:var(--blue)}.dot.teal{background:#5bb38c;box-shadow:inset 0 0 0 2px #fff;outline:1.5px solid var(--green)}.dot.amber{background:#d69a35}.dot.gray{background:#b6bfcc}.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.map-card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.map-card h3{margin:0 0 4px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}.map-card>p{margin:0 0 12px;font-size:10px;color:var(--muted)}.map-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;border-top:1px solid #f0f2f6;padding:10px 4px;font-size:11.5px;width:100%;background:none;text-align:left;color:var(--ink);min-height:40px}.map-item:hover{background:#f8faff}.map-item small{color:var(--muted);margin-left:6px}.status{white-space:nowrap;font-size:9.5px;border-radius:99px;padding:4px 7px;background:#f0f2f5;color:#7a8595}.status.mastered{background:var(--greenbg);color:var(--green)}.status.review{background:var(--amberbg);color:var(--amber)}.status.candidate{background:#fff;color:var(--green);box-shadow:inset 0 0 0 1px #8fd0b0}.status.learning{background:var(--blue2);color:var(--blue)}.cat-start{border:0;background:var(--blue2);color:var(--blue);font-size:10px;font-weight:800;border-radius:99px;padding:5px 10px}
 .grades{display:flex;background:#e9edf5;border-radius:99px;padding:3px;gap:2px}.grade{border:0;background:none;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:32px}.grade.active{background:var(--navy);color:#fff}
 .gtheme{background:white;border:1px solid var(--line);border-radius:15px;padding:14px 16px;margin:0 0 14px;font-size:12px;color:#45536b}.gtheme b{color:var(--ink)}
@@ -260,15 +260,15 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
   </div>
 </dialog>
 
-<script src="shared/store.js?v=20261219"></script>
-<script src="shared/ui.js?v=20261219"></script>
-<script src="shared/rand.js?v=20261219"></script>
-<script src="shared/study.js?v=20261219"></script>
-<script src="shared/study-ui.js?v=20261219"></script>
-<script src="shared/series-nav.js?v=20261219" data-app="thinktrace"></script>
-<script src="shared/ai-consult.js?v=20261219" data-app="thinktrace"></script>
-<script src="shared/result-share.js?v=20261219"></script>
-<script src="shared/mascot.js?v=20261219"></script>
+<script src="shared/store.js?v=2026121902"></script>
+<script src="shared/ui.js?v=2026121902"></script>
+<script src="shared/rand.js?v=2026121902"></script>
+<script src="shared/study.js?v=2026121902"></script>
+<script src="shared/study-ui.js?v=2026121902"></script>
+<script src="shared/series-nav.js?v=2026121902" data-app="thinktrace"></script>
+<script src="shared/ai-consult.js?v=2026121902" data-app="thinktrace"></script>
+<script src="shared/result-share.js?v=2026121902"></script>
+<script src="shared/mascot.js?v=2026121902"></script>
 <script>
 const RAW5=[
 // ===== 文法を見抜く力 =====
@@ -989,7 +989,7 @@ function showSummary(){
  $("qCard").hidden=true;$("emptyCard").hidden=true;const c=$("sumCard");c.hidden=false;
  const n=sess.res.filter(Boolean).length,skills=[...new Set(sess.list.map(q=>q.s))];
  $("qCounter").textContent="おつかれさま！";
- c.innerHTML=`<div class="sd-mascot-box" id="sumMascot" hidden></div><h3>${esc(sess.title)}${sess.mode==="rec"?"の3問が終わりました":"の結果"}</h3><p class="subtle">${sess.list.length}問のうち、いちばん良い考え方を選べた問題の数です。</p><div class="big">${n} / ${sess.list.length}</div>
+ c.innerHTML=`<h3>${esc(sess.title)}${sess.mode==="rec"?"の3問が終わりました":"の結果"}</h3><div class="sd-result-head start"><div class="sd-mascot-box" id="sumMascot" hidden></div><div class="sd-result-text"><div class="big">${n} / ${sess.list.length}</div><p class="subtle">${sess.list.length}問のうち、いちばん良い考え方を選べた問題の数です。</p></div></div>
  <div class="sum-list">${skills.map(s=>`<div class="sum-item"><span>${esc(s)}</span><span class="status ${statusOf(s)}">${LABEL[statusOf(s)]}</span></div>`).join("")}</div>
  ${sess.traps.length?`<div class="sum-traps"><h4>今回ひっかかったパターン</h4>${habitList(sess.traps.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{}))}</div>`:""}
  <div class="sum-actions">${missed().length?`<button class="btn" data-mode="miss">まちがえた問題を復習する（${missed().length}）</button>`:""}<button class="btn${missed().length?" secondary":""}" data-mode="rec">次のおすすめ3問へ</button>${["rec","rand"].includes(sess.mode)?"":`<button class="btn secondary" data-mode="${esc(sess.mode)}">${sess.mode.startsWith("card:")?"この問題をもう一度":"同じ範囲をもう一度"}</button>`}<button class="btn secondary" data-share-result>📋 結果をコピー</button><button class="btn ghost" data-go="home">今日はここまで</button></div>`;

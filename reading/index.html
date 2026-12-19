@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../icons/threestep-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="ThreeStep">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=20261219">
+<link rel="stylesheet" href="../shared/base.css?v=2026121902">
 <style>
 
 a{color:var(--blue)}
@@ -67,7 +67,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .chunk{background:#f7f8fb;border-radius:10px;padding:10px 12px;margin-top:6px}.chunk p{margin:0}.chunk .en{font-family:Georgia,"Noto Serif JP",serif;font-size:15.5px;line-height:1.6}.chunk .en .sl{color:var(--blue);font-weight:800;margin:0 4px;font-family:Inter,sans-serif}.chunk .ja{font-size:12px;color:var(--muted);margin-top:3px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);background:#fafbfc;border-radius:99px;padding:4px 10px;font-size:11px;color:#45536b}.kw{background:#f7f9ff;border-color:#e4eaff}.kw b{color:var(--blue);margin-right:6px}
 .fb-foot{padding:12px 16px;background:#f7f8fb;border-top:1px solid var(--line)}
-.set-end{text-align:center;margin:0 0 12px}.set-end p{margin:0;font-weight:800}.set-end small{display:block;color:var(--muted);font-weight:600}
+.set-end{margin:0 0 12px}.set-end[hidden]{display:none}.set-end .sd-mascot{height:72px}.set-end b{display:block;font-size:16px}.set-end span{color:var(--muted);font-size:13px;font-weight:700}
 .side{display:grid;gap:16px}.side .card{padding:18px}
 .selection-card{padding:15px 18px;margin-bottom:14px}
 .selection-card .mode-label{margin:0 0 8px}
@@ -180,7 +180,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
       </div>
       <div class="fb-step"><h4>カギになる単語</h4><div class="chips" id="keywords"></div></div>
       <div class="fb-step"><h4>文法のポイント</h4><div class="chips" id="grammar"></div><div class="thinktrace-links" id="grammarLinks"></div></div>
-      <div class="fb-foot"><div class="set-end" id="setEnd" hidden><div class="sd-mascot-box" id="setMascot" hidden></div><p id="setEndText"></p></div><button class="btn secondary" id="copyResultBtn" hidden>📋 結果をコピー</button><button class="btn big" id="nextBtn">次の問題へ →</button></div>
+      <div class="fb-foot"><div class="set-end sd-result-head" id="setEnd" hidden><div class="sd-mascot-box" id="setMascot" hidden></div><div class="sd-result-text" id="setEndText"></div></div><button class="btn secondary" id="copyResultBtn" hidden>📋 結果をコピー</button><button class="btn big" id="nextBtn">次の問題へ →</button></div>
     </div>
   </section>
 
@@ -234,16 +234,16 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 </dialog>
 
 
-<script src="../shared/store.js?v=20261219"></script>
-<script src="../shared/ui.js?v=20261219"></script>
-<script src="../shared/rand.js?v=20261219"></script>
-<script src="../shared/study.js?v=20261219"></script>
-<script src="../shared/study-ui.js?v=20261219"></script>
-<script src="../shared/speech.js?v=20261219"></script>
-<script src="../shared/series-nav.js?v=20261219" data-app="threestep"></script>
-<script src="../shared/ai-consult.js?v=20261219" data-app="threestep"></script>
-<script src="../shared/result-share.js?v=20261219"></script>
-<script src="../shared/mascot.js?v=20261219"></script>
+<script src="../shared/store.js?v=2026121902"></script>
+<script src="../shared/ui.js?v=2026121902"></script>
+<script src="../shared/rand.js?v=2026121902"></script>
+<script src="../shared/study.js?v=2026121902"></script>
+<script src="../shared/study-ui.js?v=2026121902"></script>
+<script src="../shared/speech.js?v=2026121902"></script>
+<script src="../shared/series-nav.js?v=2026121902" data-app="threestep"></script>
+<script src="../shared/ai-consult.js?v=2026121902" data-app="threestep"></script>
+<script src="../shared/result-share.js?v=2026121902"></script>
+<script src="../shared/mascot.js?v=2026121902"></script>
 <script src="questions.js"></script>
 <script src="thinktrace-links.js"></script>
 <script>
@@ -436,7 +436,7 @@ function answer(choice) {
   // 3問のまとまりのさいご：結果とキャラクター（8割以上は笑顔、5割以上はおすわり、それより下は「またやろう」の応援）
   $("setEnd").hidden = !setEnd;
   if (setEnd) {
-    $("setEndText").textContent = `${list.length}問おわり！ ${list.length}問中${setCorrect}問正解`;
+    $("setEndText").innerHTML = `<b>${list.length}問おわり！</b><span>${list.length}問中${setCorrect}問正解</span>`;
     StudyDeskMascot.show($("setMascot"), StudyDeskMascot.byRate(setCorrect / list.length));
   }
   const wasMissed = isMissed(q.id), before = stars(q.id);

@@ -5,7 +5,6 @@
 //   CHROME=/usr/bin/google-chrome node tools/make-ogp.mjs   # 入っている Chrome を使うとき
 // 出力: icons/ogp-<アプリのid>.png（ページの og:image が指す。tools/check-brand.mjs が大きさを確かめる）
 // アプリ名・一言説明・ロゴは shared/series-nav.js から読むので、名前や説明を変えたら、これを実行し直して画像も作り直す。
-// 右下に結果画面と同じ子犬のキャラクター（shared/mascot/happy.webp）を入れる。名前は書かない。
 // 文字は Noto Sans CJK JP（日本語のフォント）で書く。入っていないと別のフォントになるので、画像を目で確かめる。
 import fs from "node:fs";
 import vm from "node:vm";
@@ -22,7 +21,6 @@ try { ({ chromium } = await import("playwright")); } catch (e) { try { ({ chromi
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const nav = fs.readFileSync(path.join(root, "shared/series-nav.js"), "utf8");
 const W = 1200, H = 630;
-const mascot = `data:image/webp;base64,${fs.readFileSync(path.join(root, "shared/mascot/happy.webp")).toString("base64")}`;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 // shared/series-nav.js をそのまま動かして、アプリ名・一言説明・ロゴを取り出す（画面の部品は作らない）
@@ -45,14 +43,11 @@ body{background:#f4f6fa;color:#172238;font-family:"Noto Sans CJK JP","Noto Sans 
 .desc{font-size:36px;font-weight:700;line-height:1.45;margin:0 0 30px;word-break:auto-phrase;text-wrap:balance}
 .chips{display:flex;gap:14px;flex-wrap:wrap}
 .chips span{font-size:28px;font-weight:700;color:#315fce;background:#eaf0ff;border-radius:999px;padding:8px 22px}
-.url{position:absolute;left:56px;bottom:34px;font-size:22px;color:#68758a;margin:0}
-.card{padding:0 280px 0 56px;gap:40px}
-.chips{flex-wrap:nowrap}.chips span{font-size:24px;padding:6px 18px;white-space:nowrap}
-.mascot{position:absolute;right:34px;bottom:26px;height:300px;width:auto}
-</style></head><body><div class="card"><div class="logo">${SeriesNav.logo(app.tile, 200)}</div><div class="text">
+.url{position:absolute;left:64px;bottom:34px;font-size:22px;color:#68758a;margin:0}
+</style></head><body><div class="card"><div class="logo">${SeriesNav.logo(app.tile, 260)}</div><div class="text">
 <p class="series">StudyDesk</p><p class="name">${esc(app.name)}</p><p class="desc">${esc(app.desc)}</p>
 <div class="chips"><span>英検®5級・4級・3級</span><span>無料・登録不要</span></div></div>
-<p class="url">yatti3g-byte.github.io/ThinkTrace/${esc(app.path)}</p><img class="mascot" src="${mascot}" alt=""></div>
+<p class="url">yatti3g-byte.github.io/ThinkTrace/${esc(app.path)}</p></div>
 </body></html>`;
 
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});

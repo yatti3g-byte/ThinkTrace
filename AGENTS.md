@@ -22,7 +22,7 @@
   - 保存データの形を変えるときは、古い形を新しい形に直す処理とテストを入れる。
   - 公開した問題の id を消さない・変えない。
 - **SNS投稿用の結果コピーは共通部品を使う。** 5アプリの結果画面では `StudyDeskResultShare.copy({ app, result })` を使い、アプリごとのコピー処理を重複させない。
-- **結果画面のキャラクターは共通部品を使う。** `StudyDeskMascot.show(要素, ポーズ)`（`shared/mascot.js`）で出し、結果の見出しや点数の横に `sd-result-head` でならべる（上に大きく置かない）。名前は画面に出さない。画像（`shared/mascot/`）を変えたら版の番号を上げる。
+- **結果画面のキャラクターは共通部品を使う。** `StudyDeskMascot.show(要素, ポーズ)`（`shared/mascot.js`）で出し、結果の見出し・点数・ひとことの横に `sd-result-head` でならべる（上に大きく置かない）。名前は画面に出さない。画像（`shared/mascot/`）を変えたら版の番号を上げる。
 - **`shared/` を変えたら、版の番号を上げる。** すべてのページの `?v=` と `sw.js` の `VERSION` を、同じ新しい番号にする。
 - **ビルドも外部ライブラリも使わない**（CDN も使わない）。`package.json` や `node_modules/` はコミットしない。開発の道具の Playwright（`tools/browser-check.mjs`・`tools/make-ogp.mjs`）だけは例外。
 - **SNS 用の画像は `node tools/make-ogp.mjs` で作る。** アプリ名・一言説明・ロゴを変えたら、画像も作り直す（手で描かない）。

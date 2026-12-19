@@ -70,7 +70,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .study-note{font-size:12px;margin:12px 0 0;color:var(--muted)}.study-note.ok{color:var(--green);font-weight:750}
 .res-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
 /* 最終結果 */
-.final{text-align:center}.final .total{font-size:56px;font-weight:800;color:var(--blue);line-height:1.1;font-variant-numeric:tabular-nums}.final .comment{font-weight:750;margin:6px 0 0}
+.final{text-align:center}.final .total{font-size:56px;font-weight:800;color:var(--blue);line-height:1.1;font-variant-numeric:tabular-nums}.final .comment{font-weight:750;margin:0}.final-head{margin-top:10px}
 .history{display:grid;gap:6px;margin:16px 0 0;text-align:left}.hist{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}.hist b{font-family:Georgia,serif}.hist small{color:var(--muted)}
 .final-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 dialog.help{width:min(460px,calc(100% - 32px))}
@@ -165,8 +165,9 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 <section id="final" hidden>
   <div class="card final">
     <div class="subtle" style="font-weight:800;letter-spacing:.08em">🏆 さいごの結果</div>
-    <div class="sd-result-head"><div class="sd-mascot-box" id="finalMascot" hidden></div><div class="sd-result-text"><span class="total" id="finalTotal">0</span><span class="subtle"> 点</span></div></div>
-    <p class="comment" id="finalComment"></p>
+    <div class="total" id="finalTotal">0</div>
+    <div class="subtle">点</div>
+    <div class="sd-result-head final-head"><div class="sd-mascot-box" id="finalMascot" hidden></div><div class="sd-result-text"><p class="comment" id="finalComment"></p></div></div>
     <p class="subtle" id="finalBest"></p>
     <div class="history" id="history"></div>
     <div class="final-acts"><button class="btn secondary" id="copyBtn">📋 結果をコピー</button><button class="btn" id="againBtn">もう一度あそぶ</button></div>

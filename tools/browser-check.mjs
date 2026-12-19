@@ -705,6 +705,20 @@ const PLAY = {
   },
 };
 
+async function checkFAQ(page, app) {
+  const faq = page.locator(".about .faq");
+  const first = faq.locator("details").first();
+  const summary = first.locator("summary");
+  const answer = first.locator("p");
+  ok(await faq.count() === 1 && await first.count() > 0, `${app.name}：よくある質問が1問ずつ details で並ぶ`);
+  ok(!(await first.evaluate(el => el.open)) && !(await answer.isVisible()), `${app.name}：よくある質問は最初は閉じている`);
+  await summary.click();
+  ok(await first.evaluate(el => el.open) && await answer.isVisible(), `${app.name}：質問を押すと答えが開いて見える`);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  ok(overflow <= 0, `${app.name}：FAQを開いても390pxで横にはみ出さない（${overflow}px）`);
+  await first.evaluate(el => { el.open = false; });
+}
+
 for (const app of APPS) {
   console.log(`${app.name}（/${app.path}）`);
   for (const view of VIEWS) {
@@ -712,6 +726,7 @@ for (const app of APPS) {
     const { ctx, page, problems } = await open(app, view);
     await checkLayout(app, page, view);
     if (view.isMobile) {
+      await checkFAQ(page, app);
       try { await PLAY[app.id](page); } catch (e) { ok(false, `${app.name}：基本の操作ができる（${e.message.split("\n")[0]}）`); }
       ok((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "操作のあとも横にはみ出さない");
     }

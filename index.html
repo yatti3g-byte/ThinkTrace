@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="./icons/thinktrace-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="ThinkTrace">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="shared/base.css?v=2026121904">
+<link rel="stylesheet" href="shared/base.css?v=2026121905">
 <style>
 
 .app{max-width:1120px;margin:auto;padding:22px 24px 60px}
@@ -162,10 +162,7 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
       <div class="habits" id="habits" hidden></div>
     </div>
     <div class="card">
-      <h3>学習の進め方</h3>
-      <div style="font-size:12px;font-weight:750;margin:15px 0 4px">01　英文と答えの候補を読む</div><div class="subtle">本番の試験と同じように、英文と答えの候補を読みます。</div>
-      <div style="font-size:12px;font-weight:750;margin:15px 0 4px">02　考え方を選ぶ</div><div class="subtle">どこに注目すれば答えが分かるかを選びます。</div>
-      <div style="font-size:12px;font-weight:750;margin:15px 0 4px">03　ふり返る</div><div class="subtle">いちばん良い考え方と、自分が選んだ考え方のちがいを確かめます。</div>
+      <h3>学習の記録</h3>
       <div class="side-note">学習の記録はこのブラウザの中だけに保存され、外には送られません。</div>
       <button class="btn ghost" id="resetBtn" style="width:100%;margin-top:12px">学習の記録を消す</button>
     </div>
@@ -231,14 +228,14 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
   <h3>こんな人におすすめ</h3>
   <p>はじめて英検を受ける中学生や、文法問題をなんとなくで解いてしまう人、まちがえた理由が分からないまま次に進んでしまう人に向いています。1回3問なので、家での勉強や授業の復習、スキマ時間のスマホ学習にも使えます。</p>
   <h3>よくある質問</h3>
-  <dl class="faq">
-    <dt>無料ですか？ 登録は必要ですか？</dt><dd>無料で、会員登録もいりません。ページを開けばすぐに始められます。</dd>
-    <dt>スマートフォンでも使えますか？</dt><dd>はい。スマートフォン・タブレット・パソコンのブラウザで使えます。ホーム画面に追加すると、アプリのように開けます。</dd>
-    <dt>学習の記録はどこに保存されますか？</dt><dd>使っているブラウザの中だけに保存され、外には送られません。そのため、別の端末とは記録を共有できません。端末を変えるときは、🔥のボタンの画面にある「記録のバックアップ」を使ってください。</dd>
-    <dt>どの級から始めればいいですか？</dt><dd>中学1年生のレベルなら5級、中学2年生なら4級、中学3年生なら3級が目安です。画面の右上で切りかえられます。</dd>
-    <dt>長文の読み取りを練習したいときは？</dt><dd>同じStudyDeskのアプリ「ThreeStep」で、1回3文の短い英文を、スラッシュと音声で読む練習ができます。ページのいちばん下のアプリ一覧から開けます。</dd>
-    <dt>英検の公式アプリですか？</dt><dd>いいえ。個人が作った学習アプリで、公益財団法人 日本英語検定協会とは関係ありません。</dd>
-  </dl>
+  <div class="faq">
+    <details><summary>無料ですか？ 登録は必要ですか？</summary><p>無料で、会員登録もいりません。ページを開けばすぐに始められます。</p></details>
+    <details><summary>スマートフォンでも使えますか？</summary><p>はい。スマートフォン・タブレット・パソコンのブラウザで使えます。ホーム画面に追加すると、アプリのように開けます。</p></details>
+    <details><summary>学習の記録はどこに保存されますか？</summary><p>使っているブラウザの中だけに保存され、外には送られません。そのため、別の端末とは記録を共有できません。端末を変えるときは、🔥のボタンの画面にある「記録のバックアップ」を使ってください。</p></details>
+    <details><summary>どの級から始めればいいですか？</summary><p>中学1年生のレベルなら5級、中学2年生なら4級、中学3年生なら3級が目安です。画面の右上で切りかえられます。</p></details>
+    <details><summary>長文の読み取りを練習したいときは？</summary><p>同じStudyDeskのアプリ「ThreeStep」で、1回3文の短い英文を、スラッシュと音声で読む練習ができます。ページのいちばん下のアプリ一覧から開けます。</p></details>
+    <details><summary>英検の公式アプリですか？</summary><p>いいえ。個人が作った学習アプリで、公益財団法人 日本英語検定協会とは関係ありません。</p></details>
+  </div>
   <p class="ai-consult-note">AIに相談すると、いまの問題と、5つのアプリの保存済み学習記録のまとめを含む相談文を作ります。共有したあと、送る前に共有先で内容を確かめられます。AIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使いましょう。</p>
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
@@ -276,15 +273,15 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
   </div>
 </dialog>
 
-<script src="shared/store.js?v=2026121904"></script>
-<script src="shared/ui.js?v=2026121904"></script>
-<script src="shared/rand.js?v=2026121904"></script>
-<script src="shared/study.js?v=2026121904"></script>
-<script src="shared/study-ui.js?v=2026121904"></script>
-<script src="shared/series-nav.js?v=2026121904" data-app="thinktrace"></script>
-<script src="shared/ai-consult.js?v=2026121904" data-app="thinktrace"></script>
-<script src="shared/result-share.js?v=2026121904"></script>
-<script src="shared/mascot.js?v=2026121904"></script>
+<script src="shared/store.js?v=2026121905"></script>
+<script src="shared/ui.js?v=2026121905"></script>
+<script src="shared/rand.js?v=2026121905"></script>
+<script src="shared/study.js?v=2026121905"></script>
+<script src="shared/study-ui.js?v=2026121905"></script>
+<script src="shared/series-nav.js?v=2026121905" data-app="thinktrace"></script>
+<script src="shared/ai-consult.js?v=2026121905" data-app="thinktrace"></script>
+<script src="shared/result-share.js?v=2026121905"></script>
+<script src="shared/mascot.js?v=2026121905"></script>
 <script>
 const RAW5=[
 // ===== 文法を見抜く力 =====

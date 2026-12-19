@@ -29,9 +29,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* 「〇〇について」の並び：説明 → こんな人におすすめ → よくある質問（5つのアプリで同じ） */
 .about h3{font-size:13px;color:var(--ink);margin:16px 0 4px}
 .about p{margin:0 0 8px}
-.faq{margin:4px 0 0}
-.faq dt{font-weight:700;color:var(--ink);margin-top:10px}
-.faq dd{margin:2px 0 0}
+.faq{margin:4px 0 0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{position:relative;display:flex;align-items:center;min-height:48px;padding:10px 34px 10px 2px;font-weight:700;color:var(--ink);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:500;color:var(--blue)}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:5px}
+.faq details p{margin:0;padding:0 30px 13px 2px}
 .about .ai-consult-note{margin-top:14px}
 /* 「使い方」のダイアログ（ヘッダーの「使い方」ボタンで開く。5つのアプリで同じ形） */
 dialog.sd-help .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}

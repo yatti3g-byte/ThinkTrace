@@ -74,7 +74,7 @@ for (const app of APPS) {
 const readme = fs.readFileSync("README.md", "utf8");
 if (readme.split("\n")[0].trim() !== `# ${SERIES}`) fail(`README.md：いちばん上の見出しは「# ${SERIES}」`);
 const texts = ["README.md", "CLAUDE.md", "AGENTS.md", "docs/ROADMAP.md", "sw.js", ...APPS.map(a => `${a.dir}index.html`),
-  ...fs.readdirSync("shared").map(f => `shared/${f}`)];
+  ...fs.readdirSync("shared").filter(f => /\.(js|css)$/.test(f)).map(f => `shared/${f}`)]; // 画像（shared/mascot/）は文字のファイルではないので見ない
 for (const f of texts) {
   const lines = fs.readFileSync(f, "utf8").split("\n");
   lines.forEach((line, i) => {

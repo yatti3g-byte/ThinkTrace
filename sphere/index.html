@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../icons/wordsphere-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="WordSphere">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=20261218">
+<link rel="stylesheet" href="../shared/base.css?v=20261219">
 <style>
 
 a{color:var(--blue)}
@@ -161,7 +161,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 <!-- 結果 -->
 <section id="result" hidden>
   <div class="card">
-    <div class="result-head"><div class="badge" id="resBadge">🎉</div><h2 id="resTitle"></h2><p id="resSub"></p></div>
+    <div class="result-head"><div class="sd-mascot-box" id="resMascot" hidden></div><div class="badge" id="resBadge">🎉</div><h2 id="resTitle"></h2><p id="resSub"></p></div>
     <div class="scores"><div><span>正解</span><b><span id="resScore">0</span><small class="subtle"> / 26</small></b></div><div><span>のこり時間</span><b id="resTime">0:00</b></div></div>
     <div class="emoji" id="resEmoji" aria-label="26文字の結果"></div>
     <p class="study-note" id="studyNote"></p>
@@ -200,18 +200,19 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 </dialog>
 
 
-<script src="../shared/store.js?v=20261218"></script>
-<script src="../shared/ui.js?v=20261218"></script>
-<script src="../shared/rand.js?v=20261218"></script>
-<script src="../shared/words.js?v=20261218"></script>
-<script src="../shared/study.js?v=20261218"></script>
-<script src="../shared/study-ui.js?v=20261218"></script>
-<script src="../shared/speech.js?v=20261218"></script>
-<script src="../shared/sfx.js?v=20261218"></script>
-<script src="../shared/word-cards.js?v=20261218"></script>
-<script src="../shared/series-nav.js?v=20261218" data-app="wordsphere"></script>
-<script src="../shared/ai-consult.js?v=20261218" data-app="wordsphere"></script>
-<script src="../shared/result-share.js?v=20261218"></script>
+<script src="../shared/store.js?v=20261219"></script>
+<script src="../shared/ui.js?v=20261219"></script>
+<script src="../shared/rand.js?v=20261219"></script>
+<script src="../shared/words.js?v=20261219"></script>
+<script src="../shared/study.js?v=20261219"></script>
+<script src="../shared/study-ui.js?v=20261219"></script>
+<script src="../shared/speech.js?v=20261219"></script>
+<script src="../shared/sfx.js?v=20261219"></script>
+<script src="../shared/word-cards.js?v=20261219"></script>
+<script src="../shared/series-nav.js?v=20261219" data-app="wordsphere"></script>
+<script src="../shared/ai-consult.js?v=20261219" data-app="wordsphere"></script>
+<script src="../shared/result-share.js?v=20261219"></script>
+<script src="../shared/mascot.js?v=20261219"></script>
 <script>
 const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");
@@ -394,6 +395,8 @@ function endGame(reason) {
   if (score > prev) { pref.best[k] = score; savePref(); }
 
   $("game").hidden = true; $("result").hidden = false;
+  // 結果のキャラクター：8割以上は笑顔、5割以上はおすわり、それより下は「またやろう」の応援
+  StudyDeskMascot.show($("resMascot"), StudyDeskMascot.byRate(score / 26));
   $("resBadge").textContent = score === 26 ? "👑" : reason === "done" ? "🎓" : reason === "time" ? "⏰" : "🙌";
   $("resTitle").textContent = score === 26 ? "パーフェクト！ 26文字ぜんぶ正解" : reason === "done" ? "26文字 さいごまでできた！" : reason === "time" ? "時間になりました" : "おつかれさま！";
   $("resSub").textContent = `${GRADES[game.grade]}・${game.daily ? `今日のチャレンジ（${game.date.slice(5).replace("-", "/")}）` : "ランダム"}${score > prev && prev ? `・自己ベスト更新（前は${prev}問）` : ""}`;

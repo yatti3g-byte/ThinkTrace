@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../icons/groupbundle-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="GroupBundle">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=20261218">
+<link rel="stylesheet" href="../shared/base.css?v=20261219">
 <style>
 a{color:var(--blue)}
 .app{max-width:760px;margin:auto;padding:22px 24px 60px}
@@ -118,6 +118,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
     <button class="btn" id="submitBtn">これで決定 ✓</button>
   </div>
   <div class="card result" id="result" hidden>
+    <div class="sd-mascot-box" id="resMascot" hidden></div>
     <h2 id="resTitle"></h2>
     <p class="subtle" id="resSub"></p>
     <p class="study-note" id="studyNote"></p>
@@ -157,18 +158,19 @@ dialog.help{width:min(460px,calc(100% - 32px))}
   </div>
 </dialog>
 
-<script src="../shared/store.js?v=20261218"></script>
-<script src="../shared/ui.js?v=20261218"></script>
-<script src="../shared/rand.js?v=20261218"></script>
-<script src="../shared/words.js?v=20261218"></script>
-<script src="../shared/study.js?v=20261218"></script>
-<script src="../shared/study-ui.js?v=20261218"></script>
-<script src="../shared/speech.js?v=20261218"></script>
-<script src="../shared/sfx.js?v=20261218"></script>
-<script src="../shared/word-cards.js?v=20261218"></script>
-<script src="../shared/series-nav.js?v=20261218" data-app="groupbundle"></script>
-<script src="../shared/ai-consult.js?v=20261218" data-app="groupbundle"></script>
-<script src="../shared/result-share.js?v=20261218"></script>
+<script src="../shared/store.js?v=20261219"></script>
+<script src="../shared/ui.js?v=20261219"></script>
+<script src="../shared/rand.js?v=20261219"></script>
+<script src="../shared/words.js?v=20261219"></script>
+<script src="../shared/study.js?v=20261219"></script>
+<script src="../shared/study-ui.js?v=20261219"></script>
+<script src="../shared/speech.js?v=20261219"></script>
+<script src="../shared/sfx.js?v=20261219"></script>
+<script src="../shared/word-cards.js?v=20261219"></script>
+<script src="../shared/series-nav.js?v=20261219" data-app="groupbundle"></script>
+<script src="../shared/ai-consult.js?v=20261219" data-app="groupbundle"></script>
+<script src="../shared/result-share.js?v=20261219"></script>
+<script src="../shared/mascot.js?v=20261219"></script>
 <script src="themes.js"></script>
 <script>
 const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
@@ -314,6 +316,8 @@ function finish(cleared) {
   const perfect = cleared && game.mistakes === 0;
   addStats(game.mode === "mix" ? "mix" : game.mode === "challenge" ? `challenge-${game.level}` : game.level, cleared, perfect, game.daily);
   $("acts").hidden = true; $("lead").hidden = true; $("result").hidden = false;
+  // 結果のキャラクター：クリアは笑顔、2組以上見つけたらおすわり、それより少ないときは「またやろう」の応援
+  StudyDeskMascot.show($("resMascot"), cleared ? "happy" : game.resultFoundCount >= 2 ? "sit" : "cheer");
   $("resTitle").textContent = perfect ? "🎉 ノーミスでクリア！" : cleared ? "🎉 4つのなかまを全部見つけた！" : "🙌 ナイスチャレンジ！ 答えを見てみよう";
   $("resSub").textContent = cleared ? `まちがえた回数：${game.mistakes}回。上の単語を押すと、もう一度発音が聞けます。` : "上の色のわくが、4つのなかまの答えです。単語を押すと発音が聞けます。";
   // 学習記録は最初の「これで決定」で済んでいる。ここでは結果だけを表示する。

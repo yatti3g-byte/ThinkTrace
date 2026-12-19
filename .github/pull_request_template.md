@@ -30,6 +30,7 @@ GitHub Actions：
 - [ ] 保存のキー名・保存データの形・公開した問題の id を変えていない（変えたときは、古い形を直す処理とテストを入れた）
 - [ ] `shared/` を変えたときは、すべてのページの `?v=` と `sw.js` の `VERSION` を同じ新しい番号にした
 - [ ] SNS投稿用の結果コピーは `shared/result-share.js` の共通機能を使っている
+- [ ] 結果画面のキャラクターは `shared/mascot.js` の共通機能で出している（名前は画面に出さない）
 - [ ] 単語を追加・変更したとき、CEFR-J だけで級を決めず、基本語とGroupBundleのなかまの級をそろえた
 - [ ] 5級に置くA1語は `tools/check-words.mjs` の許可リストに反映した
 - [ ] ThreeStep の問題を変えたとき、文法のタグは `GRAMMAR_TAGS` の言い方を使い、複数文が必要な問題だけ `multiSentence: true` を付け、`evidence` を目視確認した。公開した問題の id と本文（`sentences`）は変えていない

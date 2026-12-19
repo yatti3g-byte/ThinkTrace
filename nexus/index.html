@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../icons/wordnexus-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="WordNexus">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../shared/base.css?v=20261218">
+<link rel="stylesheet" href="../shared/base.css?v=20261219">
 <style>
 
 a{color:var(--blue)}
@@ -164,6 +164,7 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 <!-- 4. 最終結果 -->
 <section id="final" hidden>
   <div class="card final">
+    <div class="sd-mascot-box" id="finalMascot" hidden></div>
     <div class="subtle" style="font-weight:800;letter-spacing:.08em">🏆 さいごの結果</div>
     <div class="total" id="finalTotal">0</div>
     <div class="subtle">点</div>
@@ -205,18 +206,19 @@ dialog.help{width:min(460px,calc(100% - 32px))}
 </dialog>
 
 
-<script src="../shared/store.js?v=20261218"></script>
-<script src="../shared/ui.js?v=20261218"></script>
-<script src="../shared/rand.js?v=20261218"></script>
-<script src="../shared/words.js?v=20261218"></script>
-<script src="../shared/study.js?v=20261218"></script>
-<script src="../shared/study-ui.js?v=20261218"></script>
-<script src="../shared/speech.js?v=20261218"></script>
-<script src="../shared/sfx.js?v=20261218"></script>
-<script src="../shared/word-cards.js?v=20261218"></script>
-<script src="../shared/series-nav.js?v=20261218" data-app="wordnexus"></script>
-<script src="../shared/ai-consult.js?v=20261218" data-app="wordnexus"></script>
-<script src="../shared/result-share.js?v=20261218"></script>
+<script src="../shared/store.js?v=20261219"></script>
+<script src="../shared/ui.js?v=20261219"></script>
+<script src="../shared/rand.js?v=20261219"></script>
+<script src="../shared/words.js?v=20261219"></script>
+<script src="../shared/study.js?v=20261219"></script>
+<script src="../shared/study-ui.js?v=20261219"></script>
+<script src="../shared/speech.js?v=20261219"></script>
+<script src="../shared/sfx.js?v=20261219"></script>
+<script src="../shared/word-cards.js?v=20261219"></script>
+<script src="../shared/series-nav.js?v=20261219" data-app="wordnexus"></script>
+<script src="../shared/ai-consult.js?v=20261219" data-app="wordnexus"></script>
+<script src="../shared/result-share.js?v=20261219"></script>
+<script src="../shared/mascot.js?v=20261219"></script>
 <script>
 const MODES = { standard: { label: "4ラウンド", rounds: 4 }, endless: { label: "エンドレス", rounds: Infinity }, practice: { label: "1ラウンド", rounds: 1 } };
 const VOWELS = "AEIOUAEIOEA".split("");
@@ -444,6 +446,8 @@ function showFinal() {
   if (s.mode !== "endless" && s.total > prev) { pref.best[k] = s.total; savePref(); }
   $("finalTotal").textContent = s.total;
   const avg = s.history.length ? s.total / s.history.length : 0;
+  // 結果のキャラクター：コメントと同じ目安（1ラウンド平均8点以上は笑顔、4点以上はおすわり、それより下は「またやろう」の応援）
+  StudyDeskMascot.show($("finalMascot"), avg >= 8 ? "happy" : avg >= 4 ? "sit" : "cheer");
   $("finalComment").textContent = avg >= 12 ? "👑 すごい！ 長い単語をどんどん作れています" : avg >= 8 ? "🌟 いい調子！ 7文字以上の単語もねらってみよう" : avg >= 4 ? "👍 ナイス！ 次は5文字以上をねらおう" : "🙌 ナイスチャレンジ！ くり返すと単語が見つけやすくなるよ";
   $("finalBest").textContent = s.mode === "endless" ? `${s.history.length}ラウンド遊びました` : s.total > prev && prev ? `自己ベスト更新！（前は${prev}点）` : prev ? `自己ベスト：${Math.max(prev, s.total)}点（${MODES[s.mode].label}）` : "";
   $("history").innerHTML = s.history.map(h => `<div class="hist"><div><small>ラウンド ${h.round}</small><br><b lang="en">${esc(h.word ? (h.entry ? display(h.entry) : h.word) : "（なし）")}</b> <small>${h.entry ? esc(h.entry.ja) : "点なし"}</small></div><b>+${h.points}点</b></div>`).join("");

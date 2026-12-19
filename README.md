@@ -169,7 +169,7 @@ node tools/browser-check.mjs               # スマホ幅・パソコン幅で�
 node tools/make-ogp.mjs                    # SNS で共有したときの画像（icons/ogp-*.png、1200×630）を作り直す
 ```
 
-SNS で共有したときの画像は、アプリ名・一言説明・ロゴを `shared/series-nav.js` から読んで作ります。名前や説明を変えたら `make-ogp.mjs` を実行し直してください（`check-brand.mjs` が、画像があるか・大きさが 1200×630 か・ページの `og:image` が合っているかを確かめます）。
+SNS で共有したときの画像は、アプリ名・一言説明・ロゴを `shared/series-nav.js` から読んで作ります。右下には結果画面と同じ子犬のキャラクター（`shared/mascot/happy.webp`）を入れています。名前や説明、キャラクターの画像を変えたら `make-ogp.mjs` を実行し直してください（`check-brand.mjs` が、画像があるか・大きさが 1200×630 か・ページの `og:image` が合っているかを確かめます）。
 
 PR を作ると、GitHub Actions でこれらがすべて自動で動きます。単語リストのチェックでエラーになるのは、次のような場合です。
 

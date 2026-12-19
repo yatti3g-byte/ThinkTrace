@@ -25,6 +25,7 @@
   .sui-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sui-stat{background:#f7f8fb;border-radius:12px;padding:12px;text-align:center}
   .sui-stat span{font-size:11px;color:var(--muted,#68758a);font-weight:700}.sui-stat b{display:block;font-size:24px}.sui-stat small{font-size:12px}
   .sui-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.sui-row b{font-weight:750}
+  .sui-today .sd-result-text{flex:1}.sui-today .sd-mascot{height:64px}.sui-cheer{margin:4px 0 0;font-size:13px;font-weight:750}
   .sui-sub{font-size:11px;color:var(--muted,#68758a)}.sui-note{font-size:11px;color:var(--muted,#68758a);margin:8px 0 0}
   .sui-bar{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden;margin-top:8px}.sui-bar span{display:block;height:100%;background:var(--blue,#315fce);border-radius:20px;transition:width .25s}
   .sui-days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:8px}.sui-days span{aspect-ratio:1;border-radius:6px;background:#edf0f5}
@@ -49,9 +50,13 @@
       <div class="sui-stat"><span>連続記録</span><b>🔥 <span data-sui-streak>0</span><small>日</small></b></div>
       <div class="sui-stat"><span>シールド</span><b>🛡️ <span data-sui-shields>1</span><small> / 3</small></b></div>
     </div>
-    <div>
-      <div class="sui-row"><b>今日の学習</b><span class="sui-sub" data-sui-today></span></div>
-      <p class="sui-note">正解・不正解に関係なく、取り組んだ回数です。</p>
+    <div class="sui-today sd-result-head start">
+      <div class="sd-mascot-box" data-sui-mascot hidden></div>
+      <div class="sd-result-text">
+        <div class="sui-row"><b>今日の学習</b><span class="sui-sub" data-sui-today></span></div>
+        <p class="sui-cheer" data-sui-cheer></p>
+        <p class="sui-note">正解・不正解に関係なく、取り組んだ回数です。</p>
+      </div>
     </div>
     <div>
       <div class="sui-row"><b>次のシールドまで</b><span class="sui-sub" data-sui-shieldtext></span></div>
@@ -88,6 +93,7 @@
     dlg.className = "sui-dlg"; dlg.setAttribute("aria-labelledby", "suiTitle"); dlg.innerHTML = HTML;
     document.body.appendChild(dlg);
     const q = sel => dlg.querySelector(sel);
+    let lastPose = "";
 
     function render() {
       const s = root.Study.state();
@@ -98,6 +104,10 @@
       }
       q("[data-sui-streak]").textContent = s.streak; q("[data-sui-shields]").textContent = s.shields;
       q("[data-sui-today]").textContent = s.today.n ? `${s.today.n}回` : "まだ学習していません";
+      // キャラクター（shared/mascot.js）：今日学習したらばんざい、まだなら「今日もやろう」の応援。同じポーズなら出し直さない
+      const pose = s.today.n ? "happy" : "cheer";
+      q("[data-sui-cheer]").textContent = s.today.n ? "今日の学習、できたね！" : "1問だけでも、連続記録がつながるよ";
+      if (root.StudyDeskMascot && lastPose !== pose) { root.StudyDeskMascot.show(q("[data-sui-mascot]"), pose); lastPose = pose; }
       if (s.shields >= s.maxShields) { q("[data-sui-shieldtext]").textContent = "最大の3個まであります"; q("[data-sui-shieldbar]").style.width = "100%"; }
       else { q("[data-sui-shieldtext]").textContent = `学習した日 あと${s.studyDaysPerShield - s.shieldDays}日`; q("[data-sui-shieldbar]").style.width = `${s.shieldDays / s.studyDaysPerShield * 100}%`; }
       q("[data-sui-best]").textContent = `いちばん長い連続記録 ${s.best}日`;

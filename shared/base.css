@@ -31,9 +31,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* 結果画面のキャラクター（shared/mascot.js の StudyDeskMascot.show） */
-.sd-mascot-box{display:flex;justify-content:center;margin:0 auto 6px}
+/* 結果の見出し：左にキャラクター、右に結果の文。中央寄せのカードでも横にならべ、縦に間延びさせない */
+.sd-result-head{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
+.sd-result-head.start{justify-content:flex-start}
+.sd-result-text{min-width:0}
+.sd-mascot-box{display:flex;flex:none;margin:0}
 .sd-mascot-box[hidden]{display:none}
-.sd-mascot{display:block;width:auto;height:132px;max-width:100%;object-fit:contain;animation:sd-mascot-in .45s ease-out both}
+.sd-mascot{display:block;width:auto;height:88px;max-width:100%;object-fit:contain;animation:sd-mascot-in .45s ease-out both}
 .sd-mascot-happy{animation:sd-mascot-in .45s ease-out both,sd-mascot-hop .7s .45s ease-in-out 2}
 @keyframes sd-mascot-in{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
 .sd-mascot-cheer{transform-origin:50% 90%;animation:sd-mascot-in .45s ease-out both,sd-mascot-sway .6s .45s ease-in-out 2}

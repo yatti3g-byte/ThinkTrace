@@ -202,7 +202,7 @@
     const byWord = new Map(dictionary.map(w => [w.word, w]));
     return Object.entries(api.read().words)
       .filter(([word, entry]) => entry.review && byWord.has(word) && (!grade || byWord.get(word).grade === String(grade)))
-      .sort((a, b) => String(a[1].seen || "").localeCompare(String(b[1].seen || "")) || a[0].localeCompare(b[0]))
+      .sort((a, b) => (b[1].miss - a[1].miss) || String(a[1].seen || "").localeCompare(String(b[1].seen || "")) || a[0].localeCompare(b[0]))
       .slice(0, Number.isFinite(limit) ? Math.max(0, limit) : Object.keys(api.read().words).length)
       .map(([word, entry]) => ({ ...byWord.get(word), word, review: { ...entry } }));
   }

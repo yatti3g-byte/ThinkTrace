@@ -1004,9 +1004,9 @@ for (const app of APPS) {
   console.log(`  WordSphere・WordNexus・GroupBundle のヘルプ、ThreeStep のカード${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
-// 単語カード（shared/word-cards.js）：★は正解した日の数（最大3）、まちがえると要復習。3つの単語アプリで共通
+// 単語カード（shared/word-cards.js）：★は正解した日の数（最大3）、まちがえると要復習。4つの単語アプリで共通
 {
-  console.log("単語カード（WordSphere・WordNexus・GroupBundle）");
+  console.log("単語カード（WordSphere・WordNexus・GroupBundle・SquareKnot）");
   const f0 = failures;
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.addInitScript(QUIET);
@@ -1061,14 +1061,79 @@ for (const app of APPS) {
   ok(await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1 &&
     await page.locator(`#wcDlg .wc-item[data-wc-say="${w1}"]`).count() === 0,
     "単語カード：「すべて」には★1以上だけを表示する");
-  await page.evaluate(w => WordCards.record({ word: w, result: "miss", app: "wordsphere" }), w2);
+  await page.evaluate(w => {
+    WordCards.record({ word: w, result: "miss", app: "wordsphere" });
+    WordCards.record({ word: w, result: "miss", app: "wordsphere" });
+  }, w2);
+  await page.evaluate(() => {
+    WordCards.record({ word: "sea", result: "miss", app: "wordsphere" });
+    WordCards.record({ word: "sea", result: "miss", app: "wordsphere" });
+    WordCards.record({ word: "sea", result: "miss", app: "wordsphere" });
+  }, w2);
   await page.click('#wcDlg [data-wc-tab="review"]');
-  ok(await page.locator("#wcDlg .wc-item").count() === 3 &&
+  ok(await page.locator("#wcDlg .wc-item").count() === 4 &&
     await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1 &&
     await page.locator(`#wcDlg .wc-item[data-wc-say="${w1}"]`).count() === 1 &&
     await page.locator(`#wcDlg .wc-item[data-wc-say="${w3}"]`).count() === 1 &&
-    (await page.locator('#wcDlg [data-wc-tab="review"]').textContent()).includes("（3）"),
+    await page.locator('#wcDlg .wc-item[data-wc-say="sea"]').count() === 1 &&
+    (await page.locator('#wcDlg [data-wc-tab="review"]').textContent()).includes("（4）"),
     "単語カード：「要復習」には★0も含め、一覧の数にも加える");
+  const reviewData = await page.evaluate(() => ({
+    words: WordCards.reviewWords().map(x => x.word),
+    gradeLimit: WordCards.reviewWords({ grade: "4", limit: 1 }).length
+  }));
+  const reviewOrder = reviewData.words;
+  ok(reviewOrder.length === 4 && reviewData.gradeLimit === 1 && reviewOrder[0] === "sea" && reviewOrder[1] === w2,
+    "単語カード：復習用の単語を級・件数でしぼり、まちがいが多い語を先に取得できる");
+  await page.click("#wcDlg [data-wc-start]"); await page.waitForTimeout(100);
+  ok(await page.locator("#wcReviewAnswer").isVisible() &&
+    (await page.textContent("#wcPractice")).includes("復習 1 / 4") &&
+    (await page.textContent("#wcPractice")).includes("s _ _（3文字）"),
+    "単語カード：意味の下に最初の文字と文字数のヒントを出す");
+  const seaMissBefore = await page.evaluate(() => Store.read("wordCardsV1", {}).words.sea.miss);
+  await page.fill("#wcReviewAnswer", "ocean");
+  await page.click("#wcDlg [data-wc-check]"); await page.waitForTimeout(100);
+  ok((await page.textContent("#wcPractice")).includes("その単語も合っているけど、ここでは s で始まる単語だよ") &&
+    await page.locator("#wcReviewAnswer").isVisible() &&
+    await page.evaluate(before => {
+      const e = Store.read("wordCardsV1", {}).words.sea;
+      return e.miss === before && e.review === true;
+    }, seaMissBefore),
+    "単語カード：同じ意味の別の正しい単語は不正解にせず、再入力できる");
+  await page.fill("#wcReviewAnswer", "sea");
+  await page.keyboard.press("Enter"); await page.waitForTimeout(100);
+  ok((await page.textContent("#wcPractice")).includes("正解！") &&
+    await page.evaluate(() => Store.read("wordCardsV1", {}).words.sea.review === false) &&
+    await page.evaluate(() => document.activeElement && document.activeElement.id) === "wcNext",
+    "単語カード：正解後は次の単語ボタンにフォーカスを移す");
+  await page.keyboard.press("Enter"); await page.waitForTimeout(100);
+  ok((await page.textContent("#wcPractice")).includes("復習 2 / 4") &&
+    await page.locator("#wcReviewAnswer").isVisible(),
+    "単語カード：次の単語ボタンにフォーカス中、Enter で次へ進める");
+  await page.fill("#wcReviewAnswer", "wronganswer");
+  await page.keyboard.press("Enter"); await page.waitForTimeout(100);
+  ok((await page.textContent("#wcPractice")).includes("正解は") &&
+    await page.evaluate(w => Store.read("wordCardsV1", {}).words[w].review === true, reviewOrder[1]) &&
+    await page.evaluate(() => document.activeElement && document.activeElement.id) === "wcNext",
+    "単語カード：まちがえたときも要復習が続き、次の単語ボタンにフォーカスする");
+  await page.click("#wcDlg [data-wc-stop]"); await page.waitForTimeout(100);
+  ok(await page.locator("#wcDlg .wc-item").count() === 3, "単語カード：復習をやめても要復習一覧にもどれる");
+  const extraReview = await page.evaluate(exclude => WORDS.map(x => x.word).filter(w => !exclude.includes(w)).slice(0, 8), [w1, w2, w3, "sea"]);
+  await page.evaluate(words => words.forEach(word => WordCards.record({ word, result: "miss", app: "wordsphere" })), extraReview);
+  await page.waitForTimeout(100);
+  ok(extraReview.length === 8 && (await page.locator("#wcDlg [data-wc-start]").textContent()).includes("（10語）"),
+    "単語カード：要復習が10語をこえると、開始ボタンには復習する10語と表示する");
+  await page.click("#wcDlg [data-wc-start]"); await page.waitForTimeout(100);
+  ok((await page.textContent("#wcPractice")).includes("復習 1 / 10"),
+    "単語カード：1回の復習は最大10語にする");
+  await page.click("#wcDlg [data-wc-stop]"); await page.waitForTimeout(100);
+  await page.evaluate(() => {
+    for (let i = 0; i < 6; i++) WordCards.record({ word: "am", result: "miss", app: "wordsphere" });
+  });
+  await page.click("#wcDlg [data-wc-start]"); await page.waitForTimeout(100);
+  ok((await page.textContent("#wcPractice")).includes("例文：I ___ Ken."),
+    "単語カード：意味に例文がある単語は、___をそのまま残してヒントに出す");
+  await page.click("#wcDlg [data-wc-stop]"); await page.waitForTimeout(100);
   await page.keyboard.press("Escape"); await page.waitForTimeout(100);
   ok(!(await page.locator("#wcDlg").isVisible()) && await page.evaluate(() => document.activeElement && document.activeElement.id) === "cardsBtn", "単語カード：Esc で閉じ、📖 ボタンにもどる");
   // GroupBundle：なかまを1つ見つけると4枚ふえる
@@ -1087,7 +1152,7 @@ for (const app of APPS) {
   ok(await page.locator("#wcDlg").isVisible() && await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1, "SquareKnot：📖 で共通の単語カードを開ける");
   ok((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "単語カードのボタンを足しても横にはみ出さない");
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
-  console.log(`  ★・要復習・4つの単語アプリで共通${failures > f0 ? "" : " ✓"}`);
+  console.log(`  ★・要復習・復習クイズ・4つの単語アプリで共通${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
 // 同じアプリを2つのタブで開いても、片方の進み具合を消さない（shared/store.js の Store.watch）

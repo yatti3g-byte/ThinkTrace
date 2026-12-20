@@ -233,7 +233,9 @@ function startGame(daily) {
   const reviewWords = gameMode === "mix"
     ? WordCards.reviewWords({ limit: 50 }).map(w => w.word)
     : WordCards.reviewWords({ limit: 50 }).filter(w => level === "5" ? w.grade === "5" : level === "4" ? ["5", "4"].includes(w.grade) : ["5", "4", "3"].includes(w.grade)).map(w => w.word);
-  const puzzle = BUNDLE.make(level, Rand.seeded(seed), WORDS, Rand.shuffle, gameMode, daily ? [] : reviewWords);
+  let puzzle = BUNDLE.make(level, Rand.seeded(seed), WORDS, Rand.shuffle, gameMode, daily ? [] : reviewWords);
+  // 要復習語を含む組み合わせが作れないときは、通常のパズルに切り替える。
+  if (!puzzle && !daily && reviewWords.length) puzzle = BUNDLE.make(level, Rand.seeded(seed), WORDS, Rand.shuffle, gameMode, []);
   if (!puzzle) { toast("パズルを作れませんでした。もう一度押してください"); return; }
   const prioritized = !daily && puzzle.groups.flatMap(g => g.words).some(w => reviewWords.includes(w.word));
   const tiles = [];

@@ -334,8 +334,11 @@ function pick(kind) {
 // 6〜9文字の単語を必ず1つ含め、候補が多くなる9枚を探す。
 function autoDeal() {
   const long = [...DICT.values()].filter(w => w.word.length >= 6 && w.word.length <= 9);
-  // 6〜9文字の要復習語があれば、その単語を必ず作れる9枚を配る。
-  const review = WordCards.reviewWords({ limit: 100 }).find(w => w.word.length >= 6 && w.word.length <= 9);
+  // 要復習語の上位5語から毎回ランダムに1語を選び、必ず作れる9枚を配る。
+  const reviewCandidates = WordCards.reviewWords({ limit: 100 })
+    .filter(w => w.word.length >= 6 && w.word.length <= 9)
+    .slice(0, 5);
+  const review = Rand.pick(reviewCandidates);
   const seed = review || Rand.pick(long);
   const all = [...VOWELS, ...CONSONANTS];
   let bestChars = seed.word.toUpperCase().split(""), bestCount = -1;
@@ -347,10 +350,11 @@ function autoDeal() {
     if (count >= 8) break;
   }
   Sfx.play("deal");
-  startPlay(shuffle(bestChars), review ? review.word : null);
+  startPlay(shuffle(bestChars), review);
 }
-function startPlay(chars, reviewWord = null) {
-  r.reviewWord = reviewWord;
+function startPlay(chars, review = null) {
+  r.reviewWord = review ? review.word : null;
+  r.reviewMeaning = review ? String(review.ja || "").split("：")[0].trim() : "";
   r.hand = chars.map((ch, i) => ({ id: i, ch: ch.toUpperCase(), used: false }));
   r.built = []; r.active = true;
   $("dealPanel").hidden = true; $("playPanel").hidden = false;
@@ -378,7 +382,7 @@ function renderPlay() {
   const w = builtWord(), sc = score(w, s.dict);
   $("liveLen").textContent = `${w.length}文字・${sc.total}点`;
   const st = $("liveStatus");
-  if (w.length < 2) { st.textContent = r.reviewWord ? `要復習：${r.reviewWord} を作ってみよう` : "2文字以上の英単語を作ろう"; st.className = "st"; }
+  if (w.length < 2) { st.textContent = r.reviewWord ? `要復習の単語（${r.reviewMeaning}・${r.reviewWord.length}文字）を作ってみよう` : "2文字以上の英単語を作ろう"; st.className = "st"; }
   else if (sc.entry) { st.textContent = `✅ 「${sc.entry.ja}」（${sc.entry.grade}級）`; st.className = "st ok"; }
   else { st.textContent = "この単語はリストにないよ。ほかの並べ方もためしてみよう"; st.className = "st warn"; }
 }

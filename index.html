@@ -1037,7 +1037,7 @@ function renderTodayPlan(){
 }
 function render(){
  const G=GRADES[grade],c=counts(),pct=Math.round(c.mastered/SK.length*100);
- renderCardNum();
+ renderCardNum();renderTodayPlan();
  $("grades").innerHTML=["5","4","3"].map(k=>`<button class="grade ${k===grade?"active":""}" data-grade="${k}" aria-pressed="${k===grade}">${GRADES[k].label}</button>`).join("");
  $("homeTitle").textContent=`英検${G.label}で学ぶこと`;
  $("homeLead").textContent=`${G.theme}（${G.level}レベル）。正解の数だけでなく、答えにたどり着くための考え方が身についたかを確かめます。`;

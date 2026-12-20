@@ -235,14 +235,16 @@ function startGame(daily) {
   Speech.cancel(); Sfx.play("deal");
   const level = grade, date = today();
   const seed = daily ? `squareknot-${level}-${date}` : `squareknot-${level}-${Date.now()}-${Rand.int(1e9)}`;
-  const puzzle = KNOT.make(level, Rand.seeded(seed), WORDS, Rand.shuffle);
+  const reviewWords = WordCards.reviewWords({ grade: level, limit: 50 }).filter(w => w.word.length >= 3 && KNOT.usable(w.word)).map(w => w.word);
+  const puzzle = KNOT.make(level, Rand.seeded(seed), WORDS, Rand.shuffle, daily ? [] : reviewWords);
   if (!puzzle) { toast("パズルを作れませんでした。もう一度押してください"); return; }
+  const prioritized = !daily && puzzle.solution.some(w => reviewWords.includes(w.word));
   const nodes = [];
   puzzle.sides.forEach((letters, side) => letters.forEach((c, i) => nodes.push({ c, side, x: POS[side][i][0], y: POS[side][i][1] })));
   game = { level, daily, date, id: daily ? `daily-${level}-${date}` : seed, puzzle, nodes, path: [], words: [], hints: 0,
     studyResult: null, counted: 0, over: false, cleared: false, armed: 0 };
   $("setup").hidden = true; $("play").hidden = false; $("result").hidden = true; $("acts").hidden = false;
-  $("playLabel").textContent = `${GRADES[level]}・${daily ? `今日のパズル（${date.slice(5).replace("-", "/")}）` : "新しいパズル"}`;
+  $("playLabel").textContent = `${GRADES[level]}・${daily ? `今日のパズル（${date.slice(5).replace("-", "/")}）` : "新しいパズル"}${prioritized ? "・苦手な単語入り" : ""}`;
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }

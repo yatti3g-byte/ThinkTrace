@@ -189,7 +189,7 @@
       dlg.querySelector("#wcNote").textContent = reviewSession ? "意味を見て英語を入力します。まちがえた単語は、もう一度「要復習」に残ります。" : `カードになった単語は${cards.length}語です。単語を押すと発音が聞けます。`;
     }
     function checkReviewAnswer(skip) {
-      if (!reviewSession || reviewFeedback) return;
+      if (!reviewSession || (reviewFeedback && !reviewFeedback.alternate)) return;
       const word = reviewSession[reviewIndex], input = dlg.querySelector("#wcReviewAnswer");
       const answer = input ? input.value.trim().toLowerCase() : "";
       if (!skip && !answer) { if (root.UI) root.UI.toast("英単語を入力してね"); return; }

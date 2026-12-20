@@ -1127,6 +1127,13 @@ for (const app of APPS) {
   ok((await page.textContent("#wcPractice")).includes("復習 1 / 10"),
     "単語カード：1回の復習は最大10語にする");
   await page.click("#wcDlg [data-wc-stop]"); await page.waitForTimeout(100);
+  await page.evaluate(() => {
+    for (let i = 0; i < 6; i++) WordCards.record({ word: "am", result: "miss", app: "wordsphere" });
+  });
+  await page.click("#wcDlg [data-wc-start]"); await page.waitForTimeout(100);
+  ok((await page.textContent("#wcPractice")).includes("例文：I ___ Ken."),
+    "単語カード：意味に例文がある単語は、___をそのまま残してヒントに出す");
+  await page.click("#wcDlg [data-wc-stop]"); await page.waitForTimeout(100);
   await page.keyboard.press("Escape"); await page.waitForTimeout(100);
   ok(!(await page.locator("#wcDlg").isVisible()) && await page.evaluate(() => document.activeElement && document.activeElement.id) === "cardsBtn", "単語カード：Esc で閉じ、📖 ボタンにもどる");
   // GroupBundle：なかまを1つ見つけると4枚ふえる

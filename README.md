@@ -1,6 +1,6 @@
 # StudyDesk
 
-英検5級・4級・3級を目指す中学生向けの、無料・登録なしの英語学習アプリ集です。6つのアプリで連続記録・シールド・選んだ級を共有し、WordSphere・WordNexus・GroupBundle は共通の単語リストを使っています。
+英検5級・4級・3級を目指す中学生向けの、無料・登録なしの英語学習アプリ集です。6つのアプリで連続記録・シールド・選んだ級を共有し、WordSphere・WordNexus・GroupBundle・SquareKnot は共通の単語リストを使っています。
 
 公開ページ：https://yatti3g-byte.github.io/ThinkTrace/
 
@@ -110,7 +110,7 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 | `shared/store.js` | 保存と読み込み（`Store`）。全アプリ共通の「選んだ級」（`Store.grade()`・`Store.setGrade()`）もここ（WordNexusは使わない）。ほかのタブが記録を変えたら知らせる `Store.watch()` と、記録のバックアップ（`Store.exportAll()`・`Store.importAll()`・`Store.undoImport()`）もある。6つのアプリと `shared/` は localStorage をこれを通して使う。キー名の一覧（`KEYS`）もここ。こわれた記録は `キー名_broken` に残す |
 | `shared/words.js` | WordSphere・WordNexus・GroupBundle・SquareKnot が共有する単語リスト（1語1行）。級と訳はここで決める |
 | `shared/study.js` | 連続記録・シールド・今日の学習回数（`Study`）。保存先は localStorage の `thinkTraceStudyV1`。「今日」の日付（`Study.today()`）も全アプリでこれを使う |
-| `shared/word-cards.js` | 単語カード（`WordCards`）。WordSphere・WordNexus・GroupBundle・SquareKnot で正解した単語がカードになり、別の日にもう一度正解すると★が増える（最大3）。まちがえた単語は「要復習」。保存先は localStorage の `wordCardsV1`（3つのアプリで共通）。ヘッダーの 📖 ボタンで開く |
+| `shared/word-cards.js` | 単語カード（`WordCards`）。WordSphere・WordNexus・GroupBundle・SquareKnot で正解した単語がカードになり、別の日にもう一度正解すると★が増える（最大3）。まちがえた単語は「要復習」。保存先は localStorage の `wordCardsV1`（4つのアプリで共通）。ヘッダーの 📖 ボタンで開く |
 | `shared/study-ui.js` | 連続記録とシールドの画面（`StudyUI`）。ボタン1つにつなぐだけで使える。いちばん下の「記録のバックアップ」で、6つのアプリの記録をファイルに書き出し・読み込みできる（読み込みはそっくり置きかえ。読み込む前の記録にもどせる） |
 | `shared/series-nav.js` | StudyDesk のロゴとアプリ名（ヘッダーの `<div id="seriesBrand">`）と、アプリの一覧・応援リンク・同じ作者のポータル DugoutTools へのリンク（`<footer id="seriesFoot">`）。表記は `docs/BRAND.md` |
 | `shared/ai-consult.js` | 学習画面の表示内容から相談文を作り、スマホの共有機能へ渡す。共有できない環境では相談文をコピーする。キャラクター設定（関係性・性格・話し方・呼び名）も相談文に反映する。共通の指示では役割を決めず、選んだキャラクター設定を優先する |

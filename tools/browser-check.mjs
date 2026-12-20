@@ -712,7 +712,10 @@ const PLAY = {
     });
     await page.click("#againBtn"); await page.waitForTimeout(150);
     ok((await page.textContent("#playLabel")).includes("新しいパズル") && await page.locator("#nodes .node").count() === 12, "SquareKnot：新しいパズルを始められる");
-    ok((await page.textContent("#playLabel")).includes("苦手な単語入り") && await page.evaluate(() => game.puzzle.solution.some(w => w.word === Store.read("wordCardsV1", {}).words && false)) === false, "SquareKnot：要復習語を含む盤面を優先する");
+    ok((await page.textContent("#playLabel")).includes("苦手な単語入り") && await page.evaluate(() => {
+      const target = Object.keys(Store.read("wordCardsV1", {}).words || {})[0];
+      return !!target && game.puzzle.solution.some(w => w.word === target);
+    }), "SquareKnot：要復習語を含む盤面を優先する");
     // ヒントと「答えを見る」（2回押す）
     await page.click("#hintBtn"); await page.waitForTimeout(80);
     ok(((await page.textContent("#sdToast")) || "").includes("💡"), "SquareKnot：ヒントで単語の意味と文字数が出る");

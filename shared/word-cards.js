@@ -1,7 +1,7 @@
 // StudyDesk 共通の「単語カード」（WordSphere・WordNexus・GroupBundle・SquareKnot）
 //
 // 4つの単語アプリは、同じ単語リスト（shared/words.js）を使う。どのアプリで正解した単語も、
-// 1つの単語カードにまとめる。記録は localStorage の "wordCardsV1" に1つだけ置き、3つのアプリで共有する。
+// 1つの単語カードにまとめる。記録は localStorage の "wordCardsV1" に1つだけ置き、4つのアプリで共有する。
 //
 // 使い方：
 //   <script src="../shared/word-cards.js?v=…"></script>   （store.js・words.js・speech.js・ui.js のあと）
@@ -116,7 +116,7 @@
     function build() {
       dlg = document.createElement("dialog");
       dlg.className = "sd-dialog wc-dlg"; dlg.id = "wcDlg"; dlg.setAttribute("aria-labelledby", "wcTitle");
-      dlg.innerHTML = `<div class="wc-head"><div><h2 id="wcTitle">📖 単語カード</h2><p>WordSphere・WordNexus・GroupBundle・SquareKnot で正解した単語がカードになります。別の日にもう一度正解すると★が増えます（★3まで）。まちがえた単語は「要復習」になります。</p></div><button class="wc-x" data-close aria-label="閉じる">✕</button></div>
+      dlg.innerHTML = `<div class="wc-head"><div><h2 id="wcTitle">📖 単語カード</h2><p>WordSphere・WordNexus・GroupBundle・SquareKnot で正解した単語がカードになります。別の日にもう一度正解すると★が増えます（★3まで）。まちがえた単語は「要復習」になります。要復習タブから、意味を見て英語を入力して復習できます。</p></div><button class="wc-x" data-close aria-label="閉じる">✕</button></div>
         <div class="wc-body"><div class="wc-stats" id="wcStats"></div><div class="wc-tabs" id="wcTabs" role="group" aria-label="しぼりこみ"></div><div class="wc-practice" id="wcPractice" hidden></div><div class="wc-list" id="wcList"></div><p class="wc-note" id="wcNote"></p></div>`;
       document.body.appendChild(dlg);
       if (root.UI) root.UI.setup(dlg);

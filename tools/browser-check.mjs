@@ -320,6 +320,22 @@ async function checkLayout(app, page, view) {
 // それぞれのアプリで、いちばん基本の操作をする
 const PLAY = {
   async thinktrace(page) {
+    const firstPlan = await page.locator("#todayPlanItems").innerText();
+    ok(["ThinkTrace", "ThreeStep", "WordSphere"].every(name => firstPlan.includes(name)), "ThinkTrace：記録がないときは3アプリの基本順をおすすめする");
+    await page.evaluate(() => {
+      const word = WORDS.find(w => w.grade === "5");
+      Store.setGrade("5");
+      Store.write("thinkTraceV4", { skills: { "5:主語と動詞を見つける": { status: "review" } }, qs: {} });
+      Store.write("threeStepV1", { qs: { "g5-1": { n: 1, ok: false, day: Study.today() } } });
+      Store.write("wordCardsV1", { v: 1, words: { [word.word]: { okDays: [], ok: 0, miss: 1, review: true, seen: Study.today(), apps: ["wordsphere"] } } });
+    });
+    await page.reload(); await page.waitForTimeout(180);
+    const plan = await page.locator("#todayPlanItems").innerText();
+    ok(plan.includes("要復習の考え方・問題が1件") && plan.includes("まちがえた問題が1問") && plan.includes("要復習の単語が1語"), "ThinkTrace：3アプリの弱点記録を読み取り、おすすめ理由に反映する");
+    ok(await page.locator("#todayPlanItems .today-plan-item").count() === 3, "ThinkTrace：おすすめは最大3アプリ");
+    ok(await page.locator("#todayPlanItems a").count() === 0, "ThinkTrace：ほかのアプリへのリンクを追加せず、既存のフッター一覧を使う");
+    await page.locator("#todayPlanItems [data-plan-start]").click();
+    ok(await page.locator("#lesson").isVisible(), "ThinkTrace：おすすめからThinkTraceの学習を始められる");
     // pickMethods は [0, ...] を返すため、正しい考え方が先頭になるよう固定する。
     await page.evaluate(() => { window.__shuffle = Rand.shuffle; Rand.shuffle = a => [...a]; });
     await page.click("#startBtn"); await page.waitForTimeout(200);

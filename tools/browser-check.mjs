@@ -674,7 +674,6 @@ const PLAY = {
     ok((await page.textContent("#playLabel")).includes("今日のパズル"), "SquareKnot：今日のパズルと表示される");
     ok(await page.evaluate(() => { const a = KNOT.make("5", Rand.seeded("same"), WORDS, Rand.shuffle), b = KNOT.make("5", Rand.seeded("same"), WORDS, Rand.shuffle); return JSON.stringify(a.sides) === JSON.stringify(b.sides); }), "SquareKnot：同じ日・同じ級なら同じ盤面になる");
     ok(await page.evaluate(() => {
-      const seed = Rand.seeded("review-square-knot");
       const base = KNOT.make("5", Rand.seeded("review-square-knot"), WORDS, Rand.shuffle);
       if (!base || !base.solution.length) return false;
       const target = base.solution[0].word;

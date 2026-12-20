@@ -1065,9 +1065,7 @@ for (const app of APPS) {
     WordCards.record({ word: w, result: "miss", app: "wordsphere" });
     WordCards.record({ word: w, result: "miss", app: "wordsphere" });
   }, w2);
-  await page.evaluate(w => {
-    WordCards.record({ word: w, result: "miss", app: "wordsphere" });
-    WordCards.record({ word: w, result: "miss", app: "wordsphere" });
+  await page.evaluate(() => {
     WordCards.record({ word: "sea", result: "miss", app: "wordsphere" });
     WordCards.record({ word: "sea", result: "miss", app: "wordsphere" });
     WordCards.record({ word: "sea", result: "miss", app: "wordsphere" });
@@ -1119,7 +1117,7 @@ for (const app of APPS) {
     await page.evaluate(() => document.activeElement && document.activeElement.id) === "wcNext",
     "単語カード：まちがえたときも要復習が続き、次の単語ボタンにフォーカスする");
   await page.click("#wcDlg [data-wc-stop]"); await page.waitForTimeout(100);
-  ok(await page.locator("#wcDlg .wc-item").count() === 2, "単語カード：復習をやめても要復習一覧にもどれる");
+  ok(await page.locator("#wcDlg .wc-item").count() === 3, "単語カード：復習をやめても要復習一覧にもどれる");
   await page.keyboard.press("Escape"); await page.waitForTimeout(100);
   ok(!(await page.locator("#wcDlg").isVisible()) && await page.evaluate(() => document.activeElement && document.activeElement.id) === "cardsBtn", "単語カード：Esc で閉じ、📖 ボタンにもどる");
   // GroupBundle：なかまを1つ見つけると4枚ふえる

@@ -235,7 +235,8 @@ function startGame(daily) {
   Speech.cancel(); Sfx.play("deal");
   const level = grade, date = today();
   const seed = daily ? `squareknot-${level}-${date}` : `squareknot-${level}-${Date.now()}-${Rand.int(1e9)}`;
-  const reviewWords = WordCards.reviewWords({ grade: level, limit: 50 }).filter(w => w.word.length >= 3 && KNOT.usable(w.word)).map(w => w.word);
+  const allowedGrades = level === "5" ? ["5"] : level === "4" ? ["5", "4"] : ["5", "4", "3"];
+  const reviewWords = WordCards.reviewWords({ limit: 50 }).filter(w => allowedGrades.includes(w.grade) && w.word.length >= 3 && KNOT.usable(w.word)).map(w => w.word);
   const puzzle = KNOT.make(level, Rand.seeded(seed), WORDS, Rand.shuffle, daily ? [] : reviewWords);
   if (!puzzle) { toast("パズルを作れませんでした。もう一度押してください"); return; }
   const prioritized = !daily && puzzle.solution.some(w => reviewWords.includes(w.word));

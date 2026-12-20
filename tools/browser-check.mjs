@@ -336,6 +336,7 @@ const PLAY = {
     ok(await page.locator("#todayPlanItems a").count() === 0, "ThinkTrace：ほかのアプリへのリンクを追加せず、既存のフッター一覧を使う");
     await page.locator("#todayPlanItems [data-plan-start]").click();
     ok(await page.locator("#lesson").isVisible(), "ThinkTrace：おすすめからThinkTraceの学習を始められる");
+    await page.locator('#lesson [data-go="home"]').click();
     // pickMethods は [0, ...] を返すため、正しい考え方が先頭になるよう固定する。
     await page.evaluate(() => { window.__shuffle = Rand.shuffle; Rand.shuffle = a => [...a]; });
     await page.click("#startBtn"); await page.waitForTimeout(200);

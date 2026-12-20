@@ -15,7 +15,7 @@
 
   const KEY = "thinkTraceStudyV1";
   const MAX_SHIELDS = 3, STUDY_DAYS_PER_SHIELD = 5, KEEP_DAYS = 120;
-  const APPS = { thinktrace: "ThinkTrace", threestep: "ThreeStep", wordsphere: "WordSphere", wordnexus: "WordNexus", groupbundle: "GroupBundle" };
+  const APPS = { thinktrace: "ThinkTrace", threestep: "ThreeStep", wordsphere: "WordSphere", wordnexus: "WordNexus", groupbundle: "GroupBundle", squareknot: "SquareKnot" };
 
   function createStudy({ storage, now = () => new Date() } = {}) {
     const listeners = new Set();
@@ -162,7 +162,7 @@
     function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 
     // today()：今日の日付 "YYYY-MM-DD"（端末の時計の日付）。today(-1) で昨日。
-    // 5つのアプリは「今日」をすべてこれで決める（連続記録と、アプリごとの「今日解いた」がずれないように）。
+    // 6つのアプリは「今日」をすべてこれで決める（連続記録と、アプリごとの「今日解いた」がずれないように）。
     return { KEY, MAX_SHIELDS, STUDY_DAYS_PER_SHIELD, APPS, check, record, useShield, resetStreak, state, subscribe, today: dayStr, _dayStr: dayStr, _onStorage: emit };
   }
 

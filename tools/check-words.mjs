@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 共通の単語リスト（shared/words.js）と、それを使う GroupBundle のなかま（bundle/themes.js）を機械的にチェックする。
+// 共通の単語リスト（shared/words.js）と、それを使う GroupBundle のなかま（bundle/themes.js）・SquareKnot の盤面（knot/puzzles.js）を機械的にチェックする。
 // 使い方（リポジトリのルートで）: node tools/check-words.mjs [words.js のパス]
 // エラーが1つでもあれば終了コード1で終わる（GitHub Actions で PR ごとに実行）。
 import fs from "node:fs";
@@ -208,6 +208,40 @@ for (const g of GRADES) {
     }
   }
 
+}
+
+// ---- SquareKnot：共通の単語リストから盤面を作り、どの盤面も解答例で解けるか（knot/puzzles.js） ----
+{
+  const ctx = { WORDS };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(root, "shared/rand.js"), "utf8") + "\n;this.Rand = Rand;", ctx, { filename: "shared/rand.js" });
+  vm.runInContext(fs.readFileSync(path.join(root, "knot/puzzles.js"), "utf8") + "\n;this.KNOT = KNOT;", ctx, { filename: "knot/puzzles.js" });
+  const { KNOT, Rand } = ctx, byWord = new Map(WORDS.map(w => [w.word, w]));
+  const TRIES = 200;
+  for (const level of GRADES) {
+    const allowed = KNOT.LEVELS[level], boards = new Set(), lengths = {};
+    for (let i = 0; i < TRIES; i++) {
+      const p = KNOT.make(level, Rand.seeded(`check-knot-${level}-${i}`), WORDS, Rand.shuffle);
+      const id = `SquareKnot ${level}級`;
+      if (!p) { err(id, `盤面を作れませんでした（${i}問目）`); break; }
+      const letters = p.sides.flat();
+      if (p.sides.length !== 4 || p.sides.some(s => s.length !== 3) || new Set(letters).size !== 12) { err(id, "4つの辺×3文字（12種類の文字）になっていません"); continue; }
+      const sol = p.solution.map(w => w.word);
+      if (sol.length < 2 || sol.length > 4) err(id, `解答例が${sol.length}語です（2〜4語）`);
+      if (new Set(sol.join("")).size !== 12) err(id, `解答例 ${sol.join("→")} で12文字を使い切れません`);
+      for (let k = 1; k < sol.length; k++) if (sol[k][0] !== sol[k - 1].slice(-1)) err(id, `解答例 ${sol.join("→")} がしりとりでつながっていません`);
+      for (const w of p.solution) {
+        if (!KNOT.canForm(w.word, p.sideOf)) err(id, `解答例の「${w.word}」が盤面で作れません（同じ辺の文字が続く）`);
+        if (!allowed.includes(w.grade)) err(id, `解答例の「${w.word}」（${w.grade}級）は${level}級の盤面に出せません`);
+      }
+      if (!p.solution.some(w => w.grade === level)) err(id, `解答例に${level}級の単語がありません`);
+      for (const w of Object.keys(p.dict)) if (!byWord.has(w) || !KNOT.canForm(w, p.sideOf)) err(id, `答えとして受けつける「${w}」が単語リストにないか、盤面で作れません`);
+      boards.add(p.sides.map(s => s.join("")).join("|"));
+      lengths[sol.length] = (lengths[sol.length] || 0) + 1;
+    }
+    console.log(`SquareKnot ${level}級：${TRIES}問中ちがう盤面 ${boards.size}問・解答例の語数 ${Object.entries(lengths).map(([k, v]) => `${k}語×${v}`).join("・")}`);
+    if (boards.size < TRIES * 0.95) err(`SquareKnot ${level}級`, `${TRIES}問のうち、ちがう盤面が${boards.size}問しかありません`);
+  }
 }
 
 // 級をまたいで同じ意味の語（間違いではないが、確かめてほしい）

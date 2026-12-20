@@ -1086,9 +1086,9 @@ for (const app of APPS) {
   await page.click("#cardsBtn"); await page.waitForTimeout(150);
   ok(await page.locator("#wcDlg").isVisible() && await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1, "SquareKnot：📖 で共通の単語カードを開ける");
   ok((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "単語カードのボタンを足しても横にはみ出さない");
-  ok(errors.length === 0, `エラーが出ない${errors.length ? "\\n      " + errors.join("\\n      ") : ""}`);
+  ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
   console.log(`  ★・要復習・4つの単語アプリで共通${failures > f0 ? "" : " ✓"}`);
-
+  await ctx.close();
 }
 // 同じアプリを2つのタブで開いても、片方の進み具合を消さない（shared/store.js の Store.watch）
 {

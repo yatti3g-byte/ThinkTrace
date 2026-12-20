@@ -1069,6 +1069,24 @@ for (const app of APPS) {
     await page.locator(`#wcDlg .wc-item[data-wc-say="${w3}"]`).count() === 1 &&
     (await page.locator('#wcDlg [data-wc-tab="review"]').textContent()).includes("（3）"),
     "単語カード：「要復習」には★0も含め、一覧の数にも加える");
+  const reviewOrder = await page.evaluate(() => WordCards.reviewWords().map(x => x.word));
+  ok(reviewOrder.length === 3, "単語カード：復習用の単語を共通機能から取得できる");
+  await page.click("#wcDlg [data-wc-start]"); await page.waitForTimeout(100);
+  ok(await page.locator("#wcReviewAnswer").isVisible() && (await page.textContent("#wcPractice")).includes("復習 1 / 3"),
+    "単語カード：苦手語の復習を始め、日本語の意味から英語を入力できる");
+  await page.fill("#wcReviewAnswer", reviewOrder[0]);
+  await page.click("#wcDlg [data-wc-check]"); await page.waitForTimeout(100);
+  ok((await page.textContent("#wcPractice")).includes("正解！") &&
+    await page.evaluate(w => Store.read("wordCardsV1", {}).words[w].review === false, reviewOrder[0]),
+    "単語カード：復習で正解すると要復習が外れる");
+  await page.click("#wcDlg [data-wc-next]"); await page.waitForTimeout(100);
+  await page.fill("#wcReviewAnswer", "wronganswer");
+  await page.click("#wcDlg [data-wc-check]"); await page.waitForTimeout(100);
+  ok((await page.textContent("#wcPractice")).includes("正解は") &&
+    await page.evaluate(w => Store.read("wordCardsV1", {}).words[w].review === true, reviewOrder[1]),
+    "単語カード：復習でまちがえると要復習が続き、正解を確認できる");
+  await page.click("#wcDlg [data-wc-stop]"); await page.waitForTimeout(100);
+  ok(await page.locator("#wcDlg .wc-item").count() === 2, "単語カード：復習をやめても要復習一覧にもどれる");
   await page.keyboard.press("Escape"); await page.waitForTimeout(100);
   ok(!(await page.locator("#wcDlg").isVisible()) && await page.evaluate(() => document.activeElement && document.activeElement.id) === "cardsBtn", "単語カード：Esc で閉じ、📖 ボタンにもどる");
   // GroupBundle：なかまを1つ見つけると4枚ふえる

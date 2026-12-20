@@ -91,6 +91,8 @@
   .wc-practice[hidden]{display:none}.wc-practice-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
   .wc-practice-count{font-size:11px;color:var(--muted,#68758a);font-weight:750}
   .wc-prompt{margin:12px 0 4px;font-size:23px;font-weight:850;text-align:center;color:var(--navy,#101a2c)}
+  .wc-hint{text-align:center;font-size:15px;font-weight:800;letter-spacing:1px;color:var(--blue,#315fce)}
+  .wc-example{margin:7px 0 0;text-align:center;font-size:13px;color:#45536b}
   .wc-pos{text-align:center;font-size:12px;color:var(--muted,#68758a)}
   .wc-answer{display:flex;gap:7px;margin-top:12px}.wc-answer input{min-width:0;flex:1;border:1px solid var(--line,#d8deea);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px}
   .wc-action{min-height:42px;border:0;border-radius:10px;padding:8px 14px;background:var(--blue,#315fce);color:#fff;font:inherit;font-weight:800;cursor:pointer}
@@ -129,7 +131,7 @@
         const t = e.target.closest("button"); if (!t) return;
         if (t.dataset.wcTab) { tab = t.dataset.wcTab; reviewSession = null; reviewFeedback = null; render(); }
         else if (t.dataset.wcStart !== undefined) {
-          reviewSession = reviewWords().map(x => x.word); reviewIndex = 0; reviewFeedback = null; render();
+          reviewSession = reviewWords({ limit: 10 }).map(x => x.word); reviewIndex = 0; reviewFeedback = null; render();
           const input = dlg.querySelector("#wcReviewAnswer"); if (input) input.focus();
         } else if (t.dataset.wcCheck !== undefined) checkReviewAnswer(false);
         else if (t.dataset.wcSkip !== undefined) checkReviewAnswer(true);
@@ -163,16 +165,22 @@
         practice.hidden = false; listEl.hidden = true;
         if (!info) { reviewSession = null; practice.hidden = true; listEl.hidden = false; }
         else {
-          const done = reviewFeedback;
+          const done = reviewFeedback, parts = splitMeaning(info.ja);
+          const hint = word[0] + (word.length > 1 ? " " + Array(word.length - 1).fill("_").join(" ") : "") + "（" + word.length + "文字）";
           practice.innerHTML = '<div class="wc-practice-head"><span class="wc-practice-count">復習 ' + (reviewIndex + 1) + ' / ' + reviewSession.length + '</span><button class="wc-action secondary" data-wc-stop>一覧にもどる</button></div>'
-            + '<div class="wc-prompt">' + esc(info.ja.replace(/：.*/, "")) + '</div><div class="wc-pos">' + esc(info.pos) + '・英語でつづってみよう</div>'
-            + (done ? '<p class="wc-feedback ' + (done.result === "ok" ? "good" : "bad") + '">' + (done.result === "ok" ? "正解！" : "正解は " + esc(word) + " だよ") + '</p><div class="wc-practice-actions"><button class="wc-action" data-wc-next>' + (reviewIndex + 1 >= reviewSession.length ? "おわる" : "次の単語へ") + '</button></div>'
-              : '<div class="wc-answer"><input id="wcReviewAnswer" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="英単語を入力" placeholder="英単語を入力"><button class="wc-action" data-wc-check>答え合わせ</button></div><div class="wc-practice-actions"><button class="wc-action secondary" data-wc-skip>わからない</button></div>');
+            + '<div class="wc-prompt">' + esc(parts.meaning) + '</div><div class="wc-hint">' + esc(hint) + '</div>'
+            + (parts.example ? '<div class="wc-example">例文：' + esc(parts.example) + '</div>' : '')
+            + '<div class="wc-pos">' + esc(info.pos) + '・英語でつづってみよう</div>'
+            + (done && !done.alternate ? '<p class="wc-feedback ' + (done.result === "ok" ? "good" : "bad") + '">' + (done.result === "ok" ? "正解！" : "正解は " + esc(word) + " だよ") + '</p><div class="wc-practice-actions"><button class="wc-action" id="wcNext" data-wc-next>' + (reviewIndex + 1 >= reviewSession.length ? "おわる" : "次の単語へ") + '</button></div>'
+              : '<div class="wc-answer"><input id="wcReviewAnswer" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="英単語を入力" placeholder="英単語を入力"><button class="wc-action" data-wc-check>答え合わせ</button></div>'
+                + (done && done.alternate ? '<p class="wc-feedback" role="status">' + esc(done.message) + '</p>' : '')
+                + '<div class="wc-practice-actions"><button class="wc-action secondary" data-wc-skip>わからない</button></div>');
         }
       } else {
         practice.hidden = !(tab === "review" && review.length);
         listEl.hidden = false;
-        practice.innerHTML = tab === "review" && review.length ? '<button class="wc-action" data-wc-start>苦手な単語を復習する（' + review.length + '語）</button>' : "";
+        const count = Math.min(review.length, 10);
+        practice.innerHTML = tab === "review" && review.length ? '<button class="wc-action" data-wc-start>苦手な単語を復習する（' + count + '語）</button>' : "";
       }
       listEl.innerHTML = list.length ? list.map(([w, e]) => {
         const info = byWord.get(w), n = api.stars(e);
@@ -185,8 +193,18 @@
       const word = reviewSession[reviewIndex], input = dlg.querySelector("#wcReviewAnswer");
       const answer = input ? input.value.trim().toLowerCase() : "";
       if (!skip && !answer) { if (root.UI) root.UI.toast("英単語を入力してね"); return; }
+      if (!skip && answer !== word) {
+        const expected = byWord.get(word), candidate = byWord.get(answer);
+        if (candidate && sharesMeaning(expected.ja, candidate.ja)) {
+          reviewFeedback = { alternate: true, message: "その単語も合っているけど、ここでは " + word[0] + " で始まる単語だよ" };
+          render();
+          const retry = dlg.querySelector("#wcReviewAnswer"); if (retry) retry.focus();
+          return;
+        }
+      }
       const result = !skip && answer === word ? "ok" : "miss";
       record({ word, result }); reviewFeedback = { result }; render();
+      const next = dlg.querySelector("#wcNext"); if (next) next.focus();
     }
     function open() { if (!dlg) build(); if (root.UI) root.UI.open(dlg); else dlg.showModal(); render(); }
     if (button) button.addEventListener("click", open);
@@ -194,6 +212,20 @@
     root.addEventListener("wordcards", render); // このページで記録したとき
     render();
     return { open, refresh: render };
+  }
+
+  function splitMeaning(value) {
+    const parts = String(value || "").split("：");
+    return {
+      meaning: parts[0].trim(),
+      meanings: parts[0].replace(/[（(][^）)]*[）)]/g, "").split("、").map(x => x.trim()).filter(Boolean),
+      example: parts.slice(1).join("：").trim()
+    };
+  }
+  function sharesMeaning(a, b) {
+    const left = splitMeaning(a).meanings;
+    const right = splitMeaning(b).meanings;
+    return left.some(x => right.includes(x));
   }
 
   function reviewWords({ grade = null, limit = Infinity } = {}) {

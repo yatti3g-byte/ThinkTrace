@@ -736,17 +736,39 @@ const PLAY = {
     ok(await page.locator("[data-dict]").count() === 0, "WordNexus：自分で判定するモードがない");
     const help = await page.locator("#helpDlg").textContent();
     ok(!help.includes("WordNexus専用") && !help.includes("級を問わず") && !help.includes("自分で判定"), "WordNexus：ヘルプに廃止した判定モードの説明がない");
-    await page.evaluate(() => Store.write("wordCardsV1", { v: 1, words: { ability: { okDays: [], ok: 0, miss: 2, review: true, seen: Study.today(), apps: ["wordnexus"] } } }));
+    await page.evaluate(() => {
+      const eligible = [WORDS.find(w => w.word === "ability"), ...WORDS.filter(w => w.word !== "ability" && w.word.length >= 6 && w.word.length <= 9).slice(0, 5)];
+      const words = {};
+      eligible.forEach((w, i) => { words[w.word] = { okDays: [], ok: 0, miss: 100 - i, review: true, seen: Study.today(), apps: ["wordnexus"] }; });
+      Store.write("wordCardsV1", { v: 1, words });
+      const originalPick = Rand.pick;
+      Rand.pick = (arr, rnd) => {
+        if (arr.length === 5 && arr.every(w => w.review && w.word)) {
+          window.__reviewCandidates = arr.map(w => w.word);
+          return arr[4];
+        }
+        return originalPick(arr, rnd);
+      };
+    });
     await page.click('[data-mode="endless"]');
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
+    await page.evaluate(() => { Rand.pick = window.__originalPick || Rand.pick; });
     ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");
     ok(await page.evaluate(() => {
-      if (!r.reviewWord || r.reviewWord.length < 6 || r.reviewWord.length > 9) return false;
+      const target = r.reviewWord;
+      const entry = WORDS.find(w => w.word === target);
+      if (!target || target.length < 6 || target.length > 9 || !entry) return false;
       const have = r.hand.map(t => t.ch.toLowerCase());
-      const need = [...r.reviewWord];
+      const need = [...target];
       for (const ch of need) { const at = have.indexOf(ch); if (at < 0) return false; have.splice(at, 1); }
-      return $("liveStatus").textContent.includes("要復習") && $("liveStatus").textContent.includes(r.reviewWord);
-    }), "WordNexus：おまかせの9枚に6〜9文字の要復習語が入り、目標として表示される");
+      const status = $("liveStatus").textContent;
+      const meaning = String(entry.ja || "").split("：")[0].trim();
+      return window.__reviewCandidates && window.__reviewCandidates.length === 5 &&
+        target === window.__reviewCandidates[4] &&
+        status.includes("要復習の単語") && status.includes(meaning) &&
+        status.includes(`${target.length}文字`) && !status.includes(target) &&
+        !document.body.innerText.includes(target);
+    }), "WordNexus：上位5語から選んだ要復習語を9枚で作れ、画面には意味と文字数だけを表示する");
     await page.click("#submitBtn"); await page.waitForTimeout(150);
     ok(await page.evaluate(() => Study.state().today.n) === 0, "WordNexus：文字を選ばずに終えたラウンドは学習回数に入らない");
     await page.click("#nextBtn"); await page.waitForTimeout(150);

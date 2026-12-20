@@ -335,7 +335,7 @@ function pick(kind) {
 function autoDeal() {
   const long = [...DICT.values()].filter(w => w.word.length >= 6 && w.word.length <= 9);
   // 要復習語の上位5語から毎回ランダムに1語を選び、必ず作れる9枚を配る。
-  const reviewCandidates = WordCards.reviewWords({ limit: 100 })
+  const reviewCandidates = WordCards.reviewWords()
     .filter(w => w.word.length >= 6 && w.word.length <= 9)
     .slice(0, 5);
   const review = Rand.pick(reviewCandidates);

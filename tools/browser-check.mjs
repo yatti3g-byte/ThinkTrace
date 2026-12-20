@@ -493,6 +493,14 @@ const PLAY = {
       });
     }), "WordSphere：2文字の24語は空らんつきの意味で出題され、答えの単語を含まない");
     ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
+    ok(await page.evaluate(() => {
+      Store.write("wordCardsV1", { v: 1, words: { apple: { okDays: [], ok: 0, miss: 2, review: true, seen: Study.today(), apps: ["wordsphere"] } } });
+      const review = WordCards.reviewWords({ grade: "5", limit: 26 });
+      const deck = buildDeck("5", false), daily = buildDeck("5", true);
+      return deck.some(d => d.reviewPriority) &&
+        deck.filter(d => d.reviewPriority).every(d => review.some(w => w.word === d.word)) &&
+        daily.every(d => !d.reviewPriority);
+    }), "WordSphere：通常問題は級に合う要復習語を優先し、今日のチャレンジは固定のまま");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     const gameType = await page.evaluate(() => {
       const get = selector => {
@@ -586,6 +594,13 @@ const PLAY = {
       ok(synonymSamples[level].length === 3 && new Set(synonymSamples[level].map(s => s.groups.find(g => g.name === "似た意味の名詞（2組）").words.sort().join(","))).size === 3 && synonymSamples[level].every(s => s.valid), "GroupBundle：" + level + "級で異なる3組の似た意味の名詞を確認し、答えが1つに決まる");
     }
     ok(await page.evaluate(() => { const a = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle), b = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle); return JSON.stringify(a) === JSON.stringify(b); }), "GroupBundle：同じ乱数の種からは同じパズルができる（今日のパズル）");
+    ok(await page.evaluate(() => {
+      for (let i = 0; i < 20; i++) {
+        const p = BUNDLE.make("5", Rand.seeded("review-fruit-" + i), WORDS, Rand.shuffle, "standard", ["apple"]);
+        if (p && p.groups.some(g => g.words.some(w => w.word === "apple"))) return true;
+      }
+      return false;
+    }), "GroupBundle：出題できる要復習語は、答えが1つに決まる4語グループに入る");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     ok(await page.locator("#grid .tile").count() === 16, "GroupBundle：今日のパズルで16個の単語が出る");
     ok((await page.textContent("#playLabel")).includes("今日のパズル"), "GroupBundle：今日のパズルと表示される");
@@ -611,8 +626,10 @@ const PLAY = {
     ok(await page.evaluate(() => Study.state().today.n) === 1, "GroupBundle：パズルをクリアしても最初の回答分だけを数える");
     ok(await page.evaluate(() => { const v = Store.read("groupBundleV1", {}); return v.cleared["5"] === 1 && v.played["5"] === 1 && v.daily["5"] === Study.today(); }), "GroupBundle：クリアした数を記録する");
     // 新しいパズルで4回まちがえる → 答えが出ておわる
+    await page.evaluate(() => Store.write("wordCardsV1", { v: 1, words: { apple: { okDays: [], ok: 0, miss: 2, review: true, seen: Study.today(), apps: ["wordsphere"] } } }));
     await page.click("#againBtn"); await page.waitForTimeout(200);
     ok(await page.locator("#grid .tile").count() === 16 && (await page.textContent("#playLabel")).includes("新しいパズル"), "GroupBundle：新しいパズルを始められる");
+    ok((await page.textContent("#playLabel")).includes("苦手な単語入り") && await page.evaluate(() => game.groups.some(g => g.words.some(w => w.word === "apple"))), "GroupBundle：出題できる要復習語を新しいパズルに含める");
     for (let k = 0; k < 4; k++) {
       const pick = await page.evaluate(k => { const by = g => game.tiles.map((t, i) => (t.g === g ? i : -1)).filter(i => i >= 0); return [by(0)[0], by(1)[0], by(2)[0], by(3)[k]]; }, k);
       await tap(pick); await page.click("#submitBtn"); await page.waitForTimeout(150);
@@ -656,6 +673,13 @@ const PLAY = {
     ok(await page.locator("#nodes .node").count() === 12, "SquareKnot：今日のパズルで12個の文字が出る");
     ok((await page.textContent("#playLabel")).includes("今日のパズル"), "SquareKnot：今日のパズルと表示される");
     ok(await page.evaluate(() => { const a = KNOT.make("5", Rand.seeded("same"), WORDS, Rand.shuffle), b = KNOT.make("5", Rand.seeded("same"), WORDS, Rand.shuffle); return JSON.stringify(a.sides) === JSON.stringify(b.sides); }), "SquareKnot：同じ日・同じ級なら同じ盤面になる");
+    ok(await page.evaluate(() => {
+      const base = KNOT.make("5", Rand.seeded("review-square-knot"), WORDS, Rand.shuffle);
+      if (!base || !base.solution.length) return false;
+      const target = base.solution[0].word;
+      const focused = KNOT.make("5", Rand.seeded("review-square-knot"), WORDS, Rand.shuffle, [target]);
+      return !!focused && focused.solution.some(w => w.word === target);
+    }), "SquareKnot：盤面の解答例にできる要復習語を優先して含める");
     const nodeOf = c => page.evaluate(c => game.nodes.findIndex(n => n.c === c), c);
     const sol = await page.evaluate(() => game.puzzle.solution.map(w => w.word));
     // 同じ辺の文字は続けて選べない
@@ -681,8 +705,16 @@ const PLAY = {
     await checkMascot(page, "#resMascot", "SquareKnot（目標の語数以内でクリア）", "happy");
     ok(await page.evaluate(() => { const v = Store.read("squareKnotV1", {}); return v.cleared["5"] === 1 && v.par["5"] === 1 && v.played["5"] === 1 && v.daily["5"] === Study.today(); }), "SquareKnot：クリアの記録が残る");
     ok(await page.evaluate(w => { const c = Store.read("wordCardsV1", {}).words || {}; return w.every(x => c[x] && c[x].ok >= 1); }, sol), "SquareKnot：作った単語が単語カードになる");
+    await page.evaluate(() => {
+      const target = game.puzzle.solution[0].word;
+      Store.write("wordCardsV1", { v: 1, words: { [target]: { okDays: [], ok: 0, miss: 2, review: true, seen: Study.today(), apps: ["squareknot"] } } });
+    });
     await page.click("#againBtn"); await page.waitForTimeout(150);
     ok((await page.textContent("#playLabel")).includes("新しいパズル") && await page.locator("#nodes .node").count() === 12, "SquareKnot：新しいパズルを始められる");
+    ok((await page.textContent("#playLabel")).includes("苦手な単語入り") && await page.evaluate(() => {
+      const target = Object.keys(Store.read("wordCardsV1", {}).words || {})[0];
+      return !!target && game.puzzle.solution.some(w => w.word === target);
+    }), "SquareKnot：要復習語を含む盤面を優先する");
     // ヒントと「答えを見る」（2回押す）
     await page.click("#hintBtn"); await page.waitForTimeout(80);
     ok(((await page.textContent("#sdToast")) || "").includes("💡"), "SquareKnot：ヒントで単語の意味と文字数が出る");
@@ -704,9 +736,52 @@ const PLAY = {
     ok(await page.locator("[data-dict]").count() === 0, "WordNexus：自分で判定するモードがない");
     const help = await page.locator("#helpDlg").textContent();
     ok(!help.includes("WordNexus専用") && !help.includes("級を問わず") && !help.includes("自分で判定"), "WordNexus：ヘルプに廃止した判定モードの説明がない");
+    await page.evaluate(() => {
+      const eligible = [WORDS.find(w => w.word === "ability"), ...WORDS.filter(w => w.word !== "ability" && w.word.length >= 6 && w.word.length <= 9).slice(0, 5)];
+      const words = {};
+      window.__reviewJa = {};
+      eligible.forEach((w, i) => {
+        window.__reviewJa[w.word] = w.ja;
+        w.ja = `${String(w.ja || "").split("：")[0]}：テスト例文`;
+        words[w.word] = { okDays: [], ok: 0, miss: 100 - i, review: true, seen: Study.today(), apps: ["wordnexus"] };
+      });
+      Store.write("wordCardsV1", { v: 1, words });
+      window.__expectedReviewCandidates = WordCards.reviewWords()
+        .filter(w => w.word.length >= 6 && w.word.length <= 9).slice(0, 5).map(w => w.word);
+      window.__originalPick = Rand.pick;
+      Rand.pick = (arr, rnd) => {
+        if (arr.length === 5 && arr.every(w => w.review && w.word)) {
+          window.__reviewCandidates = arr.map(w => w.word);
+          return arr[4];
+        }
+        return window.__originalPick(arr, rnd);
+      };
+    });
     await page.click('[data-mode="endless"]');
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
+    await page.evaluate(() => {
+      Rand.pick = window.__originalPick || Rand.pick;
+      for (const [word, ja] of Object.entries(window.__reviewJa || {})) {
+        const entry = WORDS.find(w => w.word === word); if (entry) entry.ja = ja;
+      }
+    });
     ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");
+    ok(await page.evaluate(() => {
+      const target = r.reviewWord;
+      const entry = WORDS.find(w => w.word === target);
+      if (!target || target.length < 6 || target.length > 9 || !entry) return false;
+      const have = r.hand.map(t => t.ch.toLowerCase());
+      const need = [...target];
+      for (const ch of need) { const at = have.indexOf(ch); if (at < 0) return false; have.splice(at, 1); }
+      const status = $("liveStatus").textContent;
+      const meaning = String(entry.ja || "").split("：")[0].trim();
+      return window.__reviewCandidates && window.__reviewCandidates.length === 5 &&
+        JSON.stringify(window.__reviewCandidates) === JSON.stringify(window.__expectedReviewCandidates) &&
+        target === window.__reviewCandidates[4] &&
+        status.includes("要復習の単語") && status.includes(meaning) &&
+        status.includes(`${target.length}文字`) && !status.includes(target) &&
+        !status.includes("テスト例文") && !document.body.innerText.includes(target);
+    }), "WordNexus：上位5語から選んだ要復習語を9枚で作れ、画面には意味と文字数だけを表示する");
     await page.click("#submitBtn"); await page.waitForTimeout(150);
     ok(await page.evaluate(() => Study.state().today.n) === 0, "WordNexus：文字を選ばずに終えたラウンドは学習回数に入らない");
     await page.click("#nextBtn"); await page.waitForTimeout(150);

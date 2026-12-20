@@ -78,7 +78,8 @@ const BUNDLE = (function () {
 
   // パズルを1つ作る。level は "5" | "4" | "3"、rnd は乱数（Rand.seeded など）、words は共通の単語リスト
   // 作れなかったら null（データがおかしいとき。tools/check-words.mjs が止める）
-  function make(level, rnd, words, shuffle, mode = "standard") {
+  function make(level, rnd, words, shuffle, mode = "standard", priorityWords = []) {
+    const priority = new Set(Array.isArray(priorityWords) ? priorityWords : []);
     const grades = mode === "mix" ? ["5", "4", "3"] : LEVELS[level];
     if (!grades) return null;
     const pool = words.filter(w => grades.includes(w.grade));
@@ -103,14 +104,24 @@ const BUNDLE = (function () {
         if (chosen.length === 4) break;
       }
       if (chosen.length < 4) continue;
+      // 要復習語を含められる組み合わせになるまで作り直す。
+      if (priority.size && !chosen.some(t => eligible(t, chosen).some(w => priority.has(w.word)))) continue;
       const groups = chosen.map(t => {
         let list;
         if (t.pairs) {
-          const pairs = shuffle(eligiblePairs(t, chosen), rnd).slice(0, 2);
+          const available = eligiblePairs(t, chosen);
+          const targetPair = available.find(pair => pair.some(word => priority.has(word)));
+          const pairs = targetPair
+            ? [targetPair, ...shuffle(available.filter(pair => pair !== targetPair), rnd).slice(0, 1)]
+            : shuffle(available, rnd).slice(0, 2);
           if (pairs.length < 2) return null;
           list = pairs.flat().map(word => byWord.get(word));
         } else {
-          list = shuffle(eligible(t, chosen), rnd).slice(0, 4);
+          const available = eligible(t, chosen);
+          const target = available.find(w => priority.has(w.word));
+          list = target
+            ? [target, ...shuffle(available.filter(w => w.word !== target.word), rnd).slice(0, 3)]
+            : shuffle(available, rnd).slice(0, 4);
         }
         // 標準・チャレンジは選んだ級の単語を先に。全級ミックスは級を混ぜたままにする
         if (mode !== "mix") list.sort((a, b) => (a.grade === level ? 0 : 1) - (b.grade === level ? 0 : 1));

@@ -47,10 +47,12 @@ const KNOT = (() => {
   }
 
   // しりとりでつながり、ちょうど12種類の文字を使う2〜4語を探す
-  function findChain(pool, mainSet, rnd, shuffle, maxLen, tries = 400) {
+  function findChain(pool, mainSet, rnd, shuffle, maxLen, tries = 400, priority = new Set()) {
     const byStart = {};
     for (const w of pool) (byStart[w.word[0]] = byStart[w.word[0]] || []).push(w);
     const starts = shuffle(pool.filter(w => w.word.length >= 3), rnd);
+    // 要復習語を解答例の先頭候補にし、盤面そのものに入るように試す。
+    starts.sort((a, b) => Number(priority.has(b.word)) - Number(priority.has(a.word)));
     let n = 0;
     for (const first of starts) {
       if (++n > tries) break;
@@ -77,14 +79,15 @@ const KNOT = (() => {
 
   // 盤面を1つ作る。level は "5" | "4" | "3"。rnd は Rand.seeded などの乱数、shuffle は Rand.shuffle。
   // もどり値：{ level, sides: [["a","b","c"], ...], sideOf: {文字: 辺}, solution: [単語の項目], dict: {英単語: 項目} }
-  function make(level, rnd, WORDS, shuffle) {
+  function make(level, rnd, WORDS, shuffle, priorityWords = []) {
     const grades = LEVELS[level];
     if (!grades) return null;
     const pool = WORDS.filter(w => grades.includes(w.grade) && usable(w.word));
     const mainSet = new Set([level]);
+    const priority = new Set(Array.isArray(priorityWords) ? priorityWords.filter(word => pool.some(w => w.word === word)) : []);
     for (let attempt = 0; attempt < 30; attempt++) {
       // なるべく少ない語数（3語）で解ける盤面にする。見つからなければ4語までゆるめる
-      const chain = findChain(pool, mainSet, rnd, shuffle, 3) || findChain(pool, mainSet, rnd, shuffle, 4);
+      const chain = findChain(pool, mainSet, rnd, shuffle, 3, 400, priority) || findChain(pool, mainSet, rnd, shuffle, 4, 400, priority);
       if (!chain) continue;
       const letters = [...new Set(chain.map(w => w.word).join(""))];
       const edges = {};

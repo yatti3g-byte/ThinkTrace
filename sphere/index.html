@@ -264,10 +264,14 @@ function candidates(grade, c) {
 }
 function buildDeck(grade, daily) {
   const rnd = daily ? Rand.seeded(`wordsphere-${grade}-${dayStr()}`) : undefined; // 今日のチャレンジは、日付と級から毎回同じ乱数（shared/rand.js）
+  // 今日のチャレンジは固定の問題を保ち、それ以外では要復習語を合う文字の問題に優先して入れる。
+  const pending = daily ? [] : WordCards.reviewWords({ grade, limit: 26 }).slice();
   return ALPHABET.map(c => {
     const list = candidates(grade, c);
-    const w = Rand.pick(list, rnd);
-    return { ...w, char: c, status: "new", passed: false, typed: "" };
+    const at = pending.findIndex(w => list.some(x => x.word === w.word));
+    const target = at >= 0 ? pending.splice(at, 1)[0] : null;
+    const w = target ? list.find(x => x.word === target.word) : Rand.pick(list, rnd);
+    return { ...w, char: c, reviewPriority: !!target, status: "new", passed: false, typed: "" };
   });
 }
 
@@ -316,7 +320,7 @@ function renderRing() {
 }
 function renderQuestion() {
   const d = cur(), C = d.char.toUpperCase();
-  $("ruleText").textContent = d.type === "contains" ? `${C} を含む` : `${C} で始まる`;
+  $("ruleText").textContent = (d.type === "contains" ? `${C} を含む` : `${C} で始まる`) + (d.reviewPriority ? "・要復習" : "");
   $("clueText").textContent = d.ja;
   $("posText").textContent = `${d.pos} · ${d.word.length}文字`;
   renderSlots(); renderPanel();

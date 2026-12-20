@@ -1061,7 +1061,10 @@ for (const app of APPS) {
   ok(await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1 &&
     await page.locator(`#wcDlg .wc-item[data-wc-say="${w1}"]`).count() === 0,
     "単語カード：「すべて」には★1以上だけを表示する");
-  await page.evaluate(w => WordCards.record({ word: w, result: "miss", app: "wordsphere" }), w2);
+  await page.evaluate(w => {
+    WordCards.record({ word: w, result: "miss", app: "wordsphere" });
+    WordCards.record({ word: w, result: "miss", app: "wordsphere" });
+  }, w2);
   await page.click('#wcDlg [data-wc-tab="review"]');
   ok(await page.locator("#wcDlg .wc-item").count() === 3 &&
     await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1 &&

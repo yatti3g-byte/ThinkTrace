@@ -11,7 +11,7 @@
 
 ## 2. アプリ名
 
-ThinkTrace　ThreeStep　WordSphere　WordNexus　GroupBundle
+ThinkTrace　ThreeStep　WordSphere　WordNexus　GroupBundle　SquareKnot
 
 大文字で始まる2語を、スペースなしでつなぐ。カタカナにしない。新しいアプリも同じ形にする。
 

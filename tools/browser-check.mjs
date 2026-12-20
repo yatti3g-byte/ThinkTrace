@@ -746,7 +746,7 @@ const PLAY = {
         words[w.word] = { okDays: [], ok: 0, miss: 100 - i, review: true, seen: Study.today(), apps: ["wordnexus"] };
       });
       Store.write("wordCardsV1", { v: 1, words });
-      window.__expectedReviewCandidates = WordCards.reviewWords({ limit: 100 })
+      window.__expectedReviewCandidates = WordCards.reviewWords()
         .filter(w => w.word.length >= 6 && w.word.length <= 9).slice(0, 5).map(w => w.word);
       window.__originalPick = Rand.pick;
       Rand.pick = (arr, rnd) => {

@@ -1118,6 +1118,15 @@ for (const app of APPS) {
     "単語カード：まちがえたときも要復習が続き、次の単語ボタンにフォーカスする");
   await page.click("#wcDlg [data-wc-stop]"); await page.waitForTimeout(100);
   ok(await page.locator("#wcDlg .wc-item").count() === 3, "単語カード：復習をやめても要復習一覧にもどれる");
+  const extraReview = await page.evaluate(exclude => WORDS.map(x => x.word).filter(w => !exclude.includes(w)).slice(0, 8), [w1, w2, w3, "sea"]);
+  await page.evaluate(words => words.forEach(word => WordCards.record({ word, result: "miss", app: "wordsphere" })), extraReview);
+  await page.waitForTimeout(100);
+  ok(extraReview.length === 8 && (await page.locator("#wcDlg [data-wc-start]").textContent()).includes("（10語）"),
+    "単語カード：要復習が10語をこえると、開始ボタンには復習する10語と表示する");
+  await page.click("#wcDlg [data-wc-start]"); await page.waitForTimeout(100);
+  ok((await page.textContent("#wcPractice")).includes("復習 1 / 10"),
+    "単語カード：1回の復習は最大10語にする");
+  await page.click("#wcDlg [data-wc-stop]"); await page.waitForTimeout(100);
   await page.keyboard.press("Escape"); await page.waitForTimeout(100);
   ok(!(await page.locator("#wcDlg").isVisible()) && await page.evaluate(() => document.activeElement && document.activeElement.id) === "cardsBtn", "単語カード：Esc で閉じ、📖 ボタンにもどる");
   // GroupBundle：なかまを1つ見つけると4枚ふえる

@@ -1072,9 +1072,9 @@ for (const app of APPS) {
   }, w2);
   await page.click('#wcDlg [data-wc-tab="review"]');
   ok(await page.locator("#wcDlg .wc-item").count() === 4 &&
-    await page.locator(\`#wcDlg .wc-item[data-wc-say="\${w2}"]\`).count() === 1 &&
-    await page.locator(\`#wcDlg .wc-item[data-wc-say="\${w1}"]\`).count() === 1 &&
-    await page.locator(\`#wcDlg .wc-item[data-wc-say="\${w3}"]\`).count() === 1 &&
+    await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1 &&
+    await page.locator(`#wcDlg .wc-item[data-wc-say="${w1}"]`).count() === 1 &&
+    await page.locator(`#wcDlg .wc-item[data-wc-say="${w3}"]`).count() === 1 &&
     await page.locator('#wcDlg .wc-item[data-wc-say="sea"]').count() === 1 &&
     (await page.locator('#wcDlg [data-wc-tab="review"]').textContent()).includes("（4）"),
     "単語カード：「要復習」には★0も含め、一覧の数にも加える");

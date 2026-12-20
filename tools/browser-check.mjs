@@ -739,20 +739,32 @@ const PLAY = {
     await page.evaluate(() => {
       const eligible = [WORDS.find(w => w.word === "ability"), ...WORDS.filter(w => w.word !== "ability" && w.word.length >= 6 && w.word.length <= 9).slice(0, 5)];
       const words = {};
-      eligible.forEach((w, i) => { words[w.word] = { okDays: [], ok: 0, miss: 100 - i, review: true, seen: Study.today(), apps: ["wordnexus"] }; });
+      window.__reviewJa = {};
+      eligible.forEach((w, i) => {
+        window.__reviewJa[w.word] = w.ja;
+        w.ja = `${String(w.ja || "").split("：")[0]}：テスト例文`;
+        words[w.word] = { okDays: [], ok: 0, miss: 100 - i, review: true, seen: Study.today(), apps: ["wordnexus"] };
+      });
       Store.write("wordCardsV1", { v: 1, words });
+      window.__expectedReviewCandidates = WordCards.reviewWords({ limit: 100 })
+        .filter(w => w.word.length >= 6 && w.word.length <= 9).slice(0, 5).map(w => w.word);
       window.__originalPick = Rand.pick;
       Rand.pick = (arr, rnd) => {
         if (arr.length === 5 && arr.every(w => w.review && w.word)) {
           window.__reviewCandidates = arr.map(w => w.word);
           return arr[4];
         }
-        return originalPick(arr, rnd);
+        return window.__originalPick(arr, rnd);
       };
     });
     await page.click('[data-mode="endless"]');
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
-    await page.evaluate(() => { Rand.pick = window.__originalPick || Rand.pick; });
+    await page.evaluate(() => {
+      Rand.pick = window.__originalPick || Rand.pick;
+      for (const [word, ja] of Object.entries(window.__reviewJa || {})) {
+        const entry = WORDS.find(w => w.word === word); if (entry) entry.ja = ja;
+      }
+    });
     ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");
     ok(await page.evaluate(() => {
       const target = r.reviewWord;
@@ -764,10 +776,11 @@ const PLAY = {
       const status = $("liveStatus").textContent;
       const meaning = String(entry.ja || "").split("：")[0].trim();
       return window.__reviewCandidates && window.__reviewCandidates.length === 5 &&
+        JSON.stringify(window.__reviewCandidates) === JSON.stringify(window.__expectedReviewCandidates) &&
         target === window.__reviewCandidates[4] &&
         status.includes("要復習の単語") && status.includes(meaning) &&
         status.includes(`${target.length}文字`) && !status.includes(target) &&
-        !document.body.innerText.includes(target);
+        !status.includes("テスト例文") && !document.body.innerText.includes(target);
     }), "WordNexus：上位5語から選んだ要復習語を9枚で作れ、画面には意味と文字数だけを表示する");
     await page.click("#submitBtn"); await page.waitForTimeout(150);
     ok(await page.evaluate(() => Study.state().today.n) === 0, "WordNexus：文字を選ばずに終えたラウンドは学習回数に入らない");

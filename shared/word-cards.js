@@ -120,6 +120,11 @@
         <div class="wc-body"><div class="wc-stats" id="wcStats"></div><div class="wc-tabs" id="wcTabs" role="group" aria-label="しぼりこみ"></div><div class="wc-practice" id="wcPractice" hidden></div><div class="wc-list" id="wcList"></div><p class="wc-note" id="wcNote"></p></div>`;
       document.body.appendChild(dlg);
       if (root.UI) root.UI.setup(dlg);
+      dlg.addEventListener("keydown", e => {
+        if (e.key === "Enter" && e.target && e.target.id === "wcReviewAnswer") {
+          e.preventDefault(); checkReviewAnswer(false);
+        }
+      });
       dlg.addEventListener("click", e => {
         const t = e.target.closest("button"); if (!t) return;
         if (t.dataset.wcTab) { tab = t.dataset.wcTab; reviewSession = null; reviewFeedback = null; render(); }
@@ -198,7 +203,7 @@
     return Object.entries(api.read().words)
       .filter(([word, entry]) => entry.review && byWord.has(word) && (!grade || byWord.get(word).grade === String(grade)))
       .sort((a, b) => String(a[1].seen || "").localeCompare(String(b[1].seen || "")) || a[0].localeCompare(b[0]))
-      .slice(0, Number.isFinite(limit) ? Math.max(0, limit) : undefined)
+      .slice(0, Number.isFinite(limit) ? Math.max(0, limit) : Object.keys(api.read().words).length)
       .map(([word, entry]) => ({ ...byWord.get(word), word, review: { ...entry } }));
   }
 

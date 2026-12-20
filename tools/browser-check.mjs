@@ -266,7 +266,7 @@ async function checkLayout(app, page, view) {
   ok(!!sharedConsult && sharedConsult.title === "StudyDeskの学習相談", "「共有する」でOS共有機能を呼び出す");
   ok(!!sharedConsult && sharedConsult.text.includes(app.name) && sharedConsult.text.includes("今の学習内容"), "AI相談文にアプリ名と学習内容が入る");
   ok(!!sharedConsult && sharedConsult.text.length <= 6000, `${app.name}：120日分・全単語を含めても相談文は6000文字以下（${sharedConsult ? sharedConsult.text.length : 0}文字）`);
-  ok(!!sharedConsult && ["120日", "ThinkTrace", "ThreeStep", "WordSphere", "WordNexus", "GroupBundle", "SquareKnot"].every(x => sharedConsult.text.includes(x)), `${app.name}：連続記録の日数と5アプリ名を相談文に含める`);
+  ok(!!sharedConsult && ["120日", "ThinkTrace", "ThreeStep", "WordSphere", "WordNexus", "GroupBundle", "SquareKnot"].every(x => sharedConsult.text.includes(x)), `${app.name}：連続記録の日数と6アプリ名を相談文に含める`);
   const reviewWord = await page.evaluate(() => {
     const cards = Store.read("wordCardsV1", {}).words || {};
     return WORDS.find(word => {

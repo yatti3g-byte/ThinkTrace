@@ -493,6 +493,13 @@ const PLAY = {
       });
     }), "WordSphere：2文字の24語は空らんつきの意味で出題され、答えの単語を含まない");
     ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
+    ok(await page.evaluate(() => {
+      const review = WordCards.reviewWords({ grade: "5", limit: 26 });
+      const deck = buildDeck("5", false), daily = buildDeck("5", true);
+      return deck.some(d => d.reviewPriority) &&
+        deck.filter(d => d.reviewPriority).every(d => review.some(w => w.word === d.word)) &&
+        daily.every(d => !d.reviewPriority);
+    }), "WordSphere：通常問題は級に合う要復習語を優先し、今日のチャレンジは固定のまま");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     const gameType = await page.evaluate(() => {
       const get = selector => {
@@ -586,6 +593,13 @@ const PLAY = {
       ok(synonymSamples[level].length === 3 && new Set(synonymSamples[level].map(s => s.groups.find(g => g.name === "似た意味の名詞（2組）").words.sort().join(","))).size === 3 && synonymSamples[level].every(s => s.valid), "GroupBundle：" + level + "級で異なる3組の似た意味の名詞を確認し、答えが1つに決まる");
     }
     ok(await page.evaluate(() => { const a = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle), b = BUNDLE.make("5", Rand.seeded("same"), WORDS, Rand.shuffle); return JSON.stringify(a) === JSON.stringify(b); }), "GroupBundle：同じ乱数の種からは同じパズルができる（今日のパズル）");
+    ok(await page.evaluate(() => {
+      for (let i = 0; i < 20; i++) {
+        const p = BUNDLE.make("5", Rand.seeded("review-fruit-" + i), WORDS, Rand.shuffle, "standard", ["apple"]);
+        if (p && p.groups.some(g => g.words.some(w => w.word === "apple"))) return true;
+      }
+      return false;
+    }), "GroupBundle：出題できる要復習語は、答えが1つに決まる4語グループに入る");
     await page.click("#dailyBtn"); await page.waitForTimeout(200);
     ok(await page.locator("#grid .tile").count() === 16, "GroupBundle：今日のパズルで16個の単語が出る");
     ok((await page.textContent("#playLabel")).includes("今日のパズル"), "GroupBundle：今日のパズルと表示される");
@@ -656,6 +670,14 @@ const PLAY = {
     ok(await page.locator("#nodes .node").count() === 12, "SquareKnot：今日のパズルで12個の文字が出る");
     ok((await page.textContent("#playLabel")).includes("今日のパズル"), "SquareKnot：今日のパズルと表示される");
     ok(await page.evaluate(() => { const a = KNOT.make("5", Rand.seeded("same"), WORDS, Rand.shuffle), b = KNOT.make("5", Rand.seeded("same"), WORDS, Rand.shuffle); return JSON.stringify(a.sides) === JSON.stringify(b.sides); }), "SquareKnot：同じ日・同じ級なら同じ盤面になる");
+    ok(await page.evaluate(() => {
+      const seed = Rand.seeded("review-square-knot");
+      const base = KNOT.make("5", Rand.seeded("review-square-knot"), WORDS, Rand.shuffle);
+      if (!base || !base.solution.length) return false;
+      const target = base.solution[0].word;
+      const focused = KNOT.make("5", Rand.seeded("review-square-knot"), WORDS, Rand.shuffle, [target]);
+      return !!focused && focused.solution.some(w => w.word === target);
+    }), "SquareKnot：盤面の解答例にできる要復習語を優先して含める");
     const nodeOf = c => page.evaluate(c => game.nodes.findIndex(n => n.c === c), c);
     const sol = await page.evaluate(() => game.puzzle.solution.map(w => w.word));
     // 同じ辺の文字は続けて選べない
@@ -707,6 +729,13 @@ const PLAY = {
     await page.click('[data-mode="endless"]');
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
     ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");
+    ok(await page.evaluate(() => {
+      if (!r.reviewWord || r.reviewWord.length < 6 || r.reviewWord.length > 9) return false;
+      const have = r.hand.map(t => t.ch.toLowerCase());
+      const need = [...r.reviewWord];
+      for (const ch of need) { const at = have.indexOf(ch); if (at < 0) return false; have.splice(at, 1); }
+      return $("liveStatus").textContent.includes("要復習") && $("liveStatus").textContent.includes(r.reviewWord);
+    }), "WordNexus：おまかせの9枚に6〜9文字の要復習語が入り、目標として表示される");
     await page.click("#submitBtn"); await page.waitForTimeout(150);
     ok(await page.evaluate(() => Study.state().today.n) === 0, "WordNexus：文字を選ばずに終えたラウンドは学習回数に入らない");
     await page.click("#nextBtn"); await page.waitForTimeout(150);

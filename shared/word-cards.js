@@ -1,6 +1,6 @@
 // StudyDesk 共通の「単語カード」（WordSphere・WordNexus・GroupBundle・SquareKnot）
 //
-// 3つの単語アプリは、同じ単語リスト（shared/words.js）を使う。どのアプリで正解した単語も、
+// 4つの単語アプリは、同じ単語リスト（shared/words.js）を使う。どのアプリで正解した単語も、
 // 1つの単語カードにまとめる。記録は localStorage の "wordCardsV1" に1つだけ置き、3つのアプリで共有する。
 //
 // 使い方：

@@ -86,7 +86,18 @@
   .wc-stars{color:#d69a35;letter-spacing:1px;font-size:12px;white-space:nowrap}.wc-stars .off{color:#d5dbe6}
   .wc-rev{font-size:10px;font-weight:800;color:var(--amber,#a86a13);background:var(--amberbg,#fff4df);border-radius:99px;padding:2px 7px}
   .wc-sp{color:#9aa5b6;flex:none}
-  .wc-empty,.wc-note{font-size:12px;color:var(--muted,#68758a);margin:10px 0 0}`;
+  .wc-empty,.wc-note{font-size:12px;color:var(--muted,#68758a);margin:10px 0 0}
+  .wc-practice{margin:12px 0;padding:14px;border:1px solid var(--line,#e4e9f1);border-radius:14px;background:#f7f8fb}
+  .wc-practice[hidden]{display:none}.wc-practice-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .wc-practice-count{font-size:11px;color:var(--muted,#68758a);font-weight:750}
+  .wc-prompt{margin:12px 0 4px;font-size:23px;font-weight:850;text-align:center;color:var(--navy,#101a2c)}
+  .wc-pos{text-align:center;font-size:12px;color:var(--muted,#68758a)}
+  .wc-answer{display:flex;gap:7px;margin-top:12px}.wc-answer input{min-width:0;flex:1;border:1px solid var(--line,#d8deea);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px}
+  .wc-action{min-height:42px;border:0;border-radius:10px;padding:8px 14px;background:var(--blue,#315fce);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+  .wc-action.secondary{background:#e9eef9;color:var(--navy,#101a2c)}
+  .wc-feedback{margin:10px 0 0;text-align:center;font-size:13px;font-weight:800}
+  .wc-feedback.good{color:#23734b}.wc-feedback.bad{color:#a85b19}
+  .wc-practice-actions{display:flex;gap:8px;margin-top:10px}.wc-practice-actions button{flex:1}`;
 
   const TABS = [["all", "すべて"], ["review", "要復習"], ["5", "5級"], ["4", "4級"], ["3", "3級"]];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -98,7 +109,7 @@
     // words.js の WORDS は const なので window にはない。名前で読む（words.js をこのファイルより先に読み込むこと）
     const WORDS_ = typeof WORDS !== "undefined" ? WORDS : [];
     const byWord = new Map(WORDS_.map(w => [w.word, w]));
-    let tab = "all", dlg = null;
+    let tab = "all", dlg = null, reviewSession = null, reviewIndex = 0, reviewFeedback = null;
     if (!document.getElementById("wcCss")) {
       const st = document.createElement("style"); st.id = "wcCss"; st.textContent = CSS; document.head.appendChild(st);
     }
@@ -106,12 +117,23 @@
       dlg = document.createElement("dialog");
       dlg.className = "sd-dialog wc-dlg"; dlg.id = "wcDlg"; dlg.setAttribute("aria-labelledby", "wcTitle");
       dlg.innerHTML = `<div class="wc-head"><div><h2 id="wcTitle">📖 単語カード</h2><p>WordSphere・WordNexus・GroupBundle・SquareKnot で正解した単語がカードになります。別の日にもう一度正解すると★が増えます（★3まで）。まちがえた単語は「要復習」になります。</p></div><button class="wc-x" data-close aria-label="閉じる">✕</button></div>
-        <div class="wc-body"><div class="wc-stats" id="wcStats"></div><div class="wc-tabs" id="wcTabs" role="group" aria-label="しぼりこみ"></div><div class="wc-list" id="wcList"></div><p class="wc-note" id="wcNote"></p></div>`;
+        <div class="wc-body"><div class="wc-stats" id="wcStats"></div><div class="wc-tabs" id="wcTabs" role="group" aria-label="しぼりこみ"></div><div class="wc-practice" id="wcPractice" hidden></div><div class="wc-list" id="wcList"></div><p class="wc-note" id="wcNote"></p></div>`;
       document.body.appendChild(dlg);
       if (root.UI) root.UI.setup(dlg);
       dlg.addEventListener("click", e => {
         const t = e.target.closest("button"); if (!t) return;
-        if (t.dataset.wcTab) { tab = t.dataset.wcTab; render(); }
+        if (t.dataset.wcTab) { tab = t.dataset.wcTab; reviewSession = null; reviewFeedback = null; render(); }
+        else if (t.dataset.wcStart !== undefined) {
+          reviewSession = reviewWords().map(x => x.word); reviewIndex = 0; reviewFeedback = null; render();
+          const input = dlg.querySelector("#wcReviewAnswer"); if (input) input.focus();
+        } else if (t.dataset.wcCheck !== undefined) checkReviewAnswer(false);
+        else if (t.dataset.wcSkip !== undefined) checkReviewAnswer(true);
+        else if (t.dataset.wcNext !== undefined) {
+          reviewIndex++; reviewFeedback = null;
+          if (!reviewSession || reviewIndex >= reviewSession.length) reviewSession = null;
+          render();
+          const input = dlg.querySelector("#wcReviewAnswer"); if (input) input.focus();
+        } else if (t.dataset.wcStop !== undefined) { reviewSession = null; reviewFeedback = null; render(); }
         else if (t.dataset.wcSay && root.Speech) root.Speech.speak(t.dataset.wcSay, { rate: 0.9 });
       });
     }
@@ -130,11 +152,36 @@
       else if (tab !== "all") list = cards.filter(([w]) => byWord.get(w).grade === tab);
       // 要復習を先に、そのあとは最近見た順
       list = [...list].sort((a, b) => (b[1].review - a[1].review) || String(b[1].seen).localeCompare(String(a[1].seen)) || a[0].localeCompare(b[0]));
-      dlg.querySelector("#wcList").innerHTML = list.length ? list.map(([w, e]) => {
+      const practice = dlg.querySelector("#wcPractice"), listEl = dlg.querySelector("#wcList");
+      if (reviewSession && reviewSession.length) {
+        const word = reviewSession[reviewIndex], info = byWord.get(word);
+        practice.hidden = false; listEl.hidden = true;
+        if (!info) { reviewSession = null; practice.hidden = true; listEl.hidden = false; }
+        else {
+          const done = reviewFeedback;
+          practice.innerHTML = '<div class="wc-practice-head"><span class="wc-practice-count">復習 ' + (reviewIndex + 1) + ' / ' + reviewSession.length + '</span><button class="wc-action secondary" data-wc-stop>一覧にもどる</button></div>'
+            + '<div class="wc-prompt">' + esc(info.ja.replace(/：.*/, "")) + '</div><div class="wc-pos">' + esc(info.pos) + '・英語でつづってみよう</div>'
+            + (done ? '<p class="wc-feedback ' + (done.result === "ok" ? "good" : "bad") + '">' + (done.result === "ok" ? "正解！" : "正解は " + esc(word) + " だよ") + '</p><div class="wc-practice-actions"><button class="wc-action" data-wc-next>' + (reviewIndex + 1 >= reviewSession.length ? "おわる" : "次の単語へ") + '</button></div>'
+              : '<div class="wc-answer"><input id="wcReviewAnswer" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="英単語を入力" placeholder="英単語を入力"><button class="wc-action" data-wc-check>答え合わせ</button></div><div class="wc-practice-actions"><button class="wc-action secondary" data-wc-skip>わからない</button></div>');
+        }
+      } else {
+        practice.hidden = !(tab === "review" && review.length);
+        listEl.hidden = false;
+        practice.innerHTML = tab === "review" && review.length ? '<button class="wc-action" data-wc-start>苦手な単語を復習する（' + review.length + '語）</button>' : "";
+      }
+      listEl.innerHTML = list.length ? list.map(([w, e]) => {
         const info = byWord.get(w), n = api.stars(e);
         return `<button class="wc-item" data-wc-say="${esc(w)}" aria-label="${esc(display(info))}（${esc(info.ja)}）を読み上げる"><div><div class="wc-meta"><b lang="en">${esc(display(info))}</b>${starHtml(n)}<span class="wc-g">${info.grade}級</span>${e.review ? '<span class="wc-rev">要復習</span>' : ""}</div><p>${esc(info.pos)}・${esc(info.ja)}</p></div><span class="wc-sp" aria-hidden="true">🔈</span></button>`;
       }).join("") : `<p class="wc-empty">${tab === "review" ? "要復習の単語はありません。" : "まだカードがありません。単語のゲームで正解すると、ここにカードが集まります。"}</p>`;
-      dlg.querySelector("#wcNote").textContent = `カードになった単語は${cards.length}語です。単語を押すと発音が聞けます。`;
+      dlg.querySelector("#wcNote").textContent = reviewSession ? "意味を見て英語を入力します。まちがえた単語は、もう一度「要復習」に残ります。" : `カードになった単語は${cards.length}語です。単語を押すと発音が聞けます。`;
+    }
+    function checkReviewAnswer(skip) {
+      if (!reviewSession || reviewFeedback) return;
+      const word = reviewSession[reviewIndex], input = dlg.querySelector("#wcReviewAnswer");
+      const answer = input ? input.value.trim().toLowerCase() : "";
+      if (!skip && !answer) { if (root.UI) root.UI.toast("英単語を入力してね"); return; }
+      const result = !skip && answer === word ? "ok" : "miss";
+      record({ word, result }); reviewFeedback = { result }; render();
     }
     function open() { if (!dlg) build(); if (root.UI) root.UI.open(dlg); else dlg.showModal(); render(); }
     if (button) button.addEventListener("click", open);
@@ -144,11 +191,22 @@
     return { open, refresh: render };
   }
 
+  function reviewWords({ grade = null, limit = Infinity } = {}) {
+    if (!api) return [];
+    const dictionary = typeof WORDS !== "undefined" ? WORDS : [];
+    const byWord = new Map(dictionary.map(w => [w.word, w]));
+    return Object.entries(api.read().words)
+      .filter(([word, entry]) => entry.review && byWord.has(word) && (!grade || byWord.get(word).grade === String(grade)))
+      .sort((a, b) => String(a[1].seen || "").localeCompare(String(b[1].seen || "")) || a[0].localeCompare(b[0]))
+      .slice(0, Number.isFinite(limit) ? Math.max(0, limit) : undefined)
+      .map(([word, entry]) => ({ ...byWord.get(word), word, review: { ...entry } }));
+  }
+
   function record(list) {
     const r = api ? api.record(list) : { saved: false, added: [], up: [] };
     try { root.dispatchEvent(new CustomEvent("wordcards")); } catch (e) {}
     return r;
   }
 
-  root.WordCards = { KEY, MAX_STARS, create, mount, record, read: () => (api ? api.read() : { v: 1, words: {} }), stars: e => (api ? api.stars(e) : 0) };
+  root.WordCards = { KEY, MAX_STARS, create, mount, record, reviewWords, read: () => (api ? api.read() : { v: 1, words: {} }), stars: e => (api ? api.stars(e) : 0) };
 })(window);

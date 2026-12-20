@@ -21,8 +21,8 @@
   - 保存のキー名は変えない。
   - 保存データの形を変えるときは、古い形を新しい形に直す処理とテストを入れる。
   - 公開した問題の id を消さない・変えない。
-- **SNS投稿用の結果コピーは共通部品を使う。** 5アプリの結果画面では `StudyDeskResultShare.copy({ app, result })` を使い、アプリごとのコピー処理を重複させない。
-- **使い方とよくある質問は5つのアプリでそろえる。** ヘッダーに「使い方」ボタン（「遊び方」とは書かない）と「📖 〇〇の使い方」のダイアログを置く。「〇〇について」は説明 → こんな人におすすめ → よくある質問の順で、共通の4問（`tools/check-brand.mjs` の `COMMON_FAQ`）を同じ文で入れる。検索向けの説明は削りすぎない。 よくある質問は1問ずつ `<details>` でたたみ、質問を `<summary>`、答えを `<p>` に入れる（最初は閉じる）。答えの文はページに直接書き、JavaScript で作らない。
+- **SNS投稿用の結果コピーは共通部品を使う。** 6アプリの結果画面では `StudyDeskResultShare.copy({ app, result })` を使い、アプリごとのコピー処理を重複させない。
+- **使い方とよくある質問は6つのアプリでそろえる。** ヘッダーに「使い方」ボタン（「遊び方」とは書かない）と「📖 〇〇の使い方」のダイアログを置く。「〇〇について」は説明 → こんな人におすすめ → よくある質問の順で、共通の4問（`tools/check-brand.mjs` の `COMMON_FAQ`）を同じ文で入れる。検索向けの説明は削りすぎない。 よくある質問は1問ずつ `<details>` でたたみ、質問を `<summary>`、答えを `<p>` に入れる（最初は閉じる）。答えの文はページに直接書き、JavaScript で作らない。
 - **結果画面のキャラクターは共通部品を使う。** `StudyDeskMascot.show(要素, ポーズ)`（`shared/mascot.js`）で出し、結果の見出し・点数・ひとことの横に `sd-result-head` でならべる（上に大きく置かない）。名前は画面に出さない。出すのは結果画面と🔥連続記録の画面だけ（毎問の答え合わせ・スタート画面・SNS 用の画像には出さない）。画像（`shared/mascot/`）を変えたら版の番号を上げる。 TapRhythm（別リポジトリ）も `/ThinkTrace/shared/mascot.js` と画像を読み込んでいるので、場所・名前・`StudyDeskMascot` の形を変えるときは TapRhythm も直す。
 - **`shared/` を変えたら、版の番号を上げる。** すべてのページの `?v=` と `sw.js` の `VERSION` を、同じ新しい番号にする。
 - **ビルドも外部ライブラリも使わない**（CDN も使わない）。`package.json` や `node_modules/` はコミットしない。開発の道具の Playwright（`tools/browser-check.mjs`・`tools/make-ogp.mjs`）だけは例外。
@@ -37,7 +37,7 @@
 **毎回**、次の7つを通す。
 
 ```sh
-node tools/check-words.mjs      # 共通の単語リスト・GroupBundle のなかま
+node tools/check-words.mjs      # 共通の単語リスト・GroupBundle のなかま・SquareKnot の盤面
 node tools/test-study.mjs       # 連続記録・シールド・今日の学習
 node tools/test-store.mjs       # 保存と読み込み・保存のキー名
 node tools/test-rand.mjs        # 乱数とシャッフル
@@ -46,10 +46,10 @@ node tools/check-questions.mjs  # ThreeStep の問題データ
 node tools/check-version.mjs    # shared/ を変えたら版の番号が上がっているか
 ```
 
-**画面（5つのページ）や `shared/` を変えたとき**は、次も通す。はじめての1回だけ、先に `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る。
+**画面（6つのページ）や `shared/` を変えたとき**は、次も通す。はじめての1回だけ、先に `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る。
 
 ```sh
-node tools/browser-check.mjs    # 5つのアプリをブラウザで開いて確かめる
+node tools/browser-check.mjs    # 6つのアプリをブラウザで開いて確かめる
 ```
 
 - これとは別に、GitHub Actions が、ページ・`shared/`・`tools/`・ドキュメントなど関係するファイルを変えた PR で、上のチェック（`browser-check` もふくむ）とページの部品のチェックを自動で動かす。手元のチェックの代わりにはしない。結果は PR の画面で確かめる。

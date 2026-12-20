@@ -10,7 +10,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
-const PAGES = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html"];
+const PAGES = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html", "knot/index.html"];
 // sw.js（サービスワーカー）の VERSION も、ページの版の番号と同じにする
 const SW = "sw.js";
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });

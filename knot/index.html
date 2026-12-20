@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a2c">
+<title>12文字をしりとりで使い切る英単語パズル（英検5級・4級・3級）｜SquareKnot（StudyDesk）</title>
+<meta name="description" content="正方形のまわりの12文字をつないで英単語を作り、しりとりでつないで全部の文字を使い切る無料の単語パズル。英検5級・4級・3級の単語で、毎日の「今日のパズル」と新しいパズルが遊べます。登録不要・スマホ対応。StudyDeskのアプリです。">
+<link rel="canonical" href="https://yatti3g-byte.github.io/ThinkTrace/knot/">
+<meta property="og:title" content="12文字をしりとりで使い切る英単語パズル（英検5級・4級・3級）｜SquareKnot（StudyDesk）">
+<meta property="og:description" content="正方形のまわりの12文字で英単語を作り、しりとりでつないで全部使い切ろう。英検5級・4級・3級の単語、無料・登録不要。StudyDeskのアプリです。">
+<meta property="og:site_name" content="StudyDesk">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yatti3g-byte.github.io/ThinkTrace/knot/">
+<meta property="og:image" content="https://yatti3g-byte.github.io/ThinkTrace/icons/ogp-squareknot.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SquareKnot（StudyDesk）：12文字をしりとりで使い切る英単語パズル">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SquareKnot", "url": "https://yatti3g-byte.github.io/ThinkTrace/knot/", "description": "正方形のまわりの12文字で英単語を作り、しりとりでつないで全部の文字を使い切る無料の単語パズル。英検5級・4級・3級の単語で遊べます。", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "educationalLevel": ["英検5級", "英検4級", "英検3級"], "isPartOf": {"@type": "WebSite", "name": "StudyDesk", "url": "https://yatti3g-byte.github.io/ThinkTrace/"}}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/squareknot-apple-180.png">
+<meta name="apple-mobile-web-app-title" content="SquareKnot">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/base.css?v=20261220">
+<style>
+a{color:var(--blue)}
+.app{max-width:760px;margin:auto;padding:22px 24px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:34px}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:750;font-size:13px;box-shadow:0 5px 12px #315fce22;min-height:42px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.subtle{font-size:11.5px;color:var(--muted)}
+.choice-row{display:flex;gap:6px;flex-wrap:wrap}.opt{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:750;color:#4a566c;min-height:38px}.opt[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.label{font-size:11px;font-weight:800;color:var(--muted);margin:16px 0 6px;letter-spacing:.04em}.label:first-child{margin-top:0}
+/* スタート */
+.hero{background:var(--navy);color:#fff;border-radius:22px;padding:26px 26px 22px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff15;border-radius:50%;right:-60px;top:-110px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
+.hero h1{font-size:clamp(24px,4.4vw,34px);line-height:1.25;margin:8px 0 8px;letter-spacing:-.03em}.hero p{color:#c5cede;margin:0;font-size:13px;position:relative;z-index:1}
+.setup{margin-top:16px}
+.start-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.start-btns .btn{min-height:64px;font-size:14px}.start-btns .btn small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.stats{margin:12px 0 0;font-size:12px;color:var(--muted)}.stats b{color:var(--ink)}
+@media(max-width:600px){.app{padding:14px 12px 50px}.start-btns{grid-template-columns:1fr}}
+/* パズル */
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.status .tag{font-size:11px;font-weight:800;color:var(--blue);background:var(--blue2);border-radius:99px;padding:5px 11px}
+.progress{font-size:12px;font-weight:750;color:#45536b}
+.word-box{min-height:52px;border-radius:12px;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);padding:6px 12px;margin-bottom:8px;overflow-wrap:anywhere}
+.word-box .start{color:var(--blue)}.word-box .ph{font-family:inherit;font-size:13px;font-weight:700;letter-spacing:0;color:var(--muted)}
+.word-box.shake{border-color:var(--red);animation:shake .4s ease}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;align-items:center;margin-bottom:6px}
+.chip{border:0;background:var(--blue2);color:var(--blue);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:800;min-height:32px;font-family:Georgia,serif}
+.chip-arrow{color:var(--muted);font-size:12px}
+.board{position:relative;width:min(100%,330px);aspect-ratio:1/1;margin:6px auto 12px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.board .sq{position:absolute;inset:13%;border:3px solid var(--navy);border-radius:8px;background:#fff}
+.board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{position:absolute;width:48px;height:48px;border-radius:50%;border:3px solid var(--navy);background:#fff;color:var(--navy);font-family:Georgia,serif;font-size:21px;font-weight:800;display:grid;place-items:center;transform:translate(-50%,-50%);padding:0;text-transform:uppercase}
+.node.used{background:var(--blue2);border-color:var(--blue);color:var(--blue)}
+.node.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.node.blocked{opacity:.35}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.acts .btn{padding:10px 4px;font-size:12.5px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.acts2 .btn{font-size:12.5px}
+/* 結果 */
+.result{margin-top:14px;text-align:center}.result h2{margin:0 0 4px;font-size:19px}
+.words{display:grid;gap:6px;margin:12px 0 0;text-align:left}.words h3{font-size:12px;color:var(--muted);margin:8px 0 0}
+.wrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff;min-height:40px;width:100%;text-align:left;font-size:13px;color:#45536b}
+.wrow b{font-family:Georgia,serif;font-size:15px;color:var(--navy);min-width:90px}
+.study-note{font-size:12px;margin:10px 0 0;color:var(--muted)}.study-note.ok{color:var(--green);font-weight:750}
+.res-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+dialog.help{width:min(460px,calc(100% - 32px))}
+.dlg-body ul{margin:0;padding-left:18px;display:grid;gap:4px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div id="seriesBrand"></div>
+  <div class="header-right">
+    <button class="pill" id="streakBtn">🔥 <b data-streak>0</b>日 <span aria-hidden="true">·</span> 🛡️ <b data-shields>1</b></button>
+    <button class="pill" id="cardsBtn" aria-label="単語カード">📖 <b data-cards>0</b></button>
+    <button class="pill" id="soundBtn" aria-pressed="true" aria-label="効果音">🔊</button>
+    <button class="pill" id="helpBtn">使い方</button>
+  </div>
+</header>
+
+<!-- 1. はじめる -->
+<section id="setup">
+  <div class="hero sd-hero">
+    <div class="eyebrow">12 LETTERS, 1 CHAIN.</div>
+    <h1>12文字を、<br>しりとりで使い切ろう。</h1>
+    <p>正方形のまわりの文字をつないで英単語を作り、しりとりでつなげます。12文字を全部使ったらクリアです。</p>
+  </div>
+  <div class="card setup">
+    <div class="label">級</div>
+    <div class="choice-row" id="gradeOpts" role="group" aria-label="級"></div>
+    <p class="subtle" style="margin:8px 0 0" id="gradeNote"></p>
+    <div class="start-btns">
+      <button class="btn" id="dailyBtn">📅 今日のパズル<small>今日はみんな同じ問題</small></button>
+      <button class="btn secondary" id="newBtn">🔀 新しいパズル<small>何回でも遊べる</small></button>
+    </div>
+    <p class="stats" id="stats"></p>
+  </div>
+</section>
+
+<!-- 2. パズル -->
+<section id="play" hidden>
+  <div class="status"><span class="tag" id="playLabel">5級・今日のパズル</span><span class="progress" id="progress" aria-live="polite"></span></div>
+  <div class="word-box" id="wordBox" aria-live="polite"></div>
+  <div class="chips" id="chips" aria-label="作った単語"></div>
+  <div class="board" id="board">
+    <div class="sq"></div>
+    <svg viewBox="0 0 320 320" aria-hidden="true"><g id="lines"></g></svg>
+    <div id="nodes" role="group" aria-label="12個の文字"></div>
+  </div>
+  <div id="acts">
+    <div class="acts">
+      <button class="btn secondary" id="delBtn">1文字消す</button>
+      <button class="btn secondary" id="undoBtn">1語もどす</button>
+      <button class="btn secondary" id="resetBtn">やり直す</button>
+      <button class="btn" id="submitBtn">決定 ✓</button>
+    </div>
+    <div class="acts2">
+      <button class="btn secondary" id="hintBtn">💡 ヒント</button>
+      <button class="btn secondary" id="giveupBtn">答えを見る</button>
+    </div>
+  </div>
+  <div class="card result" id="result" hidden>
+    <div class="sd-result-head"><div class="sd-mascot-box" id="resMascot" hidden></div><div class="sd-result-text"><h2 id="resTitle"></h2><p class="subtle" id="resSub"></p></div></div>
+    <div class="words" id="resWords"></div>
+    <p class="study-note" id="studyNote"></p>
+    <div class="res-acts"><button class="btn secondary wide" id="copyResultBtn">📋 結果をコピー</button><button class="btn secondary" id="backBtn">級を選ぶ</button><button class="btn" id="againBtn">新しいパズル ▶</button></div>
+  </div>
+</section>
+
+<section class="about">
+  <h2>SquareKnotについて</h2>
+  <p>SquareKnot（スクエアノット）は、正方形の4つの辺にならんだ12文字をつないで英単語を作り、しりとりでつなげて全部の文字を使い切る無料の単語パズルです。同じ辺の文字は続けて選べないので、どの文字から始めるか・どの単語でつなぐかを考える力がつきます。</p>
+  <p>盤面は、WordSphere・WordNexus・GroupBundle と共通の単語リストから作り、どの盤面も解けることを確かめてから出しています。答えとして使えるのは、共通の単語リストにある2文字以上の単語です。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
+  <h3>こんな人におすすめ</h3>
+  <p>英単語のつづりを、文字の組み合わせから思い出す練習をしたい人や、パズルで頭の体操をしたい人、短い時間で毎日続けられる英単語の練習をさがしている人に向いています。クリアすると、使った単語と解答例の意味・発音を確かめられます。</p>
+  <h3>よくある質問</h3>
+  <div class="faq">
+    <details><summary>無料ですか？ 登録は必要ですか？</summary><p>無料で、会員登録もいりません。ページを開けばすぐに始められます。</p></details>
+    <details><summary>スマートフォンでも使えますか？</summary><p>はい。スマートフォン・タブレット・パソコンのブラウザで使えます。ホーム画面に追加すると、アプリのように開けます。</p></details>
+    <details><summary>学習の記録はどこに保存されますか？</summary><p>使っているブラウザの中だけに保存され、外には送られません。そのため、別の端末とは記録を共有できません。端末を変えるときは、🔥のボタンの画面にある「記録のバックアップ」を使ってください。</p></details>
+    <details><summary>どの級から始めればいいですか？</summary><p>受ける級を選ぶのが基本です。むずかしいと感じたら、1つやさしい級から始めましょう。5級の盤面は5級の単語だけで作り、4級・3級の盤面には、やさしい級の単語もまざります。</p></details>
+    <details><summary>どうしても解けないときは？</summary><p>「💡 ヒント」で、いまの文字から始まる単語の意味と文字数が分かります。「答えを見る」を押すと、解答例を見ておわります。解答例とちがう単語の組み合わせでも、12文字を全部使えばクリアです。</p></details>
+    <details><summary>英検の公式アプリですか？</summary><p>いいえ。個人が作った学習アプリで、公益財団法人 日本英語検定協会とは関係ありません。</p></details>
+  </div>
+  <p class="ai-consult-note">AIに相談すると、いまの問題と、6つのアプリの保存済み学習記録のまとめを含む相談文を作ります。共有したあと、送る前に共有先で内容を確かめられます。AIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使いましょう。</p>
+</section>
+<footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
+</div>
+
+<dialog class="help sd-help sd-dialog" id="helpDlg" aria-labelledby="helpTitle">
+  <div class="dlg-head"><h2 id="helpTitle">📖 SquareKnotの使い方</h2><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div class="dlg-body">
+    <h3>やること</h3>
+    <ul>
+      <li>正方形のまわりの文字を押して（キーボードで打ってもOK）、英単語を作り、「決定」を押します。</li>
+      <li><b>同じ辺の文字は、続けて選べません。</b>ほかの辺の文字へわたりながらつなぎます。</li>
+      <li>次の単語は、前の単語の<b>最後の文字</b>から始めます（しりとり）。</li>
+      <li>12文字を全部使ったらクリアです。目標の語数以内でクリアできるかチャレンジしよう。</li>
+    </ul>
+    <h3>ボタン</h3>
+    <ul>
+      <li>「1文字消す」「1語もどす」「やり直す」で、作り直せます。</li>
+      <li>「💡 ヒント」で、いまの文字から始まる単語の意味と文字数が分かります。</li>
+      <li>「答えを見る」を2回押すと、解答例を見ておわります。</li>
+      <li>今日のパズル：同じ日・同じ級なら、だれでも同じ問題です。新しいパズルは、押すたびにちがう問題ができます。</li>
+    </ul>
+    <h3>今日の学習</h3>
+    <ul><li>2文字以上ならべて「決定」を押すと、単語リストにあるかどうかに関係なく、今日の学習1回分になります。同じパズルの同じ単語は1日1回分までです。</li></ul>
+  </div>
+</dialog>
+
+<script src="../shared/store.js?v=20261220"></script>
+<script src="../shared/ui.js?v=20261220"></script>
+<script src="../shared/rand.js?v=20261220"></script>
+<script src="../shared/words.js?v=20261220"></script>
+<script src="../shared/study.js?v=20261220"></script>
+<script src="../shared/study-ui.js?v=20261220"></script>
+<script src="../shared/speech.js?v=20261220"></script>
+<script src="../shared/sfx.js?v=20261220"></script>
+<script src="../shared/word-cards.js?v=20261220"></script>
+<script src="../shared/series-nav.js?v=20261220" data-app="squareknot"></script>
+<script src="../shared/ai-consult.js?v=20261220" data-app="squareknot"></script>
+<script src="../shared/result-share.js?v=20261220"></script>
+<script src="../shared/mascot.js?v=20261220"></script>
+<script src="puzzles.js"></script>
+<script>
+const GRADES = { "5": "5級", "4": "4級", "3": "3級" };
+const KEY = "squareKnotV1"; // このアプリの記録（級ごとのクリア数など）
+const SIDE_NAMES = ["上", "右", "下", "左"];
+// 文字の位置（viewBox 320×320。正方形は 42〜278）。辺ごとに3文字
+const POS = [
+  [[96, 42], [160, 42], [224, 42]], [[278, 96], [278, 160], [278, 224]],
+  [[224, 278], [160, 278], [96, 278]], [[42, 224], [42, 160], [42, 96]],
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const display = w => (w.proper ? w.word[0].toUpperCase() + w.word.slice(1) : w.word);
+const meaning = w => w.ja.replace(/：.*/, "");
+const today = Study.today; // 「今日」は全アプリ共通（shared/study.js）
+function toast(msg) { UI.toast(msg); } // 短いお知らせは全アプリ共通（shared/ui.js）
+
+// ---- 級（全アプリ共通） ----
+let grade = "5";
+{ const sg = Store.grade(); if (sg && GRADES[sg.grade]) grade = sg.grade; }
+
+// ---- 記録：{ played / cleared / par / daily: {級: 回数・日付} } ----
+function readStats() {
+  const v = Store.read(KEY, {});
+  const obj = x => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
+  return { ...(v && typeof v === "object" && !Array.isArray(v) ? v : {}),
+    played: obj(v && v.played), cleared: obj(v && v.cleared), par: obj(v && v.par), daily: obj(v && v.daily) };
+}
+// 保存の直前に読み直して、ほかの項目も残す
+function addStats(level, cleared, withinPar, daily) {
+  const s = readStats(), n = k => (Number.isFinite(+s[k][level]) ? +s[k][level] : 0);
+  s.played[level] = n("played") + 1;
+  if (cleared) s.cleared[level] = n("cleared") + 1;
+  if (withinPar) s.par[level] = n("par") + 1;
+  if (cleared && daily) s.daily[level] = today();
+  return Store.write(KEY, s);
+}
+
+// ---- パズル ----
+// game: { level, daily, date, id, puzzle, nodes: [{ c, side, x, y }], path: [ノード番号], words: [{ w, path }], hints, studyResult, over, cleared }
+let game = null;
+
+function startGame(daily) {
+  Speech.cancel(); Sfx.play("deal");
+  const level = grade, date = today();
+  const seed = daily ? `squareknot-${level}-${date}` : `squareknot-${level}-${Date.now()}-${Rand.int(1e9)}`;
+  const puzzle = KNOT.make(level, Rand.seeded(seed), WORDS, Rand.shuffle);
+  if (!puzzle) { toast("パズルを作れませんでした。もう一度押してください"); return; }
+  const nodes = [];
+  puzzle.sides.forEach((letters, side) => letters.forEach((c, i) => nodes.push({ c, side, x: POS[side][i][0], y: POS[side][i][1] })));
+  game = { level, daily, date, id: daily ? `daily-${level}-${date}` : seed, puzzle, nodes, path: [], words: [], hints: 0,
+    studyResult: null, counted: 0, over: false, cleared: false, armed: 0 };
+  $("setup").hidden = true; $("play").hidden = false; $("result").hidden = true; $("acts").hidden = false;
+  $("playLabel").textContent = `${GRADES[level]}・${daily ? `今日のパズル（${date.slice(5).replace("-", "/")}）` : "新しいパズル"}`;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const word = path => path.map(i => game.nodes[i].c).join("");
+const usedLetters = () => new Set(game.words.map(x => x.w.word).join(""));
+const par = () => game.puzzle.solution.length;
+
+function render() {
+  const used = usedLetters(), last = game.path.length ? game.path[game.path.length - 1] : -1;
+  const lastSide = last >= 0 ? game.nodes[last].side : -1;
+  $("progress").textContent = `残り ${12 - used.size}文字・目標 ${par()}語`;
+  const w = word(game.path);
+  $("wordBox").innerHTML = w
+    ? (game.words.length ? `<span class="start">${esc(w[0])}</span>${esc(w.slice(1))}` : esc(w))
+    : `<span class="ph">文字を押して、英単語を作ろう</span>`;
+  $("chips").innerHTML = game.words.map((x, k) => `${k ? '<span class="chip-arrow" aria-hidden="true">→</span>' : ""}<button class="chip" data-say="${x.w.word}" lang="en" aria-label="${esc(display(x.w))} を読み上げる">${esc(display(x.w))}</button>`).join("");
+  $("nodes").innerHTML = game.nodes.map((n, i) => {
+    const cls = ["node", used.has(n.c) ? "used" : "", i === last ? "on" : "", !game.over && i !== last && n.side === lastSide ? "blocked" : ""].filter(Boolean).join(" ");
+    return `<button class="${cls}" data-node="${i}" style="left:${n.x / 3.2}%;top:${n.y / 3.2}%" aria-label="${n.c.toUpperCase()}（${SIDE_NAMES[n.side]}の辺${used.has(n.c) ? "・使った" : ""}）">${n.c}</button>`;
+  }).join("");
+  // 線：作った単語はうすく、いま作っている単語はこく
+  const seg = (p, color, width) => p.slice(1).map((b, k) => { const a = game.nodes[p[k]], c = game.nodes[b]; return `<line x1="${a.x}" y1="${a.y}" x2="${c.x}" y2="${c.y}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`; }).join("");
+  $("lines").innerHTML = game.words.map(x => seg(x.path, "#b9c9ee", 5)).join("") + seg(game.path, "#315fce", 6);
+  const minLen = game.words.length ? 2 : 1;
+  $("submitBtn").disabled = game.over || game.path.length < 2;
+  $("delBtn").disabled = game.over || game.path.length < minLen + (game.words.length ? 0 : 0) || (game.words.length ? game.path.length <= 1 : game.path.length === 0);
+  $("undoBtn").disabled = game.over || !game.words.length;
+  $("resetBtn").disabled = game.over || (!game.words.length && !game.path.length);
+  $("hintBtn").disabled = game.over;
+  $("giveupBtn").textContent = game.armed ? "もう一度押すと答え" : "答えを見る";
+}
+
+function shakeWord(msg) {
+  toast(msg); Sfx.play("wrong");
+  const b = $("wordBox"); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+}
+
+function tapNode(i) {
+  if (!game || game.over) return;
+  const n = game.nodes[i], last = game.path.length ? game.nodes[game.path[game.path.length - 1]] : null;
+  if (last && last.side === n.side) { shakeWord("同じ辺の文字は、続けて選べません"); return; }
+  game.path.push(i); Sfx.play("tap"); render();
+}
+
+function del() {
+  if (!game || game.over) return;
+  if (game.words.length && game.path.length <= 1) { toast("前の単語の最後の文字は消せません（「1語もどす」を使えます）"); return; }
+  game.path.pop(); render();
+}
+
+function undoWord() {
+  if (!game || game.over || !game.words.length) return;
+  const removed = game.words.pop();
+  game.path = game.words.length ? [game.words[game.words.length - 1].path.slice(-1)[0]] : [];
+  toast(`「${display(removed.w)}」を取り消しました`); render();
+}
+
+function resetBoard() {
+  if (!game || game.over) return;
+  game.words = []; game.path = []; render();
+}
+
+function submit() {
+  if (!game || game.over || game.path.length < 2) return;
+  const w = word(game.path);
+  // 2文字以上ならべて「決定」を押したら、単語リストにあるかどうかに関係なく今日の学習1回分（同じパズルの同じ単語は1日1回分まで）
+  const r = Study.record("squareknot", `${game.id}:${w}`);
+  if (r && r.counted) game.counted += 1;
+  game.studyResult = r || game.studyResult;
+  StudyUI.notify(r, toast, studyUI);
+  const entry = game.puzzle.dict[w];
+  if (!entry) { shakeWord(`「${w}」は単語リストにありません`); return; }
+  if (game.words.some(x => x.w.word === w)) { shakeWord("その単語は、もう使ったよ"); return; }
+  game.words.push({ w: entry, path: game.path.slice() });
+  WordCards.record({ word: entry.word, result: "ok", app: "squareknot" }); // 単語カード：作れた単語は★
+  Speech.speak(entry.word, { rate: 0.9 });
+  if (usedLetters().size >= 12) { game.path = []; finish(true); return; }
+  game.path = [game.path[game.path.length - 1]];
+  Sfx.play("correct");
+  toast(`⭕ ${display(entry)}（${meaning(entry)}）→ 次は「${w[w.length - 1].toUpperCase()}」から`);
+  render();
+}
+
+// ヒント：いまの文字から始まり、まだ使っていない文字をいちばん多く使える単語の意味と文字数
+function hint() {
+  if (!game || game.over) return;
+  const used = usedLetters(), start = game.words.length ? word(game.path)[0] : null;
+  const cands = Object.values(game.puzzle.dict).filter(w => (!start || w.word[0] === start) && !game.words.some(x => x.w.word === w.word));
+  if (!cands.length) { toast("この文字から始まる単語はありません。「1語もどす」でやり直そう"); return; }
+  const gain = w => new Set([...w.word].filter(c => !used.has(c))).size;
+  const best = cands.sort((a, b) => gain(b) - gain(a) || a.word.length - b.word.length)[0];
+  game.hints += 1;
+  toast(`💡 「${meaning(best)}」（${best.word[0].toUpperCase()}で始まる${best.word.length}文字）`);
+}
+
+function giveUp() {
+  if (!game || game.over) return;
+  if (!game.armed) { game.armed = setTimeout(() => { if (game) { game.armed = 0; render(); } }, 3000); toast("もう一度押すと、解答例を見ておわります"); render(); return; }
+  clearTimeout(game.armed); game.armed = 0;
+  finish(false);
+}
+
+function finish(cleared) {
+  if (game.over) return;
+  if (game.armed) { clearTimeout(game.armed); game.armed = 0; }
+  game.over = true; game.cleared = cleared;
+  const n = game.words.length, withinPar = cleared && n <= par();
+  if (!cleared) {
+    // 解答例の単語は「見ただけ」として単語カードに残す
+    const mine = new Set(game.words.map(x => x.w.word));
+    WordCards.record(game.puzzle.solution.filter(w => !mine.has(w.word)).map(w => ({ word: w.word, result: "seen", app: "squareknot" })));
+  }
+  addStats(game.level, cleared, withinPar, game.daily);
+  Sfx.play(cleared ? "fanfare" : "finish");
+  render();
+  $("acts").hidden = true; $("result").hidden = false;
+  // 結果のキャラクター：目標の語数以内でクリアは笑顔、クリアはおすわり、答えを見たときは「またやろう」の応援
+  StudyDeskMascot.show($("resMascot"), withinPar ? "happy" : cleared ? "sit" : "cheer");
+  $("resTitle").textContent = withinPar ? `🎉 目標の${par()}語以内でクリア！` : cleared ? "🎉 12文字を全部使った！" : "🙌 ナイスチャレンジ！ 解答例を見てみよう";
+  $("resSub").textContent = cleared ? `${n}語でクリア（目標 ${par()}語）${game.hints ? `・ヒント ${game.hints}回` : ""}` : "解答例とちがう組み合わせでも、12文字を全部使えばクリアです。";
+  const row = w => `<button class="wrow" data-say="${w.word}" aria-label="${esc(display(w))}（${esc(meaning(w))}）を読み上げる"><b lang="en">${esc(display(w))}</b><span>${esc(meaning(w))}</span></button>`;
+  // 解答例は、自分の答えと同じなら出さない
+  const sameAsExample = game.words.map(x => x.w.word).join() === game.puzzle.solution.map(w => w.word).join();
+  $("resWords").innerHTML = (n ? `<h3>作った単語</h3>${game.words.map(x => row(x.w)).join("")}` : "")
+    + (sameAsExample ? "" : `<h3>解答例（${game.puzzle.solution.map(w => display(w)).join(" → ")}）</h3>${game.puzzle.solution.map(row).join("")}`);
+  const note = $("studyNote");
+  if (game.studyResult) {
+    note.className = "study-note ok";
+    note.textContent = game.counted ? `✅ このパズルで今日の学習${game.counted}回分になりました` : "このパズルは今日の学習に数え済みです";
+  } else { note.className = "study-note"; note.textContent = ""; }
+  $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// ---- はじめる画面 ----
+function renderSetup() {
+  $("gradeOpts").innerHTML = ["5", "4", "3"].map(g => `<button class="opt" data-grade="${g}" aria-pressed="${g === grade}">${GRADES[g]}</button>`).join("");
+  $("gradeNote").textContent = grade === "5" ? "5級の単語だけで盤面を作ります。" : `${GRADES[grade]}の単語を中心に、やさしい級の単語もまぜて作ります。`;
+  const s = readStats(), n = k => (Number.isFinite(+s[k][grade]) ? +s[k][grade] : 0);
+  const done = s.daily[grade] === today();
+  $("stats").innerHTML = `${GRADES[grade]}：クリア <b>${n("cleared")}</b>回（目標の語数以内 ${n("par")}回・遊んだ ${n("played")}回）${done ? "　✓ 今日のパズルをクリアずみ" : ""}`;
+}
+function showSetup() {
+  Speech.cancel(); game = null;
+  $("play").hidden = true; $("setup").hidden = false;
+  renderSetup(); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderSound() { $("soundBtn").textContent = Sfx.isMuted() ? "🔇" : "🔊"; $("soundBtn").setAttribute("aria-pressed", !Sfx.isMuted()); }
+
+// ---- イベント ----
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.node) tapNode(+t.dataset.node);
+  else if (t.dataset.say) Speech.speak(t.dataset.say, { rate: 0.9 });
+  else if (t.dataset.grade) {
+    if (t.dataset.grade !== grade) { const g = GRADES[t.dataset.grade]; toast(Store.setGrade(t.dataset.grade) ? `${g}にしました。ほかのアプリも${g}ではじまります` : `${g}にしました`); }
+    grade = t.dataset.grade; renderSetup();
+  }
+});
+// キーボード：文字を打つと盤面の文字を選ぶ。Backspace で1文字消す、Enter で決定
+document.addEventListener("keydown", e => {
+  if (!game || game.over || $("play").hidden || document.querySelector("dialog[open]")) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) return;
+  if (e.key === "Backspace") { e.preventDefault(); del(); return; }
+  if (e.key === "Enter" && !(e.target && e.target.closest && e.target.closest("button"))) { e.preventDefault(); submit(); return; }
+  if (/^[a-zA-Z]$/.test(e.key)) {
+    const i = game.nodes.findIndex(n => n.c === e.key.toLowerCase());
+    if (i >= 0) tapNode(i); else toast(`「${e.key.toUpperCase()}」は盤面にありません`);
+  }
+});
+$("dailyBtn").onclick = () => startGame(true);
+$("newBtn").onclick = () => startGame(false);
+$("againBtn").onclick = () => startGame(false);
+$("backBtn").onclick = showSetup;
+$("submitBtn").onclick = submit;
+$("delBtn").onclick = del;
+$("undoBtn").onclick = undoWord;
+$("resetBtn").onclick = resetBoard;
+$("hintBtn").onclick = hint;
+$("giveupBtn").onclick = giveUp;
+$("copyResultBtn").onclick = () => {
+  const dateLabel = game.daily ? `・今日のパズル ${game.date.slice(5).replace("-", "/")}` : "";
+  StudyDeskResultShare.copy({ app: "squareknot", result: [GRADES[game.level] + dateLabel,
+    game.cleared ? `${game.words.length}語で12文字クリア（目標 ${par()}語）` : `使った文字：${usedLetters().size}文字／12文字`,
+    game.cleared ? (game.words.length <= par() ? "目標の語数以内でクリア" : "クリア") : "最後までチャレンジ"].join("\n") });
+};
+$("helpBtn").onclick = () => UI.open("helpDlg");
+$("soundBtn").onclick = () => { Sfx.setMuted(!Sfx.isMuted()); renderSound(); Sfx.play("tap"); };
+Store.watch(KEY, () => { if (!$("setup").hidden) renderSetup(); }); // ほかのタブで記録が変わったら読み直す
+addEventListener("pagehide", () => Speech.cancel());
+
+// ---- 起動 ----
+const studyUI = StudyUI.mount({ button: $("streakBtn") }); // 連続記録とシールドの画面（全アプリ共通）
+studyUI.setToast(toast);
+WordCards.mount({ button: $("cardsBtn") }); // 単語カード（WordSphere・WordNexus・GroupBundle・SquareKnot で共通）
+renderSetup(); renderSound();
+
+StudyDeskAIConsult.setContext(() => {
+  if (!game) return "まだパズルを始めていません。";
+  return ["盤面の12文字（辺ごと）：" + game.puzzle.sides.map((s, i) => `${SIDE_NAMES[i]} ${s.join(" ").toUpperCase()}`).join("／"),
+    "作った単語：" + (game.words.map(x => display(x.w)).join(" → ") || "まだありません"),
+    "いま作っている文字：" + (word(game.path).toUpperCase() || "なし"),
+    "残りの文字：" + (12 - usedLetters().size) + "文字"].join("\n");
+});
+</script>
+</body>
+</html>

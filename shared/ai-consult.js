@@ -6,14 +6,14 @@
   "use strict";
   const script = document.currentScript;
   const appId = script && script.dataset.app;
-  const APP_NAMES = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle" };
+  const APP_NAMES = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot" };
   const appName = APP_NAMES[appId] || "StudyDesk";
-  const CONSENT_TEXT = "いまの問題と、StudyDeskの5つのアプリに保存された学習記録のまとめを相談文に含めます。共有したあと、送る前に共有先で内容を確かめられます。送るかどうかは自分で決めます。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
+  const CONSENT_TEXT = "いまの問題と、StudyDeskの6つのアプリに保存された学習記録のまとめを相談文に含めます。共有したあと、送る前に共有先で内容を確かめられます。送るかどうかは自分で決めます。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
   const RECORD_KEYS = {
     common: "thinkTraceStudyV1", thinktrace: "thinkTraceV4", threestep: "threeStepV1",
-    wordsphere: "wordSphereV1", wordnexus: "wordNexusV1", groupbundle: "groupBundleV1", cards: "wordCardsV1",
+    wordsphere: "wordSphereV1", wordnexus: "wordNexusV1", groupbundle: "groupBundleV1", squareknot: "squareKnotV1", cards: "wordCardsV1",
   };
-  const APP_NAMES_BY_ID = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle" };
+  const APP_NAMES_BY_ID = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot" };
   let contextProvider = null, dialog = null, personaDialog = null;
   const PERSONA_KEY = "thinkTraceAIPersonaV1";
   const PERSONA_DEFAULT = { relation: "先生", personality: "やさしい", tone: "標準語", name: "" };
@@ -194,6 +194,15 @@
       sections.push(fitSection("【GroupBundle】級・モードごとの記録", items, 300));
     }
 
+    const knot = readRecord(RECORD_KEYS.squareknot);
+    if (knot.status === "broken") sections.push(fitSection("【SquareKnot】", ["読めませんでした"], 250));
+    else if (knot.status === "missing" || !isObj(knot.value) || !isObj(knot.value.played) || !Object.keys(knot.value.played).length) sections.push(fitSection("【SquareKnot】", ["まだ記録がありません"], 250));
+    else {
+      const labels = { "5":"5級", "4":"4級", "3":"3級" };
+      const items = Object.keys(knot.value.played).map(key => `${labels[key] || key}：遊んだ${count(knot.value.played[key])}回・クリア${count(knot.value.cleared && knot.value.cleared[key])}回・目標の語数以内${count(knot.value.par && knot.value.par[key])}回`);
+      sections.push(fitSection("【SquareKnot】級ごとの記録", items, 250));
+    }
+
     const cards = readRecord(RECORD_KEYS.cards);
     if (cards.status === "broken") sections.push(fitSection("【単語カード】", ["読めませんでした"], 550));
     else if (cards.status === "missing" || !isObj(cards.value) || !isObj(cards.value.words) || !Object.keys(cards.value.words).length) sections.push(fitSection("【単語カード】", ["まだ記録がありません"], 550));
@@ -223,7 +232,7 @@
       "間違いを責めず、できている点を認めてください。記録にない情報を知っているふりはせず、不明な点は質問してください。",
       "", personaInstruction(), "", "【相談を始めたアプリ】" + appName,
       "【今の学習内容】", learningContext(),
-      "", "【StudyDesk全5アプリの学習記録のまとめ】",
+      "", "【StudyDesk全6アプリの学習記録のまとめ】",
       "以下は端末に保存されている学習記録のまとめです。アプリをまたいだ得意・苦手、学習の変化、継続状況を踏まえて相談に乗ってください。記録にないことは推測で断定しないでください。",
       summary,
       "", "この学習内容と記録のまとめを踏まえて、学習者の相談に乗ってください。まず記録から分かることを短く整理し、会話を始めてください。",

@@ -1,6 +1,6 @@
 # StudyDesk
 
-英検5級・4級・3級を目指す中学生向けの、無料・登録なしの英語学習アプリ集です。5つのアプリで連続記録・シールド・選んだ級を共有し、WordSphere・WordNexus・GroupBundle は共通の単語リストを使っています。
+英検5級・4級・3級を目指す中学生向けの、無料・登録なしの英語学習アプリ集です。6つのアプリで連続記録・シールド・選んだ級を共有し、WordSphere・WordNexus・GroupBundle は共通の単語リストを使っています。
 
 公開ページ：https://yatti3g-byte.github.io/ThinkTrace/
 
@@ -11,6 +11,7 @@
 | WordSphere | https://yatti3g-byte.github.io/ThinkTrace/sphere/ | A〜Zの26文字で英単語をつづるクイズ |
 | WordNexus | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字でいちばん長い英単語を作るパズル |
 | GroupBundle | https://yatti3g-byte.github.io/ThinkTrace/bundle/ | 16個の英単語を4つのなかまに分けるパズル |
+| SquareKnot | https://yatti3g-byte.github.io/ThinkTrace/knot/ | 12文字をしりとりで使い切る英単語パズル |
 
 **StudyDesk** はシリーズ名、**ThinkTrace** はその中の1つのアプリの名前です。リポジトリ名と公開アドレスの `ThinkTrace` は、最初のアプリの名前が残っているものです（学習の記録はアドレスごとに保存されるので、アドレスは変えません）。名前・ロゴ・表記のルールは `docs/BRAND.md` にあります。
 
@@ -99,25 +100,25 @@ PR を作ると、GitHub Actions でも同じチェックが自動で動きま�
 
 ## StudyDesk 共通の仕組み（`shared/`）
 
-5つのアプリは **StudyDesk** というシリーズにまとめています（名前・ロゴ・ヘッダーとフッターの形は `docs/BRAND.md`）。ThinkTrace・ThreeStep・WordSphere（`sphere/`、A〜Z の円環スペリング）・WordNexus（`nexus/`、級を選ばず9文字で最長の単語）・GroupBundle（`bundle/`、16語を4つのなかまに分ける）は、同じアドレス（`yatti3g-byte.github.io`）で公開しているので、ブラウザの保存データを共有できます。共通の部分は `shared/` に1つずつ置き、各アプリが読み込みます。
+6つのアプリは **StudyDesk** というシリーズにまとめています（名前・ロゴ・ヘッダーとフッターの形は `docs/BRAND.md`）。ThinkTrace・ThreeStep・WordSphere（`sphere/`、A〜Z の円環スペリング）・WordNexus（`nexus/`、級を選ばず9文字で最長の単語）・GroupBundle（`bundle/`、16語を4つのなかまに分ける）は、同じアドレス（`yatti3g-byte.github.io`）で公開しているので、ブラウザの保存データを共有できます。共通の部分は `shared/` に1つずつ置き、各アプリが読み込みます。
 
 | ファイル | 役割 |
 |---|---|
-| `shared/base.css` | 5つのアプリで同じ見た目（色の CSS 変数・土台・キーボード操作の枠・カード・動きを減らす設定）。アプリだけの形は各ページの `<style>` に書く |
+| `shared/base.css` | 6つのアプリで同じ見た目（色の CSS 変数・土台・キーボード操作の枠・カード・動きを減らす設定）。アプリだけの形は各ページの `<style>` に書く |
 | `shared/ui.js` | 短いお知らせ（`UI.toast`）とダイアログ（`UI.open`・`UI.close`）。ダイアログは外側・Esc・閉じるボタンで閉じ、閉じたら開く前のボタンにもどる |
 | `shared/rand.js` | 乱数とシャッフル（`Rand.shuffle`・`Rand.pick`・`Rand.int`）と、同じ文字からいつも同じ乱数を出す `Rand.seeded`（WordSphere の今日のチャレンジ） |
-| `shared/store.js` | 保存と読み込み（`Store`）。全アプリ共通の「選んだ級」（`Store.grade()`・`Store.setGrade()`）もここ（WordNexusは使わない）。ほかのタブが記録を変えたら知らせる `Store.watch()` と、記録のバックアップ（`Store.exportAll()`・`Store.importAll()`・`Store.undoImport()`）もある。5つのアプリと `shared/` は localStorage をこれを通して使う。キー名の一覧（`KEYS`）もここ。こわれた記録は `キー名_broken` に残す |
-| `shared/words.js` | WordSphere・WordNexus・GroupBundle が共有する単語リスト（1語1行）。級と訳はここで決める |
+| `shared/store.js` | 保存と読み込み（`Store`）。全アプリ共通の「選んだ級」（`Store.grade()`・`Store.setGrade()`）もここ（WordNexusは使わない）。ほかのタブが記録を変えたら知らせる `Store.watch()` と、記録のバックアップ（`Store.exportAll()`・`Store.importAll()`・`Store.undoImport()`）もある。6つのアプリと `shared/` は localStorage をこれを通して使う。キー名の一覧（`KEYS`）もここ。こわれた記録は `キー名_broken` に残す |
+| `shared/words.js` | WordSphere・WordNexus・GroupBundle・SquareKnot が共有する単語リスト（1語1行）。級と訳はここで決める |
 | `shared/study.js` | 連続記録・シールド・今日の学習回数（`Study`）。保存先は localStorage の `thinkTraceStudyV1`。「今日」の日付（`Study.today()`）も全アプリでこれを使う |
-| `shared/word-cards.js` | 単語カード（`WordCards`）。WordSphere・WordNexus・GroupBundle で正解した単語がカードになり、別の日にもう一度正解すると★が増える（最大3）。まちがえた単語は「要復習」。保存先は localStorage の `wordCardsV1`（3つのアプリで共通）。ヘッダーの 📖 ボタンで開く |
-| `shared/study-ui.js` | 連続記録とシールドの画面（`StudyUI`）。ボタン1つにつなぐだけで使える。いちばん下の「記録のバックアップ」で、5つのアプリの記録をファイルに書き出し・読み込みできる（読み込みはそっくり置きかえ。読み込む前の記録にもどせる） |
+| `shared/word-cards.js` | 単語カード（`WordCards`）。WordSphere・WordNexus・GroupBundle・SquareKnot で正解した単語がカードになり、別の日にもう一度正解すると★が増える（最大3）。まちがえた単語は「要復習」。保存先は localStorage の `wordCardsV1`（3つのアプリで共通）。ヘッダーの 📖 ボタンで開く |
+| `shared/study-ui.js` | 連続記録とシールドの画面（`StudyUI`）。ボタン1つにつなぐだけで使える。いちばん下の「記録のバックアップ」で、6つのアプリの記録をファイルに書き出し・読み込みできる（読み込みはそっくり置きかえ。読み込む前の記録にもどせる） |
 | `shared/series-nav.js` | StudyDesk のロゴとアプリ名（ヘッダーの `<div id="seriesBrand">`）と、アプリの一覧・応援リンク・同じ作者のポータル DugoutTools へのリンク（`<footer id="seriesFoot">`）。表記は `docs/BRAND.md` |
 | `shared/ai-consult.js` | 学習画面の表示内容から相談文を作り、スマホの共有機能へ渡す。共有できない環境では相談文をコピーする。キャラクター設定（関係性・性格・話し方・呼び名）も相談文に反映する。共通の指示では役割を決めず、選んだキャラクター設定を優先する |
 | `shared/speech.js` | 英語の読み上げ（`Speech`）。端末にある英語の声を選んで読む Android の Chrome で、読み上げを止めた直後の読み上げが消えないよう、止めたあと少し待ってから読む。読み上げの音が出ない端末では、`tools/speech-test.html`（開発用。公開ページの `/ThinkTrace/tools/speech-test.html`）で、どの読み方なら音が出るかをしらべられる |
 | `shared/sfx.js` | 効果音（`Sfx`）。Web Audio で作る。消音の設定は全アプリ共通 |
 | `shared/mascot.js` | 結果画面のキャラクター（`StudyDeskMascot`）。ゴールデンレトリバーの子犬のイラスト（`shared/mascot/` の `happy`・`sit`・`cheer`、WebP、3枚とも 251×300 で足の位置をそろえる）を、結果に合わせて出す。8割以上はばんざい、5割以上はおすわり、それより下は片手を上げて「またやろう！」の応援。画像はかざりなので読み上げには出さない。別リポジトリの TapRhythm も、このファイルと画像を同じアドレスから読み込んで使っている（場所・名前・`StudyDeskMascot` の形を変えるときは TapRhythm も直す） |
 
-**オフラインとホーム画面**：トップの `sw.js`（サービスワーカー）が、一度開いた端末では、インターネットにつながっていなくても5つのアプリを開けるようにします。ページはつながっていればいつも最新を読み込み（ネットワークが先）、`shared/` の `?v=` つきのファイルだけ保存したものを先に使います。学習の記録（localStorage）にはさわりません。各アプリのフォルダの `manifest.webmanifest` とトップの `icons/` は、ホーム画面に追加したときの名前とアイコンです。
+**オフラインとホーム画面**：トップの `sw.js`（サービスワーカー）が、一度開いた端末では、インターネットにつながっていなくても6つのアプリを開けるようにします。ページはつながっていればいつも最新を読み込み（ネットワークが先）、`shared/` の `?v=` つきのファイルだけ保存したものを先に使います。学習の記録（localStorage）にはさわりません。各アプリのフォルダの `manifest.webmanifest` とトップの `icons/` は、ホーム画面に追加したときの名前とアイコンです。
 
 **版の番号**：ページは `shared/` のファイルを `<script src="../shared/study.js?v=20261209">` のように、`?v=` に版の番号（変えた日付 `YYYYMMDD`）を付けて読み込みます。ブラウザに残った古いファイルが、新しいページと組み合わさって使われないようにするためです（古い `series-nav.js` が使われると、ヘッダーのロゴやフッターのアプリ一覧が出なくなります）。**`shared/` のどれかを変えたら、すべてのページの `?v=` と `sw.js` の `VERSION` を同じ新しい番号に上げてください。** 番号が付いていない・ページごとにちがう・`shared/` を変えたのに上がっていないときは、`tools/check-version.mjs` と GitHub Actions が止めます。同じ日に2回目からは `YYYYMMDD02` のように2けたを足します。
 
@@ -134,13 +135,22 @@ A〜Z の26文字それぞれについて、日本語の意味から英単語を
 
 16個の英単語を、共通点のある4つのなかま（4語ずつ）に分けるパズルです。単語は `shared/words.js` から選び、なかま分け（テーマ）は `bundle/themes.js` に書きます。なかまには、意味のなかま（36種類。動物・色・天気・play のあとに来ることば・体の部分・服・乗り物・食器・文ぼう具・数・曜日・月の名前など）のほか、似た意味の名詞9組（gift / present、shop / store、holiday / vacation、problem / trouble、picture / photo、sea / ocean、movie / film、trip / travel、idea / thought）と、場面のなかま（イベント・大会／環境を守る活動）があります。つづりのなかまは4種類（2文字の単語・同じ文字が2つ続く単語・tion で終わる単語・ly で終わる単語）で、1つのパズルに1つまで出ます。出題モードは「選んだ級中心」「全級ミックス」「チャレンジ」の3つです。「選んだ級中心」は選んだ級までの単語を使い、4級・3級はその級の単語を中心にやさしい級の単語もまぜます。「全級ミックス」は5級・4級・3級の単語を混ぜます。「チャレンジ」は選んだ級を中心に、まちがえられるのが3回までです。どのモードも、答えが1つに決まるように、16語は選んだ4つのなかまのうち1つだけに当てはまるようにします（意味のなかまは、当てはまりそうな語を `maybe` にも書き、同じパズルには入れません）。「今日のパズル」は、日付・出題モード・級（全級ミックスをのぞく）が同じならだれでも同じ問題です。4つのうち3つが合っていると「おしい！」と知らせ、通常は4回、チャレンジは3回まちがえると答えを全部出しておわります。はじめて「これで決定」を押したときに、今日の学習1回分になります（とちゅうでやめても数えます。同じパズルは1日1回分まで）。級ごとのクリア数などは localStorage の `groupBundleV1` に保存します。 選んだモードは次に開いたときも同じになります。
 
+### SquareKnot（`knot/`）
+
+正方形の4つの辺に3文字ずつならんだ12文字をつないで英単語を作り、しりとりでつなげて12文字を全部使い切るパズルです。同じ辺の文字は続けて選べません。盤面は `knot/puzzles.js` が `shared/words.js` から作ります（盤面のデータは持たない）。その級で使える単語から、しりとりでつながって12種類の文字をちょうど使う2〜4語（なるべく3語）を解答例として選び、解答例の中でとなり合う文字が同じ辺にならないようにならべるので、どの盤面も必ず解けます。答えとして受けつけるのは、共通の単語リストにある2文字以上の語です。
+
+- 級：5級は5級の単語だけ、4級・3級はやさしい級の単語もまぜる（解答例には選んだ級の単語を1つ以上入れる）。
+- 今日のパズル（同じ日・同じ級ならみんな同じ）と、新しいパズル。目標は解答例の語数。
+- 💡 ヒント：いまの文字から始まり、まだ使っていない文字をいちばん多く使える単語の意味と文字数を出す。「答えを見る」（2回押す）で解答例を見ておわる。
+- 記録：`squareKnotV1`（級ごとの遊んだ回数・クリア回数・目標の語数以内の回数・今日のパズルをクリアした日）。作れた単語は単語カードに★。
+
 ### 連続記録・シールド・今日の学習回数のルール
 
 - **今日の学習**：正解・不正解に関係なく、取り組んだ回数を表示する。目標回数や達成率は設けない。同じ問題などは1日1回分まで。
 - **連続記録**：1日1回分以上学習した日が続いた日数。
 - **シールド**：学習した日が5日たまるごとに1個（最大3個）。1日以上あいたとき、シールドを1個使って連続記録を続けるか、リセットするかを本人が選ぶ。
-- **1回分になるもの**：ThinkTrace と ThreeStep は回答した1問、WordSphere は答えを確定した1文字（同じ級・文字は1日1回）、WordNexus は2文字以上ならべて回答を確定した1ラウンド、GroupBundle ははじめて「これで決定」を押した1パズル（とちゅうでやめても数える。同じパズルは1日1回分まで）。どのアプリも正解・不正解は問いません。
-- 各アプリは、学習したときに `Study.record("アプリ名", 問題の id)` を呼ぶだけです（アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`・`groupbundle`）。
+- **1回分になるもの**：ThinkTrace と ThreeStep は回答した1問、WordSphere は答えを確定した1文字（同じ級・文字は1日1回）、WordNexus は2文字以上ならべて回答を確定した1ラウンド、GroupBundle ははじめて「これで決定」を押した1パズル（とちゅうでやめても数える。同じパズルは1日1回分まで）。SquareKnot は2文字以上ならべて「決定」を押した1語（同じパズルの同じ単語は1日1回）。どのアプリも正解・不正解は問いません。
+- 各アプリは、学習したときに `Study.record("アプリ名", 問題の id)` を呼ぶだけです（アプリ名は `thinktrace`・`threestep`・`wordsphere`・`wordnexus`・`groupbundle`・`squareknot`）。
 - ThreeStep を使っていた人の連続記録・シールドは、初めて開いたときに `threeStepV1` から引き継ぎます（`threeStepV1` の中身は消しません）。
 - 保存データの形を変えるときは、`thinkTraceStudyV1` のキー名を変えず、読み込むときに古い形を新しい形に直します（記録を消さないため）。
 
@@ -151,7 +161,7 @@ A〜Z の26文字それぞれについて、日本語の意味から英単語を
 ### チェックとテスト
 
 ```sh
-node tools/check-words.mjs     # 単語リストと GroupBundle のなかまのチェック
+node tools/check-words.mjs     # 単語リストと GroupBundle のなかま・SquareKnot の盤面のチェック
 node tools/test-study.mjs      # 連続記録・シールド・今日の学習のテスト
 node tools/test-store.mjs      # 保存と読み込み・保存のキー名のテスト
 node tools/test-rand.mjs       # 乱数とシャッフルのテスト
@@ -160,7 +170,7 @@ node tools/check-version.mjs   # shared/ を変えたら版の番号が上がっ
 node tools/check-questions.mjs # ThreeStep の問題データのチェック
 ```
 
-5つのアプリをブラウザで実際に開いて確かめるチェックもあります（開発のときだけ使う道具 Playwright を使います。アプリのページからは読み込みません）。
+6つのアプリをブラウザで実際に開いて確かめるチェックもあります（開発のときだけ使う道具 Playwright を使います。アプリのページからは読み込みません）。
 
 ```sh
 npm install --no-save playwright@1.63.0   # はじめての1回だけ
@@ -180,6 +190,7 @@ PR を作ると、GitHub Actions でこれらがすべて自動で動きます�
 | WordSphere | 同じ級・同じ文字で始まる語の意味が同じ（円環クイズで答えが1つに決まらない） |
 | WordNexus | どの級でも、6〜9文字の語が15語以上ない |
 | GroupBundle | なかま（`bundle/themes.js`）の単語が単語リストにない、どれかの級でパズルが作れない、16語のどれかが選んだなかまの2つ以上に当てはまる（答えが1つに決まらない） |
+| SquareKnot | どれかの級で盤面が作れない、4辺×3文字（12種類）になっていない、解答例がしりとりでつながらない・12文字を使い切れない・盤面で作れない・級に合わない、受けつける答えが単語リストにない |
 
 ## 使い方
 

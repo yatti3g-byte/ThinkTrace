@@ -11,10 +11,11 @@ const APPS = [
   { id: "wordsphere", name: "WordSphere", dir: "sphere/" },
   { id: "wordnexus", name: "WordNexus", dir: "nexus/" },
   { id: "groupbundle", name: "GroupBundle", dir: "bundle/" },
+  { id: "squareknot", name: "SquareKnot", dir: "knot/" },
 ];
 // PNG の幅と高さ（ファイルの先頭の IHDR に書かれている）
 const pngSize = file => { const b = fs.readFileSync(file); return b.toString("ascii", 1, 4) === "PNG" ? { w: b.readUInt32BE(16), h: b.readUInt32BE(20) } : null; };
-// 5つのアプリの「よくある質問」に同じ文で入れる4問（変えるときは5ページとも直す）
+// 6つのアプリの「よくある質問」に同じ文で入れる4問（変えるときは6ページとも直す）
 const COMMON_FAQ = [
   "<summary>無料ですか？ 登録は必要ですか？</summary><p>無料で、会員登録もいりません。ページを開けばすぐに始められます。</p>",
   "<summary>スマートフォンでも使えますか？</summary><p>はい。スマートフォン・タブレット・パソコンのブラウザで使えます。ホーム画面に追加すると、アプリのように開けます。</p>",
@@ -42,14 +43,14 @@ for (const app of APPS) {
   if (site !== SERIES) fail(`${file}：og:site_name は ${SERIES}（いま: ${site}）`);
   if (appleTitle !== app.name) fail(`${file}：apple-mobile-web-app-title は ${app.name}（いま: ${appleTitle}）`);
 
-  // 5つのアプリで同じ形：ヘッダーの「使い方」ボタンとダイアログ、「〇〇について」の並び（説明 → こんな人におすすめ → よくある質問）
+  // 6つのアプリで同じ形：ヘッダーの「使い方」ボタンとダイアログ、「〇〇について」の並び（説明 → こんな人におすすめ → よくある質問）
   if (!/<button class="pill" id="helpBtn">使い方<\/button>/.test(html)) fail(`${file}：ヘッダーに「使い方」ボタン（<button class="pill" id="helpBtn">使い方</button>）を置く`);
   if (!html.includes(`<h2 id="helpTitle">📖 ${app.name}の使い方</h2>`) || !/<dialog class="[^"]*\bsd-help\b[^"]*" id="helpDlg"/.test(html)) fail(`${file}：「📖 ${app.name}の使い方」のダイアログ（class に sd-help、id="helpDlg"）を置く`);
   if (/遊び方<\/button>|の遊び方<\/h2>/.test(html)) fail(`${file}：説明のボタンとダイアログは「遊び方」ではなく「使い方」と書く`);
   const about = (html.match(/<section class="about"[\s\S]*?<\/section>/) || [""])[0];
   const iRec = about.indexOf("<h3>こんな人におすすめ</h3>"), iFaq = about.indexOf("<h3>よくある質問</h3>");
   if (!about.includes(`<h2`) || iRec < 0 || iFaq < 0 || iRec > iFaq) fail(`${file}：「${app.name}について」は、説明 → こんな人におすすめ → よくある質問 の順にする`);
-  for (const q of COMMON_FAQ) if (!about.includes(q)) fail(`${file}：よくある質問に、5つのアプリ共通の「${q.replace(/<\/?d[td]>/g, " ").trim()}」を同じ文で入れる`);
+  for (const q of COMMON_FAQ) if (!about.includes(q)) fail(`${file}：よくある質問に、6つのアプリ共通の「${q.replace(/<\/?d[td]>/g, " ").trim()}」を同じ文で入れる`);
 
   // SNS で共有したときの画像（OGP 画像）。tools/make-ogp.mjs で作る 1200×630 の PNG
   const ogImage = attr(head, /<meta property="og:image" content="([^"]*)">/);

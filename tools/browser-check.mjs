@@ -1004,9 +1004,9 @@ for (const app of APPS) {
   console.log(`  WordSphere・WordNexus・GroupBundle のヘルプ、ThreeStep のカード${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
-// 単語カード（shared/word-cards.js）：★は正解した日の数（最大3）、まちがえると要復習。3つの単語アプリで共通
+// 単語カード（shared/word-cards.js）：★は正解した日の数（最大3）、まちがえると要復習。4つの単語アプリで共通
 {
-  console.log("単語カード（WordSphere・WordNexus・GroupBundle）");
+  console.log("単語カード（WordSphere・WordNexus・GroupBundle・SquareKnot）");
   const f0 = failures;
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.addInitScript(QUIET);
@@ -1105,7 +1105,7 @@ for (const app of APPS) {
   ok(await page.locator("#wcDlg").isVisible() && await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1, "SquareKnot：📖 で共通の単語カードを開ける");
   ok((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "単語カードのボタンを足しても横にはみ出さない");
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
-  console.log(`  ★・要復習・4つの単語アプリで共通${failures > f0 ? "" : " ✓"}`);
+  console.log(`  ★・要復習・復習クイズ・4つの単語アプリで共通${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
 // 同じアプリを2つのタブで開いても、片方の進み具合を消さない（shared/store.js の Store.watch）

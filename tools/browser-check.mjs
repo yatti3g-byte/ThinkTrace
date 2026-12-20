@@ -924,7 +924,7 @@ for (const app of APPS) {
   await page.click('#modeOpts [data-mode="mix"]');
   await other.evaluate(() => Store.write("groupBundleV1", { played: { "5": 3 }, cleared: {}, perfect: {}, daily: {} })); await page.waitForTimeout(250);
   ok(await pressed("mix") === "true", "GroupBundle：記録にモードがないときに読み直しても、選んでいるモードを「選んだ級中心」にもどさない");
-  ok(errors.length === 0 && tabErrors.length === 0, `GroupBundle：エラーが出ない${errors.length + tabErrors.length ? "\\n      " + errors.concat(tabErrors).join("\\n      ") : ""}`);
+  ok(errors.length === 0 && tabErrors.length === 0, `GroupBundle：エラーが出ない${errors.length + tabErrors.length ? "\n      " + errors.concat(tabErrors).join("\n      ") : ""}`);
   console.log(`  モード保存・バックアップ・別タブ同期${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
@@ -967,7 +967,7 @@ for (const app of APPS) {
     ok(await page.locator("[data-level]").count() === 0, "WordNexus：初回・旧保存データでも級ボタンがない");
     if (legacy && legacy.best && legacy.best["standard-4"]) ok((await page.locator("#bestText").textContent()).includes("55点"), "WordNexus：旧形式の自己ベストの最高点55点を引き継ぐ");
     if (legacy && legacy.best && legacy.best["standard-4"]) ok(await page.evaluate(() => { const best = Store.read("wordNexusV1", {}).best; return best.standard === 55 && best["standard-all"] === 40 && best["standard-4"] === 55; }), "WordNexus：新しい自己ベストを保存し、旧キーも残す");
-    ok(errors.length === 0, `WordNexus：起動時にエラーが出ない${errors.length ? "\\n      " + errors.join("\\n      ") : ""}`);
+    ok(errors.length === 0, `WordNexus：起動時にエラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
     await ctx.close();
   }
   console.log(`  初回起動・旧保存データ${failures > f0 ? "" : " ✓"}`);
@@ -1086,7 +1086,7 @@ for (const app of APPS) {
   await page.click("#cardsBtn"); await page.waitForTimeout(150);
   ok(await page.locator("#wcDlg").isVisible() && await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1, "SquareKnot：📖 で共通の単語カードを開ける");
   ok((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "単語カードのボタンを足しても横にはみ出さない");
-  ok(errors.length === 0, `エラーが出ない${errors.length ? "\\n      " + errors.join("\\n      ") : ""}`);
+  ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
   console.log(`  ★・要復習・4つの単語アプリで共通${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
@@ -1237,7 +1237,7 @@ for (const app of APPS) {
     "共通コピー：短縮後も直接リンク・ハッシュタグ・挑戦の呼びかけを残す");
   await page.evaluate(async () => {
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__resultCopied = text; } } });
-    window.__copyResult = await StudyDeskResultShare.copy({ app: "threestep", result: "5級・おすすめ3問\\n3問中2問正解" });
+    window.__copyResult = await StudyDeskResultShare.copy({ app: "threestep", result: "5級・おすすめ3問\n3問中2問正解" });
   });
   ok(await page.evaluate(() => !!window.__copyResult.copied && window.__resultCopied === window.__copyResult.text), "共通コピー：Clipboard APIで結果をコピーする");
   ok((await page.locator("#sdToast").textContent()) === "結果をコピーしました", "共通コピー：短い結果でも「結果をコピーしました」とお知らせする");
@@ -1281,7 +1281,7 @@ for (const app of APPS) {
   });
   await page.waitForTimeout(2100);
   ok(await page.locator("#sdToast").isHidden(), "同じ日の2回目の学習では連続記録のお知らせを出さない");
-  ok(errors.length === 0, `エラーが出ない${errors.length ? "\\n      " + errors.join("\\n      ") : ""}`);
+  ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
   console.log(`  その日の最初の1回だけ通知${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }

@@ -494,6 +494,7 @@ const PLAY = {
     }), "WordSphere：2文字の24語は空らんつきの意味で出題され、答えの単語を含まない");
     ok(await page.evaluate(() => candidates("4", "b").some(w => w.word === "bicycle")), "WordSphere：共通辞書に追加した単語が出題候補に入る");
     ok(await page.evaluate(() => {
+      Store.write("wordCardsV1", { v: 1, words: { apple: { okDays: [], ok: 0, miss: 2, review: true, seen: Study.today(), apps: ["wordsphere"] } } });
       const review = WordCards.reviewWords({ grade: "5", limit: 26 });
       const deck = buildDeck("5", false), daily = buildDeck("5", true);
       return deck.some(d => d.reviewPriority) &&
@@ -625,8 +626,10 @@ const PLAY = {
     ok(await page.evaluate(() => Study.state().today.n) === 1, "GroupBundle：パズルをクリアしても最初の回答分だけを数える");
     ok(await page.evaluate(() => { const v = Store.read("groupBundleV1", {}); return v.cleared["5"] === 1 && v.played["5"] === 1 && v.daily["5"] === Study.today(); }), "GroupBundle：クリアした数を記録する");
     // 新しいパズルで4回まちがえる → 答えが出ておわる
+    await page.evaluate(() => Store.write("wordCardsV1", { v: 1, words: { apple: { okDays: [], ok: 0, miss: 2, review: true, seen: Study.today(), apps: ["wordsphere"] } } }));
     await page.click("#againBtn"); await page.waitForTimeout(200);
     ok(await page.locator("#grid .tile").count() === 16 && (await page.textContent("#playLabel")).includes("新しいパズル"), "GroupBundle：新しいパズルを始められる");
+    ok((await page.textContent("#playLabel")).includes("苦手な単語入り") && await page.evaluate(() => game.groups.some(g => g.words.some(w => w.word === "apple"))), "GroupBundle：出題できる要復習語を新しいパズルに含める");
     for (let k = 0; k < 4; k++) {
       const pick = await page.evaluate(k => { const by = g => game.tiles.map((t, i) => (t.g === g ? i : -1)).filter(i => i >= 0); return [by(0)[0], by(1)[0], by(2)[0], by(3)[k]]; }, k);
       await tap(pick); await page.click("#submitBtn"); await page.waitForTimeout(150);
@@ -703,8 +706,13 @@ const PLAY = {
     await checkMascot(page, "#resMascot", "SquareKnot（目標の語数以内でクリア）", "happy");
     ok(await page.evaluate(() => { const v = Store.read("squareKnotV1", {}); return v.cleared["5"] === 1 && v.par["5"] === 1 && v.played["5"] === 1 && v.daily["5"] === Study.today(); }), "SquareKnot：クリアの記録が残る");
     ok(await page.evaluate(w => { const c = Store.read("wordCardsV1", {}).words || {}; return w.every(x => c[x] && c[x].ok >= 1); }, sol), "SquareKnot：作った単語が単語カードになる");
+    await page.evaluate(() => {
+      const target = game.puzzle.solution[0].word;
+      Store.write("wordCardsV1", { v: 1, words: { [target]: { okDays: [], ok: 0, miss: 2, review: true, seen: Study.today(), apps: ["squareknot"] } } });
+    });
     await page.click("#againBtn"); await page.waitForTimeout(150);
     ok((await page.textContent("#playLabel")).includes("新しいパズル") && await page.locator("#nodes .node").count() === 12, "SquareKnot：新しいパズルを始められる");
+    ok((await page.textContent("#playLabel")).includes("苦手な単語入り") && await page.evaluate(() => game.puzzle.solution.some(w => w.word === Store.read("wordCardsV1", {}).words && false)) === false, "SquareKnot：要復習語を含む盤面を優先する");
     // ヒントと「答えを見る」（2回押す）
     await page.click("#hintBtn"); await page.waitForTimeout(80);
     ok(((await page.textContent("#sdToast")) || "").includes("💡"), "SquareKnot：ヒントで単語の意味と文字数が出る");
@@ -726,6 +734,7 @@ const PLAY = {
     ok(await page.locator("[data-dict]").count() === 0, "WordNexus：自分で判定するモードがない");
     const help = await page.locator("#helpDlg").textContent();
     ok(!help.includes("WordNexus専用") && !help.includes("級を問わず") && !help.includes("自分で判定"), "WordNexus：ヘルプに廃止した判定モードの説明がない");
+    await page.evaluate(() => Store.write("wordCardsV1", { v: 1, words: { ability: { okDays: [], ok: 0, miss: 2, review: true, seen: Study.today(), apps: ["wordnexus"] } } }));
     await page.click('[data-mode="endless"]');
     await page.click("#startBtn"); await page.click("#autoBtn"); await page.waitForTimeout(200);
     ok(await page.evaluate(() => r.hand.length === 9), "WordNexus：おまかせで必ず9枚配られる");

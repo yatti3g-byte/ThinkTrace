@@ -230,8 +230,12 @@ function startGame(daily) {
   const level = grade, gameMode = mode, date = today();
   const modeKey = gameMode === "mix" ? "all" : level;
   const seed = daily ? `groupbundle-${gameMode}-${modeKey}-${date}` : `groupbundle-${gameMode}-${modeKey}-${Date.now()}-${Rand.int(1e9)}`;
-  const puzzle = BUNDLE.make(level, Rand.seeded(seed), WORDS, Rand.shuffle, gameMode);
+  const reviewWords = gameMode === "mix"
+    ? WordCards.reviewWords({ limit: 50 }).map(w => w.word)
+    : WordCards.reviewWords({ limit: 50 }).filter(w => level === "5" ? w.grade === "5" : level === "4" ? ["5", "4"].includes(w.grade) : ["5", "4", "3"].includes(w.grade)).map(w => w.word);
+  const puzzle = BUNDLE.make(level, Rand.seeded(seed), WORDS, Rand.shuffle, gameMode, daily ? [] : reviewWords);
   if (!puzzle) { toast("パズルを作れませんでした。もう一度押してください"); return; }
+  const prioritized = !daily && puzzle.groups.flatMap(g => g.words).some(w => reviewWords.includes(w.word));
   const tiles = [];
   puzzle.groups.forEach((g, gi) => g.words.forEach(w => tiles.push({ w, g: gi })));
   game = {
@@ -240,7 +244,7 @@ function startGame(daily) {
     tiles: Rand.shuffle(tiles), selected: [], solved: [], mistakes: 0, tried: new Set(), submits: 0, studyResult: null, over: false,
   };
   $("setup").hidden = true; $("play").hidden = false; $("result").hidden = true; $("acts").hidden = false; $("lead").hidden = false;
-  $("playLabel").textContent = `${gameMode === "mix" ? "全級ミックス" : GRADES[level] + (gameMode === "challenge" ? "・チャレンジ" : "")}・${daily ? `今日のパズル（${date.slice(5).replace("-", "/")}）` : "新しいパズル"}`;
+  $("playLabel").textContent = `${gameMode === "mix" ? "全級ミックス" : GRADES[level] + (gameMode === "challenge" ? "・チャレンジ" : "")}・${daily ? `今日のパズル（${date.slice(5).replace("-", "/")}）` : "新しいパズル"}${prioritized ? "・苦手な単語入り" : ""}`;
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }

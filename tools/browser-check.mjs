@@ -741,7 +741,7 @@ const PLAY = {
       const words = {};
       eligible.forEach((w, i) => { words[w.word] = { okDays: [], ok: 0, miss: 100 - i, review: true, seen: Study.today(), apps: ["wordnexus"] }; });
       Store.write("wordCardsV1", { v: 1, words });
-      const originalPick = Rand.pick;
+      window.__originalPick = Rand.pick;
       Rand.pick = (arr, rnd) => {
         if (arr.length === 5 && arr.every(w => w.review && w.word)) {
           window.__reviewCandidates = arr.map(w => w.word);

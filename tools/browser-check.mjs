@@ -1074,7 +1074,8 @@ for (const app of APPS) {
     gradeLimit: WordCards.reviewWords({ grade: "5", limit: 1 }).length
   }));
   const reviewOrder = reviewData.words;
-  ok(reviewOrder.length === 3 && reviewData.gradeLimit === 1, "単語カード：復習用の単語を級・件数を指定して取得できる");
+  ok(reviewOrder.length === 3 && reviewData.gradeLimit === 1 && reviewOrder[0] === w2,
+    "単語カード：復習用の単語を級・件数でしぼり、まちがいが多い語を先に取得できる");
   await page.click("#wcDlg [data-wc-start]"); await page.waitForTimeout(100);
   ok(await page.locator("#wcReviewAnswer").isVisible() && (await page.textContent("#wcPractice")).includes("復習 1 / 3"),
     "単語カード：苦手語の復習を始め、日本語の意味から英語を入力できる");

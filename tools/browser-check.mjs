@@ -323,6 +323,11 @@ const PLAY = {
     const firstPlan = await page.locator("#todayPlanItems").innerText();
     ok(firstPlan.includes("ThinkTrace") && firstPlan.includes("ThreeStep"), "ThinkTrace：記録がないときはThinkTrace・ThreeStepをおすすめする");
     ok(!firstPlan.includes("要復習の単語が0語"), "ThinkTrace：記録がないときは単語の要復習数0語を表示しない");
+    const nextSkill = await page.locator("#focusTitle").innerText();
+    ok(await page.locator("#focusStartBtn").isVisible(), "ThinkTrace：次に練習する考え方へのボタンを表示する");
+    await page.locator("#focusStartBtn").click();
+    ok(await page.locator("#lesson").evaluate(el => el.classList.contains("active")) && await page.locator("#modes .mode.active").innerText() === nextSkill, "ThinkTrace：次の考え方へのボタンから、その項目の練習を始められる");
+    await page.locator('[data-tab="home"]').click();
     const initialWordApp = await page.locator("#todayPlanItems .today-plan-item").evaluateAll(els => els.map(el => el.dataset.planApp).find(app => ["wordsphere", "wordnexus", "groupbundle", "squareknot"].includes(app)));
     ok(["wordsphere", "wordnexus", "groupbundle", "squareknot"].includes(initialWordApp), "ThinkTrace：単語アプリは4つから1つ選ばれる");
     const expectedWordApp = await page.evaluate(() => Rand.pick(["wordsphere", "wordnexus", "groupbundle", "squareknot"], Rand.seeded("today-plan-word-" + Study.today())));

@@ -35,7 +35,7 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 .tabs{display:flex;gap:7px;margin:20px 0 18px;border-bottom:1px solid var(--line);padding-bottom:10px}.tab{border:0;background:transparent;padding:9px 15px;color:var(--muted);font-weight:700;border-radius:9px;font-size:13px}.tab.active{background:var(--blue2);color:var(--blue)}
 .view{display:none}.view.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;margin:24px 0 13px;gap:15px}.section-head h2{margin:0;font-size:19px;letter-spacing:-.02em}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.subtle{font-size:11px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.card h3{font-size:14px;margin:0 0 14px}.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.progress-top strong{font-size:25px}.bar{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue);border-radius:20px;transition:width .25s}.stat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:16px}.mini-stat{background:#f7f8fb;border-radius:11px;padding:11px}.mini-stat b{display:block;font-size:19px}.mini-stat span{font-size:10px;color:var(--muted)}
-.focus{background:#f7f9ff;border:1px solid #e4eaff;border-radius:13px;padding:14px;margin-top:14px}.focus small{color:var(--blue);font-weight:800;letter-spacing:.06em}.focus strong{display:block;margin:4px 0;font-size:13px}.focus p{margin:0;color:var(--muted);font-size:11px}
+.focus{background:#f7f9ff;border:1px solid #e4eaff;border-radius:13px;padding:14px;margin-top:14px}.focus small{color:var(--blue);font-weight:800;letter-spacing:.06em}.focus strong{display:block;margin:4px 0;font-size:13px}.focus p{margin:0;color:var(--muted);font-size:11px}.focus-action{margin-top:10px}
 .today-plan{padding:16px 18px;margin:0 0 16px}.today-plan-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.today-plan h3{margin:0;font-size:15px}.today-plan-head p,.today-plan-note{margin:3px 0 0;font-size:11px;color:var(--muted)}.today-plan-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}.today-plan-item{display:flex;align-items:center;gap:10px;border-top:1px solid #f0f2f6;padding:9px 0}.today-plan-num{width:27px;height:27px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--blue2);color:var(--blue);font-size:12px;font-weight:850}.today-plan-copy{flex:1;min-width:0}.today-plan-copy strong{display:block;font-size:12px}.today-plan-copy small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}.today-plan-action{border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:9px;padding:7px 10px;font:inherit;font-size:10.5px;font-weight:800;white-space:nowrap;min-height:36px}.today-plan-done{padding:12px;background:#f7f8fb;border-radius:10px;font-size:12px;color:var(--muted);margin-top:12px}
 .category-list{display:grid;gap:11px}.category{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:white}.cat-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.cat-title{font-size:13px;font-weight:750}.cat-count{font-size:10px;color:var(--muted)}.cat-bar{height:6px;background:#edf0f5;border-radius:20px;margin:9px 0 10px;overflow:hidden}.cat-bar span{display:block;height:100%;background:#4d78d9;border-radius:20px}.skill-chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);background:#fafbfc;border-radius:99px;padding:5px 9px;font-size:10px;color:#647187}.chip:hover{border-color:#9db4ef}.chip.mastered{background:var(--greenbg);border-color:#ccebd9;color:var(--green)}.chip.review{background:var(--amberbg);border-color:#f3dfb6;color:var(--amber)}.chip.candidate{background:#fff;border-color:#8fd0b0;color:var(--green);border-style:dashed}.chip.learning{background:var(--blue2);border-color:#d3defb;color:var(--blue)}.chip.new{color:#7d8797}
 .btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font-weight:750;font-size:12px;box-shadow:0 5px 12px #315fce22;min-height:40px}.btn.ghost{background:transparent;color:var(--muted);box-shadow:none;border:1px solid var(--line)}.btn.danger{background:#fbeaea;color:var(--red);box-shadow:none}.btn:disabled{opacity:.55;cursor:not-allowed}
@@ -160,7 +160,7 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 <dt>定着候補</dt><dd>ちがう2つの問題で選べた（次の日以降に確認の問題が出ます）</dd>
 <dt>定着</dt><dd>次の日以降に、まだ正解していない問題でも選べた</dd>
 <dt>要復習</dt><dd>まちがえた考え方。別の問題でもう一度ためします</dd></dl></details>
-      <div class="focus"><small>次のおすすめ</small><strong id="focusTitle">主語と動詞を見つける</strong><p id="focusDesc">まずは、文の中心（主語と動詞）を見つける考え方から始めましょう。</p></div>
+      <div class="focus"><small>次に練習する考え方</small><strong id="focusTitle">主語と動詞を見つける</strong><p id="focusDesc">まずは、文の中心（主語と動詞）を見つける考え方から始めましょう。</p><button class="btn secondary focus-action" id="focusStartBtn">この考え方に挑戦 →</button></div>
       <div class="habits" id="habits" hidden></div>
     </div>
     <div class="card">
@@ -1056,9 +1056,10 @@ function render(){
  $("masteredStat").textContent=c.mastered;$("candStat").textContent=c.candidate;$("learningStat").textContent=c.learning;$("reviewStat").textContent=c.review;$("newStat").textContent=c.new;
  $("qTotalTag").textContent=QS.length?"全"+QS.length+"問":"問題は準備中";
  {const n=missed().length;$("missBtn").hidden=!n;$("missBtn").textContent=`まちがえた問題を復習（${n}）`}
- $("startBtn").textContent=QS.length?"学習を始める →":"学習マップを見る →";
+ $("startBtn").textContent=QS.length?"おすすめ3問を始める →":"学習マップを見る →";
  const nextS=SK.slice().sort((x,y)=>pri(x)-pri(y)||SK.indexOf(x)-SK.indexOf(y))[0];
  $("focusTitle").textContent=nextS;
+  $("focusStartBtn").hidden=!qCount(nextS);
  $("focusDesc").textContent=!QS.length?`${G.label}の問題は準備中です。まずは学習マップで、身につける考え方を確認しましょう。`:(isDue(nextS)?"今日は確認の日です。まだ正解していない問題で、この考え方を選べたら「定着」です。":{review:"前に正解できなかった考え方です。別の問題でもう一度ためしてみましょう。",learning:"あと1問、別の問題で選べたら「定着候補」になります。",new:"この考え方を使う問題に挑戦してみましょう。",candidate:"「定着候補」です。明日以降に、確認の問題が出ます。",mastered:"すべての考え方が定着しています。おすすめ問題で、ときどき復習しましょう。"}[statusOf(nextS)]);
  const hb=st.traps||{};$("habits").hidden=!Object.keys(hb).length;$("habits").innerHTML=`<small>あなたがひっかかりやすいパターン（すべての級）</small>${habitList(hb)}`;
  $("categorySummary").innerHTML=groups.map(g=>{const n=g.items.filter(s=>statusOf(s)==="mastered").length,p=Math.round(n/g.items.length*100);
@@ -1092,7 +1093,8 @@ document.addEventListener("click",e=>{
  if(t.classList.contains("method")&&!answered){selectMethod(t);return}
  if(t.id==="trBtn"){trOpen=true;renderTr(sess.list[sess.i]);return}
  if(t.id==="nextBtn")return next();
- if(t.id==="startBtn")return QS.length?startSession("rec"):switchTab("map");
+ if(t.id==="focusStartBtn")return startSession("s:"+$("focusTitle").textContent);
+  if(t.id==="startBtn")return QS.length?startSession("rec"):switchTab("map");
  if(t.id==="resetBtn"){
   if(t.dataset.confirm){st={skills:{},qs:{},traps:{}};save();sess=null;delete t.dataset.confirm;t.textContent="学習の記録を消す";t.className="btn ghost";render()}
   else{t.dataset.confirm="1";t.textContent="もう一度押すと、すべての級の記録が消えます";t.className="btn danger"}

@@ -1,4 +1,4 @@
-// ThreeStep の問題データ（全100問）
+// ThreeStep の問題データ（全120問）
 //
 // 1問の項目
 //   id           "g5-1" のように「g + 級 + 番号」。一度公開したら変えない（学習記録のキーになる）
@@ -17,7 +17,7 @@
 //
 // 変更したら、リポジトリのルートで node tools/check-questions.mjs を実行して確認する。
 const QUESTIONS = [
-  // ==================== 英検5級（30問） ====================
+  // ==================== 英検5級（40問） ====================
   {
     id: "g5-1", grade: "5", icon: "🚀", topic: "宇宙開発・次世代技術",
     grammar: ["現在形", "can", "want to"],
@@ -992,7 +992,7 @@ const QUESTIONS = [
     keywords: [{ word: "cooking", meaning: "料理" }, { word: "soup", meaning: "スープ" }]
   },
 
-  // ==================== 英検4級（30問） ====================
+  // ==================== 英検4級（40問） ====================
   {
     id: "g4-1", grade: "4", icon: "💻", topic: "IT技術・教育機会",
     grammar: ["when", "can", "比較級"],
@@ -1719,6 +1719,250 @@ const QUESTIONS = [
     keywords: [{ word: "notice", meaning: "気づく" }, { word: "solve", meaning: "解決する" }]
   },
 
+    // ==================== 英検4級：追加問題（31〜40） ====================
+  {
+    id: "g4-31", grade: "4", icon: "📚", topic: "学校の本フェア",
+    grammar: ["will", "can", "前置詞"],
+    sentences: [
+      "Our class will have a small book fair next Friday.",
+      "Students can bring books they have finished reading.",
+      "The money will help buy new books for the library."
+    ],
+    slashes: [
+      "Our class will have / a small book fair / next Friday.",
+      "Students can bring books / they have finished reading.",
+      "The money will help buy / new books / for the library."
+    ],
+    translations: [
+      "私たちのクラスは来週の金曜日に小さな本のフェアを開きます。",
+      "生徒は読み終えた本を持ってくることができます。",
+      "そのお金は図書館の新しい本を買うために使われます。"
+    ],
+    question: "When will the book fair take place?",
+    choices: ["Next Friday.", "This Monday.", "After school today."],
+    answerIndex: 0,
+    evidence: [0],
+    keywords: [{ word: "book fair", meaning: "本のフェア" }, { word: "library", meaning: "図書館" }]
+  },
+  {
+    id: "g4-32", grade: "4", icon: "🚌", topic: "町を走るバス",
+    grammar: ["現在形", "can", "and"],
+    sentences: [
+      "A new bus stops near the school.",
+      "It goes to the city museum and the sports center.",
+      "Visitors can get off at either place."
+    ],
+    slashes: [
+      "A new bus / stops near the school.",
+      "It goes / to the city museum / and the sports center.",
+      "Visitors can get off / at either place."
+    ],
+    translations: [
+      "新しいバスが学校の近くに止まります。",
+      "そのバスは市立博物館とスポーツセンターに行きます。",
+      "乗客はどちらの場所でも降りることができます。"
+    ],
+    question: "Where can visitors get off?",
+    choices: ["At both places.", "At the school.", "At the station."],
+    answerIndex: 0,
+    evidence: [1, 2],
+    multiSentence: true,
+    keywords: [{ word: "museum", meaning: "博物館" }, { word: "get off", meaning: "乗り物から降りる" }]
+  },
+  {
+    id: "g4-33", grade: "4", icon: "🍱", topic: "なくしたお弁当箱",
+    grammar: ["過去形", "否定文", "前置詞"],
+    sentences: [
+      "Mika could not find her lunch box after class.",
+      "She asked her teacher for help.",
+      "The teacher found it under a desk."
+    ],
+    slashes: [
+      "Mika could not find / her lunch box / after class.",
+      "She asked her teacher / for help.",
+      "The teacher found it / under a desk."
+    ],
+    translations: [
+      "ミカは授業のあと、お弁当箱を見つけられませんでした。",
+      "彼女は先生に助けを求めました。",
+      "先生はそれを机の下で見つけました。"
+    ],
+    question: "Who found Mika's lunch box?",
+    choices: ["Her teacher.", "Her friend.", "Her mother."],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [{ word: "lunch box", meaning: "お弁当箱" }, { word: "under", meaning: "〜の下に" }]
+  },
+  {
+    id: "g4-34", grade: "4", icon: "🌱", topic: "学校の花だん",
+    grammar: ["過去形", "and", "before"],
+    sentences: [
+      "The garden was very dry after many hot days.",
+      "The students carried water from the school building.",
+      "They watered the young plants before going home."
+    ],
+    slashes: [
+      "The garden was very dry / after many hot days.",
+      "The students carried water / from the school building.",
+      "They watered the young plants / before going home."
+    ],
+    translations: [
+      "暑い日が何日も続き、花だんはとてもかわいていました。",
+      "生徒たちは校舎から水を運びました。",
+      "生徒たちは帰る前に、育ち始めた植物に水をあげました。"
+    ],
+    question: "Why did the students carry water?",
+    choices: ["The garden was dry.", "The plants were too tall.", "The school was closed."],
+    answerIndex: 0,
+    evidence: [0, 1],
+    multiSentence: true,
+    keywords: [{ word: "dry", meaning: "かわいた" }, { word: "water", meaning: "水をやる" }]
+  },
+  {
+    id: "g4-35", grade: "4", icon: "🎵", topic: "音楽クラブの日",
+    grammar: ["現在形", "過去形", "so"],
+    sentences: [
+      "The school music club meets on Wednesday and Friday.",
+      "Riku has a piano lesson on Wednesday afternoon.",
+      "So he goes to the club on Friday."
+    ],
+    slashes: [
+      "The school music club / meets on Wednesday and Friday.",
+      "Riku has a piano lesson / on Wednesday afternoon.",
+      "So he goes to the club / on Friday."
+    ],
+    translations: [
+      "学校の音楽クラブは水曜日と金曜日に活動します。",
+      "リクは水曜日の午後にピアノのレッスンがあります。",
+      "そのため、彼は金曜日にクラブへ行きます。"
+    ],
+    question: "Which day does Riku go to the club?",
+    choices: ["On Friday.", "On Wednesday.", "On Saturday."],
+    answerIndex: 0,
+    evidence: [1, 2],
+    multiSentence: true,
+    keywords: [{ word: "meet", meaning: "集まる、活動する" }, { word: "lesson", meaning: "レッスン" }]
+  },
+  {
+    id: "g4-36", grade: "4", icon: "🧹", topic: "公園の清そう活動",
+    grammar: ["過去形", "and"],
+    sentences: [
+      "A family visited the town park on Sunday.",
+      "They saw a sign about a clean-up event.",
+      "They picked up paper and empty cans near the pond."
+    ],
+    slashes: [
+      "A family visited / the town park / on Sunday.",
+      "They saw a sign / about a clean-up event.",
+      "They picked up paper / and empty cans / near the pond."
+    ],
+    translations: [
+      "ある家族は日曜日に町の公園を訪れました。",
+      "彼らは清そう活動についての案内を見ました。",
+      "彼らは池の近くで紙くずと空き缶を拾いました。"
+    ],
+    question: "What did the family pick up?",
+    choices: ["Paper and empty cans.", "Books and old toys.", "Leaves and small stones."],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [{ word: "pick up", meaning: "拾う" }, { word: "empty", meaning: "空の" }]
+  },
+  {
+    id: "g4-37", grade: "4", icon: "📅", topic: "図書館の返却日",
+    grammar: ["過去形", "for", "前置詞"],
+    sentences: [
+      "Yuna borrowed a book about sea animals.",
+      "The library asked her to bring it back in two weeks.",
+      "She wrote the return date on her calendar."
+    ],
+    slashes: [
+      "Yuna borrowed / a book about sea animals.",
+      "The library asked her / to bring it back / in two weeks.",
+      "She wrote the return date / on her calendar."
+    ],
+    translations: [
+      "ユナは海の生き物についての本を借りました。",
+      "図書館は彼女に2週間後に返すように伝えました。",
+      "彼女は返す日をカレンダーに書きました。"
+    ],
+    question: "When should Yuna return the book?",
+    choices: ["In two weeks.", "Next Monday.", "At the end of the year."],
+    answerIndex: 0,
+    evidence: [1],
+    keywords: [{ word: "borrow", meaning: "借りる" }, { word: "return", meaning: "返す" }]
+  },
+  {
+    id: "g4-38", grade: "4", icon: "🚉", topic: "駅での安全確認",
+    grammar: ["過去形", "because", "接続副詞"],
+    sentences: [
+      "The train stopped because a bag was near the door.",
+      "A station worker moved it to a safe place.",
+      "Then the train started moving again."
+    ],
+    slashes: [
+      "The train stopped / because a bag was near the door.",
+      "A station worker moved it / to a safe place.",
+      "Then the train started / moving again."
+    ],
+    translations: [
+      "ドアの近くにかばんがあったため、電車は止まりました。",
+      "駅員がそれを安全な場所へ移しました。",
+      "それから電車は再び動き始めました。"
+    ],
+    question: "Why did the train stop?",
+    choices: ["Because a bag was near the door.", "Because the driver saw a bird.", "Because the station was busy."],
+    answerIndex: 0,
+    evidence: [0],
+    keywords: [{ word: "station worker", meaning: "駅員" }, { word: "safe", meaning: "安全な" }]
+  },
+  {
+    id: "g4-39", grade: "4", icon: "🎨", topic: "放課後の美術室",
+    grammar: ["can", "must", "before"],
+    sentences: [
+      "The art room is open after school on Tuesdays.",
+      "Students can use paints and paper there.",
+      "They must clean the tables before they leave."
+    ],
+    slashes: [
+      "The art room is open / after school / on Tuesdays.",
+      "Students can use / paints and paper / there.",
+      "They must clean the tables / before they leave."
+    ],
+    translations: [
+      "美術室は火曜日の放課後に開いています。",
+      "生徒はそこで絵の具と紙を使えます。",
+      "生徒は帰る前にテーブルをきれいにしなければなりません。"
+    ],
+    question: "What must students do before they leave?",
+    choices: ["Clean the tables.", "Buy new paints.", "Close the school gate."],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [{ word: "paint", meaning: "絵の具" }, { word: "clean", meaning: "きれいにする" }]
+  },
+  {
+    id: "g4-40", grade: "4", icon: "🥣", topic: "スープ作りの失敗",
+    grammar: ["過去形", "so", "疑問詞"],
+    sentences: [
+      "Tom wanted to make soup for his family.",
+      "He added too much salt, so the soup tasted bad.",
+      "His sister showed him how to add water slowly."
+    ],
+    slashes: [
+      "Tom wanted to make / soup for his family.",
+      "He added too much salt, / so the soup tasted bad.",
+      "His sister showed him / how to add water slowly."
+    ],
+    translations: [
+      "トムは家族のためにスープを作ろうと思いました。",
+      "彼は塩を入れすぎたので、スープはおいしくなくなりました。",
+      "姉（妹）は水を少しずつ加える方法を彼に教えました。"
+    ],
+    question: "How did Tom's sister help him?",
+    choices: ["She showed him how to add water.", "She bought him a new pot.", "She cooked dinner for him."],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [{ word: "add", meaning: "加える" }, { word: "slowly", meaning: "ゆっくりと" }]
+  },
   // ==================== 英検3級（40問） ====================
   {
     id: "g3-1", grade: "3", icon: "💡", topic: "仕事への情熱・信念",

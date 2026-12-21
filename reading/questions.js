@@ -69,7 +69,7 @@ const QUESTIONS = [
   },
   {
     id: "g5-3", grade: "5", icon: "⚾", topic: "プロスポーツ・日々の練習",
-    grammar: ["現在形", "頻度副詞", "want to"],
+    grammar: ["現在形", "every day", "want to"],
     sentences: [
       "I play baseball every day.",
       "I practice hard every day.",
@@ -798,7 +798,7 @@ const QUESTIONS = [
   },
   {
     id: "g5-33", grade: "5", icon: "🐕", topic: "ペットの世話・家族の役割",
-    grammar: ["現在形", "三人称単数", "頻度副詞"],
+    grammar: ["現在形", "三人称単数", "every ～"],
     sentences: [
       "Rina's dog is Pochi.",
       "Her brother gives Pochi food every morning.",
@@ -847,7 +847,7 @@ const QUESTIONS = [
   },
   {
     id: "g5-35", grade: "5", icon: "🚶", topic: "祖母への訪問・週末の習慣",
-    grammar: ["現在形", "前置詞", "頻度副詞"],
+    grammar: ["現在形", "前置詞", "every ～"],
     sentences: [
       "Mai's grandmother lives near the station.",
       "Mai visits her every Saturday.",
@@ -945,7 +945,7 @@ const QUESTIONS = [
   },
   {
     id: "g5-39", grade: "5", icon: "📖", topic: "町の図書館・静かな場所",
-    grammar: ["現在形", "because", "頻度副詞"],
+    grammar: ["現在形", "because", "every ～"],
     sentences: [
       "Our class visits the library every month.",
       "We read books and learn new things there.",
@@ -1771,7 +1771,7 @@ const QUESTIONS = [
   },
   {
     id: "g4-33", grade: "4", icon: "🐼", topic: "動物園のパンダ",
-    grammar: ["現在形", "三人称単数", "疑問詞", "前置詞"],
+    grammar: ["現在形", "三人称単数", "前置詞"],
     sentences: [
       "The zoo has a new home for two pandas.",
       "Ken is a guide at the zoo.",
@@ -1821,7 +1821,7 @@ const QUESTIONS = [
   },
   {
     id: "g4-35", grade: "4", icon: "🌟", topic: "科学ショーの時間",
-    grammar: ["want to", "現在形", "and", "疑問詞"],
+    grammar: ["want to", "現在形", "and", "like ～ing"],
     sentences: [
       "Mina wants to see a science show at the hall.",
       "The morning show is about stars, and the afternoon show is about sea animals.",

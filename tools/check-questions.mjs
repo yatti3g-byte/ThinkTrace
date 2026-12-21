@@ -14,7 +14,7 @@ const QUESTIONS = vm.runInNewContext(fs.readFileSync(file, "utf8") + "\n;QUESTIO
 
 // 級ごとの問題数。問題を増やす・減らすときは、ここを変える（PR の差分で、問題数を変えたことが分かるようにするため）。
 // あわせて reading/index.html と README の「全◯問」「◯級（◯問）」も合わせる（このスクリプトがずれを見つける）。
-const EXPECTED = { "5": 30, "4": 30, "3": 40 };
+const EXPECTED = { "5": 40, "4": 30, "3": 40 };
 // 級ごとの語数の範囲（3文の合計）。reading/index.html の GRADES の説明と合わせる
 const WORDS = { "5": [12, 23], "4": [16, 29], "3": [20, 35] };
 // 正解と誤答の長さの比（正解だけが極端に長い／短いと、読まずに当てられる）

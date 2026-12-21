@@ -1,4 +1,4 @@
-// StudyDesk 共通の単語リスト（全584語）
+// StudyDesk 共通の単語リスト（全583語）
 // WordSphere・WordNexus・GroupBundle・SquareKnot が使う単語リスト。級と訳はここだけで決める。
 // ja には答えの単語を書かない。区別しにくい語は、空らん（___）つきの短い英語の例文を添える。
 //
@@ -11,7 +11,7 @@
 //
 // 変更したら、リポジトリのルートで node tools/check-words.mjs を実行して確認する。
 const WORDS = [
-  // ==================== 英検5級（231語） ====================
+  // ==================== 英検5級（230語） ====================
   { word: "always", grade: "5", pos: "副詞", ja: "いつも" },
   { word: "am", grade: "5", pos: "動詞", ja: "（I と使う）〜です：I ___ Ken.", cefr: "A1" },
   { word: "an", grade: "5", pos: "冠詞", ja: "1つの（母音で始まる語の前）：___ apple", cefr: "A1" },
@@ -165,7 +165,6 @@ const WORDS = [
   { word: "pink", grade: "5", pos: "形容詞・名詞", ja: "ピンクの、桃色" },
   { word: "play", grade: "5", pos: "動詞・名詞", ja: "遊ぶ、演奏する、試合" },
   { word: "quarter", grade: "5", pos: "名詞", ja: "4分の1、（時計の）15分", cefr: "A1" },
-  { word: "test", grade: "5", pos: "名詞", ja: "テスト、試験", cefr: "A1" },
   { word: "queen", grade: "5", pos: "名詞", ja: "女王" },
   { word: "question", grade: "5", pos: "名詞", ja: "質問、問題" },
   { word: "rabbit", grade: "5", pos: "名詞", ja: "うさぎ" },
@@ -589,13 +588,13 @@ const WORDS = [
   { word: "stage", grade: "3", pos: "名詞", ja: "舞台、ステージ", cefr: "A2" },
   { word: "pollution", grade: "3", pos: "名詞", ja: "汚染、公害", cefr: "B1" },
   { word: "reuse", grade: "3", pos: "動詞・名詞", ja: "再利用する、再利用", cefr: "B1" },
-  { word: "crazy", grade: "3", pos: "形容詞", ja: "正気でない、夢中になった", cefr: "B1" },
+  { word: "crazy", grade: "3", pos: "形容詞", ja: "正気でない、夢中になった", cefr: "A2" },
   { word: "dozen", grade: "3", pos: "名詞", ja: "12個、1ダース", cefr: "A2" },
-  { word: "puzzle", grade: "3", pos: "名詞", ja: "パズル、難問", cefr: "A2" },
+  { word: "puzzle", grade: "3", pos: "名詞", ja: "パズル、難問", cefr: "B1" },
   { word: "realize", grade: "3", pos: "動詞", ja: "気づく、理解する", cefr: "A2" },
   { word: "require", grade: "3", pos: "動詞", ja: "必要とする", cefr: "A2" },
   { word: "sequence", grade: "3", pos: "名詞", ja: "順序、連続", cefr: "B1" },
-  { word: "unique", grade: "3", pos: "形容詞", ja: "唯一の、独特な", cefr: "A2" },
+  { word: "unique", grade: "3", pos: "形容詞", ja: "唯一の、独特な", cefr: "B1" },
   { word: "fix", grade: "3", pos: "動詞", ja: "直す、修理する", cefr: "B1" },
   { word: "mix", grade: "3", pos: "動詞", ja: "混ぜる", cefr: "A2" },
   { word: "quick", grade: "3", pos: "形容詞", ja: "速い、すばやい", cefr: "A2" },

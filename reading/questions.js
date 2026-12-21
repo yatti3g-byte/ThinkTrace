@@ -1770,29 +1770,29 @@ const QUESTIONS = [
     keywords: [{ word: "museum", meaning: "博物館" }, { word: "get off", meaning: "乗り物から降りる" }]
   },
   {
-    id: "g4-33", grade: "4", icon: "🐢", topic: "水族館のウミガメ",
+    id: "g4-33", grade: "4", icon: "🐼", topic: "動物園のパンダ",
     grammar: ["現在形", "三人称単数", "疑問詞", "前置詞"],
     sentences: [
-      "The aquarium has a new room for sea turtles.",
+      "The zoo has a new home for two pandas.",
       "A guide named Ken works there every day.",
-      "He tells visitors how the turtles live."
+      "He tells visitors how the pandas live."
     ],
     slashes: [
-      "The aquarium has / a new room / for sea turtles.",
+      "The zoo has / a new home / for two pandas.",
       "A guide named Ken / works there / every day.",
-      "He tells visitors / how the turtles live."
+      "He tells visitors / how the pandas live."
     ],
     translations: [
-      "水族館にウミガメの新しい部屋ができました。",
+      "動物園に2頭のパンダの新しいすみかができました。",
       "ケンという名前のガイドが毎日そこで働いています。",
-      "彼はウミガメがどのように暮らしているかを来館者に話します。"
+      "彼はパンダがどのように暮らしているかを来園者に話します。"
     ],
-    question: "Who tells visitors how the turtles live?",
+    question: "Who tells visitors how the pandas live?",
     choices: ["A guide named Ken.", "A ticket seller.", "A school teacher."],
     answerIndex: 0,
     evidence: [1, 2],
     multiSentence: true,
-    keywords: [{ word: "aquarium", meaning: "水族館" }, { word: "turtle", meaning: "カメ" }]
+    keywords: [{ word: "zoo", meaning: "動物園" }, { word: "panda", meaning: "パンダ" }]
   },
   {
     id: "g4-34", grade: "4", icon: "🥕", topic: "日曜日の市場",

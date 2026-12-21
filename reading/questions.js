@@ -1725,17 +1725,17 @@ const QUESTIONS = [
     grammar: ["will", "can", "前置詞"],
     sentences: [
       "Our class will have a small book fair next Friday.",
-      "Students can bring books they have finished reading.",
+      "Students can sell their old books there.",
       "The money will help buy new books for the library."
     ],
     slashes: [
       "Our class will have / a small book fair / next Friday.",
-      "Students can bring books / they have finished reading.",
+      "Students can sell / their old books / there.",
       "The money will help buy / new books / for the library."
     ],
     translations: [
       "私たちのクラスは来週の金曜日に小さな本のフェアを開きます。",
-      "生徒は読み終えた本を持ってくることができます。",
+      "生徒たちはそこで古い本を売ることができます。",
       "そのお金は図書館の新しい本を買うために使われます。"
     ],
     question: "When will the book fair take place?",
@@ -1763,84 +1763,86 @@ const QUESTIONS = [
       "乗客はどちらの場所でも降りることができます。"
     ],
     question: "Where can visitors get off?",
-    choices: ["At both places.", "At the school.", "At the station."],
+    choices: ["At the museum or the sports center.", "At the school or the station.", "At the library or the park."],
     answerIndex: 0,
     evidence: [1, 2],
     multiSentence: true,
     keywords: [{ word: "museum", meaning: "博物館" }, { word: "get off", meaning: "乗り物から降りる" }]
   },
   {
-    id: "g4-33", grade: "4", icon: "🍱", topic: "なくしたお弁当箱",
-    grammar: ["過去形", "否定文", "前置詞"],
+    id: "g4-33", grade: "4", icon: "🐢", topic: "水族館のウミガメ",
+    grammar: ["現在形", "三人称単数", "疑問詞", "前置詞"],
     sentences: [
-      "Mika could not find her lunch box after class.",
-      "She asked her teacher for help.",
-      "The teacher found it under a desk."
+      "The aquarium has a new room for sea turtles.",
+      "A guide named Ken works there every day.",
+      "He tells visitors how the turtles live."
     ],
     slashes: [
-      "Mika could not find / her lunch box / after class.",
-      "She asked her teacher / for help.",
-      "The teacher found it / under a desk."
+      "The aquarium has / a new room / for sea turtles.",
+      "A guide named Ken / works there / every day.",
+      "He tells visitors / how the turtles live."
     ],
     translations: [
-      "ミカは授業のあと、お弁当箱を見つけられませんでした。",
-      "彼女は先生に助けを求めました。",
-      "先生はそれを机の下で見つけました。"
+      "水族館にウミガメの新しい部屋ができました。",
+      "ケンという名前のガイドが毎日そこで働いています。",
+      "彼はウミガメがどのように暮らしているかを来館者に話します。"
     ],
-    question: "Who found Mika's lunch box?",
-    choices: ["Her teacher.", "Her friend.", "Her mother."],
+    question: "Who tells visitors how the turtles live?",
+    choices: ["A guide named Ken.", "A ticket seller.", "A school teacher."],
     answerIndex: 0,
-    evidence: [2],
-    keywords: [{ word: "lunch box", meaning: "お弁当箱" }, { word: "under", meaning: "〜の下に" }]
-  },
-  {
-    id: "g4-34", grade: "4", icon: "🌱", topic: "学校の花だん",
-    grammar: ["過去形", "and", "before"],
-    sentences: [
-      "The garden was very dry after many hot days.",
-      "The students carried water from the school building.",
-      "They watered the young plants before going home."
-    ],
-    slashes: [
-      "The garden was very dry / after many hot days.",
-      "The students carried water / from the school building.",
-      "They watered the young plants / before going home."
-    ],
-    translations: [
-      "暑い日が何日も続き、花だんはとてもかわいていました。",
-      "生徒たちは校舎から水を運びました。",
-      "生徒たちは帰る前に、育ち始めた植物に水をあげました。"
-    ],
-    question: "Why did the students carry water?",
-    choices: ["The garden was dry.", "The plants were too tall.", "The school was closed."],
-    answerIndex: 0,
-    evidence: [0, 1],
+    evidence: [1, 2],
     multiSentence: true,
-    keywords: [{ word: "dry", meaning: "かわいた" }, { word: "water", meaning: "水をやる" }]
+    keywords: [{ word: "aquarium", meaning: "水族館" }, { word: "turtle", meaning: "カメ" }]
   },
   {
-    id: "g4-35", grade: "4", icon: "🎵", topic: "音楽クラブの日",
-    grammar: ["現在形", "過去形", "so"],
+    id: "g4-34", grade: "4", icon: "🥕", topic: "日曜日の市場",
+    grammar: ["現在形", "can", "and", "前置詞"],
     sentences: [
-      "The school music club meets on Wednesday and Friday.",
-      "Riku has a piano lesson on Wednesday afternoon.",
-      "So he goes to the club on Friday."
+      "Every Sunday, a market opens beside the river.",
+      "Local farmers bring fresh vegetables and fruit.",
+      "People can buy them there in the morning."
     ],
     slashes: [
-      "The school music club / meets on Wednesday and Friday.",
-      "Riku has a piano lesson / on Wednesday afternoon.",
-      "So he goes to the club / on Friday."
+      "Every Sunday, / a market opens / beside the river.",
+      "Local farmers bring / fresh vegetables and fruit.",
+      "People can buy them there / in the morning."
     ],
     translations: [
-      "学校の音楽クラブは水曜日と金曜日に活動します。",
-      "リクは水曜日の午後にピアノのレッスンがあります。",
-      "そのため、彼は金曜日にクラブへ行きます。"
+      "毎週日曜日、川のそばに市場が開きます。",
+      "地元の農家の人たちが新鮮な野菜や果物を持ってきます。",
+      "人々は午前中にそこでそれらを買うことができます。"
     ],
-    question: "Which day does Riku go to the club?",
-    choices: ["On Friday.", "On Wednesday.", "On Saturday."],
+    question: "Where can people buy fresh vegetables?",
+    choices: ["At the Sunday market.", "At the school store.", "At the train station."],
     answerIndex: 0,
-    evidence: [2],
-    keywords: [{ word: "meet", meaning: "集まる、活動する" }, { word: "lesson", meaning: "レッスン" }]
+    evidence: [0, 1, 2],
+    multiSentence: true,
+    keywords: [{ word: "market", meaning: "市場" }, { word: "local", meaning: "地元の" }]
+  },
+  {
+    id: "g4-35", grade: "4", icon: "🌟", topic: "科学ショーの時間",
+    grammar: ["want to", "現在形", "and", "疑問詞"],
+    sentences: [
+      "Mina wants to see a science show at the hall.",
+      "The morning show is about stars, and the afternoon show is about sea animals.",
+      "She likes looking at stars."
+    ],
+    slashes: [
+      "Mina wants to see / a science show / at the hall.",
+      "The morning show is about stars, / and the afternoon show / is about sea animals.",
+      "She likes / looking at stars."
+    ],
+    translations: [
+      "ミナはホールで科学ショーを見たいと思っています。",
+      "午前のショーは星についてで、午後のショーは海の生き物についてです。",
+      "彼女は星を見るのが好きです。"
+    ],
+    question: "Which show will Mina choose?",
+    choices: ["The morning show.", "The afternoon show.", "The evening show."],
+    answerIndex: 0,
+    evidence: [1, 2],
+    multiSentence: true,
+    keywords: [{ word: "science", meaning: "科学" }, { word: "star", meaning: "星" }]
   },
   {
     id: "g4-36", grade: "4", icon: "🧹", topic: "公園の清そう活動",
@@ -1868,20 +1870,20 @@ const QUESTIONS = [
   },
   {
     id: "g4-37", grade: "4", icon: "📅", topic: "図書館の返却日",
-    grammar: ["過去形", "for", "前置詞"],
+    grammar: ["過去形", "前置詞"],
     sentences: [
       "Yuna borrowed a book about sea animals.",
-      "The librarian asked her to bring it back in two weeks.",
+      "The librarian said, \"Please bring it back in two weeks.\"",
       "She wrote the return date on her calendar."
     ],
     slashes: [
       "Yuna borrowed / a book about sea animals.",
-      "The librarian asked her / to bring it back / in two weeks.",
+      "The librarian said, / \"Please bring it back / in two weeks.\"",
       "She wrote the return date / on her calendar."
     ],
     translations: [
       "ユナは海の生き物についての本を借りました。",
-      "図書館の人は彼女に2週間後に返すように伝えました。",
+      "図書館の人は「2週間後に返してください」と言いました。",
       "彼女は返す日をカレンダーに書きました。"
     ],
     question: "When should Yuna return the book?",

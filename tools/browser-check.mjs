@@ -320,6 +320,40 @@ async function checkLayout(app, page, view) {
 // それぞれのアプリで、いちばん基本の操作をする
 const PLAY = {
   async thinktrace(page) {
+    const firstPlan = await page.locator("#todayPlanItems").innerText();
+    ok(firstPlan.includes("ThinkTrace") && firstPlan.includes("ThreeStep"), "ThinkTrace：記録がないときはThinkTrace・ThreeStepをおすすめする");
+    ok(!firstPlan.includes("要復習の単語が0語"), "ThinkTrace：記録がないときは単語の要復習数0語を表示しない");
+    const initialWordApp = await page.locator("#todayPlanItems .today-plan-item").evaluateAll(els => els.map(el => el.dataset.planApp).find(app => ["wordsphere", "wordnexus", "groupbundle", "squareknot"].includes(app)));
+    ok(["wordsphere", "wordnexus", "groupbundle", "squareknot"].includes(initialWordApp), "ThinkTrace：単語アプリは4つから1つ選ばれる");
+    const expectedWordApp = await page.evaluate(() => Rand.pick(["wordsphere", "wordnexus", "groupbundle", "squareknot"], Rand.seeded("today-plan-word-" + Study.today())));
+    ok(initialWordApp === expectedWordApp, "ThinkTrace：単語アプリは今日の日付で固定される");
+    await page.evaluate(() => {
+      const words = {};
+      for (const g of ["5", "4", "3"]) {
+        const word = WORDS.find(w => w.grade === g);
+        words[word.word] = { okDays: [], ok: 0, miss: 1, review: true, seen: Study.today(), apps: ["wordsphere"] };
+      }
+      Store.setGrade("5");
+      Store.write("thinkTraceV4", { skills: { "5:主語に合うbe動詞を選ぶ": { status: "review" } }, qs: {} });
+      Store.write("threeStepV1", { qs: { "g5-1": { n: 1, ok: false, day: Study.today() } } });
+      Store.write("wordCardsV1", { v: 1, words });
+    });
+    await page.reload(); await page.waitForTimeout(180);
+    const plan = await page.locator("#todayPlanItems").innerText();
+    ok(plan.includes("要復習の考え方・問題が1件") && plan.includes("まちがえた問題が1問") && plan.includes("要復習の単語が1語"), "ThinkTrace：5級の要復習記録をおすすめ理由に反映する");
+    await page.evaluate(() => Store.setGrade("4"));
+    await page.reload(); await page.waitForTimeout(120);
+    ok((await page.locator("#todayPlanItems").innerText()).includes("要復習の単語が2語"), "ThinkTrace：4級では5級・4級の要復習単語を数える");
+    await page.evaluate(() => Store.setGrade("3"));
+    await page.reload(); await page.waitForTimeout(120);
+    ok((await page.locator("#todayPlanItems").innerText()).includes("要復習の単語が3語"), "ThinkTrace：3級では5級・4級・3級の要復習単語を数える");
+    await page.evaluate(() => Store.setGrade("5"));
+    await page.reload(); await page.waitForTimeout(120);
+    ok(await page.locator("#todayPlanItems .today-plan-item").count() === 3, "ThinkTrace：おすすめは最大3アプリ");
+    ok(await page.locator("#todayPlanItems a").count() === 0, "ThinkTrace：ほかのアプリへのリンクを追加せず、既存のフッター一覧を使う");
+    await page.locator("#todayPlanItems [data-plan-start]").click();
+    ok(await page.locator("#lesson").isVisible(), "ThinkTrace：おすすめからThinkTraceの学習を始められる");
+    await page.locator('#lesson [data-go="home"]').click();
     // pickMethods は [0, ...] を返すため、正しい考え方が先頭になるよう固定する。
     await page.evaluate(() => { window.__shuffle = Rand.shuffle; Rand.shuffle = a => [...a]; });
     await page.click("#startBtn"); await page.waitForTimeout(200);

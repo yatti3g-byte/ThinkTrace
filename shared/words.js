@@ -1,5 +1,5 @@
-// StudyDesk 共通の単語リスト（全558語）
-// WordSphere・WordNexus・GroupBundle が使う単語リスト。級と訳はここだけで決める。
+// StudyDesk 共通の単語リスト（全585語）
+// WordSphere・WordNexus・GroupBundle・SquareKnot が使う単語リスト。級と訳はここだけで決める。
 // ja には答えの単語を書かない。区別しにくい語は、空らん（___）つきの短い英語の例文を添える。
 //
 // 1語の項目
@@ -11,7 +11,7 @@
 //
 // 変更したら、リポジトリのルートで node tools/check-words.mjs を実行して確認する。
 const WORDS = [
-  // ==================== 英検5級（228語） ====================
+  // ==================== 英検5級（236語） ====================
   { word: "always", grade: "5", pos: "副詞", ja: "いつも" },
   { word: "am", grade: "5", pos: "動詞", ja: "（I と使う）〜です：I ___ Ken.", cefr: "A1" },
   { word: "an", grade: "5", pos: "冠詞", ja: "1つの（母音で始まる語の前）：___ apple", cefr: "A1" },
@@ -71,9 +71,11 @@ const WORDS = [
   { word: "father", grade: "5", pos: "名詞", ja: "父" },
   { word: "february", grade: "5", pos: "名詞", ja: "2月", proper: true, cefr: "A1" },
   { word: "fish", grade: "5", pos: "名詞", ja: "魚" },
+  { word: "fix", grade: "5", pos: "動詞", ja: "直す、修理する", cefr: "A1" },
   { word: "five", grade: "5", pos: "数詞", ja: "数字の「5」", cefr: "A1" },
   { word: "flower", grade: "5", pos: "名詞", ja: "花" },
   { word: "foot", grade: "5", pos: "名詞", ja: "足（足首から先）", cefr: "A1" },
+  { word: "fox", grade: "5", pos: "名詞", ja: "キツネ", cefr: "A1" },
   { word: "four", grade: "5", pos: "数詞", ja: "数字の「4」", cefr: "A1" },
   { word: "friday", grade: "5", pos: "名詞", ja: "金曜日", proper: true, cefr: "A1" },
   { word: "friend", grade: "5", pos: "名詞", ja: "友だち" },
@@ -129,6 +131,7 @@ const WORDS = [
   { word: "me", grade: "5", pos: "代名詞", ja: "私を、私に：Please call ___.", cefr: "A1" },
   { word: "meat", grade: "5", pos: "名詞", ja: "肉" },
   { word: "milk", grade: "5", pos: "名詞", ja: "牛乳" },
+  { word: "mix", grade: "5", pos: "動詞", ja: "混ぜる", cefr: "A1" },
   { word: "monday", grade: "5", pos: "名詞", ja: "月曜日", proper: true, cefr: "A1" },
   { word: "monkey", grade: "5", pos: "名詞", ja: "サル" },
   { word: "month", grade: "5", pos: "名詞", ja: "（暦の）月、1か月" },
@@ -161,10 +164,13 @@ const WORDS = [
   { word: "pencil", grade: "5", pos: "名詞", ja: "えんぴつ" },
   { word: "people", grade: "5", pos: "名詞", ja: "人々" },
   { word: "picture", grade: "5", pos: "名詞", ja: "写真、絵" },
+  { word: "pizza", grade: "5", pos: "名詞", ja: "ピザ", cefr: "A1" },
   { word: "pink", grade: "5", pos: "形容詞・名詞", ja: "ピンクの、桃色" },
   { word: "play", grade: "5", pos: "動詞・名詞", ja: "遊ぶ、演奏する、試合" },
+  { word: "quarter", grade: "5", pos: "名詞", ja: "4分の1、（時計の）15分", cefr: "A1" },
   { word: "queen", grade: "5", pos: "名詞", ja: "女王" },
   { word: "question", grade: "5", pos: "名詞", ja: "質問、問題" },
+  { word: "quick", grade: "5", pos: "形容詞", ja: "速い、すばやい", cefr: "A1" },
   { word: "rabbit", grade: "5", pos: "名詞", ja: "うさぎ" },
   { word: "rain", grade: "5", pos: "名詞・動詞", ja: "雨、雨が降る" },
   { word: "read", grade: "5", pos: "動詞", ja: "読む" },
@@ -190,6 +196,7 @@ const WORDS = [
   { word: "speak", grade: "5", pos: "動詞", ja: "話す" },
   { word: "sport", grade: "5", pos: "名詞", ja: "スポーツ" },
   { word: "spring", grade: "5", pos: "名詞", ja: "春" },
+  { word: "square", grade: "5", pos: "名詞・形容詞", ja: "正方形、正方形の", cefr: "A1" },
   { word: "star", grade: "5", pos: "名詞", ja: "星" },
   { word: "student", grade: "5", pos: "名詞", ja: "生徒、学生" },
   { word: "study", grade: "5", pos: "動詞・名詞", ja: "勉強する、勉強" },
@@ -238,10 +245,11 @@ const WORDS = [
   { word: "year", grade: "5", pos: "名詞", ja: "年、1年間" },
   { word: "yellow", grade: "5", pos: "形容詞", ja: "黄色の" },
   { word: "young", grade: "5", pos: "形容詞", ja: "若い" },
+  { word: "zebra", grade: "5", pos: "名詞", ja: "シマウマ", cefr: "A1" },
   { word: "zero", grade: "5", pos: "数詞", ja: "数字の「0」" },
   { word: "zoo", grade: "5", pos: "名詞", ja: "動物園" },
 
-  // ==================== 英検4級（164語） ====================
+  // ==================== 英検4級（167語） ====================
   { word: "address", grade: "4", pos: "名詞・動詞", ja: "住所、話しかける", cefr: "A1" },
   { word: "airport", grade: "4", pos: "名詞", ja: "空港" },
   { word: "answer", grade: "4", pos: "名詞・動詞", ja: "答え、答える" },
@@ -322,6 +330,7 @@ const WORDS = [
   { word: "knife", grade: "4", pos: "名詞", ja: "ナイフ" },
   { word: "know", grade: "4", pos: "動詞", ja: "知っている" },
   { word: "late", grade: "4", pos: "形容詞・副詞", ja: "遅い、遅れて" },
+  { word: "lazy", grade: "4", pos: "形容詞", ja: "なまけた、ものぐさな", cefr: "A1" },
   { word: "leader", grade: "4", pos: "名詞", ja: "リーダー", cefr: "A1" },
   { word: "learn", grade: "4", pos: "動詞", ja: "学ぶ、習う" },
   { word: "lesson", grade: "4", pos: "名詞", ja: "授業、レッスン", cefr: "A1" },
@@ -358,6 +367,7 @@ const WORDS = [
   { word: "purple", grade: "4", pos: "形容詞・名詞", ja: "紫色の、紫色", cefr: "A1" },
   { word: "quickly", grade: "4", pos: "副詞", ja: "速く、すばやく" },
   { word: "quiet", grade: "4", pos: "形容詞", ja: "静かな" },
+  { word: "quiz", grade: "4", pos: "名詞", ja: "クイズ、小テスト", cefr: "A1" },
   { word: "rainy", grade: "4", pos: "形容詞", ja: "雨の、雨降りの" },
   { word: "remember", grade: "4", pos: "動詞", ja: "思い出す、覚えている" },
   { word: "restaurant", grade: "4", pos: "名詞", ja: "レストラン" },
@@ -388,6 +398,7 @@ const WORDS = [
   { word: "taxi", grade: "4", pos: "名詞", ja: "タクシー" },
   { word: "teach", grade: "4", pos: "動詞", ja: "教える" },
   { word: "team", grade: "4", pos: "名詞", ja: "チーム" },
+  { word: "text", grade: "4", pos: "名詞", ja: "文章、本文", cefr: "A1" },
   { word: "theater", grade: "4", pos: "名詞", ja: "劇場、映画館" },
   { word: "thirsty", grade: "4", pos: "形容詞", ja: "のどが渇いた" },
   { word: "ticket", grade: "4", pos: "名詞", ja: "チケット、切符" },
@@ -407,7 +418,7 @@ const WORDS = [
   { word: "weekend", grade: "4", pos: "名詞", ja: "週末" },
   { word: "yesterday", grade: "4", pos: "副詞", ja: "昨日" },
 
-  // ==================== 英検3級（166語） ====================
+  // ==================== 英検3級（182語） ====================
   { word: "ability", grade: "3", pos: "名詞", ja: "能力", cefr: "A2" },
   { word: "across", grade: "3", pos: "前置詞・副詞", ja: "〜を横切って、向こう側に", cefr: "A2" },
   { word: "common", grade: "3", pos: "形容詞", ja: "共通の、よくある", cefr: "A2" },
@@ -585,4 +596,11 @@ const WORDS = [
   { word: "stage", grade: "3", pos: "名詞", ja: "舞台、ステージ", cefr: "A2" },
   { word: "pollution", grade: "3", pos: "名詞", ja: "汚染、公害", cefr: "B1" },
   { word: "reuse", grade: "3", pos: "動詞・名詞", ja: "再利用する、再利用", cefr: "B1" },
+  { word: "crazy", grade: "3", pos: "形容詞", ja: "正気でない、夢中になった", cefr: "B1" },
+  { word: "dozen", grade: "3", pos: "名詞", ja: "12個、1ダース", cefr: "A2" },
+  { word: "puzzle", grade: "3", pos: "名詞", ja: "パズル、難問", cefr: "A2" },
+  { word: "realize", grade: "3", pos: "動詞", ja: "気づく、理解する", cefr: "A2" },
+  { word: "require", grade: "3", pos: "動詞", ja: "必要とする", cefr: "A2" },
+  { word: "sequence", grade: "3", pos: "名詞", ja: "順序、連続", cefr: "B1" },
+  { word: "unique", grade: "3", pos: "形容詞", ja: "唯一の、独特な", cefr: "A2" },
 ];

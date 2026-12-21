@@ -775,14 +775,14 @@ const QUESTIONS = [
     id: "g5-32", grade: "5", icon: "🎹", topic: "音楽クラブ・曜日の予定",
     grammar: ["現在形", "前置詞", "so"],
     sentences: [
-      "Ken wants to join the school music club.",
-      "The club meets on Tuesday and Thursday.",
-      "He has a piano lesson on Tuesday, so he goes on the other day."
+      "Ken likes the music club.",
+      "It meets on Tuesday and Thursday.",
+      "He has a piano lesson on Tuesday, so he goes on Thursday."
     ],
     slashes: [
-      "Ken wants to join / the school music club.",
-      "The club meets / on Tuesday and Thursday.",
-      "He has a piano lesson / on Tuesday, / so he goes / on the other day."
+      "Ken likes / the music club.",
+      "It meets / on Tuesday and Thursday.",
+      "He has a piano lesson / on Tuesday, / so he goes / on Thursday."
     ],
     translations: [
       "ケンは学校の音楽クラブに入りたいと思っています。",
@@ -876,12 +876,12 @@ const QUESTIONS = [
     sentences: [
       "At lunch, Sora sits with his friends.",
       "They talk about their favorite books.",
-      "Today, Sora tells them about a story with a brave cat."
+      "Today, Sora tells them about a story with a cat."
     ],
     slashes: [
       "At lunch, / Sora sits / with his friends.",
       "They talk / about their favorite books.",
-      "Today, Sora tells them / about a story / with a brave cat."
+      "Today, Sora tells them / about a story / with a cat."
     ],
     translations: [
       "昼食のとき、ソラは友達と一緒に座ります。",
@@ -947,14 +947,14 @@ const QUESTIONS = [
     id: "g5-39", grade: "5", icon: "📖", topic: "町の図書館・静かな場所",
     grammar: ["現在形", "because", "頻度副詞"],
     sentences: [
-      "Our class visits the town library every month.",
-      "We read books there and learn new things.",
-      "We like the library because it is quiet."
+      "Our class visits the library every month.",
+      "We read books and learn new things there.",
+      "We like it because it is quiet."
     ],
     slashes: [
-      "Our class visits / the town library / every month.",
-      "We read books there / and learn new things.",
-      "We like the library / because it is quiet."
+      "Our class visits / the library / every month.",
+      "We read books / and learn new things / there.",
+      "We like it / because it is quiet."
     ],
     translations: [
       "私たちのクラスは毎月、町の図書館を訪れます。",

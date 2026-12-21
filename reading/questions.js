@@ -785,9 +785,9 @@ const QUESTIONS = [
       "He has a piano lesson / on Tuesday, / so he cannot go / then."
     ],
     translations: [
-      "ケンは学校の音楽クラブに入りたいと思っています。",
+      "ケンは音楽クラブが好きです。",
       "そのクラブは火曜日と木曜日に活動します。",
-      "彼は火曜日にピアノのレッスンがあるので、もう一方の日に行きます。"
+      "彼は火曜日にピアノのレッスンがあるので、その日は行けません。"
     ],
     question: "When does Ken go to the music club?",
     choices: ["On Thursday.", "On Tuesday.", "On Sunday."],
@@ -800,17 +800,17 @@ const QUESTIONS = [
     id: "g5-33", grade: "5", icon: "🐕", topic: "ペットの世話・家族の役割",
     grammar: ["現在形", "三人称単数", "頻度副詞"],
     sentences: [
-      "Rina has a dog named Pochi.",
+      "Rina's dog is Pochi.",
       "Her brother gives Pochi food every morning.",
       "Rina takes him for a walk after school."
     ],
     slashes: [
-      "Rina has / a dog named Pochi.",
+      "Rina's dog / is Pochi.",
       "Her brother gives Pochi food / every morning.",
       "Rina takes him / for a walk / after school."
     ],
     translations: [
-      "リナはポチという名前の犬を飼っています。",
+      "リナの犬はポチです。",
       "彼女のお兄さんは毎朝ポチにえさをあげます。",
       "リナは放課後、ポチを散歩に連れて行きます。"
     ],
@@ -841,7 +841,7 @@ const QUESTIONS = [
     question: "What does Yuta make before breakfast?",
     choices: ["Pancakes.", "Sandwiches.", "Rice balls."],
     answerIndex: 0,
-    evidence: [0, 1],
+    evidence: [1, 2],
     multiSentence: true,
     keywords: [{ word: "early", meaning: "早く、早い" }, { word: "pancake", meaning: "パンケーキ" }]
   },
@@ -886,10 +886,10 @@ const QUESTIONS = [
     translations: [
       "昼食のとき、ソラは友達と一緒に座ります。",
       "彼らはお気に入りの本について話します。",
-      "今日、ソラは勇敢な猫が出てくる物語について友達に話します。"
+      "今日、ソラは猫が出てくる物語について友達に話します。"
     ],
     question: "What does Sora tell his friends about?",
-    choices: ["A story about a brave cat.", "A book about sports.", "A song about a dog."],
+    choices: ["A story about a cat.", "A book about sports.", "A song about a dog."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "story", meaning: "物語" }, { word: "cat", meaning: "猫" }]
@@ -957,7 +957,7 @@ const QUESTIONS = [
       "We like it / because it is quiet."
     ],
     translations: [
-      "私たちのクラスは毎月、町の図書館を訪れます。",
+      "私たちのクラスは毎月、図書館を訪れます。",
       "私たちはそこで本を読み、新しいことを学びます。",
       "図書館は静かなので、私たちは気に入っています。"
     ],
@@ -986,7 +986,7 @@ const QUESTIONS = [
       "この授業は金曜日の午後にあります。"
     ],
     question: "When do students have the cooking class?",
-    choices: ["On Friday afternoon.", "On Monday morning.", "After school on Friday."],
+    choices: ["On Friday afternoon.", "On Monday morning.", "On Friday morning."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "cooking", meaning: "料理" }, { word: "soup", meaning: "スープ" }]

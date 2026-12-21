@@ -745,6 +745,253 @@ const QUESTIONS = [
     keywords: [{ word: "stage", meaning: "舞台、ステージ" }, { word: "each other", meaning: "お互い" }]
   },
 
+
+  {
+    id: "g5-31", grade: "5", icon: "🌱", topic: "学校の花だん・昼食づくり",
+    grammar: ["現在形", "複数形", "前置詞"],
+    sentences: [
+      "Our class has a garden at school.",
+      "We grow tomatoes and carrots there.",
+      "We put them in our lunch boxes."
+    ],
+    slashes: [
+      "Our class has / a garden at school.",
+      "We grow / tomatoes and carrots / there.",
+      "We put them / in our lunch boxes."
+    ],
+    translations: [
+      "私たちのクラスには学校に花だんがあります。",
+      "私たちはそこでトマトとにんじんを育てています。",
+      "私たちはそれらを昼食のお弁当箱に入れます。"
+    ],
+    question: "What do the students put in their lunch boxes?",
+    choices: ["Tomatoes and carrots.", "Apples and oranges.", "Bread and cheese."],
+    answerIndex: 0,
+    evidence: [1, 2],
+    multiSentence: true,
+    keywords: [{ word: "garden", meaning: "庭、花だん" }, { word: "carrot", meaning: "にんじん" }]
+  },
+  {
+    id: "g5-32", grade: "5", icon: "🎹", topic: "音楽クラブ・曜日の予定",
+    grammar: ["現在形", "前置詞", "so"],
+    sentences: [
+      "Ken wants to join the school music club.",
+      "The club meets on Tuesday and Thursday.",
+      "He has a piano lesson on Tuesday, so he goes on the other day."
+    ],
+    slashes: [
+      "Ken wants to join / the school music club.",
+      "The club meets / on Tuesday and Thursday.",
+      "He has a piano lesson / on Tuesday, / so he goes / on the other day."
+    ],
+    translations: [
+      "ケンは学校の音楽クラブに入りたいと思っています。",
+      "そのクラブは火曜日と木曜日に活動します。",
+      "彼は火曜日にピアノのレッスンがあるので、もう一方の日に行きます。"
+    ],
+    question: "When does Ken go to the music club?",
+    choices: ["On Thursday.", "On Tuesday.", "On Sunday."],
+    answerIndex: 0,
+    evidence: [1, 2],
+    multiSentence: true,
+    keywords: [{ word: "club", meaning: "クラブ、部" }, { word: "piano", meaning: "ピアノ" }]
+  },
+  {
+    id: "g5-33", grade: "5", icon: "🐕", topic: "ペットの世話・家族の役割",
+    grammar: ["現在形", "三人称単数", "頻度副詞"],
+    sentences: [
+      "Rina has a dog named Pochi.",
+      "Her brother gives Pochi food every morning.",
+      "Rina takes him for a walk after school."
+    ],
+    slashes: [
+      "Rina has / a dog named Pochi.",
+      "Her brother gives Pochi food / every morning.",
+      "Rina takes him / for a walk / after school."
+    ],
+    translations: [
+      "リナはポチという名前の犬を飼っています。",
+      "彼女のお兄さんは毎朝ポチにえさをあげます。",
+      "リナは放課後、ポチを散歩に連れて行きます。"
+    ],
+    question: "Who gives Pochi food every morning?",
+    choices: ["Her brother.", "Her father.", "Her friend."],
+    answerIndex: 0,
+    evidence: [1],
+    keywords: [{ word: "dog", meaning: "犬" }, { word: "morning", meaning: "朝" }]
+  },
+  {
+    id: "g5-34", grade: "5", icon: "🥞", topic: "日曜日の朝食・家族の時間",
+    grammar: ["現在形", "want to", "前置詞"],
+    sentences: [
+      "Yuta gets up early on Sunday.",
+      "He wants to make pancakes for his family.",
+      "His family eats breakfast together."
+    ],
+    slashes: [
+      "Yuta gets up early / on Sunday.",
+      "He wants to make pancakes / for his family.",
+      "His family eats breakfast / together."
+    ],
+    translations: [
+      "ユウタは日曜日に早起きします。",
+      "彼は家族のためにパンケーキを作りたいと思っています。",
+      "彼の家族は一緒に朝食を食べます。"
+    ],
+    question: "Why does Yuta get up early on Sunday?",
+    choices: ["To make pancakes.", "To play soccer.", "To read a book."],
+    answerIndex: 0,
+    evidence: [0, 1],
+    multiSentence: true,
+    keywords: [{ word: "early", meaning: "早く、早い" }, { word: "pancake", meaning: "パンケーキ" }]
+  },
+  {
+    id: "g5-35", grade: "5", icon: "🚶", topic: "祖母への訪問・週末の習慣",
+    grammar: ["現在形", "前置詞", "every day"],
+    sentences: [
+      "Mai's grandmother lives near the station.",
+      "Mai visits her every Saturday.",
+      "She walks there with her dog."
+    ],
+    slashes: [
+      "Mai's grandmother lives / near the station.",
+      "Mai visits her / every Saturday.",
+      "She walks there / with her dog."
+    ],
+    translations: [
+      "マイのおばあさんは駅の近くに住んでいます。",
+      "マイは毎週土曜日におばあさんを訪ねます。",
+      "彼女は犬と一緒に歩いてそこへ行きます。"
+    ],
+    question: "How does Mai go to her grandmother's house?",
+    choices: ["On foot.", "By bus.", "By train."],
+    answerIndex: 0,
+    evidence: [1, 2],
+    multiSentence: true,
+    keywords: [{ word: "station", meaning: "駅" }, { word: "Saturday", meaning: "土曜日" }]
+  },
+  {
+    id: "g5-36", grade: "5", icon: "📚", topic: "昼休みの会話・好きな物語",
+    grammar: ["現在形", "複数形", "前置詞"],
+    sentences: [
+      "At lunch, Sora sits with his friends.",
+      "They talk about their favorite books.",
+      "Today, Sora tells them about a story with a brave cat."
+    ],
+    slashes: [
+      "At lunch, / Sora sits / with his friends.",
+      "They talk / about their favorite books.",
+      "Today, Sora tells them / about a story / with a brave cat."
+    ],
+    translations: [
+      "昼食のとき、ソラは友達と一緒に座ります。",
+      "彼らはお気に入りの本について話します。",
+      "今日、ソラは勇敢な猫が出てくる物語について友達に話します。"
+    ],
+    question: "What does Sora tell his friends about?",
+    choices: ["A story about a brave cat.", "A book about sports.", "A song about a dog."],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [{ word: "story", meaning: "物語" }, { word: "brave", meaning: "勇敢な" }]
+  },
+  {
+    id: "g5-37", grade: "5", icon: "✏️", topic: "なくした文ぼう具・友達の助け",
+    grammar: ["現在形", "三人称単数", "前置詞"],
+    sentences: [
+      "Emma cannot find her blue pencil.",
+      "Her classmate Leo sees it under the desk.",
+      "He gives it back to her."
+    ],
+    slashes: [
+      "Emma cannot find / her blue pencil.",
+      "Her classmate Leo sees it / under the desk.",
+      "He gives it back / to her."
+    ],
+    translations: [
+      "エマは青いえんぴつを見つけられません。",
+      "クラスメートのレオが机の下にあるのを見つけます。",
+      "彼はそれをエマに返します。"
+    ],
+    question: "Who finds Emma's pencil?",
+    choices: ["The boy in her class.", "The teacher at school.", "Her brother at home."],
+    answerIndex: 0,
+    evidence: [1],
+    keywords: [{ word: "pencil", meaning: "えんぴつ" }, { word: "desk", meaning: "机" }]
+  },
+  {
+    id: "g5-38", grade: "5", icon: "🏊", topic: "町のスポーツセンター・夏の遊び",
+    grammar: ["現在形", "can", "前置詞"],
+    sentences: [
+      "The town has a small sports center.",
+      "Children can swim there in summer.",
+      "On rainy days, they play basketball inside."
+    ],
+    slashes: [
+      "The town has / a small sports center.",
+      "Children can swim there / in summer.",
+      "On rainy days, / they play basketball / inside."
+    ],
+    translations: [
+      "町には小さなスポーツセンターがあります。",
+      "子どもたちは夏にそこで泳ぐことができます。",
+      "雨の日には、子どもたちは中でバスケットボールをします。"
+    ],
+    question: "Where can children swim in summer?",
+    choices: ["At the sports center.", "At the town library.", "At the school gym."],
+    answerIndex: 0,
+    evidence: [0, 1],
+    multiSentence: true,
+    keywords: [{ word: "center", meaning: "施設、中心" }, { word: "summer", meaning: "夏" }]
+  },
+  {
+    id: "g5-39", grade: "5", icon: "📖", topic: "町の図書館・静かな場所",
+    grammar: ["現在形", "because", "頻度副詞"],
+    sentences: [
+      "Our class visits the town library every month.",
+      "We read books there and learn new things.",
+      "We like the library because it is quiet."
+    ],
+    slashes: [
+      "Our class visits / the town library / every month.",
+      "We read books there / and learn new things.",
+      "We like the library / because it is quiet."
+    ],
+    translations: [
+      "私たちのクラスは毎月、町の図書館を訪れます。",
+      "私たちはそこで本を読み、新しいことを学びます。",
+      "図書館は静かなので、私たちは気に入っています。"
+    ],
+    question: "Why do the students like the library?",
+    choices: ["Because it is quiet.", "Because it is big.", "Because it has games."],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [{ word: "library", meaning: "図書館" }, { word: "quiet", meaning: "静かな" }]
+  },
+  {
+    id: "g5-40", grade: "5", icon: "🍲", topic: "料理の授業・金曜日の予定",
+    grammar: ["現在形", "前置詞", "複数形"],
+    sentences: [
+      "Mr. Sato has a cooking class for us.",
+      "We make vegetable soup in his class.",
+      "We have this class on Friday afternoon."
+    ],
+    slashes: [
+      "Mr. Sato has / a cooking class / for us.",
+      "We make vegetable soup / in his class.",
+      "We have this class / on Friday afternoon."
+    ],
+    translations: [
+      "佐藤先生は私たちのために料理の授業をします。",
+      "私たちはその授業で野菜スープを作ります。",
+      "この授業は金曜日の午後にあります。"
+    ],
+    question: "When do students have the cooking class?",
+    choices: ["On Friday afternoon.", "On Monday morning.", "After school on Friday."],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [{ word: "cooking", meaning: "料理" }, { word: "soup", meaning: "スープ" }]
+  },
+
   // ==================== 英検4級（30問） ====================
   {
     id: "g4-1", grade: "4", icon: "💻", topic: "IT技術・教育機会",

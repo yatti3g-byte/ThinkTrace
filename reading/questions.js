@@ -777,12 +777,12 @@ const QUESTIONS = [
     sentences: [
       "Ken likes the music club.",
       "It meets on Tuesday and Thursday.",
-      "He has a piano lesson on Tuesday, so he goes on Thursday."
+      "He has a piano lesson on Tuesday, so he cannot go then."
     ],
     slashes: [
       "Ken likes / the music club.",
       "It meets / on Tuesday and Thursday.",
-      "He has a piano lesson / on Tuesday, / so he goes / on Thursday."
+      "He has a piano lesson / on Tuesday, / so he cannot go / then."
     ],
     translations: [
       "ケンは学校の音楽クラブに入りたいと思っています。",
@@ -822,24 +822,24 @@ const QUESTIONS = [
   },
   {
     id: "g5-34", grade: "5", icon: "🥞", topic: "日曜日の朝食・家族の時間",
-    grammar: ["現在形", "want to", "前置詞"],
+    grammar: ["現在形", "複数形", "前置詞"],
     sentences: [
       "Yuta gets up early on Sunday.",
-      "He wants to make pancakes for his family.",
-      "His family eats breakfast together."
+      "His family loves pancakes.",
+      "He makes them before breakfast."
     ],
     slashes: [
       "Yuta gets up early / on Sunday.",
-      "He wants to make pancakes / for his family.",
-      "His family eats breakfast / together."
+      "His family loves / pancakes.",
+      "He makes them / before breakfast."
     ],
     translations: [
       "ユウタは日曜日に早起きします。",
-      "彼は家族のためにパンケーキを作りたいと思っています。",
-      "彼の家族は一緒に朝食を食べます。"
+      "彼の家族はパンケーキが大好きです。",
+      "彼は朝食の前にそれらを作ります。"
     ],
-    question: "Why does Yuta get up early on Sunday?",
-    choices: ["To make pancakes.", "To play soccer.", "To read a book."],
+    question: "What does Yuta make before breakfast?",
+    choices: ["Pancakes.", "Sandwiches.", "Rice balls."],
     answerIndex: 0,
     evidence: [0, 1],
     multiSentence: true,
@@ -892,7 +892,7 @@ const QUESTIONS = [
     choices: ["A story about a brave cat.", "A book about sports.", "A song about a dog."],
     answerIndex: 0,
     evidence: [2],
-    keywords: [{ word: "story", meaning: "物語" }, { word: "brave", meaning: "勇敢な" }]
+    keywords: [{ word: "story", meaning: "物語" }, { word: "cat", meaning: "猫" }]
   },
   {
     id: "g5-37", grade: "5", icon: "✏️", topic: "なくした文ぼう具・友達の助け",

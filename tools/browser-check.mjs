@@ -322,6 +322,7 @@ const PLAY = {
   async thinktrace(page) {
     const firstPlan = await page.locator("#todayPlanItems").innerText();
     ok(firstPlan.includes("ThinkTrace") && firstPlan.includes("ThreeStep"), "ThinkTrace：記録がないときはThinkTrace・ThreeStepをおすすめする");
+    ok(!firstPlan.includes("要復習の単語が0語"), "ThinkTrace：記録がないときは単語の要復習数0語を表示しない");
     const initialWordApp = await page.locator("#todayPlanItems .today-plan-item").evaluateAll(els => els.map(el => el.dataset.planApp).find(app => ["wordsphere", "wordnexus", "groupbundle", "squareknot"].includes(app)));
     ok(["wordsphere", "wordnexus", "groupbundle", "squareknot"].includes(initialWordApp), "ThinkTrace：単語アプリは4つから1つ選ばれる");
     const expectedWordApp = await page.evaluate(() => Rand.pick(["wordsphere", "wordnexus", "groupbundle", "squareknot"], Rand.seeded("today-plan-word-" + Study.today())));

@@ -1095,7 +1095,7 @@ document.addEventListener("click",e=>{
  if(t.id==="trBtn"){trOpen=true;renderTr(sess.list[sess.i]);return}
  if(t.id==="nextBtn")return next();
  if(t.id==="focusStartBtn")return startSession("s:"+t.dataset.skill);
-  if(t.id==="startBtn")return QS.length?startSession("rec"):switchTab("map");
+ if(t.id==="startBtn")return QS.length?startSession("rec"):switchTab("map");
  if(t.id==="resetBtn"){
   if(t.dataset.confirm){st={skills:{},qs:{},traps:{}};save();sess=null;delete t.dataset.confirm;t.textContent="学習の記録を消す";t.className="btn ghost";render()}
   else{t.dataset.confirm="1";t.textContent="もう一度押すと、すべての級の記録が消えます";t.className="btn danger"}

@@ -276,9 +276,9 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 </dialog>
 
 <script src="shared/store.js?v=2026122003"></script>
-<script src="shared/words.js?v=2026122003"></script>
 <script src="shared/ui.js?v=2026122003"></script>
 <script src="shared/rand.js?v=2026122003"></script>
+<script src="shared/words.js?v=2026122003"></script>
 <script src="shared/study.js?v=2026122003"></script>
 <script src="shared/study-ui.js?v=2026122003"></script>
 <script src="shared/series-nav.js?v=2026122003" data-app="thinktrace"></script>
@@ -1023,17 +1023,24 @@ function renderTodayPlan(){
  const ts=Store.read("threeStepV1",{qs:{}}),tsQs=ts&&ts.qs&&typeof ts.qs==="object"?ts.qs:{};
  const tsWeak=Object.entries(tsQs).filter(([id,r])=>id.startsWith("g"+grade+"-")&&r&&r.ok===false).length;
  const cards=Store.read("wordCardsV1",{words:{}}),cardWords=cards&&cards.words&&typeof cards.words==="object"?cards.words:{};
- const wordWeak=WORDS.filter(w=>w.grade===grade&&cardWords[w.word]&&cardWords[w.word].review===true).length;
+ const wordWeak=WORDS.filter(w=>Number(w.grade)>=Number(grade)&&cardWords[w.word]&&cardWords[w.word].review===true).length;
+ const wordApps=[
+  {app:"wordsphere",name:"WordSphere",desc:"単語のつづりを練習"},
+  {app:"wordnexus",name:"WordNexus",desc:"文字をならべて単語を作る"},
+  {app:"groupbundle",name:"GroupBundle",desc:"単語を4つのなかまに分ける"},
+  {app:"squareknot",name:"SquareKnot",desc:"文字をしりとりで使い切る"}
+ ];
+ const wordApp=Rand.pick(wordApps,Rand.seeded("today-plan-word-"+Study.today()));
  const defaults=[
   {app:"thinktrace",name:"ThinkTrace",desc:"考え方を3問練習",count:ttWeak,reason:ttWeak?"要復習の考え方・問題が"+ttWeak+"件":"まずは考え方を3問練習"},
   {app:"threestep",name:"ThreeStep",desc:"短い英文を3文ずつ読む",count:tsWeak,reason:tsWeak?"まちがえた問題が"+tsWeak+"問":"次は短い英文を読んでみよう"},
-  {app:"wordsphere",name:"WordSphere",desc:"単語のつづりを練習",count:wordWeak,reason:wordWeak?"要復習の単語が"+wordWeak+"語":"最後に単語のつづりを練習"}
+  {...wordApp,count:wordWeak,reason:"要復習の単語が"+wordWeak+"語"}
  ];
  const weak=defaults.filter(x=>x.count>0).sort((a,b)=>b.count-a.count);
  const ordered=weak.length?[...weak,...defaults.filter(x=>!weak.some(w=>w.app===x.app))]:defaults;
  const todo=ordered.filter(x=>!todayApps[x.app]).slice(0,3),host=$("todayPlanItems");
  if(!todo.length){host.innerHTML='<div class="today-plan-done">今日のおすすめは終わりました。ここまでの学習で十分です。また明日続けましょう。</div>';return;}
- host.innerHTML='<ol class="today-plan-list">'+todo.map((x,i)=>'<li class="today-plan-item"><span class="today-plan-num">'+(i+1)+'</span><div class="today-plan-copy"><strong>'+x.name+'：'+x.desc+'</strong><small>'+x.reason+'</small></div>'+(x.app==="thinktrace"?'<button class="today-plan-action" data-plan-start>始める →</button>':'<span class="subtle">下の一覧から</span>')+'</li>').join("")+'</ol>';
+ host.innerHTML='<ol class="today-plan-list">'+todo.map((x,i)=>'<li class="today-plan-item" data-plan-app="'+x.app+'"><span class="today-plan-num">'+(i+1)+'</span><div class="today-plan-copy"><strong>'+x.name+'：'+x.desc+'</strong><small>'+x.reason+'</small></div>'+(x.app==="thinktrace"?'<button class="today-plan-action" data-plan-start>始める →</button>':'<span class="subtle">下の一覧から</span>')+'</li>').join("")+'</ol>';
 }
 function render(){
  const G=GRADES[grade],c=counts(),pct=Math.round(c.mastered/SK.length*100);

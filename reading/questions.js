@@ -1839,8 +1839,7 @@ const QUESTIONS = [
     question: "Which day does Riku go to the club?",
     choices: ["On Friday.", "On Wednesday.", "On Saturday."],
     answerIndex: 0,
-    evidence: [1, 2],
-    multiSentence: true,
+    evidence: [2],
     keywords: [{ word: "meet", meaning: "集まる、活動する" }, { word: "lesson", meaning: "レッスン" }]
   },
   {
@@ -1872,17 +1871,17 @@ const QUESTIONS = [
     grammar: ["過去形", "for", "前置詞"],
     sentences: [
       "Yuna borrowed a book about sea animals.",
-      "The library asked her to bring it back in two weeks.",
+      "The librarian asked her to bring it back in two weeks.",
       "She wrote the return date on her calendar."
     ],
     slashes: [
       "Yuna borrowed / a book about sea animals.",
-      "The library asked her / to bring it back / in two weeks.",
+      "The librarian asked her / to bring it back / in two weeks.",
       "She wrote the return date / on her calendar."
     ],
     translations: [
       "ユナは海の生き物についての本を借りました。",
-      "図書館は彼女に2週間後に返すように伝えました。",
+      "図書館の人は彼女に2週間後に返すように伝えました。",
       "彼女は返す日をカレンダーに書きました。"
     ],
     question: "When should Yuna return the book?",

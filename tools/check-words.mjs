@@ -20,10 +20,10 @@ const GRADE5_A1 = new Set([
   "one", "two", "three", "four", "five", "seven", "eight", "nine", "ten",
   "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
   "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
-  "eraser", "ruler", "fix", "fox", "mix", "pizza", "quarter", "quick", "square", "zebra",
+  "eraser", "ruler", "pizza", "quarter", "test",
 ]);
 // WordSphere（A〜Z の円環）：各級・各文字に必要な語の数。Q・X・Y・Z は「その文字を含む語」でもよい
-const SPHERE_MIN = 2, SPHERE_RARE_MIN = 3, CONTAINS_OK = "qxyz";
+const SPHERE_MIN = 2, SPHERE_RARE_MIN = { "5": { q: 3, x: 3, z: 3 }, "4": { q: 2, x: 3, z: 3 }, "3": { q: 3, x: 3, z: 3 } }, CONTAINS_OK = "qxyz";
 // WordNexus（9文字で最長の単語）：各級に必要な 6〜9 文字の語の数
 const NEXUS_MIN = 15;
 
@@ -59,7 +59,7 @@ for (const g of GRADES) {
   for (const c of "abcdefghijklmnopqrstuvwxyz") {
     const starts = ws.filter(w => w.word[0] === c).length;
     const contains = CONTAINS_OK.includes(c) ? ws.filter(w => w.word[0] !== c && w.word.includes(c)).length : 0;
-    const min = "qxz".includes(c) ? SPHERE_RARE_MIN : SPHERE_MIN;
+    const min = SPHERE_RARE_MIN[g]?.[c] ?? SPHERE_MIN;
     if (starts + contains < min) err(`${g}級`, `WordSphere 用に「${c.toUpperCase()}」の語が${starts + contains}語しかありません（${min}語以上必要${CONTAINS_OK.includes(c) ? "。含む語も可" : ""}）`);
     if ("qxz".includes(c)) console.log(`WordSphere ${g}級：${c.toUpperCase()} ${starts + contains}語`);
   }

@@ -106,11 +106,34 @@ for (const q of QUESTIONS) {
 // 「when」「接続詞when」「when節」のように同じものを別の言い方で書かないため、使ってよいタグをここに決めておく。
 // あとで、まちがえた問題の文法タグから ThinkTrace の同じ考え方の問題へ案内するときの、対応表の入口にもなる。
 // 新しいタグが必要なときは、ここに足す（同じ意味のタグがすでにあれば、そちらを使う）。
-const GRAMMAR_TAGS = new Set(["現在形", "三人称単数", "be動詞", "代名詞", "複数形", "否定文", "疑問詞", "現在進行形", "can", "want to", "like to", "like ～ing", "enjoy ～ing", "keep ～ing", "need", "need to", "let's", "help＋人＋動詞", "teach＋人＋物", "start", "頻度副詞", "every day", "never", "前置詞", "with", "for", "from", "for free", "each", "and", "so", "before", "when", "if", "because", "because of", "although", "while", "even", "even if", "whether", "接続詞that", "接続副詞", "副詞", "That is why", "That is the reason", "過去形", "will", "be going to", "must", "have to", "should", "比較級", "最上級", "more than", "most", "不定詞", "動名詞", "in order to", "so that", "by ～ing", "instead of", "not only A but also", "take（時間が）かかる", "encourage", "受動態", "現在完了", "現在分詞", "過去分詞", "形容詞的分詞", "関係代名詞who", "関係代名詞that", "関係代名詞what", "目的格関係代名詞", "関係代名詞省略", "間接疑問文", "形式主語"]);
+const GRAMMAR_TAGS = new Set(["現在形", "三人称単数", "be動詞", "代名詞", "複数形", "否定文", "疑問詞", "現在進行形", "can", "want to", "like to", "like ～ing", "enjoy ～ing", "keep ～ing", "need", "need to", "let's", "help＋人＋動詞", "teach＋人＋物", "start", "頻度副詞", "every day", "every ～", "never", "前置詞", "with", "for", "from", "for free", "each", "and", "so", "before", "when", "if", "because", "because of", "although", "while", "even", "even if", "whether", "接続詞that", "接続副詞", "副詞", "That is why", "That is the reason", "過去形", "will", "be going to", "must", "have to", "should", "比較級", "最上級", "more than", "most", "不定詞", "動名詞", "in order to", "so that", "by ～ing", "instead of", "not only A but also", "take（時間が）かかる", "encourage", "受動態", "現在完了", "現在分詞", "過去分詞", "形容詞的分詞", "関係代名詞who", "関係代名詞that", "関係代名詞what", "目的格関係代名詞", "関係代名詞省略", "間接疑問文", "形式主語"]);
 for (const q of QUESTIONS) {
   if (!q || !Array.isArray(q.grammar)) continue;
   for (const t of q.grammar) if (!GRAMMAR_TAGS.has(t)) err(q.id, `文法のタグ「${t}」は決めた言い方にありません（同じ意味のタグを使うか、tools/check-questions.mjs の GRAMMAR_TAGS に足してください）`);
   if (new Set(q.grammar).size !== q.grammar.length) err(q.id, "文法のタグが重複しています");
+}
+
+// ---- 文法のタグが本文に合っているか（言葉で決まるタグだけ） ----
+// タグは「文法のポイント」として画面に出て、ThinkTrace の考え方への案内にも使う。本文にない文法のタグは付けない。
+// 例：every Saturday は「頻度副詞」ではなく「every ～」。質問文の疑問詞は本文の「疑問詞」には数えない。
+const TAG_WORDS = {
+  "頻度副詞": /\b(always|usually|often|sometimes|never|seldom|rarely)\b/,
+  "疑問詞": /\b(what|who|whom|whose|where|when|why|how|which)\b/,
+  "can": /\b(can|cannot|could)\b|\bcan't\b|\bcouldn't\b/,
+  "will": /\bwill\b|'ll\b|\bwon't\b/,
+  "must": /\bmust\b/, "should": /\bshould\b/, "have to": /\b(have|has|had) to\b/,
+  "be going to": /\b(am|is|are|was|were|'m|'re|'s)( not)? going to\b/,
+  "want to": /\bwant(s|ed)? to\b/, "need to": /\bneed(s|ed)? to\b/, "let's": /\blet's\b/,
+  "because": /\bbecause\b/, "because of": /\bbecause of\b/, "so": /\bso\b/, "before": /\bbefore\b/,
+  "when": /\bwhen\b/, "if": /\bif\b/, "although": /\balthough\b/, "while": /\bwhile\b/,
+  "and": /\band\b/, "with": /\bwith\b/, "for": /\bfor\b/, "from": /\bfrom\b/, "each": /\beach\b/,
+  "never": /\bnever\b/, "every day": /\bevery day\b/, "every ～": /\bevery \w+/,
+  "for free": /\bfor free\b/, "more than": /\bmore than\b/, "instead of": /\binstead of\b/,
+};
+for (const q of QUESTIONS) {
+  if (!q || !Array.isArray(q.grammar) || !Array.isArray(q.sentences)) continue;
+  const text = q.sentences.join(" ").toLowerCase().replace(/’/g, "'");
+  for (const t of q.grammar) if (TAG_WORDS[t] && !TAG_WORDS[t].test(text)) err(q.id, `文法のタグ「${t}」に当たる言葉が本文にありません（本文に合うタグにしてください）`);
 }
 
 

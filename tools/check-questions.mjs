@@ -124,12 +124,30 @@ const TAG_WORDS = {
   "must": /\bmust\b/, "should": /\bshould\b/, "have to": /\b(have|has|had) to\b/,
   "be going to": /\b(am|is|are|was|were|'m|'re|'s)( not)? going to\b/,
   "want to": /\bwant(s|ed)? to\b/, "need to": /\bneed(s|ed)? to\b/, "let's": /\blet's\b/,
-  "because": /\bbecause\b/, "because of": /\bbecause of\b/, "so": /\bso\b/, "before": /\bbefore\b/,
+  // 「because of」「so that」を、それぞれ単独の「because」「so」と誤判定しない。
+  "because": /\bbecause\b(?!\s+of\b)/, "because of": /\bbecause of\b/,
+  "so": /\bso\b(?!\s+that\b)/, "before": /\bbefore\b/,
   "when": /\bwhen\b/, "if": /\bif\b/, "although": /\balthough\b/, "while": /\bwhile\b/,
   "and": /\band\b/, "with": /\bwith\b/, "for": /\bfor\b/, "from": /\bfrom\b/, "each": /\beach\b/,
   "never": /\bnever\b/, "every day": /\bevery day\b/, "every ～": /\bevery \w+/,
   "for free": /\bfor free\b/, "more than": /\bmore than\b/, "instead of": /\binstead of\b/,
 };
+
+// 「because」と「because of」、「so」と「so that」は別の文法タグ。
+// 片方の語句を含むだけで、もう片方のタグまで通してしまわないことを確かめる。
+const TAG_WORD_TESTS = [
+  ["because", "I stayed home because of the rain.", false],
+  ["because", "I stayed home because it rained.", true],
+  ["because of", "I stayed home because of the rain.", true],
+  ["so", "I saved money so that I could travel.", false],
+  ["so", "It was late, so I went home.", true],
+];
+for (const [tag, sentence, expected] of TAG_WORD_TESTS) {
+  if (TAG_WORDS[tag].test(sentence) !== expected) {
+    err("文法タグ検査", `「${tag}」の判定が正しくありません: ${sentence}`);
+  }
+}
+
 for (const q of QUESTIONS) {
   if (!q || !Array.isArray(q.grammar) || !Array.isArray(q.sentences)) continue;
   const text = q.sentences.join(" ").toLowerCase().replace(/’/g, "'");

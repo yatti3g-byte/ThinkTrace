@@ -847,7 +847,7 @@ const QUESTIONS = [
   },
   {
     id: "g5-35", grade: "5", icon: "🚶", topic: "祖母への訪問・週末の習慣",
-    grammar: ["現在形", "前置詞", "every day"],
+    grammar: ["現在形", "前置詞", "頻度副詞"],
     sentences: [
       "Mai's grandmother lives near the station.",
       "Mai visits her every Saturday.",

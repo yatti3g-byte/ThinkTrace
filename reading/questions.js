@@ -231,7 +231,7 @@ const QUESTIONS = [
       "私はみんなと私の歌を分かち合いたいです。"
     ],
     question: "What does the speaker want to share with everyone?",
-    choices: ["My music.", "Music lessons.", "Fun games."],
+    choices: ["Their music.", "Music lessons.", "Fun games."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "share", meaning: "分かち合う、共有する" }, { word: "everyone", meaning: "みんな" }]
@@ -667,7 +667,7 @@ const QUESTIONS = [
       "私は金メダルを取りたいです。"
     ],
     question: "Where does the speaker swim every day?",
-    choices: ["At a pool.", "In the sea.", "In a river."],
+    choices: ["In the pool.", "In the sea.", "In a river."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "cool", meaning: "涼しい" }, { word: "medal", meaning: "メダル" }]
@@ -739,7 +739,7 @@ const QUESTIONS = [
       "私たちはお互いの音を聴き、私たちの音楽は素晴らしく響きます。"
     ],
     question: "Where do many musicians play together?",
-    choices: ["On a stage.", "At school.", "In a violin shop."],
+    choices: ["On stage.", "At school.", "In a violin shop."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "stage", meaning: "舞台、ステージ" }, { word: "each other", meaning: "お互い" }]

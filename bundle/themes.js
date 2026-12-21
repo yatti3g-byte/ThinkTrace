@@ -48,7 +48,7 @@ const BUNDLE = (function () {
     { id: "vehicle", name: "乗り物", core: ["bus", "car", "bike", "bicycle", "train", "taxi", "plane", "ship", "boat"], maybe: ["engine", "machine", "travel", "station", "airport", "passenger"] , rate: 1},
     { id: "tableware", name: "食器（食べるときに使うもの）", core: ["cup", "dish", "fork", "knife", "spoon", "plate", "bowl"], maybe: ["bottle", "table", "kitchen"] , rate: 1},
     { id: "stationery", name: "筆箱に入れるもの（文ぼう具）", core: ["pen", "pencil", "eraser", "ruler"], maybe: ["notebook", "book", "bag"] , rate: 1},
-    { id: "number", name: "数（0〜10）", core: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], maybe: [] , rate: 1},
+    { id: "number", name: "数（0〜10）", core: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], maybe: ["dozen", "quarter"] , rate: 1},
     { id: "weekday", name: "曜日", core: ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"], maybe: ["week", "weekend", "holiday", "today", "yesterday", "day"] , rate: 1},
     { id: "month", name: "月の名前", core: ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"], maybe: ["month", "year", "holiday", "birthday"] , rate: 1},
     { id: "wonderful", name: "「すばらしい」という意味のことば", core: ["wonderful", "excellent", "amazing", "fantastic", "great"], maybe: ["nice", "good", "perfect", "special", "interesting", "popular", "famous", "delicious", "crazy", "unique"] , rate: 1},

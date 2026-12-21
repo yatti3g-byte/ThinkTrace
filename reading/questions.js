@@ -207,7 +207,7 @@ const QUESTIONS = [
       "私には大きな夢があります。"
     ],
     question: "Where does the speaker play tennis?",
-    choices: ["Around the world.", "Every morning at home.", "In one big city."],
+    choices: ["In many countries.", "Every morning at home.", "In one big city."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "around the world", meaning: "世界中で" }, { word: "dream", meaning: "夢" }]
@@ -231,7 +231,7 @@ const QUESTIONS = [
       "私はみんなと私の歌を分かち合いたいです。"
     ],
     question: "What does the speaker want to share with everyone?",
-    choices: ["Songs.", "Music lessons.", "Fun games."],
+    choices: ["My music.", "Music lessons.", "Fun games."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "share", meaning: "分かち合う、共有する" }, { word: "everyone", meaning: "みんな" }]
@@ -280,7 +280,7 @@ const QUESTIONS = [
       "それは多くの人々の役に立つことができます。"
     ],
     question: "What is the speaker doing now?",
-    choices: ["Designing a new rocket.", "Traveling to space.", "Buying a new rocket."],
+    choices: ["Planning a rocket.", "Traveling to space.", "Buying a new rocket."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "design", meaning: "設計する、デザインする" }, { word: "expect", meaning: "期待する" }]
@@ -451,7 +451,7 @@ const QUESTIONS = [
       "多くの人が私のアートを見て笑顔になります。"
     ],
     question: "What can colors show?",
-    choices: ["Our feelings.", "Our art lessons.", "People's smiles."],
+    choices: ["How we feel.", "Our art lessons.", "People's smiles."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "feeling", meaning: "気持ち、感情" }, { word: "smile", meaning: "笑顔になる" }]
@@ -571,7 +571,7 @@ const QUESTIONS = [
       "写真は素晴らしい物語を語ることができます。"
     ],
     question: "What does the speaker take photos of?",
-    choices: ["Wild animals.", "People around the world.", "Wonderful cameras."],
+    choices: ["Animals in nature.", "People around the world.", "Wonderful cameras."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "wild", meaning: "野生の" }, { word: "wonderful", meaning: "素晴らしい" }]
@@ -643,7 +643,7 @@ const QUESTIONS = [
       "良い物語は素敵な夢をもたらします。"
     ],
     question: "When do kids read the speaker's books?",
-    choices: ["Before bed.", "After school.", "In their dreams."],
+    choices: ["At bedtime.", "After school.", "In their dreams."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "funny", meaning: "楽しい、面白い" }, { word: "before", meaning: "〜の前に" }]
@@ -667,7 +667,7 @@ const QUESTIONS = [
       "私は金メダルを取りたいです。"
     ],
     question: "Where does the speaker swim every day?",
-    choices: ["In the pool.", "In the sea.", "In a river."],
+    choices: ["At a pool.", "In the sea.", "In a river."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "cool", meaning: "涼しい" }, { word: "medal", meaning: "メダル" }]
@@ -691,7 +691,7 @@ const QUESTIONS = [
       "良い建物は美しいです。"
     ],
     question: "What does the speaker design?",
-    choices: ["Houses and schools.", "Parks and schools.", "Houses and hospitals."],
+    choices: ["Homes and schools.", "Parks and schools.", "Houses and hospitals."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "safe", meaning: "安全な" }, { word: "building", meaning: "建物" }]
@@ -715,7 +715,7 @@ const QUESTIONS = [
       "食べ物について自然に感謝しましょう。"
     ],
     question: "What is good for the plants?",
-    choices: ["Sun and rain.", "Rice and vegetables.", "Nature and food."],
+    choices: ["Sunlight and rain.", "Rice and vegetables.", "Nature and food."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "plant", meaning: "植物" }, { word: "nature", meaning: "自然" }]
@@ -739,7 +739,7 @@ const QUESTIONS = [
       "私たちはお互いの音を聴き、私たちの音楽は素晴らしく響きます。"
     ],
     question: "Where do many musicians play together?",
-    choices: ["On stage.", "At school.", "In a violin shop."],
+    choices: ["On a stage.", "At school.", "In a violin shop."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "stage", meaning: "舞台、ステージ" }, { word: "each other", meaning: "お互い" }]

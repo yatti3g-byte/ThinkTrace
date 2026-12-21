@@ -1034,7 +1034,7 @@ function renderTodayPlan(){
  const defaults=[
   {app:"thinktrace",name:"ThinkTrace",desc:"考え方を3問練習",count:ttWeak,reason:ttWeak?"要復習の考え方・問題が"+ttWeak+"件":"まずは考え方を3問練習"},
   {app:"threestep",name:"ThreeStep",desc:"短い英文を3文ずつ読む",count:tsWeak,reason:tsWeak?"まちがえた問題が"+tsWeak+"問":"次は短い英文を読んでみよう"},
-  {...wordApp,count:wordWeak,reason:"要復習の単語が"+wordWeak+"語"}
+  {...wordApp,count:wordWeak,reason:wordWeak?"要復習の単語が"+wordWeak+"語":"最後に単語で練習しよう"}
  ];
  const weak=defaults.filter(x=>x.count>0).sort((a,b)=>b.count-a.count);
  const ordered=weak.length?[...weak,...defaults.filter(x=>!weak.some(w=>w.app===x.app))]:defaults;

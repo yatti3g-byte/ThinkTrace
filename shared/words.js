@@ -592,7 +592,7 @@ const WORDS = [
   { word: "dozen", grade: "3", pos: "名詞", ja: "12個、1ダース", cefr: "A2" },
   { word: "puzzle", grade: "3", pos: "名詞", ja: "パズル、難問", cefr: "B1" },
   { word: "realize", grade: "3", pos: "動詞", ja: "気づく、理解する", cefr: "A2" },
-  { word: "require", grade: "3", pos: "動詞", ja: "必要とする", cefr: "A2" },
+  { word: "require", grade: "3", pos: "動詞", ja: "必要とする", cefr: "B1" },
   { word: "sequence", grade: "3", pos: "名詞", ja: "順序、連続", cefr: "B1" },
   { word: "unique", grade: "3", pos: "形容詞", ja: "唯一の、独特な", cefr: "B1" },
   { word: "fix", grade: "3", pos: "動詞", ja: "直す、修理する", cefr: "B1" },

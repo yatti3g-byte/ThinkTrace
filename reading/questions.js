@@ -1774,21 +1774,21 @@ const QUESTIONS = [
     grammar: ["現在形", "三人称単数", "疑問詞", "前置詞"],
     sentences: [
       "The zoo has a new home for two pandas.",
-      "A guide named Ken works there every day.",
-      "He tells visitors how the pandas live."
+      "Ken is a guide at the zoo.",
+      "He talks to visitors about the pandas every day."
     ],
     slashes: [
       "The zoo has / a new home / for two pandas.",
-      "A guide named Ken / works there / every day.",
-      "He tells visitors / how the pandas live."
+      "Ken is a guide / at the zoo.",
+      "He talks to visitors / about the pandas / every day."
     ],
     translations: [
       "動物園に2頭のパンダの新しいすみかができました。",
-      "ケンという名前のガイドが毎日そこで働いています。",
-      "彼はパンダがどのように暮らしているかを来園者に話します。"
+      "ケンはその動物園のガイドです。",
+      "彼は毎日、パンダについて来園者に話します。"
     ],
-    question: "Who tells visitors how the pandas live?",
-    choices: ["A guide named Ken.", "A ticket seller.", "A school teacher."],
+    question: "Who talks to visitors about the pandas?",
+    choices: ["A zoo guide.", "A bus driver.", "A school student."],
     answerIndex: 0,
     evidence: [1, 2],
     multiSentence: true,

@@ -588,7 +588,7 @@ const WORDS = [
   { word: "stage", grade: "3", pos: "名詞", ja: "舞台、ステージ", cefr: "A2" },
   { word: "pollution", grade: "3", pos: "名詞", ja: "汚染、公害", cefr: "B1" },
   { word: "reuse", grade: "3", pos: "動詞・名詞", ja: "再利用する、再利用", cefr: "B1" },
-  { word: "crazy", grade: "3", pos: "形容詞", ja: "正気でない、夢中になった", cefr: "A2" },
+  { word: "crazy", grade: "3", pos: "形容詞", ja: "夢中になった、すごい", cefr: "A2" },
   { word: "dozen", grade: "3", pos: "名詞", ja: "12個、1ダース", cefr: "A2" },
   { word: "puzzle", grade: "3", pos: "名詞", ja: "パズル、難問", cefr: "B1" },
   { word: "realize", grade: "3", pos: "動詞", ja: "気づく、理解する", cefr: "A2" },

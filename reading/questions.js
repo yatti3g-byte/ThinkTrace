@@ -1,4 +1,4 @@
-// ThreeStep の問題データ（全120問）
+// ThreeStep の問題データ（全130問）
 //
 // 1問の項目
 //   id           "g5-1" のように「g + 級 + 番号」。一度公開したら変えない（学習記録のキーになる）
@@ -17,7 +17,7 @@
 //
 // 変更したら、リポジトリのルートで node tools/check-questions.mjs を実行して確認する。
 const QUESTIONS = [
-  // ==================== 英検5級（40問） ====================
+  // ==================== 英検5級（50問） ====================
   {
     id: "g5-1", grade: "5", icon: "🚀", topic: "宇宙開発・次世代技術",
     grammar: ["現在形", "can", "want to"],
@@ -993,6 +993,249 @@ const QUESTIONS = [
   },
 
   // ==================== 英検4級（40問） ====================
+  {
+    id: "g5-41", grade: "5", icon: "⛄", topic: "雪の日・きょうだいの遊び",
+    grammar: ["現在進行形", "三人称単数"],
+    sentences: [
+      "It is snowing in my town today.",
+      "My brother and I make a snowman in the yard.",
+      "Our dad takes photos of us."
+    ],
+    slashes: [
+      "It is snowing / in my town / today.",
+      "My brother and I / make a snowman / in the yard.",
+      "Our dad takes photos / of us."
+    ],
+    translations: [
+      "今日、私の町では雪がふっています。",
+      "弟と私は庭で雪だるまを作ります。",
+      "お父さんが私たちの写真をとります。"
+    ],
+    question: "Who takes photos?",
+    choices: ["Their father.", "Their mother.", "Their teacher."],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [{ word: "snowman", meaning: "雪だるま" }, { word: "yard", meaning: "庭" }]
+  },
+  {
+    id: "g5-42", grade: "5", icon: "🚲", topic: "自転車通学・雨の日のバス",
+    grammar: ["三人称単数", "前置詞"],
+    sentences: [
+      "Aya's school is far from her house.",
+      "She rides her bike there every morning.",
+      "On rainy days, she takes the bus."
+    ],
+    slashes: [
+      "Aya's school is far / from her house.",
+      "She rides her bike there / every morning.",
+      "On rainy days, / she takes the bus."
+    ],
+    translations: [
+      "アヤの学校は、家から遠いです。",
+      "彼女は毎朝、自転車でそこへ行きます。",
+      "雨の日には、彼女はバスに乗ります。"
+    ],
+    question: "How does Aya go to school on rainy days?",
+    choices: ["By bus.", "By bike.", "On foot."],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [{ word: "far from", meaning: "〜から遠い" }, { word: "ride", meaning: "（自転車などに）乗る" }]
+  },
+  {
+    id: "g5-43", grade: "5", icon: "🎂", topic: "母の誕生日・家族のじゅんび",
+    grammar: ["現在進行形", "for"],
+    sentences: [
+      "Today is my mother's birthday.",
+      "My sister and I are making a cake for her.",
+      "Our father is buying flowers at the shop."
+    ],
+    slashes: [
+      "Today is / my mother's birthday.",
+      "My sister and I / are making a cake / for her.",
+      "Our father is buying flowers / at the shop."
+    ],
+    translations: [
+      "今日は私の母の誕生日です。",
+      "姉と私は、母のためにケーキを作っています。",
+      "父は店で花を買っています。"
+    ],
+    question: "Who is the cake for?",
+    choices: ["Their mother.", "Their sister.", "Their father."],
+    answerIndex: 0,
+    evidence: [0, 1],
+    multiSentence: true,
+    keywords: [{ word: "birthday", meaning: "誕生日" }, { word: "flower", meaning: "花" }]
+  },
+  {
+    id: "g5-44", grade: "5", icon: "🧹", topic: "公園のごみ拾い・近所の人たち",
+    grammar: ["every ～", "三人称単数", "with"],
+    sentences: [
+      "Every Sunday, Haru cleans the park with his neighbors.",
+      "They pick up cans and bottles.",
+      "The park is beautiful after that."
+    ],
+    slashes: [
+      "Every Sunday, / Haru cleans the park / with his neighbors.",
+      "They pick up / cans and bottles.",
+      "The park is beautiful / after that."
+    ],
+    translations: [
+      "毎週日曜日、ハルは近所の人たちと公園をそうじします。",
+      "彼らは缶やびんを拾います。",
+      "そのあと、公園はきれいになります。"
+    ],
+    question: "When does Haru clean the park?",
+    choices: ["On Sundays.", "On Mondays.", "At night."],
+    answerIndex: 0,
+    evidence: [0],
+    keywords: [{ word: "neighbor", meaning: "近所の人" }, { word: "pick up", meaning: "拾う" }]
+  },
+  {
+    id: "g5-45", grade: "5", icon: "💻", topic: "外国の友達・ことばの教え合い",
+    grammar: ["teach＋人＋物", "every ～", "and"],
+    sentences: [
+      "Lisa is my friend in Canada.",
+      "We talk on video every Saturday.",
+      "She teaches me English, and I teach her Japanese."
+    ],
+    slashes: [
+      "Lisa is my friend / in Canada.",
+      "We talk on video / every Saturday.",
+      "She teaches me English, / and I teach her Japanese."
+    ],
+    translations: [
+      "リサはカナダにいる私の友達です。",
+      "私たちは毎週土曜日にビデオで話します。",
+      "彼女は私に英語を教え、私は彼女に日本語を教えます。"
+    ],
+    question: "What does Lisa teach the speaker?",
+    choices: ["English.", "Japanese.", "Music."],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [{ word: "video", meaning: "ビデオ、動画" }, { word: "teach", meaning: "教える" }]
+  },
+  {
+    id: "g5-46", grade: "5", icon: "🔭", topic: "おじの望遠鏡・夜の空",
+    grammar: ["can", "前置詞"],
+    sentences: [
+      "My uncle has a big telescope.",
+      "At night, we look at the stars from his roof.",
+      "I can see the moon very well."
+    ],
+    slashes: [
+      "My uncle has / a big telescope.",
+      "At night, / we look at the stars / from his roof.",
+      "I can see the moon / very well."
+    ],
+    translations: [
+      "私のおじは大きな望遠鏡を持っています。",
+      "夜、私たちは彼の家の屋根から星を見ます。",
+      "私には月がとてもよく見えます。"
+    ],
+    question: "Where do they look at the stars?",
+    choices: ["On top of his house.", "In the big park.", "At their school."],
+    answerIndex: 0,
+    evidence: [1],
+    keywords: [{ word: "telescope", meaning: "望遠鏡" }, { word: "roof", meaning: "屋根" }]
+  },
+  {
+    id: "g5-47", grade: "5", icon: "🎆", topic: "夏祭り・夜の花火",
+    grammar: ["現在形", "三人称単数"],
+    sentences: [
+      "Our town has a summer festival in August.",
+      "Many people wear yukata.",
+      "Kids enjoy fireworks at night."
+    ],
+    slashes: [
+      "Our town has / a summer festival / in August.",
+      "Many people / wear yukata.",
+      "Kids enjoy fireworks / at night."
+    ],
+    translations: [
+      "私たちの町では8月に夏祭りがあります。",
+      "たくさんの人がゆかたを着ます。",
+      "子どもたちは夜に花火を楽しみます。"
+    ],
+    question: "Who enjoys fireworks at night?",
+    choices: ["The children.", "The parents.", "The teachers."],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [{ word: "festival", meaning: "祭り" }, { word: "fireworks", meaning: "花火" }]
+  },
+  {
+    id: "g5-48", grade: "5", icon: "🚆", topic: "電車の旅・窓からの景色",
+    grammar: ["現在進行形", "be動詞"],
+    sentences: [
+      "Sho and his grandfather are on a train.",
+      "Sho is looking at Mt. Fuji.",
+      "It is very beautiful today."
+    ],
+    slashes: [
+      "Sho and his grandfather / are on a train.",
+      "Sho is looking / at Mt. Fuji.",
+      "It is very beautiful / today."
+    ],
+    translations: [
+      "ショウとおじいさんは電車に乗っています。",
+      "ショウは富士山を見ています。",
+      "それは今日、とても美しいです。"
+    ],
+    question: "What is Sho looking at?",
+    choices: ["A big mountain.", "A long river.", "A tall tower."],
+    answerIndex: 0,
+    evidence: [1],
+    keywords: [{ word: "grandfather", meaning: "祖父、おじいさん" }, { word: "train", meaning: "電車" }]
+  },
+  {
+    id: "g5-49", grade: "5", icon: "🐨", topic: "転校生・好きなもの",
+    grammar: ["三人称単数", "be動詞"],
+    sentences: [
+      "A new student comes to our class today.",
+      "Her name is Mia, and she is from Australia.",
+      "She likes koalas and soccer."
+    ],
+    slashes: [
+      "A new student comes / to our class / today.",
+      "Her name is Mia, / and she is from Australia.",
+      "She likes / koalas and soccer."
+    ],
+    translations: [
+      "今日、新しい生徒が私たちのクラスに来ます。",
+      "彼女の名前はミアで、オーストラリア出身です。",
+      "彼女はコアラとサッカーが好きです。"
+    ],
+    question: "Who is from Australia?",
+    choices: ["The new student.", "The speaker's teacher.", "The speaker's sister."],
+    answerIndex: 0,
+    evidence: [0, 1],
+    multiSentence: true,
+    keywords: [{ word: "student", meaning: "生徒" }, { word: "from", meaning: "〜から、〜出身の" }]
+  },
+  {
+    id: "g5-50", grade: "5", icon: "📐", topic: "算数の宿題・姉の手助け",
+    grammar: ["三人称単数", "can"],
+    sentences: [
+      "Kenta has a lot of math homework.",
+      "His big sister helps him every night.",
+      "Now he can answer the questions fast."
+    ],
+    slashes: [
+      "Kenta has / a lot of math homework.",
+      "His big sister helps him / every night.",
+      "Now / he can answer the questions / fast."
+    ],
+    translations: [
+      "ケンタには算数の宿題がたくさんあります。",
+      "彼のお姉さんが毎晩彼を手伝います。",
+      "今では、彼は問題に速く答えることができます。"
+    ],
+    question: "Why can Kenta answer the questions fast now?",
+    choices: ["His sister helps him.", "He has no homework.", "His teacher is with him."],
+    answerIndex: 0,
+    evidence: [1, 2],
+    multiSentence: true,
+    keywords: [{ word: "homework", meaning: "宿題" }, { word: "answer", meaning: "答える" }]
+  },
   {
     id: "g4-1", grade: "4", icon: "💻", topic: "IT技術・教育機会",
     grammar: ["when", "can", "比較級"],

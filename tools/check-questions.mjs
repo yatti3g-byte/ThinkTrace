@@ -9,7 +9,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const file = process.argv[2] || path.join(root, "reading/questions.js");
+const file = process.argv.slice(2).find(a => !a.startsWith("--")) || path.join(root, "reading/questions.js");
 const QUESTIONS = vm.runInNewContext(fs.readFileSync(file, "utf8") + "\n;QUESTIONS", {}, { filename: file });
 
 // 級ごとの問題数。問題を増やす・減らすときは、ここを変える（PR の差分で、問題数を変えたことが分かるようにするため）。
@@ -261,6 +261,123 @@ for (const g of ["5", "4", "3"]) {
   const multi = qs.filter(q => q.multiSentence === true).length;
   if (multi < Math.ceil(qs.length * MIN_MULTI)) err(`${g}級`, `複数文をつなげて読む問題が${multi}問です（${Math.ceil(qs.length * MIN_MULTI)}問以上にしてください）`);
   kindSummary.push(`${g}級：${Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join("・")}（複数文をつなげて読む問題 ${multi}問）`);
+}
+
+// ---- 級に合わない文法（4級・5級） ----
+// レビューでよく見つかった「上の級の文法」を、本文の言葉の並びで見つける。完全ではないが、見つかったものはエラーにする。
+// 3級は制限しない。5級は4級の文法（過去形・未来・比較・must など）も使わない。
+// 足すときは GRAMMAR_LEVEL_TESTS に、止めたい文と止めたくない文の例を足す。
+// 現在完了・受け身でよく使う不規則な過去分詞。read は have / has / be の後だけで判定する。
+const IRREGULAR_PP = "been|done|seen|gone|eaten|written|taken|given|known|found|told|heard|lost|met|bought|brought|built|caught|kept|sent|spent|taught|thought|won|begun|broken|chosen|driven|forgotten|grown|spoken|stolen|worn|flown|drawn|sung|swum|become|read|made|said|had|paid|left|stood|understood|held|run";
+// 「be＋〜ed」でも、気持ちやようすを表す形容詞は受け身に数えない
+const ED_ADJ = "tired|excited|interested|surprised|bored|worried|pleased|scared|married|closed|crowded|confused|disappointed|amazed|satisfied|relaxed|shocked|surprised|finished|named|called";
+const LEVEL_RULES = [
+  { name: "名詞のあとに置く過去分詞（a dog named Pochi など）", grades: ["5", "4"], re: /\b(named|called)\s+[A-Z]/ },
+  { name: "現在完了（have＋過去分詞）", grades: ["5", "4"], re: new RegExp("\\b(have|has|haven't|hasn't)\\s+(never\\s+|ever\\s+|just\\s+|already\\s+|not\\s+)?(\\w{3,}ed|" + IRREGULAR_PP + ")\\b", "i") },
+  { name: "関係代名詞（who・which・whose）", grades: ["5", "4"], re: /\b[a-z]+\s+(who|which|whose)\s+[a-z]+/i },
+  { name: "文の中に入れる疑問文（間接疑問）", grades: ["5", "4"], re: /\b(know|knows|knew|tell|tells|told|ask|asks|asked|wonder|wonders|show|shows|showed|learn|learns|learned|understand|understands)\s+([a-z]+\s+)?(how|what|where|when|why|who|which)\s+(?!to\b)\w+/i },
+  { name: "人に〜するように言う・頼む（ask・tell・want 人 to）", grades: ["5", "4"], re: /\b(ask|asks|asked|tell|tells|told|want|wants|wanted)\s+(me|him|her|us|them|you|[A-Z][a-z]+|(?:the|a|an|my|your|his|her|our|their)\s+(?:[a-z]+\s+)?(?:children|child|students|student|friends|friend|brother|sister|mother|father|parents|teacher|teachers|classmates|family|members|people|boy|girl|team|players|visitors|son|daughter))\s+to\b/ },
+  { name: "受け身（be＋過去分詞）", grades: ["5", "4"], re: new RegExp("\\b(is|are|was|were|be|been|being)\\s+(?!(?:" + ED_ADJ + ")\\b)(\\w{3,}ed|" + IRREGULAR_PP + ")\\b", "i") },
+  { name: "過去形", grades: ["5"], re: /\b(was|were|did|didn't|went|came|saw|got|had|made|took|ate|bought|gave|said|told|met|felt|wanted|liked|played|visited|watched|started|lived|loved|helped|walked|studied|tried|stayed|enjoyed|cleaned|finished|opened|looked|talked|used|decided|moved|cooked|showed|worked|found|wrote|ran|drank|slept|woke|broke|drove|rode|swam|sang|sat|stood|kept|taught|thought|paid|sent|spent|built|caught|held|understood)\b/i },
+  { name: "未来（will・be going to）", grades: ["5"], re: /\b(will|won't|going to)\b|'ll\b/i },
+  { name: "比較級・最上級", grades: ["5"], re: /\b(\w+er than|more \w+ than|the \w+est|the most)\b/i },
+  { name: "must・have to・should", grades: ["5"], re: /\b(must|have to|has to|had to|should)\b/i },
+];
+const GRAMMAR_LEVEL_TESTS = [
+  ["5", "Rina has a dog named Pochi.", true],
+  ["4", "Students can bring books they have finished reading.", true],
+  ["4", "I have read this book.", true],
+  ["4", "The old bridge was made of stone.", true],
+  ["4", "Rina who lives next door is my friend.", true],
+  ["4", "The librarian asked her to bring it back.", true],
+  ["4", "The teacher asked the children to wait.", true],
+  ["4", "My mother told my younger brother to be careful.", true],
+  ["4", "He tells visitors how the pandas live.", true],
+  ["4", "His sister showed him how to add water.", false],
+  ["4", "The children asked to play outside.", false],
+  ["4", "I was tired after the game.", false],
+  ["4", "The room was cleaned by the students.", true],
+  ["4", "I have a red bag.", false],
+  ["5", "I want to build more rockets.", false],
+  ["5", "I visited the zoo.", true],
+  ["5", "I ran to the bus stop.", true],
+  ["5", "I drank some water.", true],
+  ["5", "Turn left at the station.", false],
+  ["4", "I want a new bike to go to school.", false],
+  ["4", "She wants her friends to come.", true],
+  ["4", "I visited the zoo.", false],
+];
+const levelHit = (grade, text) => LEVEL_RULES.find(r => r.grades.includes(grade) && r.re.test(text));
+for (const [grade, sentence, expected] of GRAMMAR_LEVEL_TESTS) {
+  if (!!levelHit(grade, sentence) !== expected) err("級の文法の検査", `${grade}級で「${sentence}」の判定が正しくありません`);
+}
+for (const q of QUESTIONS) {
+  if (!q || !Array.isArray(q.sentences) || !Array.isArray(q.choices)) continue;
+  for (const s of [...q.sentences, ...q.choices]) {
+    const rule = LEVEL_RULES.find(r => r.grades.includes(q.grade) && r.re.test(s));
+    if (rule) err(q.id, `${q.grade}級では使わない文法「${rule.name}」があります：${s}`);
+  }
+}
+
+// ---- 新しく足した問題だけに出す注意（丸写し・似た場面） ----
+// origin/main にない問題を「新しい問題」として、人の目で確かめてほしいところを知らせる（エラーにはしない）。
+// 今ある問題もまとめて見たいときは --report を付けて実行する。
+const REPORT = process.argv.includes("--report");
+const SIMILAR = 0.35;   // 本文の大事な言葉の重なり（0〜1）。これ以上なら「場面が似ている」
+const contentWords = s => new Set(words(s).filter(w => w.length > 2));
+const norm = s => " " + s.toLowerCase().replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim() + " ";
+const copiedAnswer = q => {
+  const a = norm(q.choices[q.answerIndex]).trim();
+  return a.split(" ").length >= 2 && norm(q.sentences.join(" ")).includes(" " + a + " ");
+};
+const similarity = (a, b) => { const inter = [...a].filter(x => b.has(x)); return { j: inter.length / (a.size + b.size - inter.length || 1), inter }; };
+let published = null;
+try {
+  const { execSync } = await import("node:child_process");
+  const src = execSync("git show origin/main:reading/questions.js", { cwd: root, stdio: ["ignore", "pipe", "ignore"] }).toString();
+  published = new Set(vm.runInNewContext(src + "\n;QUESTIONS", {}).map(q => q.id));
+} catch (e) { /* origin/main が読めないとき（手元に main がないなど）は、新しい問題の注意を出さない */ }
+const valid = QUESTIONS.filter(q => q && /^g[345]-\d+$/.test(q.id || "") && isStrArr(q.sentences, 3) && isStrArr(q.choices, 3) && [0, 1, 2].includes(q.answerIndex));
+const fresh = published ? valid.filter(q => !published.has(q.id)) : [];
+const textOf = new Map(valid.map(q => [q.id, contentWords(q.sentences.join(" "))]));
+for (const q of fresh) {
+  if (copiedAnswer(q)) note(q.id, `正解「${q.choices[q.answerIndex]}」が本文の言葉そのままです。本文の言いかえにできないか確かめてください`);
+  for (const o of valid) {
+    if (o.id === q.id) continue;
+    const { j, inter } = similarity(textOf.get(q.id), textOf.get(o.id));
+    if (j >= SIMILAR) note(q.id, `${o.id} と場面が似ています（共通の言葉：${inter.join(", ")}）`);
+  }
+}
+if (REPORT) {
+  const W = vm.runInNewContext(fs.readFileSync(path.join(root, "shared/words.js"), "utf8") + "\n;WORDS", {});
+  const gradeOf = new Map(W.map(w => [w.word, w.grade]));
+  const forms = t => {
+    const o = [t];
+    if (t.endsWith("ies") || t.endsWith("ied")) o.push(t.slice(0, -3) + "y");
+    if (t.endsWith("es")) o.push(t.slice(0, -2));
+    if (t.endsWith("s")) o.push(t.slice(0, -1));
+    if (t.endsWith("ed")) { o.push(t.slice(0, -2), t.slice(0, -1)); if (/(.)\1ed$/.test(t)) o.push(t.slice(0, -3)); }
+    if (t.endsWith("ing")) { o.push(t.slice(0, -3), t.slice(0, -3) + "e"); if (/(.)\1ing$/.test(t)) o.push(t.slice(0, -4)); }
+    return o;
+  };
+  const outside = new Map();
+  for (const q of valid) for (const t of (q.sentences.join(" ") + " " + q.choices.join(" ")).toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/)) {
+    if (!t || t.length < 3 || STOP.has(t) || forms(t).some(f => gradeOf.has(f) || STOP.has(f))) continue;
+    if (!outside.has(t)) outside.set(t, new Set());
+    outside.get(t).add(q.grade);
+  }
+  const copies = valid.filter(copiedAnswer);
+  const pairs = [];
+  for (let i = 0; i < valid.length; i++) for (let k = i + 1; k < valid.length; k++) {
+    const { j, inter } = similarity(textOf.get(valid[i].id), textOf.get(valid[k].id));
+    if (j >= SIMILAR) pairs.push(`${valid[i].id} と ${valid[k].id}（${inter.join(", ")}）`);
+  }
+  console.log(`\n---- 報告（--report） ----`);
+  console.log(`正解が本文の言葉そのまま：${copies.length}問\n  ${copies.map(q => `${q.id}「${q.choices[q.answerIndex]}」`).join("\n  ")}`);
+  console.log(`場面が似ている組（重なり ${SIMILAR} 以上）：${pairs.length}組\n  ${pairs.join("\n  ")}`);
+  const list = [...outside].sort((a, b) => a[0].localeCompare(b[0])).map(([w, gs]) => `${w}(${[...gs].sort().reverse().join("")})`);
+  for (const g of ["5", "4", "3"]) console.log(`${g}級の場面の一覧（新しい問題がこれと重ならないように、問題づくりのときに渡す）\n  ${valid.filter(q => q.grade === g).map(q => `${q.id}［${q.topic}］${q.sentences[0]}`).join("\n  ")}`);
+  console.log(`共通の単語リストにない語（単語を足すときの候補。かっこは出てくる級）：${list.length}語\n  ${list.join(" ")}`);
 }
 
 // ---- 全体：問題数と id のつながり ----

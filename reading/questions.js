@@ -1230,7 +1230,7 @@ const QUESTIONS = [
       "今では、彼は問題に速く答えることができます。"
     ],
     question: "What can Kenta do after his sister helps him?",
-    choices: ["He can answer the questions fast.", "He has no homework.", "His teacher is with him."],
+    choices: ["He can answer quickly.", "He can teach his sister.", "He can sleep early."],
     answerIndex: 0,
     evidence: [1, 2],
     multiSentence: true,

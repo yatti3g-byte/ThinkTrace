@@ -43,7 +43,7 @@ const BUNDLE = (function () {
     { id: "word", name: "ことばを使う動作（話す・聞く・読む・書く）", core: ["speak", "listen", "read", "write"], maybe: ["study", "learn", "teach", "explain", "describe", "answer", "introduce", "announce", "report", "send", "speech", "explanation", "introduction"] , rate: 1},
     { id: "mind", name: "頭や心でする動作（知る・思う）", core: ["believe", "forget", "remember", "know", "imagine", "understand", "decide", "wonder"], maybe: ["worry", "learn", "choose", "dream", "like", "love", "compare", "study", "idea", "memory", "thought", "realize", "choice", "imagination"] , rate: 1},
     { id: "reading", name: "読むもの", core: ["book", "magazine", "newspaper", "letter", "dictionary"], maybe: ["story", "article", "message", "notebook", "report", "picture", "text", "collection"] , rate: 1},
-    { id: "body", name: "体の部分", core: ["head", "hand", "eye", "ear", "nose", "mouth", "face", "foot", "leg", "arm", "hair"], maybe: [, "strength"] , rate: 1},
+    { id: "body", name: "体の部分", core: ["head", "hand", "eye", "ear", "nose", "mouth", "face", "foot", "leg", "arm", "hair"], maybe: ["strength"] , rate: 1},
     { id: "clothes", name: "身につけるもの（服・ぼうし）", core: ["shirt", "cap", "hat", "jacket", "coat", "skirt", "dress", "sweater", "uniform"], maybe: ["bag", "umbrella", "button", "pocket", "wear"] , rate: 1},
     { id: "vehicle", name: "乗り物", core: ["bus", "car", "bike", "bicycle", "train", "taxi", "plane", "ship", "boat"], maybe: ["engine", "machine", "travel", "station", "airport", "passenger"] , rate: 1},
     { id: "tableware", name: "食器（食べるときに使うもの）", core: ["cup", "dish", "fork", "knife", "spoon", "plate", "bowl"], maybe: ["bottle", "table", "kitchen"] , rate: 1},

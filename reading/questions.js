@@ -1134,7 +1134,7 @@ const QUESTIONS = [
       "のちに、私は動画配信サービスを始めました。"
     ],
     question: "Why did the speaker start a streaming service?",
-    choices: ["Movies gave the speaker business ideas.", "The speaker did not like movies.", "Friends asked the speaker to do it."],
+    choices: ["Movies gave the speaker business ideas.", "The speaker did not like movies.", "The speaker’s friends liked movies."],
     answerIndex: 0,
     evidence: [0, 1, 2],
     multiSentence: true,
@@ -1232,7 +1232,7 @@ const QUESTIONS = [
       "これらの経験が私の人生を変えました。"
     ],
     question: "Who did the speaker meet through baseball?",
-    choices: ["People from different countries.", "Only players from the same country.", "Teachers who changed baseball."],
+    choices: ["People from different countries.", "Only players from the same country.", "Baseball teachers."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "different", meaning: "異なる、さまざまな" }, { word: "change", meaning: "変える" }]

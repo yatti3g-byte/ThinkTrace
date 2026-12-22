@@ -1,4 +1,4 @@
-// ThreeStep の問題データ（全140問）
+// ThreeStep の問題データ（全150問）
 //
 // 1問の項目
 //   id           "g5-1" のように「g + 級 + 番号」。一度公開したら変えない（学習記録のキーになる）
@@ -2207,7 +2207,7 @@ const QUESTIONS = [
     evidence: [2],
     keywords: [{ word: "add", meaning: "加える" }, { word: "slowly", meaning: "ゆっくりと" }]
   },
-  // ==================== 英検3級（40問） ====================
+  // ==================== 英検3級（50問） ====================
   {
     id: "g4-41", grade: "4", icon: "🌱", topic: "学校・植物の世話",
     grammar: ["過去形", "be動詞", "will", "前置詞", "代名詞"],
@@ -3483,5 +3483,319 @@ const QUESTIONS = [
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "contribute", meaning: "貢献する" }, { word: "collaboration", meaning: "協働、協力" }]
+  },
+  {
+    id: "g3-41", grade: "3", icon: "🏡", topic: "引っ越し・新しい近所",
+    grammar: ["過去形", "関係代名詞who", "前置詞", "代名詞"],
+    sentences: [
+      "Mika moved to a new town last month.",
+      "A boy who lives next door showed her a small park.",
+      "They played there after school yesterday."
+    ],
+    slashes: [
+      "Mika moved / to a new town / last month.",
+      "A boy / who lives next door / showed her / a small park.",
+      "They played there / after school / yesterday."
+    ],
+    translations: [
+      "ミカは先月、新しい町に引っ越しました。",
+      "隣に住んでいる男の子が彼女に小さな公園を案内しました。",
+      "彼らは昨日、放課後にそこで遊びました。"
+    ],
+    question: "Who showed Mika the park?",
+    choices: [
+      "A boy from the next house.",
+      "A teacher from her school.",
+      "A friend from her old town."
+    ],
+    answerIndex: 0,
+    evidence: [1],
+    keywords: [
+      { word: "moved", meaning: "引っ越した" },
+      { word: "next door", meaning: "隣に" }
+    ]
+  },
+  {
+    id: "g3-42", grade: "3", icon: "🎁", topic: "誕生日・手作りの贈り物",
+    grammar: ["過去形", "受動態", "関係代名詞that", "前置詞", "代名詞"],
+    sentences: [
+      "Ken wanted a special gift for his sister.",
+      "He made a small box that could hold her favorite rings.",
+      "The box was decorated with blue flowers."
+    ],
+    slashes: [
+      "Ken wanted / a special gift / for his sister.",
+      "He made / a small box / that could hold / her favorite rings.",
+      "The box was decorated / with blue flowers."
+    ],
+    translations: [
+      "ケンは姉か妹のために特別な贈り物が欲しいと思いました。",
+      "彼は彼女のお気に入りの指輪を入れられる小さな箱を作りました。",
+      "その箱は青い花で飾られていました。"
+    ],
+    question: "What did Ken make for his sister?",
+    choices: [
+      "A case for her jewelry.",
+      "A picture of blue flowers.",
+      "A bag for her schoolbooks."
+    ],
+    answerIndex: 0,
+    evidence: [0, 1],
+    multiSentence: true,
+    keywords: [
+      { word: "gift", meaning: "贈り物" },
+      { word: "rings", meaning: "指輪" },
+      { word: "decorated", meaning: "飾られた" }
+    ]
+  },
+  {
+    id: "g3-43", grade: "3", icon: "🌧️", topic: "天気・突然の雨",
+    grammar: ["過去形", "when", "前置詞", "代名詞"],
+    sentences: [
+      "Tom forgot his umbrella on a rainy morning.",
+      "He waited under a large tree near the station.",
+      "His clothes were completely wet when he arrived at school."
+    ],
+    slashes: [
+      "Tom forgot / his umbrella / on a rainy morning.",
+      "He waited / under a large tree / near the station.",
+      "His clothes were completely wet / when he arrived / at school."
+    ],
+    translations: [
+      "トムは雨の朝に傘を忘れました。",
+      "彼は駅の近くの大きな木の下で待ちました。",
+      "学校に着いたとき、彼の服は完全にぬれていました。"
+    ],
+    question: "Where did Tom wait during the rain?",
+    choices: [
+      "Below a tree by the station.",
+      "Inside a shop by the station.",
+      "Under a roof at his school."
+    ],
+    answerIndex: 0,
+    evidence: [1],
+    keywords: [
+      { word: "completely", meaning: "完全に" },
+      { word: "wet", meaning: "ぬれた" }
+    ]
+  },
+  {
+    id: "g3-44", grade: "3", icon: "🧩", topic: "学校・パズル大会",
+    grammar: ["現在完了", "過去形", "be動詞", "比較級", "前置詞", "代名詞"],
+    sentences: [
+      "Our school has held a puzzle contest three times.",
+      "This year's questions were harder than last year's.",
+      "Yuna finished every question and won first place."
+    ],
+    slashes: [
+      "Our school has held / a puzzle contest / three times.",
+      "This year's questions / were harder than / last year's.",
+      "Yuna finished / every question / and won / first place."
+    ],
+    translations: [
+      "私たちの学校はパズル大会を3回開催したことがあります。",
+      "今年の問題は去年の問題より難しかったです。",
+      "ユナはすべての問題を解き終え、1位になりました。"
+    ],
+    question: "Which statement about this year's contest is correct?",
+    choices: [
+      "Its questions were more difficult.",
+      "Its questions were much easier.",
+      "Its questions were all the same."
+    ],
+    answerIndex: 0,
+    evidence: [1],
+    keywords: [
+      { word: "held", meaning: "開催した" },
+      { word: "contest", meaning: "大会・競技会" }
+    ]
+  },
+  {
+    id: "g3-45", grade: "3", icon: "🍞", topic: "職業体験・パン屋の仕事",
+    grammar: ["過去形", "受動態", "不定詞", "前置詞", "代名詞"],
+    sentences: [
+      "Lisa visited a bakery to learn about making bread.",
+      "The bread was made early every morning.",
+      "She helped put fresh bread on the shelves before the shop opened."
+    ],
+    slashes: [
+      "Lisa visited / a bakery / to learn about / making bread.",
+      "The bread was made / early every morning.",
+      "She helped put / fresh bread / on the shelves / before the shop opened."
+    ],
+    translations: [
+      "リサはパン作りについて学ぶためにパン屋を訪れました。",
+      "パンは毎朝早く作られていました。",
+      "彼女は店が開く前に焼きたてのパンを棚に並べるのを手伝いました。"
+    ],
+    question: "When did Lisa help put bread on the shelves?",
+    choices: [
+      "Before customers could enter the shop.",
+      "After the shop closed for the day.",
+      "While customers were buying bread."
+    ],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [
+      { word: "bakery", meaning: "パン屋" },
+      { word: "shelves", meaning: "棚" },
+      { word: "fresh", meaning: "新鮮な・できたての" }
+    ]
+  },
+  {
+    id: "g3-46", grade: "3", icon: "🦋", topic: "自然観察・チョウの成長",
+    grammar: ["現在完了", "過去形", "現在分詞", "前置詞", "代名詞"],
+    sentences: [
+      "Anna has watched a small butterfly since Monday.",
+      "It stayed on a flower for a long time yesterday.",
+      "This morning, she saw it flying above the garden."
+    ],
+    slashes: [
+      "Anna has watched / a small butterfly / since Monday.",
+      "It stayed / on a flower / for a long time / yesterday.",
+      "This morning, / she saw it flying / above the garden."
+    ],
+    translations: [
+      "アンナは月曜日から小さなチョウを観察しています。",
+      "昨日、そのチョウは長い間、花の上にとまっていました。",
+      "今朝、彼女はそれが庭の上を飛んでいるのを見ました。"
+    ],
+    question: "When did Anna begin watching the butterfly?",
+    choices: [
+      "At the start of the week.",
+      "At the end of the week.",
+      "In the middle of the week."
+    ],
+    answerIndex: 0,
+    evidence: [0],
+    keywords: [
+      { word: "butterfly", meaning: "チョウ" },
+      { word: "above", meaning: "～の上に" }
+    ]
+  },
+  {
+    id: "g3-47", grade: "3", icon: "🎭", topic: "学校行事・衣装の準備",
+    grammar: ["過去形", "関係代名詞that", "受動態", "前置詞", "代名詞"],
+    sentences: [
+      "Our class prepared costumes for a school festival.",
+      "The hats that we made were too small.",
+      "New hats were made by our teacher before the festival began."
+    ],
+    slashes: [
+      "Our class prepared / costumes / for a school festival.",
+      "The hats / that we made / were too small.",
+      "New hats were made / by our teacher / before the festival began."
+    ],
+    translations: [
+      "私たちのクラスは学校祭のために衣装を準備しました。",
+      "私たちが作った帽子は小さすぎました。",
+      "学校祭が始まる前に、新しい帽子が先生によって作られました。"
+    ],
+    question: "Who made the new hats?",
+    choices: [
+      "Their teacher.",
+      "The students' parents.",
+      "The festival visitors."
+    ],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [
+      { word: "costumes", meaning: "衣装" },
+      { word: "prepared", meaning: "準備した" }
+    ]
+  },
+  {
+    id: "g3-48", grade: "3", icon: "🚉", topic: "交通・忘れ物の発見",
+    grammar: ["過去形", "間接疑問文", "動名詞", "before", "代名詞"],
+    sentences: [
+      "Riku found a wallet on the train yesterday.",
+      "He did not know who the owner was.",
+      "He gave it to a station worker before going home."
+    ],
+    slashes: [
+      "Riku found / a wallet / on the train / yesterday.",
+      "He did not know / who the owner was.",
+      "He gave it / to a station worker / before going home."
+    ],
+    translations: [
+      "リクは昨日、電車の中で財布を見つけました。",
+      "彼は持ち主が誰なのか知りませんでした。",
+      "彼は帰宅する前に、それを駅員に渡しました。"
+    ],
+    question: "Why did Riku give the wallet to a station worker?",
+    choices: [
+      "He did not know its owner.",
+      "He wanted to buy a ticket.",
+      "He needed money for the train."
+    ],
+    answerIndex: 0,
+    evidence: [1, 2],
+    multiSentence: true,
+    keywords: [
+      { word: "wallet", meaning: "財布" },
+      { word: "owner", meaning: "持ち主" }
+    ]
+  },
+  {
+    id: "g3-49", grade: "3", icon: "🌳", topic: "地域活動・木を植える",
+    grammar: ["現在完了", "受動態", "過去形", "前置詞", "代名詞"],
+    sentences: [
+      "People in our town have planted many trees this year.",
+      "Twenty trees were planted near the hospital last Sunday.",
+      "Some children helped carry water for the new trees."
+    ],
+    slashes: [
+      "People in our town / have planted / many trees / this year.",
+      "Twenty trees were planted / near the hospital / last Sunday.",
+      "Some children helped carry / water / for the new trees."
+    ],
+    translations: [
+      "私たちの町の人々は今年、多くの木を植えました。",
+      "先週の日曜日、病院の近くに20本の木が植えられました。",
+      "何人かの子どもたちは新しい木のために水を運ぶのを手伝いました。"
+    ],
+    question: "Where were twenty trees planted?",
+    choices: [
+      "Close to a place for sick people.",
+      "Beside a building for students.",
+      "Behind a store selling plants."
+    ],
+    answerIndex: 0,
+    evidence: [1],
+    keywords: [
+      { word: "planted", meaning: "植えた" },
+      { word: "hospital", meaning: "病院" }
+    ]
+  },
+  {
+    id: "g3-50", grade: "3", icon: "🔭", topic: "科学・月の観察",
+    grammar: ["現在完了", "過去形", "間接疑問文", "前置詞", "代名詞"],
+    sentences: [
+      "Leo has studied the moon for two years.",
+      "Last night, he wondered why its shape looked different.",
+      "He checked a science website and found an explanation."
+    ],
+    slashes: [
+      "Leo has studied / the moon / for two years.",
+      "Last night, / he wondered / why its shape looked different.",
+      "He checked / a science website / and found / an explanation."
+    ],
+    translations: [
+      "レオは2年間、月について勉強しています。",
+      "昨夜、彼はなぜ月の形が違って見えるのか不思議に思いました。",
+      "彼は科学のウェブサイトを調べ、説明を見つけました。"
+    ],
+    question: "Where did Leo find information about the moon?",
+    choices: [
+      "On a website about science.",
+      "In a book about space.",
+      "At a museum about stars."
+    ],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [
+      { word: "wondered", meaning: "不思議に思った" },
+      { word: "explanation", meaning: "説明" }
+    ]
   }
 ];

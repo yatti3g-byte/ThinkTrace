@@ -58,7 +58,8 @@ const wordSet = new Set(WORDS.filter(w => w && typeof w.word === "string").map(w
 for (const w of WORDS) {
   if (!w || !("from" in w)) continue;
   const id = w.word || "(単語)";
-  if (w.from === w.word) err(id, "from が自分自身を指しています（つづりも同じです）");
+  if (w.from === w.word) err(id, "from が自分自身を指しています");
+  if (typeof w.from === "string" && w.from.toLowerCase() === w.word.toLowerCase()) err(id, "from のつづりが元の単語と同じです");
   if (!wordSet.has(w.from)) err(id, `from の単語「${w.from}」が共通の単語リストにありません`);
 }
 for (const g of GRADES) {

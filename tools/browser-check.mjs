@@ -1240,7 +1240,7 @@ for (const app of APPS) {
   ok(await page.locator("#wcDlg .wc-item").count() === 3, "単語カード：復習をやめても要復習一覧にもどれる");
   await page.evaluate(() => WordCards.record({ word: "teacher", result: "ok", app: "groupbundle" }));
   await page.click('#wcDlg [data-wc-tab="all"]'); await page.waitForTimeout(100);
-  ok((await page.locator('#wcDlg .wc-item[data-wc-say="teacher"] p').textContent()).includes("（teach から）"),
+  ok((await page.locator('#wcDlg .wc-item[data-wc-say="teacher"] p').textContent()).includes("（teach から・-er：人）"),
     "単語カード：from がある単語は、意味のあとにもとの単語を表示する");
   await page.evaluate(() => ["careful", "unlucky"].forEach(word => WordCards.record({ word, result: "ok", app: "groupbundle" })));
   await page.waitForTimeout(100);

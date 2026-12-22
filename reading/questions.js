@@ -1084,7 +1084,7 @@ const QUESTIONS = [
       "誰もが学ぶチャンスを得るに値します。"
     ],
     question: "What does the speaker say we should do?",
-    choices: ["Help children who cannot go to school.", "Learn with children at school.", "Stop going to school."],
+    choices: ["Help children go to school.", "Learn with children at school.", "Stop going to school."],
     answerIndex: 0,
     evidence: [0, 1],
     multiSentence: true,

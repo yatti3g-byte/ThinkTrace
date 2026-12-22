@@ -23,7 +23,7 @@ ThreeStep（`reading/`）の問題を、ほかの AI（ChatGPT・Gemini など�
   - 5級：現在形・be動詞・三人称単数・現在進行形・can・命令文・want to・like to・like 〜ing・疑問詞・前置詞。過去形・未来（will・be going to）・比較・must・have to・should は使わない。
   - 4級：5級の文法に加えて、過去形・過去進行形・will・be going to・must・have to・should・比較級・最上級・不定詞・動名詞・when・if・because・so・there is。
   - 3級：4級の文法に加えて、現在完了・受け身・関係代名詞・分詞（a dog named Pochi など）・間接疑問（how the pandas live など）・ask／tell／want 人 to。
-  - 4級と5級では、次の形は使わない：a dog named 〜／have＋過去分詞／who・which・whose を使った説明／文の中に入れる疑問文／ask・tell・want 人 to／受け身。
+  - 4級と5級では、次の形は使わない：a dog named 〜／have＋過去分詞／who・which・whose を使った説明／the fruit Mika bought のように who・which を省いた説明（選択肢でも使わない。Tom's friend's dog. のように言う）／文の中に入れる疑問文／ask・tell・want 人 to／受け身。
 ・単語は、その級の中学生が知っていそうなものにする。むずかしい単語を使うときは keywords に入れる。
 
 【質問と選択肢のきまり】

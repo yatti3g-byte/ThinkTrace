@@ -3612,7 +3612,7 @@ const QUESTIONS = [
   },
   {
     id: "g3-45", grade: "3", icon: "🍞", topic: "職業体験・パン屋の仕事",
-    grammar: ["過去形", "受動態", "不定詞", "前置詞", "代名詞"],
+    grammar: ["過去形", "受動態", "不定詞", "動名詞", "before", "前置詞", "代名詞"],
     sentences: [
       "Lisa visited a bakery to learn about making bread.",
       "The bread was made early every morning.",
@@ -3675,7 +3675,7 @@ const QUESTIONS = [
   },
   {
     id: "g3-47", grade: "3", icon: "🎭", topic: "学校行事・衣装の準備",
-    grammar: ["過去形", "関係代名詞that", "受動態", "前置詞", "代名詞"],
+    grammar: ["過去形", "関係代名詞that", "受動態", "before", "前置詞", "代名詞"],
     sentences: [
       "Our class prepared costumes for a school festival.",
       "The hats that we made were too small.",
@@ -3756,7 +3756,7 @@ const QUESTIONS = [
     ],
     question: "Where were twenty trees planted?",
     choices: [
-      "Close to a place for sick people.",
+      "Near a hospital.",
       "Beside a building for students.",
       "Behind a store selling plants."
     ],

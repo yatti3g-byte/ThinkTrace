@@ -116,7 +116,7 @@
   const PREFIX_RULES = [["un-", "反対の意味"], ["dis-", "反対の意味"], ["im-", "反対の意味"], ["in-", "反対の意味"]];
   function derivationRule(word, from) {
     if (!from) return "";
-    const prefix = PREFIX_RULES.find(([p]) => word.startsWith(p.slice(0, -1)));
+    const prefix = PREFIX_RULES.find(([p]) => word.startsWith(p.slice(0, -1)) && word.slice(p.length - 1) === from);
     if (prefix) return prefix[0] + "：" + prefix[1];
     const suffix = SUFFIX_RULES.find(([s]) => word.endsWith(s.slice(1)));
     return suffix ? suffix[0] + "：" + suffix[1] : "";

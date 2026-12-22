@@ -53,7 +53,7 @@ ThreeStep（`reading/`）の問題を、ほかの AI（ChatGPT・Gemini など�
 
 ・slashes は、/ をはずすと sentences と1文字もちがわないようにする。
 ・translations は英文に書いてあることだけを訳す（英文にない言葉を足さない）。
-・answerIndex は正解の番号（0・1・2）。正解の位置は問題ごとにばらけさせる。
+・answerIndex は 0 にし、正解を choices の最初に書く（画面では選択肢の順番をまぜて出す）。
 ・evidence は、答えを決めるのに必要な文の番号（0・1・2）だけ。2つ以上なら multiSentence: true、1つなら multiSentence は書かない。
 ・grammar は、本文にある文法だけを、次の言い方から選ぶ（質問文の疑問詞は数えない。every Saturday は「every ～」で、「頻度副詞」ではない）：
   {ここに tools/check-questions.mjs の GRAMMAR_TAGS を貼る}

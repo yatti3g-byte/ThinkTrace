@@ -1242,11 +1242,14 @@ for (const app of APPS) {
   await page.click('#wcDlg [data-wc-tab="all"]'); await page.waitForTimeout(100);
   ok((await page.locator('#wcDlg .wc-item[data-wc-say="teacher"] p').textContent()).includes("（teach から・-er：人）"),
     "単語カード：from がある単語は、意味のあとにもとの単語を表示する");
-  await page.evaluate(() => ["careful", "unlucky"].forEach(word => WordCards.record({ word, result: "ok", app: "groupbundle" })));
+  await page.evaluate(() => ["careful", "unlucky", "safety"].forEach(word => WordCards.record({ word, result: "ok", app: "groupbundle" })));
   await page.waitForTimeout(100);
   ok((await page.locator('#wcDlg .wc-item[data-wc-say="careful"] p').textContent()).includes("-ful：〜に満ちた") &&
     (await page.locator('#wcDlg .wc-item[data-wc-say="unlucky"] p').textContent()).includes("un-：反対の意味"),
     "単語カード：careful は -ful、unlucky は un- の法則の意味を表示する");
+  ok((await page.locator('#wcDlg .wc-item[data-wc-say="safety"] p').textContent()).includes("（safe から）") &&
+    !(await page.locator('#wcDlg .wc-item[data-wc-say="safety"] p').textContent()).includes("-y："),
+    "単語カード：safety は -y の法則を表示しない");
   await page.click('#wcDlg [data-wc-tab="review"]'); await page.waitForTimeout(100);
   const extraReview = await page.evaluate(exclude => WORDS.map(x => x.word).filter(w => !exclude.includes(w)).slice(0, 8), [w1, w2, w3, "sea"]);
   await page.evaluate(words => words.forEach(word => WordCards.record({ word, result: "miss", app: "wordsphere" })), extraReview);

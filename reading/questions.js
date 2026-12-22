@@ -1178,10 +1178,10 @@ const QUESTIONS = [
     translations: [
       "ショウとおじいさんは電車に乗っています。",
       "ショウは富士山を見ています。",
-      "それは今日、とても美しいです。"
+      "富士山は今日、とても美しいです。"
     ],
     question: "What is Sho looking at?",
-    choices: ["A big mountain.", "A long river.", "A tall tower."],
+    choices: ["Mt. Fuji.", "A long river.", "A tall tower."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "grandfather", meaning: "祖父、おじいさん" }, { word: "train", meaning: "電車" }]
@@ -1229,8 +1229,8 @@ const QUESTIONS = [
       "彼のお姉さんが毎晩彼を手伝います。",
       "今では、彼は問題に速く答えることができます。"
     ],
-    question: "Why can Kenta answer the questions fast now?",
-    choices: ["His sister helps him.", "He has no homework.", "His teacher is with him."],
+    question: "What can Kenta do after his sister helps him?",
+    choices: ["He can answer the questions fast.", "He has no homework.", "His teacher is with him."],
     answerIndex: 0,
     evidence: [1, 2],
     multiSentence: true,

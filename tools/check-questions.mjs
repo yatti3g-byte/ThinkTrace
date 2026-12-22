@@ -14,7 +14,7 @@ const QUESTIONS = vm.runInNewContext(fs.readFileSync(file, "utf8") + "\n;QUESTIO
 
 // 級ごとの問題数。問題を増やす・減らすときは、ここを変える（PR の差分で、問題数を変えたことが分かるようにするため）。
 // あわせて reading/index.html と README の「全◯問」「◯級（◯問）」も合わせる（このスクリプトがずれを見つける）。
-const EXPECTED = { "5": 50, "4": 40, "3": 40 };
+const EXPECTED = { "5": 50, "4": 50, "3": 40 };
 // 級ごとの語数の範囲（3文の合計）。reading/index.html の GRADES の説明と合わせる
 const WORDS = { "5": [12, 23], "4": [16, 29], "3": [20, 35] };
 // 正解と誤答の長さの比（正解だけが極端に長い／短いと、読まずに当てられる）
@@ -274,6 +274,7 @@ const ED_ADJ = "tired|excited|interested|surprised|bored|worried|pleased|scared|
 const LEVEL_RULES = [
   { name: "名詞のあとに置く過去分詞（a dog named Pochi など）", grades: ["5", "4"], re: /\b(named|called)\s+[A-Z]/ },
   { name: "現在完了（have＋過去分詞）", grades: ["5", "4"], re: new RegExp("\\b(have|has|haven't|hasn't)\\s+(never\\s+|ever\\s+|just\\s+|already\\s+|not\\s+)?(\\w{3,}ed|" + IRREGULAR_PP + ")\\b", "i") },
+  { name: "関係代名詞を省いた形（the fruit Mika bought など）", grades: ["5", "4"], re: /\b([Tt]he|[Aa]n?)\s+[a-z]+\s+[A-Z][a-z]+(?:'s\s+[a-z]+)?\s+(?:did not\s+|does not\s+)?(?:has|have|had|bought|took|made|takes|likes|wants|uses|gets|[a-z]{2,}ed)\b/ },
   { name: "関係代名詞（who・which・whose）", grades: ["5", "4"], re: /\b[a-z]+\s+(who|which|whose)\s+[a-z]+/i },
   { name: "文の中に入れる疑問文（間接疑問）", grades: ["5", "4"], re: /\b(know|knows|knew|tell|tells|told|ask|asks|asked|wonder|wonders|show|shows|showed|learn|learns|learned|understand|understands)\s+([a-z]+\s+)?(how|what|where|when|why|who|which)\s+(?!to\b)\w+/i },
   { name: "人に〜するように言う・頼む（ask・tell・want 人 to）", grades: ["5", "4"], re: /\b(ask|asks|asked|tell|tells|told|want|wants|wanted)\s+(me|him|her|us|them|you|[A-Z][a-z]+|(?:the|a|an|my|your|his|her|our|their)\s+(?:[a-z]+\s+)?(?:children|child|students|student|friends|friend|brother|sister|mother|father|parents|teacher|teachers|classmates|family|members|people|boy|girl|team|players|visitors|son|daughter))\s+to\b/ },
@@ -289,6 +290,10 @@ const GRAMMAR_LEVEL_TESTS = [
   ["4", "I have read this book.", true],
   ["4", "The old bridge was made of stone.", true],
   ["4", "Rina who lives next door is my friend.", true],
+  ["4", "The fruit Mika bought.", true],
+  ["4", "The dog Tom's friend has.", true],
+  ["4", "Tom's friend's dog.", false],
+  ["4", "On Sunday, Ken played tennis.", false],
   ["4", "The librarian asked her to bring it back.", true],
   ["4", "The teacher asked the children to wait.", true],
   ["4", "My mother told my younger brother to be careful.", true],

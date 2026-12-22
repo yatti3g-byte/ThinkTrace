@@ -1,4 +1,4 @@
-// ThreeStep の問題データ（全130問）
+// ThreeStep の問題データ（全140問）
 //
 // 1問の項目
 //   id           "g5-1" のように「g + 級 + 番号」。一度公開したら変えない（学習記録のキーになる）
@@ -992,7 +992,7 @@ const QUESTIONS = [
     keywords: [{ word: "cooking", meaning: "料理" }, { word: "soup", meaning: "スープ" }]
   },
 
-  // ==================== 英検4級（40問） ====================
+  // ==================== 英検4級（50問） ====================
   {
     id: "g5-41", grade: "5", icon: "⛄", topic: "雪の日・きょうだいの遊び",
     grammar: ["現在進行形", "三人称単数"],
@@ -2208,6 +2208,316 @@ const QUESTIONS = [
     keywords: [{ word: "add", meaning: "加える" }, { word: "slowly", meaning: "ゆっくりと" }]
   },
   // ==================== 英検3級（40問） ====================
+  {
+    id: "g4-41", grade: "4", icon: "🌱", topic: "学校・植物の世話",
+    grammar: ["過去形", "be動詞", "will", "前置詞", "代名詞"],
+    sentences: [
+      "Ken planted some flowers behind his school last week.",
+      "It was very hot yesterday, so the ground became dry.",
+      "He will water the flowers tomorrow morning."
+    ],
+    slashes: [
+      "Ken planted / some flowers / behind his school / last week.",
+      "It was / very hot / yesterday, / so / the ground became dry.",
+      "He will water / the flowers / tomorrow morning."
+    ],
+    translations: [
+      "ケンは先週、学校の裏に花を植えました。",
+      "昨日はとても暑かったので、地面が乾きました。",
+      "彼は明日の朝、その花に水をやるつもりです。"
+    ],
+    question: "When will Ken give water to the flowers?",
+    choices: [
+      "Tomorrow morning.",
+      "Yesterday morning.",
+      "Tomorrow evening."
+    ],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [
+      { word: "planted", meaning: "植えた" },
+      { word: "ground", meaning: "地面" }
+    ]
+  },
+  {
+    id: "g4-42", grade: "4", icon: "🎂", topic: "家族・誕生日の準備",
+    grammar: ["過去形", "be動詞", "不定詞", "前置詞", "代名詞"],
+    sentences: [
+      "Lisa wanted to buy a cake for her brother.",
+      "The cake shop was closed on Monday.",
+      "She went there on Tuesday and bought a chocolate cake."
+    ],
+    slashes: [
+      "Lisa wanted / to buy a cake / for her brother.",
+      "The cake shop / was closed / on Monday.",
+      "She went there / on Tuesday / and bought / a chocolate cake."
+    ],
+    translations: [
+      "リサは弟のためにケーキを買いたいと思いました。",
+      "そのケーキ屋は月曜日に閉まっていました。",
+      "彼女は火曜日にそこへ行き、チョコレートケーキを買いました。"
+    ],
+    question: "Why did Lisa go to the cake shop on Tuesday?",
+    choices: [
+      "To get a cake for her brother.",
+      "To meet her brother at the shop.",
+      "To make a cake with her brother."
+    ],
+    answerIndex: 0,
+    evidence: [0, 2],
+    multiSentence: true,
+    keywords: [
+      { word: "closed", meaning: "閉まっている" },
+      { word: "chocolate", meaning: "チョコレート" }
+    ]
+  },
+  {
+    id: "g4-43", grade: "4", icon: "🐕", topic: "ペット・犬の散歩",
+    grammar: ["現在形", "三人称単数", "比較級", "過去形", "前置詞", "every ～"],
+    sentences: [
+      "Tom walks his dog every morning.",
+      "His dog is older than his friend's dog.",
+      "Yesterday, they walked slowly around the lake near his house."
+    ],
+    slashes: [
+      "Tom walks / his dog / every morning.",
+      "His dog / is older than / his friend's dog.",
+      "Yesterday, / they walked slowly / around the lake / near his house."
+    ],
+    translations: [
+      "トムは毎朝、犬を散歩させます。",
+      "彼の犬は友達の犬より年を取っています。",
+      "昨日、彼らは家の近くの湖の周りをゆっくり歩きました。"
+    ],
+    question: "Which dog is younger?",
+    choices: [
+      "Tom's friend's dog.",
+      "Tom's own dog.",
+      "A dog at the lake."
+    ],
+    answerIndex: 0,
+    evidence: [1],
+    keywords: [
+      { word: "slowly", meaning: "ゆっくりと" },
+      { word: "lake", meaning: "湖" }
+    ]
+  },
+  {
+    id: "g4-44", grade: "4", icon: "☔", topic: "天気・雨の日の予定",
+    grammar: ["be going to", "過去形", "will", "前置詞", "代名詞"],
+    sentences: [
+      "Yuna was going to play tennis outside.",
+      "But it started to rain in the afternoon.",
+      "She will practice tennis inside the sports center instead."
+    ],
+    slashes: [
+      "Yuna was going to play / tennis / outside.",
+      "But it started to rain / in the afternoon.",
+      "She will practice / tennis / inside the sports center / instead."
+    ],
+    translations: [
+      "ユナは外でテニスをする予定でした。",
+      "しかし、午後に雨が降り始めました。",
+      "彼女は代わりにスポーツセンターの中でテニスを練習するつもりです。"
+    ],
+    question: "Where will Yuna practice tennis?",
+    choices: [
+      "In a building for sports.",
+      "On a court outside.",
+      "In her school classroom."
+    ],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [
+      { word: "instead", meaning: "代わりに" }
+    ]
+  },
+  {
+    id: "g4-45", grade: "4", icon: "🍎", topic: "買い物・果物の値段",
+    grammar: ["過去形", "比較級", "be動詞", "前置詞", "代名詞"],
+    sentences: [
+      "Mika visited a fruit store with her mother.",
+      "The apples were cheaper than the oranges.",
+      "She bought five apples and took them home."
+    ],
+    slashes: [
+      "Mika visited / a fruit store / with her mother.",
+      "The apples / were cheaper than / the oranges.",
+      "She bought / five apples / and took them home."
+    ],
+    translations: [
+      "ミカは母親と果物屋を訪れました。",
+      "リンゴはオレンジより安かったです。",
+      "彼女はリンゴを5個買い、家に持ち帰りました。"
+    ],
+    question: "Which fruit was less expensive?",
+    choices: [
+      "The apples.",
+      "The oranges.",
+      "The bananas."
+    ],
+    answerIndex: 0,
+    evidence: [1],
+    keywords: [
+      { word: "cheaper", meaning: "より安い" },
+      { word: "fruit", meaning: "果物" }
+    ]
+  },
+  {
+    id: "g4-46", grade: "4", icon: "📷", topic: "旅行・写真撮影",
+    grammar: ["過去形", "最上級", "be動詞", "前置詞", "代名詞"],
+    sentences: [
+      "Leo visited a small island with his family.",
+      "He took many pictures of the beautiful beach.",
+      "The sunset was the best part of his trip."
+    ],
+    slashes: [
+      "Leo visited / a small island / with his family.",
+      "He took / many pictures / of the beautiful beach.",
+      "The sunset / was the best part / of his trip."
+    ],
+    translations: [
+      "レオは家族と小さな島を訪れました。",
+      "彼は美しい浜辺の写真をたくさん撮りました。",
+      "夕日が彼の旅行で一番よかったことでした。"
+    ],
+    question: "What did Leo like most about his trip?",
+    choices: [
+      "Watching the evening sun.",
+      "Taking pictures of the beach.",
+      "Visiting the island with family."
+    ],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [
+      { word: "island", meaning: "島" },
+      { word: "sunset", meaning: "夕日" }
+    ]
+  },
+  {
+    id: "g4-47", grade: "4", icon: "🎹", topic: "音楽・ピアノの練習",
+    grammar: ["現在形", "三人称単数", "過去形", "will", "前置詞", "every day"],
+    sentences: [
+      "Anna practices the piano for thirty minutes every day.",
+      "Last night, she learned a new song.",
+      "She will play it for her family on Sunday."
+    ],
+    slashes: [
+      "Anna practices / the piano / for thirty minutes / every day.",
+      "Last night, / she learned / a new song.",
+      "She will play it / for her family / on Sunday."
+    ],
+    translations: [
+      "アンナは毎日30分ピアノを練習します。",
+      "昨夜、彼女は新しい曲を覚えました。",
+      "彼女は日曜日に家族のためにその曲を演奏するつもりです。"
+    ],
+    question: "Who will listen to Anna's new song on Sunday?",
+    choices: [
+      "People in her family.",
+      "Students in her class.",
+      "Friends from her school."
+    ],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [
+      { word: "practice", meaning: "練習する" },
+      { word: "learn", meaning: "覚える、習う" }
+    ]
+  },
+  {
+    id: "g4-48", grade: "4", icon: "🚲", topic: "自転車・安全な通学",
+    grammar: ["現在形", "三人称単数", "must", "when", "頻度副詞", "every ～"],
+    sentences: [
+      "Ben rides his bicycle to school every morning.",
+      "He must stop when the traffic light is red.",
+      "He always wears a helmet on his way."
+    ],
+    slashes: [
+      "Ben rides / his bicycle / to school / every morning.",
+      "He must stop / when / the traffic light is red.",
+      "He always wears / a helmet / on his way."
+    ],
+    translations: [
+      "ベンは毎朝、自転車で学校へ行きます。",
+      "信号が赤のとき、彼は止まらなければなりません。",
+      "彼は道中、いつもヘルメットをかぶります。"
+    ],
+    question: "When does Ben have to stop his bicycle?",
+    choices: [
+      "When the light shows red.",
+      "When the light shows green.",
+      "When he gets to school."
+    ],
+    answerIndex: 0,
+    evidence: [1],
+    keywords: [
+      { word: "traffic light", meaning: "信号機" },
+      { word: "helmet", meaning: "ヘルメット" }
+    ]
+  },
+  {
+    id: "g4-49", grade: "4", icon: "🍪", topic: "料理・クッキー作り",
+    grammar: ["過去形", "be動詞", "前置詞", "代名詞"],
+    sentences: [
+      "Sara made some cookies in the kitchen yesterday.",
+      "She used butter, sugar, and flour.",
+      "Her father ate two cookies and said they were delicious."
+    ],
+    slashes: [
+      "Sara made / some cookies / in the kitchen / yesterday.",
+      "She used / butter, sugar, and flour.",
+      "Her father ate / two cookies / and said / they were delicious."
+    ],
+    translations: [
+      "サラは昨日、台所でクッキーを作りました。",
+      "彼女はバター、砂糖、小麦粉を使いました。",
+      "彼女の父親はクッキーを2枚食べ、おいしいと言いました。"
+    ],
+    question: "How many cookies did Sara's father eat?",
+    choices: [
+      "Two pieces.",
+      "Three pieces.",
+      "Four pieces."
+    ],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [
+      { word: "flour", meaning: "小麦粉" },
+      { word: "delicious", meaning: "おいしい" }
+    ]
+  },
+  {
+    id: "g4-50", grade: "4", icon: "✉️", topic: "友達・手紙のやり取り",
+    grammar: ["現在形", "三人称単数", "過去形", "will", "前置詞", "代名詞"],
+    sentences: [
+      "Riku has a friend in another city.",
+      "He received a letter from her last Friday.",
+      "He will write a reply after dinner tonight."
+    ],
+    slashes: [
+      "Riku has / a friend / in another city.",
+      "He received / a letter / from her / last Friday.",
+      "He will write / a reply / after dinner / tonight."
+    ],
+    translations: [
+      "リクには別の町に友達がいます。",
+      "彼は先週の金曜日に彼女から手紙を受け取りました。",
+      "彼は今夜、夕食後に返事を書くつもりです。"
+    ],
+    question: "What will Riku do after dinner?",
+    choices: [
+      "Send his friend a written answer.",
+      "Read a new letter from his friend.",
+      "Visit his friend in another city."
+    ],
+    answerIndex: 0,
+    evidence: [2],
+    keywords: [
+      { word: "received", meaning: "受け取った" },
+      { word: "reply", meaning: "返事" }
+    ]
+  },
   {
     id: "g3-1", grade: "3", icon: "💡", topic: "仕事への情熱・信念",
     grammar: ["関係代名詞who", "if", "will"],

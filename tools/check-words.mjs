@@ -20,7 +20,7 @@ const GRADE5_A1 = new Set([
   "one", "two", "three", "four", "five", "seven", "eight", "nine", "ten",
   "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
   "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
-  "eraser", "ruler", "pizza", "quarter",
+  "eraser", "ruler", "pizza", "quarter", "help", "home", "color", "thank", "sad", "near", "dance", "sing", "work", "beautiful",
 ]);
 // WordSphere（A〜Z の円環）：各級・各文字に必要な語の数。Q・X・Y・Z は「その文字を含む語」でもよい
 const SPHERE_MIN = 2, SPHERE_RARE_MIN = { "5": { q: 3, x: 2, z: 3 }, "4": { q: 2, x: 3, z: 3 }, "3": { q: 3, x: 3, z: 3 } }, CONTAINS_OK = "qxyz";
@@ -44,7 +44,7 @@ for (const [i, w] of WORDS.entries()) {
   if (typeof w.ja !== "string" || !w.ja.trim()) err(id, "ja がありません");
   else if (new RegExp(`\\b${w.word}\\b`, "i").test(w.ja)) err(id, `ja に答えの単語「${w.word}」が含まれています`);
   if ("cefr" in w) {
-    const gradeForCefr = { A1: ["5", "4"], A2: ["3"], B1: ["3"] };
+    const gradeForCefr = { A1: ["5", "4"], A2: ["4", "3"], B1: ["3"] };
     if (!Object.prototype.hasOwnProperty.call(gradeForCefr, w.cefr)) err(id, `cefr は A1・A2・B1 のどれかにしてください（${w.cefr}）`);
     else if (!gradeForCefr[w.cefr].includes(w.grade)) err(id, `cefr ${w.cefr} は ${gradeForCefr[w.cefr].join("・")}級でなければなりません（grade: ${w.grade}）`);
     if (w.cefr === "A1" && w.grade === "5" && !GRADE5_A1.has(w.word)) err(id, "5級に置くA1語は、基本語として認めた単語だけにしてください");

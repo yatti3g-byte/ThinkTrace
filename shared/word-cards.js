@@ -104,6 +104,24 @@
   const TABS = [["all", "すべて"], ["review", "要復習"], ["5", "5級"], ["4", "4級"], ["3", "3級"]];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const display = w => (w.proper ? w.word[0].toUpperCase() + w.word.slice(1) : w.word);
+  // 派生語の法則は、単語と from から表示時に決める。辞書データには説明を重ねて持たない。
+  const SUFFIX_RULES = [
+    ["-ical", "〜に関する"], ["-able", "〜できる"], ["-ible", "〜できる"],
+    ["-ful", "〜に満ちた"], ["-less", "〜がない"], ["-ness", "状態・性質"],
+    ["-ment", "結果・行為"], ["-tion", "行為・結果"], ["-sion", "行為・結果"],
+    ["-ity", "性質"], ["-er", "人"], ["-or", "人"], ["-ist", "人"], ["-ian", "人"],
+    ["-al", "〜に関する"], ["-ous", "〜の性質がある"], ["-ive", "〜する性質がある"],
+    ["-ence", "状態"], ["-ance", "状態"], ["-ly", "〜に（ようすを表す）"], ["-y", "〜のような"],
+  ];
+  const PREFIX_RULES = [["un-", "反対の意味"], ["dis-", "反対の意味"], ["im-", "反対の意味"], ["in-", "反対の意味"]];
+  const NO_RULE = ["safety", "friendly"];
+  function derivationRule(word, from) {
+    if (!from || NO_RULE.includes(word)) return "";
+    const prefix = PREFIX_RULES.find(([p]) => word.startsWith(p.slice(0, -1)) && word.slice(p.length - 1) === from);
+    if (prefix) return prefix[0] + "：" + prefix[1];
+    const suffix = SUFFIX_RULES.find(([s]) => word.endsWith(s.slice(1)));
+    return suffix ? suffix[0] + "：" + suffix[1] : "";
+  }
   const starHtml = n => `<span class="wc-stars" aria-label="★${n}">${"★".repeat(n)}<span class="off">${"★".repeat(MAX_STARS - n)}</span></span>`;
 
   function mount({ button } = {}) {
@@ -184,7 +202,7 @@
       }
       listEl.innerHTML = list.length ? list.map(([w, e]) => {
         const info = byWord.get(w), n = api.stars(e);
-        return `<button class="wc-item" data-wc-say="${esc(w)}" aria-label="${esc(display(info))}（${esc(info.ja)}）を読み上げる"><div><div class="wc-meta"><b lang="en">${esc(display(info))}</b>${starHtml(n)}<span class="wc-g">${info.grade}級</span>${e.review ? '<span class="wc-rev">要復習</span>' : ""}</div><p>${esc(info.pos)}・${esc(info.ja)}${info.from ? ` <small class="wc-from">（${esc(info.from)} から）</small>` : ""}</p></div><span class="wc-sp" aria-hidden="true">🔈</span></button>`;
+        return `<button class="wc-item" data-wc-say="${esc(w)}" aria-label="${esc(display(info))}（${esc(info.ja)}）を読み上げる"><div><div class="wc-meta"><b lang="en">${esc(display(info))}</b>${starHtml(n)}<span class="wc-g">${info.grade}級</span>${e.review ? '<span class="wc-rev">要復習</span>' : ""}</div><p>${esc(info.pos)}・${esc(info.ja)}${info.from ? ` <small class="wc-from">（${esc(info.from)} から${derivationRule(w, info.from) ? `・${esc(derivationRule(w, info.from))}` : ""}）</small>` : ""}</p></div><span class="wc-sp" aria-hidden="true">🔈</span></button>`;
       }).join("") : `<p class="wc-empty">${tab === "review" ? "要復習の単語はありません。" : "まだカードがありません。単語のゲームで正解すると、ここにカードが集まります。"}</p>`;
       dlg.querySelector("#wcNote").textContent = reviewSession ? "意味を見て英語を入力します。まちがえた単語は、もう一度「要復習」に残ります。" : `カードになった単語は${cards.length}語です。単語を押すと発音が聞けます。`;
     }

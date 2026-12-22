@@ -1134,7 +1134,7 @@ const QUESTIONS = [
       "のちに、私は動画配信サービスを始めました。"
     ],
     question: "Why did the speaker start a streaming service?",
-    choices: ["Movies gave the speaker business ideas.", "The speaker did not like movies.", "The speaker’s friends liked movies."],
+    choices: ["Movies gave the speaker business ideas.", "The speaker did not like movies.", "The speaker's friends liked movies."],
     answerIndex: 0,
     evidence: [0, 1, 2],
     multiSentence: true,

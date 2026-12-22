@@ -114,8 +114,9 @@
     ["-ence", "状態"], ["-ance", "状態"], ["-ly", "〜に（ようすを表す）"], ["-y", "〜のような"],
   ];
   const PREFIX_RULES = [["un-", "反対の意味"], ["dis-", "反対の意味"], ["im-", "反対の意味"], ["in-", "反対の意味"]];
+  const NO_RULE = ["safety", "friendly"];
   function derivationRule(word, from) {
-    if (!from) return "";
+    if (!from || NO_RULE.includes(word)) return "";
     const prefix = PREFIX_RULES.find(([p]) => word.startsWith(p.slice(0, -1)) && word.slice(p.length - 1) === from);
     if (prefix) return prefix[0] + "：" + prefix[1];
     const suffix = SUFFIX_RULES.find(([s]) => word.endsWith(s.slice(1)));

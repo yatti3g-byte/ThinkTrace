@@ -1238,6 +1238,11 @@ for (const app of APPS) {
     "単語カード：まちがえたときも要復習が続き、次の単語ボタンにフォーカスする");
   await page.click("#wcDlg [data-wc-stop]"); await page.waitForTimeout(100);
   ok(await page.locator("#wcDlg .wc-item").count() === 3, "単語カード：復習をやめても要復習一覧にもどれる");
+  await page.evaluate(() => WordCards.record({ word: "teacher", result: "ok", app: "groupbundle" }));
+  await page.click('#wcDlg [data-wc-tab="all"]'); await page.waitForTimeout(100);
+  ok((await page.locator('#wcDlg .wc-item[data-wc-say="teacher"] p').textContent()).includes("（teach から）"),
+    "単語カード：from がある単語は、意味のあとにもとの単語を表示する");
+  await page.click('#wcDlg [data-wc-tab="review"]'); await page.waitForTimeout(100);
   const extraReview = await page.evaluate(exclude => WORDS.map(x => x.word).filter(w => !exclude.includes(w)).slice(0, 8), [w1, w2, w3, "sea"]);
   await page.evaluate(words => words.forEach(word => WordCards.record({ word, result: "miss", app: "wordsphere" })), extraReview);
   await page.waitForTimeout(100);

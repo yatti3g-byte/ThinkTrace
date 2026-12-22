@@ -81,7 +81,7 @@
   .wc-list{display:grid;gap:6px}
   .wc-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line,#e4e9f1);background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;font-family:inherit;color:var(--ink,#172238)}
   .wc-item:hover{border-color:#9db4ef}.wc-item div{flex:1;min-width:0}
-  .wc-item b{font-family:Georgia,serif;font-size:16px}.wc-item p{margin:1px 0 0;font-size:12px;color:#45536b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wc-item b{font-family:Georgia,serif;font-size:16px}.wc-item p{margin:1px 0 0;font-size:12px;color:#45536b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wc-from{font-size:10px;color:#7b8799;margin-left:4px}
   .wc-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wc-g{font-size:10px;font-weight:800;color:var(--blue,#315fce)}
   .wc-stars{color:#d69a35;letter-spacing:1px;font-size:12px;white-space:nowrap}.wc-stars .off{color:#d5dbe6}
   .wc-rev{font-size:10px;font-weight:800;color:var(--amber,#a86a13);background:var(--amberbg,#fff4df);border-radius:99px;padding:2px 7px}
@@ -184,7 +184,7 @@
       }
       listEl.innerHTML = list.length ? list.map(([w, e]) => {
         const info = byWord.get(w), n = api.stars(e);
-        return `<button class="wc-item" data-wc-say="${esc(w)}" aria-label="${esc(display(info))}（${esc(info.ja)}）を読み上げる"><div><div class="wc-meta"><b lang="en">${esc(display(info))}</b>${starHtml(n)}<span class="wc-g">${info.grade}級</span>${e.review ? '<span class="wc-rev">要復習</span>' : ""}</div><p>${esc(info.pos)}・${esc(info.ja)}</p></div><span class="wc-sp" aria-hidden="true">🔈</span></button>`;
+        return `<button class="wc-item" data-wc-say="${esc(w)}" aria-label="${esc(display(info))}（${esc(info.ja)}）を読み上げる"><div><div class="wc-meta"><b lang="en">${esc(display(info))}</b>${starHtml(n)}<span class="wc-g">${info.grade}級</span>${e.review ? '<span class="wc-rev">要復習</span>' : ""}</div><p>${esc(info.pos)}・${esc(info.ja)}${info.from ? ` <small class="wc-from">（${esc(info.from)} から）</small>` : ""}</p></div><span class="wc-sp" aria-hidden="true">🔈</span></button>`;
       }).join("") : `<p class="wc-empty">${tab === "review" ? "要復習の単語はありません。" : "まだカードがありません。単語のゲームで正解すると、ここにカードが集まります。"}</p>`;
       dlg.querySelector("#wcNote").textContent = reviewSession ? "意味を見て英語を入力します。まちがえた単語は、もう一度「要復習」に残ります。" : `カードになった単語は${cards.length}語です。単語を押すと発音が聞けます。`;
     }

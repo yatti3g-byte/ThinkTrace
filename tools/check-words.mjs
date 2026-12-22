@@ -50,9 +50,18 @@ for (const [i, w] of WORDS.entries()) {
     if (w.cefr === "A1" && w.grade === "5" && !GRADE5_A1.has(w.word)) err(id, "5級に置くA1語は、基本語として認めた単語だけにしてください");
   }
   if ("proper" in w && w.proper !== true) err(id, "proper は true か、書かないかのどちらかにしてください");
-  for (const k of Object.keys(w)) if (!["word", "grade", "pos", "ja", "proper", "cefr"].includes(k)) err(id, `知らない項目です: ${k}`);
+  if ("from" in w && (typeof w.from !== "string" || !/^[a-z]+$/.test(w.from))) err(id, "from はもとの単語の小文字のつづりで書いてください");
+  for (const k of Object.keys(w)) if (!["word", "grade", "pos", "ja", "proper", "cefr", "from"].includes(k)) err(id, `知らない項目です: ${k}`);
 }
 
+const wordSet = new Set(WORDS.filter(w => w && typeof w.word === "string").map(w => w.word));
+for (const w of WORDS) {
+  if (!w || !("from" in w)) continue;
+  const id = w.word || "(単語)";
+  if (w.from === w.word) err(id, "from が自分自身を指しています");
+  if (typeof w.from === "string" && w.from.toLowerCase() === w.word.toLowerCase()) err(id, "from のつづりが元の単語と同じです");
+  if (!wordSet.has(w.from)) err(id, `from の単語「${w.from}」が共通の単語リストにありません`);
+}
 for (const g of GRADES) {
   const ws = WORDS.filter(w => w && w.grade === g);
   // ---- WordSphere：A〜Z の各文字に語があるか ----

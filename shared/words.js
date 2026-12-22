@@ -1,4 +1,4 @@
-// StudyDesk 共通の単語リスト（全765語）
+// StudyDesk 共通の単語リスト（全766語）
 // WordSphere・WordNexus・GroupBundle・SquareKnot が使う単語リスト。級と訳はここだけで決める。
 // ja には答えの単語を書かない。区別しにくい語は、空らん（___）つきの短い英語の例文を添える。
 //
@@ -28,7 +28,7 @@ const WORDS = [
   { word: "baseball", grade: "5", pos: "名詞", ja: "野球" },
   { word: "be", grade: "5", pos: "動詞", ja: "（will・can のあとで）〜である、いる：I will ___ ten.", cefr: "A1" },
   { word: "bear", grade: "5", pos: "名詞", ja: "クマ" },
-  { word: "beautiful", grade: "5", pos: "形容詞", ja: "美しい", cefr: "A1" },
+  { word: "beautiful", grade: "5", pos: "形容詞", ja: "美しい", cefr: "A1", from: "beauty" },
   { word: "bird", grade: "5", pos: "名詞", ja: "鳥" },
   { word: "black", grade: "5", pos: "形容詞・名詞", ja: "黒い、黒" },
   { word: "blue", grade: "5", pos: "形容詞・名詞", ja: "青い、青" },
@@ -253,7 +253,7 @@ const WORDS = [
   { word: "zero", grade: "5", pos: "数詞", ja: "数字の「0」" },
   { word: "zoo", grade: "5", pos: "名詞", ja: "動物園" },
 
-  // ==================== 英検4級（227語） ====================
+  // ==================== 英検4級（230語） ====================
   { word: "actor", grade: "4", pos: "名詞", ja: "俳優", from: "act", cefr: "A2" },
   { word: "address", grade: "4", pos: "名詞・動詞", ja: "住所、話しかける", cefr: "A1" },
   { word: "airport", grade: "4", pos: "名詞", ja: "空港" },
@@ -485,7 +485,7 @@ const WORDS = [
   { word: "happily", grade: "4", pos: "副詞", ja: "幸せに", from: "happy", cefr: "A1" },
   { word: "kindly", grade: "4", pos: "副詞", ja: "親切に", from: "kind" },
   { word: "musical", grade: "4", pos: "形容詞", ja: "音楽の", from: "music" },
-  // ==================== 英検3級（298語） ====================
+  // ==================== 英検3級（296語） ====================
   { word: "able", grade: "3", pos: "形容詞", ja: "〜できる", cefr: "A2" },
   { word: "achievement", grade: "3", pos: "名詞", ja: "達成、成果", from: "achieve", cefr: "A2" },
   { word: "act", grade: "3", pos: "動詞・名詞", ja: "行動する、行動", cefr: "A2" },

@@ -268,7 +268,6 @@ for (const g of ["5", "4", "3"]) {
 // 3級は制限しない。5級は4級の文法（過去形・未来・比較・must など）も使わない。
 // 足すときは GRAMMAR_LEVEL_TESTS に、止めたい文と止めたくない文の例を足す。
 // 現在完了・受け身でよく使う不規則な過去分詞。read は have / has / be の後だけで判定する。
-// 現在完了・受け身でよく使う不規則な過去分詞。read は have / has / be の後だけで判定する。
 const IRREGULAR_PP = "been|done|seen|gone|eaten|written|taken|given|known|found|told|heard|lost|met|bought|brought|built|caught|kept|sent|spent|taught|thought|won|begun|broken|chosen|driven|forgotten|grown|spoken|stolen|worn|flown|drawn|sung|swum|become|read|made|said|had|paid|left|stood|understood|held|run";
 // 「be＋〜ed」でも、気持ちやようすを表す形容詞は受け身に数えない
 const ED_ADJ = "tired|excited|interested|surprised|bored|worried|pleased|scared|married|closed|crowded|confused|disappointed|amazed|satisfied|relaxed|shocked|surprised|finished|named|called";

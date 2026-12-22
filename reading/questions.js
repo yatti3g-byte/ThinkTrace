@@ -3756,7 +3756,7 @@ const QUESTIONS = [
     ],
     question: "Where were twenty trees planted?",
     choices: [
-      "Near a hospital.",
+      "Close to a place for sick people.",
       "Beside a building for students.",
       "Behind a store selling plants."
     ],

@@ -2257,15 +2257,14 @@ const QUESTIONS = [
       "そのケーキ屋は月曜日に閉まっていました。",
       "彼女は火曜日にそこへ行き、チョコレートケーキを買いました。"
     ],
-    question: "Why did Lisa go to the cake shop on Tuesday?",
+    question: "Why did Lisa want to buy a cake?",
     choices: [
       "To get a cake for her brother.",
       "To meet her brother at the shop.",
       "To make a cake with her brother."
     ],
     answerIndex: 0,
-    evidence: [0, 2],
-    multiSentence: true,
+    evidence: [0],
     keywords: [
       { word: "closed", meaning: "閉まっている" },
       { word: "chocolate", meaning: "チョコレート" }
@@ -2476,9 +2475,9 @@ const QUESTIONS = [
     ],
     question: "How many cookies did Sara's father eat?",
     choices: [
-      "Two pieces.",
-      "Three pieces.",
-      "Four pieces."
+      "Two cookies.",
+      "Three cookies.",
+      "Four cookies."
     ],
     answerIndex: 0,
     evidence: [2],
@@ -2507,7 +2506,7 @@ const QUESTIONS = [
     ],
     question: "What will Riku do after dinner?",
     choices: [
-      "Send his friend a written answer.",
+      "Write a letter back to his friend.",
       "Read a new letter from his friend.",
       "Visit his friend in another city."
     ],

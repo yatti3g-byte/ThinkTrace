@@ -20,7 +20,7 @@ const GRADE5_A1 = new Set([
   "one", "two", "three", "four", "five", "seven", "eight", "nine", "ten",
   "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
   "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
-  "eraser", "ruler", "pizza", "quarter",
+  "eraser", "ruler", "pizza", "quarter", "help", "home", "color", "thank", "sad", "near", "dance", "sing", "work", "beautiful",
 ]);
 // WordSphere（A〜Z の円環）：各級・各文字に必要な語の数。Q・X・Y・Z は「その文字を含む語」でもよい
 const SPHERE_MIN = 2, SPHERE_RARE_MIN = { "5": { q: 3, x: 2, z: 3 }, "4": { q: 2, x: 3, z: 3 }, "3": { q: 3, x: 3, z: 3 } }, CONTAINS_OK = "qxyz";

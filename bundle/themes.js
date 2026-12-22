@@ -33,7 +33,7 @@ const BUNDLE = (function () {
     { id: "daytime", name: "1日の時間帯", core: ["morning", "evening", "night", "day"], maybe: ["today", "yesterday", "time", "week", "breakfast", "lunch", "dinner", "moment", "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"] , rate: 1},
     { id: "weather", name: "天気", core: ["rain", "snow", "wind", "sunny", "cloudy", "rainy"], maybe: ["sun", "sky", "cold", "hot", "warm", "weather", "heat", "windy", "snowy"] , rate: 1},
     { id: "play", name: "play のあとに来ることば（〜をする・〜をひく）", core: ["baseball", "soccer", "tennis", "guitar", "piano", "violin"], maybe: ["game", "music", "sport", "puzzle", "pianist", "musician"] , rate: 1},
-    { id: "subject", name: "学校の教科", core: ["english", "science", "history", "music"], maybe: ["subject", "language", "cultural", "musical"] , rate: 1},
+    { id: "subject", name: "学校の教科", core: ["english", "science", "history", "music"], maybe: ["subject", "language", "cultural", "musical", "musician"] , rate: 1},
     { id: "house", name: "家の部分", core: ["door", "window", "kitchen", "room"], maybe: ["house", "garden", "table", "chair", "desk", "corner", "gardener"] , rate: 1},
     { id: "place", name: "町にある場所（建物・しせつ）", core: ["library", "hospital", "museum", "station", "airport", "restaurant", "theater", "office", "school", "zoo", "market", "store"], maybe: ["park", "shop", "college", "bridge", "house", "garden", "beach", "city", "town", "village", "country", "place", "room", "kitchen", "neighborhood", "gardener"] , rate: 1},
     { id: "nature", name: "自然の地形（山・川・海など）", core: ["mountain", "river", "ocean", "forest", "island", "beach"], maybe: ["nature", "tree", "park", "garden", "sky", "environment"] , rate: 0.5},

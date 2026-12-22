@@ -268,16 +268,17 @@ for (const g of ["5", "4", "3"]) {
 // 3級は制限しない。5級は4級の文法（過去形・未来・比較・must など）も使わない。
 // 足すときは GRAMMAR_LEVEL_TESTS に、止めたい文と止めたくない文の例を足す。
 // 現在完了・受け身でよく使う不規則な過去分詞。read は have / has / be の後だけで判定する。
+// 現在完了・受け身でよく使う不規則な過去分詞。read は have / has / be の後だけで判定する。
 const IRREGULAR_PP = "been|done|seen|gone|eaten|written|taken|given|known|found|told|heard|lost|met|bought|brought|built|caught|kept|sent|spent|taught|thought|won|begun|broken|chosen|driven|forgotten|grown|spoken|stolen|worn|flown|drawn|sung|swum|become|read|made|said|had|paid|left|stood|understood|held|run";
 // 「be＋〜ed」でも、気持ちやようすを表す形容詞は受け身に数えない
 const ED_ADJ = "tired|excited|interested|surprised|bored|worried|pleased|scared|married|closed|crowded|confused|disappointed|amazed|satisfied|relaxed|shocked|surprised|finished|named|called";
 const LEVEL_RULES = [
   { name: "名詞のあとに置く過去分詞（a dog named Pochi など）", grades: ["5", "4"], re: /\b(named|called)\s+[A-Z]/ },
-  { name: "現在完了（have＋過去分詞）", grades: ["5", "4"], re: new RegExp(\`\\\\b(have|has|haven't|hasn't)\\\\s+(never\\\\s+|ever\\\\s+|just\\\\s+|already\\\\s+|not\\\\s+)?(\\\\w{3,}ed|\${IRREGULAR_PP})\\\\b\`, "i") },
+  { name: "現在完了（have＋過去分詞）", grades: ["5", "4"], re: new RegExp("\\b(have|has|haven't|hasn't)\\s+(never\\s+|ever\\s+|just\\s+|already\\s+|not\\s+)?(\\w{3,}ed|" + IRREGULAR_PP + ")\\b", "i") },
   { name: "関係代名詞（who・which・whose）", grades: ["5", "4"], re: /\b[a-z]+\s+(who|which|whose)\s+[a-z]+/i },
   { name: "文の中に入れる疑問文（間接疑問）", grades: ["5", "4"], re: /\b(know|knows|knew|tell|tells|told|ask|asks|asked|wonder|wonders|show|shows|showed|learn|learns|learned|understand|understands)\s+([a-z]+\s+)?(how|what|where|when|why|who|which)\s+(?!to\b)\w+/i },
   { name: "人に〜するように言う・頼む（ask・tell・want 人 to）", grades: ["5", "4"], re: /\b(ask|asks|asked|tell|tells|told|want|wants|wanted)\s+(me|him|her|us|them|you|[A-Z][a-z]+|(?:the|a|an|my|your|his|her|our|their)\s+[a-z]+(?:\s+[a-z]+)?)\s+to\b/ },
-  { name: "受け身（be＋過去分詞）", grades: ["5", "4"], re: new RegExp(\`\\\\b(is|are|was|were|be|been|being)\\\\s+(?!(?:\${ED_ADJ})\\\\b)(\\\\w{3,}ed|\${IRREGULAR_PP})\\\\b\`, "i") },
+  { name: "受け身（be＋過去分詞）", grades: ["5", "4"], re: new RegExp("\\b(is|are|was|were|be|been|being)\\s+(?!(?:" + ED_ADJ + ")\\b)(\\w{3,}ed|" + IRREGULAR_PP + ")\\b", "i") },
   { name: "過去形", grades: ["5"], re: /\b(was|were|did|didn't|went|came|saw|got|had|made|took|ate|bought|gave|said|told|met|felt|wanted|liked|played|visited|watched|started|lived|loved|helped|walked|studied|tried|stayed|enjoyed|cleaned|finished|opened|looked|talked|used|decided|moved|cooked|showed|worked|found|wrote|ran|drank|slept|woke|broke|drove|rode|swam|sang|sat|stood|left|kept|taught|thought|paid|sent|spent|built|caught|held|understood)\b/i },
   { name: "未来（will・be going to）", grades: ["5"], re: /\b(will|won't|going to)\b|'ll\b/i },
   { name: "比較級・最上級", grades: ["5"], re: /\b(\w+er than|more \w+ than|the \w+est|the most)\b/i },

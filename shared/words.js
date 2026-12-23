@@ -335,7 +335,7 @@ const WORDS = [
   { word: "around", grade: "5", pos: "前置詞・副詞", ja: "〜のまわりに、あちこちに", cefr: "A1" },
   { word: "away", grade: "5", pos: "副詞", ja: "離れて、向こうへ", cefr: "A1" },
   { word: "first", grade: "5", pos: "形容詞・副詞", ja: "最初の、最初に", cefr: "A1" },
-  { word: "last", grade: "5", pos: "形容詞・副詞", ja: "最後の、続く", cefr: "A1" },
+  { word: "last", grade: "5", pos: "形容詞・副詞", ja: "最後の、最後に", cefr: "A1" },
   { word: "please", grade: "5", pos: "副詞", ja: "どうぞ、どうか", cefr: "A1" },
   { word: "funny", grade: "5", pos: "形容詞", ja: "おもしろい、おかしな", cefr: "A1" },
   { word: "pick", grade: "5", pos: "動詞", ja: "選ぶ、つみ取る", cefr: "A1" },

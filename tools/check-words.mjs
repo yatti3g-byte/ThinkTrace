@@ -27,6 +27,8 @@ const GRADE5_A1 = new Set([
   "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
   // その他
   "eraser", "ruler", "pizza", "quarter", "help", "home", "color", "thank", "sad", "near", "dance", "sing", "work", "beautiful",
+  // 基本の機能語・動詞など（ThreeStep の英文に出てくる5級の語）
+  "after", "before", "because", "every", "each", "other", "think", "ask", "get", "say", "sit", "try", "wait", "again", "around", "away", "first", "last", "please", "funny", "pick", "ride", "move", "classroom", "classmate", "panda", "pancake", "snowman", "road", "heart", "lot",
   // ThreeStep の英文に出てくる基本語（64語）
   "afternoon", "air", "art", "back", "bad", "ball", "basketball", "big", "body", "buy", "carrot", "cloud", "cook", "cool", "dad", "far",
   "feel", "field", "find", "fly", "food", "fun", "grandfather", "grandmother", "grow", "gym", "hard", "homework", "kid", "light", "little", "live",
@@ -118,7 +120,7 @@ for (const g of GRADES) {
     if (typeof t.name !== "string" || !t.name.trim()) err(id, "name がありません");
     if (t.test) { if (t.core || t.maybe || t.pairs) err(id, "つづりのなかま（test）には core・maybe・pairs を書きません"); continue; }
     if (t.pairs) {
-      if (t.id === "synonyms" && Array.isArray(t.pairs) && t.pairs.length !== 9) err(id, "似た意味の名詞は9組にしてください");
+      if (t.id === "synonyms" && Array.isArray(t.pairs) && t.pairs.length !== 10) err(id, "似た意味の名詞は10組にしてください");
       if (t.core || !Array.isArray(t.pairs) || t.pairs.length < 2 || t.pairs.some(p => !Array.isArray(p) || p.length !== 2 || p[0] === p[1])) err(id, "pairs は重ならない2語組を2組以上書いてください");
       const pairWords = (t.pairs || []).flat();
       if (new Set(pairWords).size !== pairWords.length) err(id, "pairs の単語は重ねて使わないでください");

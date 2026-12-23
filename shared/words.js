@@ -1,4 +1,4 @@
-// StudyDesk 共通の単語リスト（全888語）
+// StudyDesk 共通の単語リスト（全966語）
 // WordSphere・WordNexus・GroupBundle・SquareKnot が使う単語リスト。級と訳はここだけで決める。
 // ja には答えの単語を書かない。区別しにくい語は、空らん（___）つきの短い英語の例文を添える。
 //
@@ -11,7 +11,7 @@
 //
 // 変更したら、リポジトリのルートで node tools/check-words.mjs を実行して確認する。
 const WORDS = [
-  // ==================== 英検5級（304語） ====================
+  // ==================== 英検5級（335語） ====================
   { word: "afternoon", grade: "5", pos: "名詞", ja: "午後", cefr: "A1" },
   { word: "air", grade: "5", pos: "名詞", ja: "空気", cefr: "A1" },
   { word: "always", grade: "5", pos: "副詞", ja: "いつも" },
@@ -317,6 +317,39 @@ const WORDS = [
   { word: "zero", grade: "5", pos: "数詞", ja: "数字の「0」" },
   { word: "zoo", grade: "5", pos: "名詞", ja: "動物園" },
 
+  // ThreeStep の英文に出てくる基本語（31語）
+  { word: "after", grade: "5", pos: "前置詞・接続詞", ja: "〜のあとに、〜のあとで", cefr: "A1" },
+  { word: "before", grade: "5", pos: "前置詞・接続詞", ja: "〜の前に、〜する前に", cefr: "A1" },
+  { word: "because", grade: "5", pos: "接続詞", ja: "なぜなら〜だから", cefr: "A1" },
+  { word: "every", grade: "5", pos: "限定詞", ja: "毎〜、〜ごとに", cefr: "A1" },
+  { word: "each", grade: "5", pos: "限定詞", ja: "それぞれの、1つずつの", cefr: "A1" },
+  { word: "other", grade: "5", pos: "限定詞", ja: "ほかの", cefr: "A1" },
+  { word: "think", grade: "5", pos: "動詞", ja: "考える、思う", cefr: "A1" },
+  { word: "ask", grade: "5", pos: "動詞", ja: "たずねる、頼む", cefr: "A1" },
+  { word: "get", grade: "5", pos: "動詞", ja: "手に入れる、〜になる", cefr: "A1" },
+  { word: "say", grade: "5", pos: "動詞", ja: "言う", cefr: "A1" },
+  { word: "sit", grade: "5", pos: "動詞", ja: "座る", cefr: "A1" },
+  { word: "try", grade: "5", pos: "動詞", ja: "やってみる、試す", cefr: "A1" },
+  { word: "wait", grade: "5", pos: "動詞", ja: "待つ", cefr: "A1" },
+  { word: "again", grade: "5", pos: "副詞", ja: "もう一度、また", cefr: "A1" },
+  { word: "around", grade: "5", pos: "前置詞・副詞", ja: "〜のまわりに、あちこちに", cefr: "A1" },
+  { word: "away", grade: "5", pos: "副詞", ja: "離れて、向こうへ", cefr: "A1" },
+  { word: "first", grade: "5", pos: "形容詞・副詞", ja: "最初の、最初に", cefr: "A1" },
+  { word: "last", grade: "5", pos: "形容詞・副詞", ja: "最後の、最後に", cefr: "A1" },
+  { word: "please", grade: "5", pos: "副詞", ja: "どうぞ、どうか", cefr: "A1" },
+  { word: "funny", grade: "5", pos: "形容詞", ja: "おもしろい、おかしな", cefr: "A1" },
+  { word: "pick", grade: "5", pos: "動詞", ja: "選ぶ、つみ取る", cefr: "A1" },
+  { word: "ride", grade: "5", pos: "動詞・名詞", ja: "乗る、乗り物に乗ること", cefr: "A1" },
+  { word: "move", grade: "5", pos: "動詞", ja: "動く、引っこす", cefr: "A1" },
+  { word: "classroom", grade: "5", pos: "名詞", ja: "教室", cefr: "A1" },
+  { word: "classmate", grade: "5", pos: "名詞", ja: "クラスメート", cefr: "A1" },
+  { word: "panda", grade: "5", pos: "名詞", ja: "パンダ", cefr: "A1" },
+  { word: "pancake", grade: "5", pos: "名詞", ja: "パンケーキ", cefr: "A1" },
+  { word: "snowman", grade: "5", pos: "名詞", ja: "雪だるま", cefr: "A1" },
+  { word: "road", grade: "5", pos: "名詞", ja: "道路", cefr: "A1" },
+  { word: "heart", grade: "5", pos: "名詞", ja: "心臓、心", cefr: "A1" },
+  { word: "lot", grade: "5", pos: "名詞", ja: "たくさん、多く", cefr: "A1" },
+
   // ==================== 英検4級（289語） ====================
   { word: "add", grade: "4", pos: "動詞", ja: "加える、足す", cefr: "A1" },
   { word: "address", grade: "4", pos: "名詞・動詞", ja: "住所、話しかける", cefr: "A1" },
@@ -581,7 +614,7 @@ const WORDS = [
   { word: "happily", grade: "4", pos: "副詞", ja: "幸せに", from: "happy", cefr: "A1" },
   { word: "kindly", grade: "4", pos: "副詞", ja: "親切に", from: "kind" },
   { word: "musical", grade: "4", pos: "形容詞", ja: "音楽の", from: "music" },
-  // ==================== 英検3級（295語） ====================
+  // ==================== 英検3級（342語） ====================
   { word: "able", grade: "3", pos: "形容詞", ja: "〜できる", cefr: "A2" },
   { word: "achievement", grade: "3", pos: "名詞", ja: "達成、成果", from: "achieve", cefr: "A2" },
   { word: "act", grade: "3", pos: "動詞・名詞", ja: "行動する、行動", cefr: "A2" },
@@ -906,4 +939,52 @@ const WORDS = [
   { word: "quiz", grade: "3", pos: "名詞", ja: "クイズ、小テスト", cefr: "A2" },
   { word: "square", grade: "3", pos: "名詞・形容詞", ja: "正方形、正方形の", cefr: "A2" },
   { word: "text", grade: "3", pos: "名詞", ja: "文章、本文", cefr: "A2" },
+  // ThreeStep の英文に出てくる3級の語（47語）
+  { word: "above", grade: "3", pos: "前置詞・副詞", ja: "〜の上に、上のほうに", cefr: "A2" },
+  { word: "avoid", grade: "3", pos: "動詞", ja: "避ける", cefr: "A2" },
+  { word: "become", grade: "3", pos: "動詞", ja: "〜になる", cefr: "A2" },
+  { word: "brain", grade: "3", pos: "名詞", ja: "脳、頭", cefr: "A2" },
+  { word: "business", grade: "3", pos: "名詞", ja: "仕事、商売", cefr: "B1" },
+  { word: "chance", grade: "3", pos: "名詞", ja: "チャンス、見こみ", cefr: "A2" },
+  { word: "cheap", grade: "3", pos: "形容詞", ja: "安い", cefr: "A2" },
+  { word: "coach", grade: "3", pos: "名詞・動詞", ja: "コーチ、指導する", cefr: "A2" },
+  { word: "company", grade: "3", pos: "名詞", ja: "会社", cefr: "A2" },
+  { word: "complete", grade: "3", pos: "形容詞・動詞", ja: "完全な、終える", cefr: "B1" },
+  { word: "curious", grade: "3", pos: "形容詞", ja: "好奇心が強い", cefr: "A2" },
+  { word: "daily", grade: "3", pos: "形容詞・副詞", ja: "毎日の、毎日", from: "day", cefr: "A2" },
+  { word: "discuss", grade: "3", pos: "動詞", ja: "話し合う", cefr: "B1" },
+  { word: "earn", grade: "3", pos: "動詞", ja: "お金をかせぐ", cefr: "B1" },
+  { word: "earth", grade: "3", pos: "名詞", ja: "地球、地面", cefr: "A2" },
+  { word: "enough", grade: "3", pos: "限定詞・形容詞・副詞", ja: "十分な、十分に", cefr: "A2" },
+  { word: "enter", grade: "3", pos: "動詞", ja: "入る、入学する", cefr: "A2" },
+  { word: "expensive", grade: "3", pos: "形容詞", ja: "値段が高い", cefr: "A2" },
+  { word: "fact", grade: "3", pos: "名詞", ja: "事実", cefr: "A2" },
+  { word: "focus", grade: "3", pos: "名詞・動詞", ja: "集中する、焦点", cefr: "B1" },
+  { word: "human", grade: "3", pos: "名詞・形容詞", ja: "人間、人間の", cefr: "A2" },
+  { word: "hold", grade: "3", pos: "動詞", ja: "持つ、（会などを）開く", cefr: "A2" },
+  { word: "item", grade: "3", pos: "名詞", ja: "品物、項目", cefr: "A2" },
+  { word: "line", grade: "3", pos: "名詞・動詞", ja: "線、列、並ぶ", cefr: "A2" },
+  { word: "middle", grade: "3", pos: "名詞・形容詞", ja: "真ん中、中央の", cefr: "A2" },
+  { word: "order", grade: "3", pos: "名詞・動詞", ja: "順番、注文する", cefr: "A2" },
+  { word: "person", grade: "3", pos: "名詞", ja: "人", cefr: "A2" },
+  { word: "positive", grade: "3", pos: "形容詞", ja: "前向きな、明るい", cefr: "A2" },
+  { word: "recommend", grade: "3", pos: "動詞", ja: "おすすめする", cefr: "B1" },
+  { word: "remind", grade: "3", pos: "動詞", ja: "思い出させる", cefr: "B1" },
+  { word: "respond", grade: "3", pos: "動詞", ja: "返事をする、答える", cefr: "B1" },
+  { word: "rest", grade: "3", pos: "名詞・動詞", ja: "休み、休む", cefr: "A2" },
+  { word: "share", grade: "3", pos: "動詞・名詞", ja: "分け合う、共有する", cefr: "A2" },
+  { word: "shape", grade: "3", pos: "名詞・動詞", ja: "形、形作る", cefr: "A2" },
+  { word: "single", grade: "3", pos: "形容詞", ja: "1つの、ひとりの", cefr: "B1" },
+  { word: "solve", grade: "3", pos: "動詞", ja: "解く、解決する", cefr: "A2" },
+  { word: "talent", grade: "3", pos: "名詞", ja: "才能、得意なこと", cefr: "B1" },
+  { word: "trust", grade: "3", pos: "名詞・動詞", ja: "信頼、信じる", cefr: "B1" },
+  { word: "true", grade: "3", pos: "形容詞", ja: "本当の、正しい", cefr: "A2" },
+  { word: "website", grade: "3", pos: "名詞", ja: "ウェブサイト", cefr: "A2" },
+  { word: "wet", grade: "3", pos: "形容詞", ja: "ぬれた", cefr: "A2" },
+  { word: "worth", grade: "3", pos: "形容詞", ja: "〜するだけの価値がある", cefr: "B1" },
+  { word: "wallet", grade: "3", pos: "名詞", ja: "財布", cefr: "A2" },
+  { word: "jewelry", grade: "3", pos: "名詞", ja: "宝石、アクセサリー", cefr: "B1" },
+  { word: "costume", grade: "3", pos: "名詞", ja: "衣装、仮装用の服", cefr: "A2" },
+  { word: "shelf", grade: "3", pos: "名詞", ja: "棚", cefr: "A2" },
+  { word: "hero", grade: "3", pos: "名詞", ja: "ヒーロー、英雄", cefr: "A2" },
 ];

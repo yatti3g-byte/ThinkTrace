@@ -348,7 +348,7 @@ const WORDS = [
   { word: "snowman", grade: "5", pos: "名詞", ja: "雪だるま", cefr: "A1" },
   { word: "road", grade: "5", pos: "名詞", ja: "道路", cefr: "A1" },
   { word: "heart", grade: "5", pos: "名詞", ja: "心臓、心", cefr: "A1" },
-  { word: "lot", grade: "5", pos: "名詞", ja: "たくさん（a lot）", cefr: "A1" },
+  { word: "lot", grade: "5", pos: "名詞", ja: "たくさん、土地", cefr: "A1" },
 
   // ==================== 英検4級（289語） ====================
   { word: "add", grade: "4", pos: "動詞", ja: "加える、足す", cefr: "A1" },
@@ -945,7 +945,7 @@ const WORDS = [
   { word: "become", grade: "3", pos: "動詞", ja: "〜になる", cefr: "A2" },
   { word: "brain", grade: "3", pos: "名詞", ja: "脳、頭", cefr: "A2" },
   { word: "business", grade: "3", pos: "名詞", ja: "仕事、商売", cefr: "B1" },
-  { word: "chance", grade: "3", pos: "名詞", ja: "機会、チャンス", cefr: "A2" },
+  { word: "chance", grade: "3", pos: "名詞", ja: "可能性、チャンス", cefr: "A2" },
   { word: "cheap", grade: "3", pos: "形容詞", ja: "安い", cefr: "A2" },
   { word: "coach", grade: "3", pos: "名詞・動詞", ja: "コーチ、指導する", cefr: "A2" },
   { word: "company", grade: "3", pos: "名詞", ja: "会社", cefr: "A2" },

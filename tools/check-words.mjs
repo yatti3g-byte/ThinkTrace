@@ -27,6 +27,8 @@ const GRADE5_A1 = new Set([
   "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
   // その他
   "eraser", "ruler", "pizza", "quarter", "help", "home", "color", "thank", "sad", "near", "dance", "sing", "work", "beautiful",
+  // 基本の機能語・動詞など（ThreeStep の英文に出てくる5級の語）
+  "after", "before", "because", "every", "each", "other", "think", "ask", "get", "say", "sit", "try", "wait", "again", "around", "away", "first", "last", "please", "funny", "pick", "ride", "move", "classroom", "classmate", "panda", "pancake", "snowman", "road", "heart", "lot",
   // ThreeStep の英文に出てくる基本語（64語）
   "afternoon", "air", "art", "back", "bad", "ball", "basketball", "big", "body", "buy", "carrot", "cloud", "cook", "cool", "dad", "far",
   "feel", "field", "find", "fly", "food", "fun", "grandfather", "grandmother", "grow", "gym", "hard", "homework", "kid", "light", "little", "live",

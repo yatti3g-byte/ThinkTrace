@@ -11,7 +11,7 @@
 //
 // 変更したら、リポジトリのルートで node tools/check-words.mjs を実行して確認する。
 const WORDS = [
-  // ==================== 英検5級（308語） ====================
+  // ==================== 英検5級（304語） ====================
   { word: "afternoon", grade: "5", pos: "名詞", ja: "午後", cefr: "A1" },
   { word: "air", grade: "5", pos: "名詞", ja: "空気", cefr: "A1" },
   { word: "always", grade: "5", pos: "副詞", ja: "いつも" },
@@ -63,7 +63,6 @@ const WORDS = [
   { word: "cold", grade: "5", pos: "形容詞", ja: "寒い、冷たい" },
   { word: "color", grade: "5", pos: "名詞・動詞", ja: "色、色をぬる", cefr: "A1" },
   { word: "come", grade: "5", pos: "動詞", ja: "来る" },
-  { word: "concert", grade: "5", pos: "名詞", ja: "コンサート", cefr: "A2" },
   { word: "cook", grade: "5", pos: "動詞・名詞", ja: "料理する、料理をする人", cefr: "A1" },
   { word: "cool", grade: "5", pos: "形容詞", ja: "涼しい、かっこいい", cefr: "A1" },
   { word: "country", grade: "5", pos: "名詞", ja: "国" },
@@ -248,7 +247,6 @@ const WORDS = [
   { word: "soccer", grade: "5", pos: "名詞", ja: "サッカー" },
   { word: "song", grade: "5", pos: "名詞", ja: "歌", from: "sing" },
   { word: "sound", grade: "5", pos: "名詞・動詞", ja: "音、聞こえる", cefr: "A1" },
-  { word: "space", grade: "5", pos: "名詞", ja: "宇宙、空間", cefr: "A2" },
   { word: "speak", grade: "5", pos: "動詞", ja: "話す" },
   { word: "sport", grade: "5", pos: "名詞", ja: "スポーツ" },
   { word: "spring", grade: "5", pos: "名詞", ja: "春" },
@@ -282,7 +280,6 @@ const WORDS = [
   { word: "tomorrow", grade: "5", pos: "副詞・名詞", ja: "明日", cefr: "A1" },
   { word: "tonight", grade: "5", pos: "副詞・名詞", ja: "今夜", cefr: "A1" },
   { word: "top", grade: "5", pos: "名詞・形容詞", ja: "上、いちばん上の", cefr: "A1" },
-  { word: "tower", grade: "5", pos: "名詞", ja: "塔、タワー", cefr: "A2" },
   { word: "town", grade: "5", pos: "名詞", ja: "町" },
   { word: "tree", grade: "5", pos: "名詞", ja: "木" },
   { word: "train", grade: "5", pos: "名詞", ja: "電車、列車" },
@@ -306,7 +303,6 @@ const WORDS = [
   { word: "week", grade: "5", pos: "名詞", ja: "週" },
   { word: "well", grade: "5", pos: "副詞・形容詞", ja: "上手に、元気な", cefr: "A1" },
   { word: "white", grade: "5", pos: "形容詞・名詞", ja: "白い、白" },
-  { word: "wild", grade: "5", pos: "形容詞", ja: "野生の、自然のままの", cefr: "A2" },
   { word: "wind", grade: "5", pos: "名詞", ja: "風" },
   { word: "window", grade: "5", pos: "名詞", ja: "窓" },
   { word: "winter", grade: "5", pos: "名詞", ja: "冬" },
@@ -321,7 +317,7 @@ const WORDS = [
   { word: "zero", grade: "5", pos: "数詞", ja: "数字の「0」" },
   { word: "zoo", grade: "5", pos: "名詞", ja: "動物園" },
 
-  // ==================== 英検4級（285語） ====================
+  // ==================== 英検4級（289語） ====================
   { word: "add", grade: "4", pos: "動詞", ja: "加える、足す", cefr: "A1" },
   { word: "address", grade: "4", pos: "名詞・動詞", ja: "住所、話しかける", cefr: "A1" },
   { word: "adult", grade: "4", pos: "名詞・形容詞", ja: "大人、大人の", cefr: "A1" },
@@ -364,6 +360,7 @@ const WORDS = [
   { word: "coat", grade: "4", pos: "名詞", ja: "コート", cefr: "A1" },
   { word: "coffee", grade: "4", pos: "名詞", ja: "コーヒー", cefr: "A1" },
   { word: "college", grade: "4", pos: "名詞", ja: "大学", cefr: "A1" },
+  { word: "concert", grade: "4", pos: "名詞", ja: "コンサート", cefr: "A2" },
   { word: "connect", grade: "4", pos: "動詞", ja: "つなぐ、結びつける", cefr: "A2" },
   { word: "cookie", grade: "4", pos: "名詞", ja: "クッキー" },
   { word: "corner", grade: "4", pos: "名詞", ja: "角、すみ", cefr: "A1" },
@@ -517,6 +514,7 @@ const WORDS = [
   { word: "skirt", grade: "4", pos: "名詞", ja: "スカート", cefr: "A1" },
   { word: "slow", grade: "4", pos: "形容詞・副詞", ja: "遅い、ゆっくり" },
   { word: "soup", grade: "4", pos: "名詞", ja: "スープ" },
+  { word: "space", grade: "4", pos: "名詞", ja: "宇宙、空間", cefr: "A2" },
   { word: "special", grade: "4", pos: "形容詞", ja: "特別な" },
   { word: "spoon", grade: "4", pos: "名詞", ja: "スプーン", cefr: "A1" },
   { word: "start", grade: "4", pos: "動詞・名詞", ja: "始める、出発" },
@@ -540,6 +538,7 @@ const WORDS = [
   { word: "tired", grade: "4", pos: "形容詞", ja: "疲れた" },
   { word: "together", grade: "4", pos: "副詞", ja: "一緒に" },
   { word: "tool", grade: "4", pos: "名詞", ja: "道具", cefr: "A1" },
+  { word: "tower", grade: "4", pos: "名詞", ja: "塔、タワー", cefr: "A2" },
   { word: "toy", grade: "4", pos: "名詞", ja: "おもちゃ", cefr: "A1" },
   { word: "traffic", grade: "4", pos: "名詞", ja: "交通、交通量", cefr: "A2" },
   { word: "travel", grade: "4", pos: "動詞・名詞", ja: "旅行する、旅行" },
@@ -558,6 +557,7 @@ const WORDS = [
   { word: "warm", grade: "4", pos: "形容詞", ja: "暖かい" },
   { word: "wear", grade: "4", pos: "動詞", ja: "着ている、身につける" },
   { word: "weekend", grade: "4", pos: "名詞", ja: "週末" },
+  { word: "wild", grade: "4", pos: "形容詞", ja: "野生の、自然のままの", cefr: "A2" },
   { word: "win", grade: "4", pos: "動詞", ja: "勝つ", cefr: "A1" },
   { word: "yesterday", grade: "4", pos: "副詞", ja: "昨日" },
 

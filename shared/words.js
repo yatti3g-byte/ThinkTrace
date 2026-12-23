@@ -350,7 +350,7 @@ const WORDS = [
   { word: "heart", grade: "5", pos: "名詞", ja: "心臓、心", cefr: "A1" },
   { word: "lot", grade: "5", pos: "名詞", ja: "たくさん、多く", cefr: "A1" },
 
-  // ==================== 英検4級（354語） ====================
+  // ==================== 英検4級（352語） ====================
   { word: "add", grade: "4", pos: "動詞", ja: "加える、足す", cefr: "A1" },
   { word: "address", grade: "4", pos: "名詞・動詞", ja: "住所、話しかける", cefr: "A1" },
   { word: "adult", grade: "4", pos: "名詞・形容詞", ja: "大人、大人の", cefr: "A1" },
@@ -666,13 +666,13 @@ const WORDS = [
   { word: "sunset", grade: "4", pos: "名詞", ja: "日がしずむこと、夕日", cefr: "A2" },
   { word: "sunlight", grade: "4", pos: "名詞", ja: "太陽の光", cefr: "A2" },
   { word: "telescope", grade: "4", pos: "名詞", ja: "遠くの星などを見る道具", cefr: "A2" },
-  { word: "orchestra", grade: "4", pos: "名詞", ja: "大勢の楽器で演奏する楽団", cefr: "B1" },
+  { word: "orchestra", grade: "3", pos: "名詞", ja: "大勢の楽器で演奏する楽団", cefr: "B1" },
   { word: "lab", grade: "4", pos: "名詞", ja: "実験室、研究室", cefr: "A2" },
   { word: "ring", grade: "4", pos: "名詞・動詞", ja: "指輪、ベルが鳴る", cefr: "A1" },
   { word: "athlete", grade: "4", pos: "名詞", ja: "スポーツ選手", cefr: "A2" },
   { word: "trainer", grade: "4", pos: "名詞", ja: "練習を教える人、指導者", cefr: "A2" },
   { word: "teammate", grade: "4", pos: "名詞", ja: "同じチームの仲間", cefr: "A2" },
-  { word: "teamwork", grade: "4", pos: "名詞", ja: "チームで協力すること", cefr: "B1" },
+  { word: "teamwork", grade: "3", pos: "名詞", ja: "チームで協力すること", cefr: "B1" },
   { word: "series", grade: "4", pos: "名詞", ja: "シリーズ、連続したもの", cefr: "A2" },
   { word: "solar", grade: "4", pos: "形容詞", ja: "太陽の、太陽を使った", cefr: "A2" },
   { word: "plastic", grade: "4", pos: "名詞・形容詞", ja: "プラスチック、プラスチック製の", cefr: "A2" },
@@ -682,7 +682,7 @@ const WORDS = [
   { word: "repeat", grade: "4", pos: "動詞", ja: "もう一度言う、くり返す", cefr: "A1" },
   { word: "thin", grade: "4", pos: "形容詞", ja: "細い、厚みが少ない", cefr: "A1" },
 
-  // ==================== 英検3級（385語） ====================
+  // ==================== 英検3級（387語） ====================
   { word: "able", grade: "3", pos: "形容詞", ja: "〜できる", cefr: "A2" },
   { word: "achievement", grade: "3", pos: "名詞", ja: "達成、成果", from: "achieve", cefr: "A2" },
   { word: "act", grade: "3", pos: "動詞・名詞", ja: "行動する、行動", cefr: "A2" },

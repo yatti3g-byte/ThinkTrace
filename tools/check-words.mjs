@@ -15,12 +15,23 @@ const GRADES = ["5", "4", "3"];
 const POS = new Set(["名詞", "動詞", "形容詞", "副詞", "前置詞", "接続詞", "数詞", "代名詞", "助動詞", "間投詞", "冠詞", "限定詞"]);
 // A1語は一律に4級とせず、基本語のなかまは5級に置く。5級に置くA1語はここで明示する。
 const GRADE5_A1 = new Set([
+  // 2文字の語
   "am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we",
+  // 体の部分
   "head", "hand", "eye", "ear", "nose", "mouth", "face", "foot", "leg", "arm", "hair",
+  // 数
   "one", "two", "three", "four", "five", "seven", "eight", "nine", "ten",
+  // 曜日
   "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
+  // 月
   "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
+  // その他
   "eraser", "ruler", "pizza", "quarter", "help", "home", "color", "thank", "sad", "near", "dance", "sing", "work", "beautiful",
+  // ThreeStep の英文に出てくる基本語（64語）
+  "afternoon", "air", "art", "back", "bad", "ball", "basketball", "big", "body", "buy", "carrot", "cloud", "cook", "cool", "dad", "far",
+  "feel", "field", "find", "fly", "food", "fun", "grandfather", "grandmother", "grow", "gym", "hard", "homework", "kid", "light", "little", "live",
+  "math", "meet", "name", "need", "now", "paper", "parent", "pool", "put", "ready", "red", "rocket", "sandwich", "see", "show", "smile",
+  "snack", "sound", "stay", "stop", "sweet", "talk", "tell", "tomato", "tomorrow", "tonight", "top", "video", "want", "well", "world", "yard",
 ]);
 // WordSphere（A〜Z の円環）：各級・各文字に必要な語の数。Q・X・Y・Z は「その文字を含む語」でもよい
 const SPHERE_MIN = 2, SPHERE_RARE_MIN = { "5": { q: 3, x: 2, z: 3 }, "4": { q: 2, x: 3, z: 3 }, "3": { q: 3, x: 3, z: 3 } }, CONTAINS_OK = "qxyz";

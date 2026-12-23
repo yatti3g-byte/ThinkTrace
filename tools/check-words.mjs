@@ -15,12 +15,7 @@ const GRADES = ["5", "4", "3"];
 const POS = new Set(["名詞", "動詞", "形容詞", "副詞", "前置詞", "接続詞", "数詞", "代名詞", "助動詞", "間投詞", "冠詞", "限定詞"]);
 // A1語は一律に4級とせず、基本語のなかまは5級に置く。5級に置くA1語はここで明示する。
 const GRADE5_A1 = new Set([
-  "am", "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we",
-  "head", "hand", "eye", "ear", "nose", "mouth", "face", "foot", "leg", "arm", "hair",
-  "one", "two", "three", "four", "five", "seven", "eight", "nine", "ten",
-  "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
-  "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
-  "eraser", "ruler", "pizza", "quarter", "help", "home", "color", "thank", "sad", "near", "dance", "sing", "work", "beautiful",
+  "afternoon", "air", "am", "an", "april", "arm", "art", "as", "at", "august", "back", "bad", "ball", "basketball", "be", "beautiful", "big", "body", "buy", "by", "carrot", "cloud", "color", "cook", "cool", "dad", "dance", "december", "do", "ear", "eight", "eraser", "eye", "face", "far", "february", "feel", "field", "find", "five", "fly", "food", "foot", "four", "friday", "fun", "go", "grandfather", "grandmother", "grow", "gym", "hair", "hand", "hard", "he", "head", "help", "home", "homework", "if", "in", "is", "it", "july", "june", "kid", "leg", "light", "little", "live", "march", "math", "may", "me", "meet", "monday", "mouth", "my", "name", "near", "need", "nine", "no", "nose", "november", "now", "october", "of", "on", "one", "or", "paper", "parent", "pizza", "pool", "put", "quarter", "ready", "red", "rocket", "ruler", "sad", "sandwich", "saturday", "see", "september", "seven", "show", "sing", "smile", "snack", "so", "sound", "stay", "stop", "sunday", "sweet", "talk", "tell", "ten", "thank", "three", "thursday", "to", "tomato", "tomorrow", "tonight", "top", "tuesday", "two", "up", "us", "video", "want", "we", "wednesday", "well", "work", "world", "yard",
 ]);
 // WordSphere（A〜Z の円環）：各級・各文字に必要な語の数。Q・X・Y・Z は「その文字を含む語」でもよい
 const SPHERE_MIN = 2, SPHERE_RARE_MIN = { "5": { q: 3, x: 2, z: 3 }, "4": { q: 2, x: 3, z: 3 }, "3": { q: 3, x: 3, z: 3 } }, CONTAINS_OK = "qxyz";

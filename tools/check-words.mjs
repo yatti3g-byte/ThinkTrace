@@ -120,7 +120,7 @@ for (const g of GRADES) {
     if (typeof t.name !== "string" || !t.name.trim()) err(id, "name がありません");
     if (t.test) { if (t.core || t.maybe || t.pairs) err(id, "つづりのなかま（test）には core・maybe・pairs を書きません"); continue; }
     if (t.pairs) {
-      if (t.id === "synonyms" && Array.isArray(t.pairs) && t.pairs.length !== 9) err(id, "似た意味の名詞は9組にしてください");
+      if (t.id === "synonyms" && Array.isArray(t.pairs) && t.pairs.length !== 10) err(id, "似た意味の名詞は10組にしてください");
       if (t.core || !Array.isArray(t.pairs) || t.pairs.length < 2 || t.pairs.some(p => !Array.isArray(p) || p.length !== 2 || p[0] === p[1])) err(id, "pairs は重ならない2語組を2組以上書いてください");
       const pairWords = (t.pairs || []).flat();
       if (new Set(pairWords).size !== pairWords.length) err(id, "pairs の単語は重ねて使わないでください");

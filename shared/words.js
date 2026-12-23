@@ -141,7 +141,7 @@ const WORDS = [
   { word: "july", grade: "5", pos: "名詞", ja: "7月", proper: true, cefr: "A1" },
   { word: "jump", grade: "5", pos: "動詞", ja: "跳ぶ" },
   { word: "june", grade: "5", pos: "名詞", ja: "6月", proper: true, cefr: "A1" },
-  { word: "kid", grade: "5", pos: "名詞", ja: "子ども", cefr: "A1" },
+  { word: "kid", grade: "5", pos: "名詞", ja: "子ども（くだけた言い方）", cefr: "A1" },
   { word: "kind", grade: "5", pos: "形容詞", ja: "親切な、やさしい" },
   { word: "king", grade: "5", pos: "名詞", ja: "王様" },
   { word: "kitchen", grade: "5", pos: "名詞", ja: "台所、キッチン" },

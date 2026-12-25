@@ -11,15 +11,17 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const load = (file, name) => { const c = {}; vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8") + `\n;this.V = ${name};`, c); return c.V; };
 const words = new Map(load("shared/words.js", "WORDS").map(w => [w.word, w]));
 const questions = load("bridge/questions.js", "BRIDGE_QUESTIONS");
-const RANK = { 5: 0, 4: 1, 3: 2 }, MODES = { phrase: "p", semantic: "s" }, MIN = 20;
+const RANK = { 5: 0, 4: 1, 3: 2 }, MODES = { phrase: "p", semantic: "s" };
+const PER_POOL = 20, TOTAL = 120; // 各級・各モードの問題数と合計。問題を増やすときは、ページ・README・CLAUDE.md の数も合わせる
 let errors = 0;
 const err = (id, msg) => { console.error(`✗ ${id}：${msg}`); errors++; };
-const ids = new Set(), pools = {};
+const ids = new Set(), pools = {}, counts = {};
 
 for (const [id, grade, mode, left, right, answer, wrong, note] of questions) {
   if (ids.has(id)) err(id, "id が重なっています");
   ids.add(id);
   if (!(grade in RANK) || !MODES[mode]) { err(id, "級かモードがちがいます"); continue; }
+  counts[`${grade}級・${mode}`] = (counts[`${grade}級・${mode}`] || 0) + 1;
   if (!new RegExp(`^${MODES[mode]}${grade}-\\d{2}$`).test(id)) err(id, "id の形が、級・モードと合っていません");
   if (!Array.isArray(wrong) || wrong.length !== 3) { err(id, "誤答は3語にしてください"); continue; }
   const all = [left, right, answer, ...wrong];
@@ -39,8 +41,9 @@ for (const [id, grade, mode, left, right, answer, wrong, note] of questions) {
   pool.add(answer);
 }
 for (const g of ["5", "4", "3"]) for (const m of Object.keys(MODES)) {
-  const n = pools[`${g}級・${m}`]?.size || 0;
-  if (n < MIN) err(`${g}級・${m}`, `${n}問しかありません（${MIN}問以上）`);
+  const n = counts[`${g}級・${m}`] || 0;
+  if (n !== PER_POOL) err(`${g}級・${m}`, `${n}問あります（${PER_POOL}問にしてください）`);
 }
+if (questions.length !== TOTAL) err("合計", `${questions.length}問あります（${TOTAL}問にしてください）`);
 if (errors) process.exit(1);
-console.log(`ClueBridge ${questions.length}問：エラーはありません ✓`);
+console.log(`ClueBridge ${questions.length}問（各級・連語${PER_POOL}問・意味連想${PER_POOL}問）：エラーはありません ✓`);

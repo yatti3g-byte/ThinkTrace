@@ -1,4 +1,4 @@
-// StudyDesk 共通の単語リスト（全1522語）
+// StudyDesk 共通の単語リスト（全1525語）
 // WordSphere・WordNexus・GroupBundle・SquareKnot・ClueBridge が使う単語リスト。級と訳はここだけで決める。
 // ja には答えの単語を書かない。区別しにくい語は、空らん（___）つきの短い英語の例文を添える。
 //
@@ -520,7 +520,7 @@ const WORDS = [
   { word: "fifth", grade: "5", pos: "形容詞・名詞", ja: "5番目の、5日" },
   { word: "second", grade: "5", pos: "形容詞・名詞", ja: "2番目の、秒" },
 
-  // ==================== 英検4級（532語） ====================
+  // ==================== 英検4級（533語） ====================
   { word: "add", grade: "4", pos: "動詞", ja: "加える、足す", cefr: "A1" },
   { word: "address", grade: "4", pos: "名詞・動詞", ja: "住所、話しかける", cefr: "A1" },
   { word: "adult", grade: "4", pos: "名詞・形容詞", ja: "大人、大人の", cefr: "A1" },
@@ -1038,7 +1038,10 @@ const WORDS = [
   { word: "crab", grade: "4", pos: "名詞", ja: "カニ" },
   { word: "parrot", grade: "4", pos: "名詞", ja: "オウム" },
 
-  // ==================== 英検3級（493語） ====================
+  // ThreeStep の正解の言いかえで使った語（1語）
+  { word: "point", grade: "4", pos: "名詞・動詞", ja: "大事な点、得点、指さす" },
+
+  // ==================== 英検3級（495語） ====================
   { word: "able", grade: "3", pos: "形容詞", ja: "〜できる", cefr: "A2" },
   { word: "achievement", grade: "3", pos: "名詞", ja: "達成、成果", from: "achieve", cefr: "A2" },
   { word: "act", grade: "3", pos: "動詞・名詞", ja: "行動する、行動", cefr: "A2" },
@@ -1565,4 +1568,8 @@ const WORDS = [
   { word: "million", grade: "3", pos: "数詞", ja: "100万、100万の" },
   { word: "nephew", grade: "3", pos: "名詞", ja: "おい（きょうだいの息子）" },
   { word: "niece", grade: "3", pos: "名詞", ja: "めい（きょうだいの娘）" },
+
+  // ThreeStep の正解の言いかえで使った語（2語）
+  { word: "complicated", grade: "3", pos: "形容詞", ja: "こみ入った、複雑な" },
+  { word: "tense", grade: "3", pos: "形容詞", ja: "（気持ちが）張りつめた" },
 ];

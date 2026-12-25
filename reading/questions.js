@@ -2997,7 +2997,7 @@ const QUESTIONS = [
       "多くの成功したプロジェクトはシンプルな構想から始まりました。"
     ],
     question: "How did many successful projects start?",
-    choices: ["From easy, basic thoughts.", "From difficult processes.", "From large efforts."],
+    choices: ["From a simple starting point.", "From difficult processes.", "From large efforts."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "process", meaning: "過程、プロセス" }, { word: "be worth ~", meaning: "〜の価値がある" }]
@@ -3238,7 +3238,7 @@ const QUESTIONS = [
       "生活がシンプルだと集中しやすくなります。"
     ],
     question: "When is it easier to focus?",
-    choices: ["When your life has no extra things.", "When people share ideas.", "When you have many things."],
+    choices: ["When your life is not complicated.", "When people share ideas.", "When you have many things."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "unnecessary", meaning: "不要な" }, { word: "focus", meaning: "集中する" }]

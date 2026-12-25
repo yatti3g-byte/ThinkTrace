@@ -1039,7 +1039,7 @@ const WORDS = [
   { word: "parrot", grade: "4", pos: "名詞", ja: "オウム" },
 
   // ThreeStep の正解の言いかえで使った語（1語）
-  { word: "point", grade: "4", pos: "名詞・動詞", ja: "大事な点、指さす" },
+  { word: "point", grade: "4", pos: "名詞・動詞", ja: "大事な点、得点、指さす" },
 
   // ==================== 英検3級（495語） ====================
   { word: "able", grade: "3", pos: "形容詞", ja: "〜できる", cefr: "A2" },

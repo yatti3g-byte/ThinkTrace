@@ -1255,7 +1255,7 @@ const QUESTIONS = [
       "だからこそ、教育は大切なのです。"
     ],
     question: "What happens when people learn new skills?",
-    choices: ["They can find more opportunities.", "They can change technology.", "They need more education."],
+    choices: ["They can get more chances.", "They can change technology.", "They need more education."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "opportunity", meaning: "機会、チャンス" }, { word: "education", meaning: "教育" }]
@@ -1279,7 +1279,7 @@ const QUESTIONS = [
       "しかし、私は新しいものを作ることを楽しみました。"
     ],
     question: "How was programming at first for the speaker?",
-    choices: ["It was not easy.", "It was very easy.", "It was only for young people."],
+    choices: ["It was hard.", "It was very easy.", "It was only for young people."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "at first", meaning: "最初は" }, { word: "However", meaning: "しかしながら" }]
@@ -1427,7 +1427,7 @@ const QUESTIONS = [
       "今では、新しい挑戦に取り組むことを楽しんでいます。"
     ],
     question: "What does the speaker enjoy doing now?",
-    choices: ["Taking on new challenges.", "Watching the famous movie series.", "Talking about past success."],
+    choices: ["Trying difficult new things.", "Watching the famous movie series.", "Talking about past success."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "because of ~", meaning: "〜のせいで、〜のおかげで" }, { word: "challenge", meaning: "挑戦" }]
@@ -1475,7 +1475,7 @@ const QUESTIONS = [
       "これらの経験が私の人生を変えました。"
     ],
     question: "Who did the speaker meet through baseball?",
-    choices: ["People from different countries.", "Only players from the same country.", "Baseball teachers."],
+    choices: ["People from many places in the world.", "Only players from the same country.", "Baseball teachers."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "different", meaning: "異なる、さまざまな" }, { word: "change", meaning: "変える" }]
@@ -1499,7 +1499,7 @@ const QUESTIONS = [
       "教育は最も重要な投資の一つです。"
     ],
     question: "What does the speaker want to help people do?",
-    choices: ["Learn new skills.", "Change many industries.", "Make investments."],
+    choices: ["Learn to do new things.", "Change many industries.", "Make investments."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "industry", meaning: "産業" }, { word: "investment", meaning: "投資" }]
@@ -1523,7 +1523,7 @@ const QUESTIONS = [
       "インターネットは最もパワフルな発明の一つです。"
     ],
     question: "What are they going to build?",
-    choices: ["New digital tools.", "A new internet.", "Roads around the world."],
+    choices: ["New computer tools.", "A new internet.", "Roads around the world."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "connect", meaning: "つなぐ" }, { word: "invention", meaning: "発明" }]
@@ -1547,7 +1547,7 @@ const QUESTIONS = [
       "大きな大会で優勝したことは、私のキャリアの中で最もワクワクする瞬間の一つでした。"
     ],
     question: "What does the speaker want to create?",
-    choices: ["Unforgettable performances.", "A major competition.", "A new career."],
+    choices: ["Shows people never forget.", "A major competition.", "A new career."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "continue", meaning: "続ける" }, { word: "competition", meaning: "大会、競技会" }]
@@ -1571,7 +1571,7 @@ const QUESTIONS = [
       "知識は最も価値ある贈り物の一つです。"
     ],
     question: "Who will face challenges in the future?",
-    choices: ["Many students.", "Many teachers.", "Young parents."],
+    choices: ["A lot of students.", "Many teachers.", "Young parents."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "support", meaning: "支える、支援する" }, { word: "knowledge", meaning: "知識" }]
@@ -1595,7 +1595,7 @@ const QUESTIONS = [
       "それは最も便利な技術の一つになるかもしれません。"
     ],
     question: "What do people need to learn?",
-    choices: ["How to use it.", "How to make it.", "Why it is common."],
+    choices: ["How to work with it.", "How to make it.", "Why it is common."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "common", meaning: "一般的な、よくある" }, { word: "need to ~", meaning: "〜する必要がある" }]
@@ -1643,7 +1643,7 @@ const QUESTIONS = [
       "自信は最も大切な資質の一つです。"
     ],
     question: "What do young athletes need to do?",
-    choices: ["Believe in themselves.", "Face easy situations.", "Believe in other athletes."],
+    choices: ["Think they can do it.", "Face easy situations.", "Believe in other athletes."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "believe in ~", meaning: "〜を信じる" }, { word: "confidence", meaning: "自信" }]
@@ -1667,7 +1667,7 @@ const QUESTIONS = [
       "将来の世代のために海をきれいに保たなければなりません。"
     ],
     question: "Why is plastic waste dangerous?",
-    choices: ["Because sea turtles eat it.", "Because sea turtles carry it.", "Because people study it for years."],
+    choices: ["Because it becomes food for sea turtles.", "Because sea turtles carry it.", "Because people study it for years."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "waste", meaning: "ごみ、廃棄物" }, { word: "generation", meaning: "世代" }]
@@ -1715,7 +1715,7 @@ const QUESTIONS = [
       "将来、ロボットは親しみやすいパートナーになるでしょう。"
     ],
     question: "Why are they developing robots?",
-    choices: ["To help elderly people.", "To carry heavy machines.", "To help young people play."],
+    choices: ["To take care of old people.", "To carry heavy machines.", "To help young people play."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "elderly", meaning: "年配の、高齢の" }, { word: "safely", meaning: "安全に" }]
@@ -1739,7 +1739,7 @@ const QUESTIONS = [
       "素晴らしい俳優たちと働くことで、劇は素晴らしいものになります。"
     ],
     question: "How does the speaker feel before a show starts?",
-    choices: ["A little nervous.", "Bored with the play.", "Ready to enjoy every moment."],
+    choices: ["A little worried.", "Bored with the play.", "Ready to enjoy every moment."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "nervous", meaning: "緊張して" }, { word: "moment", meaning: "瞬間" }]
@@ -1763,7 +1763,7 @@ const QUESTIONS = [
       "それでも地元の人々はいつも親切で、私を助けてくれました。"
     ],
     question: "How did the speaker travel through more than thirty countries?",
-    choices: ["By bicycle.", "By car on rough roads.", "With local people."],
+    choices: ["Riding a bike.", "By car on rough roads.", "With local people."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "terrible", meaning: "ひどい、大変な" }, { word: "local", meaning: "地元の" }]
@@ -1835,7 +1835,7 @@ const QUESTIONS = [
       "その経験は決して諦めないことを私に教えてくれました。"
     ],
     question: "What happened when they reached the top?",
-    choices: ["The view was breathtaking.", "They decided to give up.", "Climbing became easy."],
+    choices: ["They saw a beautiful view.", "They decided to give up.", "Climbing became easy."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "reach", meaning: "〜に到着する" }, { word: "give up", meaning: "諦める" }]
@@ -1931,7 +1931,7 @@ const QUESTIONS = [
       "言語は国境を越えて人々をつなぎます。"
     ],
     question: "What else do you understand when you learn a new language?",
-    choices: ["Another culture.", "How to cross borders.", "Why learning takes time."],
+    choices: ["A different way of life.", "How to cross borders.", "Why learning takes time."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "patience", meaning: "忍耐" }, { word: "culture", meaning: "文化" }]
@@ -1982,7 +1982,7 @@ const QUESTIONS = [
       "そのお金は図書館の新しい本を買うために使われます。"
     ],
     question: "When will the book fair take place?",
-    choices: ["Next Friday.", "This Monday.", "After school today."],
+    choices: ["On Friday next week.", "This Monday.", "After school today."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "book fair", meaning: "本のフェア" }, { word: "library", meaning: "図書館" }]
@@ -2081,7 +2081,7 @@ const QUESTIONS = [
       "彼女は星を見るのが好きです。"
     ],
     question: "Which show will Mina choose?",
-    choices: ["The morning show.", "The afternoon show.", "The evening show."],
+    choices: ["The show about stars.", "The afternoon show.", "The evening show."],
     answerIndex: 0,
     evidence: [1, 2],
     multiSentence: true,
@@ -2130,7 +2130,7 @@ const QUESTIONS = [
       "彼女は返す日をカレンダーに書きました。"
     ],
     question: "When should Yuna return the book?",
-    choices: ["In two weeks.", "Next Monday.", "At the end of the year."],
+    choices: ["In fourteen days.", "Next Monday.", "At the end of the year."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "borrow", meaning: "借りる" }, { word: "return", meaning: "返す" }]
@@ -2154,7 +2154,7 @@ const QUESTIONS = [
       "それから電車は再び動き始めました。"
     ],
     question: "Why did the train stop?",
-    choices: ["Because a bag was near the door.", "Because the driver saw a bird.", "Because the station was busy."],
+    choices: ["Because there was a bag by the door.", "Because the driver saw a bird.", "Because the station was busy."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "station worker", meaning: "駅員" }, { word: "safe", meaning: "安全な" }]
@@ -2227,11 +2227,7 @@ const QUESTIONS = [
       "彼は明日の朝、その花に水をやるつもりです。"
     ],
     question: "When will Ken give water to the flowers?",
-    choices: [
-      "Tomorrow morning.",
-      "Yesterday morning.",
-      "Tomorrow evening."
-    ],
+    choices: ["The morning after today.", "Yesterday morning.", "Tomorrow evening."],
     answerIndex: 0,
     evidence: [2],
     keywords: [
@@ -2474,11 +2470,7 @@ const QUESTIONS = [
       "彼女の父親はクッキーを2枚食べ、おいしいと言いました。"
     ],
     question: "How many cookies did Sara's father eat?",
-    choices: [
-      "Two cookies.",
-      "Three cookies.",
-      "Four cookies."
-    ],
+    choices: ["Two of them.", "Three cookies.", "Four cookies."],
     answerIndex: 0,
     evidence: [2],
     keywords: [

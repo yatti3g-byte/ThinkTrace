@@ -58,7 +58,7 @@ ThinkTrace　ThreeStep　WordSphere　WordNexus　GroupBundle　SquareKnot　Clu
 
 1〜5は `shared/series-nav.js` が出す。6はページの `<footer id="seriesFoot">` に書く（JavaScript が動かなくても出るように）。
 
-**ほかのアプリへのリンクは、このフッター（一覧と、4・5の行）だけ。** ページの中（カード・説明・よくある質問）にはリンクを書かず、アプリ名を書くだけにする。GitHub Actions がこれを確かめる。
+**ほかのアプリへのリンクは、このフッター（一覧と、4・5の行）だけ。** ページの中（カード・説明・よくある質問）にはリンクを書かず、アプリ名を書くだけにする。GitHub Actions がこれを確かめる。 例外は、ThreeStep から ThinkTrace の考え方の練習への案内と、ThinkTrace の学習ホームの「今日のおすすめ」の2つだけ（どちらも JavaScript で作る。`CLAUDE.md`）。
 
 ## 7. 検索エンジン・SNS・ホーム画面向けの情報
 

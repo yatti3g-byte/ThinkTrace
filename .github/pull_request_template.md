@@ -37,7 +37,7 @@ GitHub Actions：
 - [ ] 単語を追加・変更したとき、CEFR-J だけで級を決めず、基本語とGroupBundleのなかまの級をそろえた
 - [ ] 5級に置くA1語は `tools/check-words.mjs` の許可リストに反映した
 - [ ] ThreeStep の問題を変えたとき、文法のタグは `GRAMMAR_TAGS` の言い方を使って本文にある文法だけに付け、複数文が必要な問題だけ `multiSentence: true` を付け、`evidence` を目視確認した。公開した問題の id と本文（`sentences`）は変えていない。新しい問題について `check-questions` の「注意」（本文の丸写し・似た場面）を確かめた
-- [ ] 他アプリへのリンクはフッター（アプリの一覧と、同じ作者のアプリ・サイトの行）だけ（例外：ThreeStep の不正解結果・要復習カードから ThinkTrace への案内。JavaScript で生成し、HTML に href を直接書かない。リンクチェックは維持）
+- [ ] 他アプリへのリンクはフッター（アプリの一覧と、同じ作者のアプリ・サイトの行）だけ（例外：ThreeStep の不正解結果・要復習カードから ThinkTrace への案内、ThinkTrace の「今日のおすすめ」からすすめたアプリへの案内。JavaScript で生成し、HTML に href を直接書かない。リンクチェックは維持）
 - [ ] アプリ名・一言説明・ロゴを変えたときは、`node tools/make-ogp.mjs` で SNS 用の画像を作り直した
 - [ ] 画面の文言は、中学生が読みやすい日本語で、事実と違う説明・数がない
 - [ ] コミットメッセージは日本語

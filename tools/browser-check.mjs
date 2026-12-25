@@ -365,7 +365,19 @@ const PLAY = {
     await page.evaluate(() => Store.setGrade("5"));
     await page.reload(); await page.waitForTimeout(120);
     ok(await page.locator("#todayPlanItems .today-plan-item").count() === 3, "ThinkTrace：おすすめは最大3アプリ");
-    ok(await page.locator("#todayPlanItems a").count() === 0, "ThinkTrace：ほかのアプリへのリンクを追加せず、既存のフッター一覧を使う");
+    // おすすめから、ほかのアプリをすぐ始められる。行き先はフッターの一覧と同じ
+    const planLinks = await page.evaluate(() => [...document.querySelectorAll("#todayPlanItems a")].map(a => ({ app: a.closest("li").dataset.planApp, href: a.href, foot: [...document.querySelectorAll("#seriesFoot .sd-apps a")].some(f => f.href === a.href), h: a.getBoundingClientRect().height })));
+    ok(planLinks.length === 2 && planLinks.every(l => l.foot && l.h >= 44), `ThinkTrace：おすすめのThreeStepと単語アプリに「始める」リンクがある（いま: ${planLinks.map(l => l.href).join("・")}）`);
+    ok((await page.textContent("#todayCount")) === "0" && await page.locator("#todayPlanItems .done").count() === 0, "ThinkTrace：学習していない日は0回で、学習ずみの表示はない");
+    await page.click('#todayPlanItems [data-plan-app="threestep"] a'); await page.waitForTimeout(250);
+    ok(new URL(page.url()).pathname.endsWith("/ThinkTrace/reading/"), "ThinkTrace：おすすめからThreeStepを開ける");
+    await page.evaluate(() => { Study.record("threestep", "plan-test"); });
+    await page.goBack(); await page.waitForTimeout(250);
+    const donePlan = await page.evaluate(() => ({ n: document.getElementById("todayCount").textContent, order: [...document.querySelectorAll("#todayPlanItems li")].map(li => li.dataset.planApp), text: document.querySelector('#todayPlanItems [data-plan-app="threestep"]').innerText }));
+    ok(donePlan.n === "1" && donePlan.order.length === 3 && donePlan.order[2] === "threestep" && donePlan.text.includes("今日は学習ずみ") && donePlan.text.includes("もう一度"), `ThinkTrace：学習したアプリは消さずに「今日は学習ずみ」として最後に出す（いま: ${JSON.stringify(donePlan)}）`);
+    await page.evaluate(w => { Study.record("thinktrace", "plan-test"); Study.record(w, "plan-test"); }, expectedWordApp);
+    ok(await page.locator("#todayPlanItems .done").count() === 3 && (await page.locator("#todayPlanItems").innerText()).includes("今日のおすすめは終わりました"), "ThinkTrace：3つとも学習すると、終わったことを知らせる");
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "ThinkTrace：おすすめにボタンを足しても横にはみ出さない");
     await page.locator("#todayPlanItems [data-plan-start]").click();
     ok(await page.locator("#lesson").isVisible(), "ThinkTrace：おすすめからThinkTraceの学習を始められる");
     await page.locator('#lesson [data-go="home"]').click();

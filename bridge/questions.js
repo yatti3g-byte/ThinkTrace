@@ -127,7 +127,7 @@ const BRIDGE_QUESTIONS = [
   ["s3-14", "3", "semantic", "brother", "daughter", "niece", ["nephew", "granddaughter", "wallet"], "兄や弟（brother）の娘（daughter）はめい。姉や妹の娘もめいという。"],
   ["s3-15", "3", "semantic", "money", "pocket", "wallet", ["bank", "key", "planet"], "お金（money）を入れて、ポケット（pocket）などで持ち歩くのはさいふ。"],
   ["s3-16", "3", "semantic", "head", "think", "brain", ["hair", "idea", "shrine"], "頭（head）の中にあって、考える（think）ときに働くのは脳。"],
-  ["s3-17", "3", "semantic", "no", "sound", "silence", ["noise", "zero", "passenger"], "音（sound）がない（no）ようすは静けさ。"],
+  ["s3-17", "3", "semantic", "no", "sound", "silence", ["radio", "zero", "passenger"], "音（sound）がない（no）ようすは静けさ。"],
   ["s3-18", "3", "semantic", "brave", "heart", "courage", ["lion", "blood", "sandwich"], "勇かんな（brave）人の心（heart）にあるのは勇気。"],
   ["s3-19", "3", "semantic", "country", "leader", "president", ["captain", "border", "jewelry"], "国（country）のリーダー（leader）は大統領。大統領がいない国もある。"],
   ["s3-20", "3", "semantic", "ring", "beautiful", "jewelry", ["bell", "sunset", "mistake"], "指輪（ring）のように、身につける美しい（beautiful）ものはアクセサリーや宝石。"],

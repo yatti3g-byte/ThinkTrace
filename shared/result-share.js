@@ -11,6 +11,7 @@
     wordnexus: { name: "WordNexus", url: "https://yatti3g-byte.github.io/ThinkTrace/nexus/" },
     groupbundle: { name: "GroupBundle", url: "https://yatti3g-byte.github.io/ThinkTrace/bundle/" },
     squareknot: { name: "SquareKnot", url: "https://yatti3g-byte.github.io/ThinkTrace/knot/" },
+    cluebridge: { name: "ClueBridge", url: "https://yatti3g-byte.github.io/ThinkTrace/bridge/" },
   };
   const URL_RE = /https?:\/\/[^\s<>"']+/giu;
   const URL_END_PUNCTUATION = /[.,!?;:。、「」『』（）)\]}]+$/u;

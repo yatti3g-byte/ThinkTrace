@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 6つのアプリをブラウザで実際に開いて確かめる（Playwright）。
+// 7つのアプリをブラウザで実際に開いて確かめる（Playwright）。
 //
 // 使い方（リポジトリのルートで）:
 //   npm install --no-save playwright@1.63.0   # はじめての1回だけ（開発のときだけ使う道具。アプリには入らない）
@@ -7,10 +7,10 @@
 //   node tools/browser-check.mjs
 //   CHROME=/usr/bin/google-chrome node tools/browser-check.mjs   # 入っている Chrome を使うとき
 //
-// 確かめること（6つのページ × スマホ幅 390px・パソコン幅 1280px）：
+// 確かめること（7つのページ × スマホ幅 390px・パソコン幅 1280px）：
 // - JavaScript のエラー・コンソールのエラーが出ない。読み込めないファイル（404）がない
 // - 外のサイトに通信しない（CDN などを使わない決まり）
-// - ヘッダーにアプリのロゴと名前、🔥連続記録のボタン。フッターにアプリ一覧（6つ・今のアプリは「いまここ」）と商標の文
+// - ヘッダーにアプリのロゴと名前、🔥連続記録のボタン。フッターにアプリ一覧（7つ・今のアプリは「いまここ」）と商標の文
 // - 横にはみ出さない
 // それぞれのアプリで、いちばん基本の操作（1問答える・ゲームを始める）をしてもエラーが出ないこと、
 // 記録を保存できないブラウザでもエラーにならず、お知らせが出ることも確かめる。
@@ -51,6 +51,7 @@ const APPS = [
   { id: "wordnexus", name: "WordNexus", path: "nexus/" },
   { id: "groupbundle", name: "GroupBundle", path: "bundle/" },
   { id: "squareknot", name: "SquareKnot", path: "knot/" },
+  { id: "cluebridge", name: "ClueBridge", path: "bridge/" },
 ];
 const VIEWS = [{ name: "スマホ", width: 390, height: 844, isMobile: true, hasTouch: true }, { name: "パソコン", width: 1280, height: 800 }];
 
@@ -193,6 +194,7 @@ async function checkLayout(app, page, view) {
     Store.write("wordSphereV1", { best: { "5": 24, "4": 18, "3": 12 } });
     Store.write("wordNexusV1", { best: { standard: 42, practice: 18, endless: 76 } });
     Store.write("squareKnotV1", { played: { "5": 4 }, cleared: { "5": 3 }, par: { "5": 2 } });
+    Store.write("clueBridgeV1", { played: 6, correct: 21, best: { "5": 5, "4": 3 }, wrong: ["p5-01"], daily: {} });
     Store.write("groupBundleV1", {
       played: { "5": 10, "4": 5, mix: 3 },
       cleared: { "5": 8, "4": 4, mix: 2 },
@@ -267,7 +269,7 @@ async function checkLayout(app, page, view) {
   ok(!!sharedConsult && sharedConsult.title === "StudyDeskの学習相談", "「共有する」でOS共有機能を呼び出す");
   ok(!!sharedConsult && sharedConsult.text.includes(app.name) && sharedConsult.text.includes("今の学習内容"), "AI相談文にアプリ名と学習内容が入る");
   ok(!!sharedConsult && sharedConsult.text.length <= 6000, `${app.name}：120日分・全単語を含めても相談文は6000文字以下（${sharedConsult ? sharedConsult.text.length : 0}文字）`);
-  ok(!!sharedConsult && ["120日", "ThinkTrace", "ThreeStep", "WordSphere", "WordNexus", "GroupBundle", "SquareKnot"].every(x => sharedConsult.text.includes(x)), `${app.name}：連続記録の日数と6アプリ名を相談文に含める`);
+  ok(!!sharedConsult && ["120日", "ThinkTrace", "ThreeStep", "WordSphere", "WordNexus", "GroupBundle", "SquareKnot", "ClueBridge"].every(x => sharedConsult.text.includes(x)), `${app.name}：連続記録の日数と7アプリ名を相談文に含める`);
   const reviewWord = await page.evaluate(() => {
     const cards = Store.read("wordCardsV1", {}).words || {};
     return WORDS.find(word => {
@@ -336,9 +338,9 @@ const PLAY = {
     } else {
       ok((await page.locator("#focusDesc").innerText()).includes("問題は準備中"), "ThinkTrace：問題がない考え方には準備中と表示する");
     }
-    const initialWordApp = await page.locator("#todayPlanItems .today-plan-item").evaluateAll(els => els.map(el => el.dataset.planApp).find(app => ["wordsphere", "wordnexus", "groupbundle", "squareknot"].includes(app)));
-    ok(["wordsphere", "wordnexus", "groupbundle", "squareknot"].includes(initialWordApp), "ThinkTrace：単語アプリは4つから1つ選ばれる");
-    const expectedWordApp = await page.evaluate(() => Rand.pick(["wordsphere", "wordnexus", "groupbundle", "squareknot"], Rand.seeded("today-plan-word-" + Study.today())));
+    const initialWordApp = await page.locator("#todayPlanItems .today-plan-item").evaluateAll(els => els.map(el => el.dataset.planApp).find(app => ["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge"].includes(app)));
+    ok(["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge"].includes(initialWordApp), "ThinkTrace：単語アプリは5つから1つ選ばれる");
+    const expectedWordApp = await page.evaluate(() => Rand.pick(["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge"], Rand.seeded("today-plan-word-" + Study.today())));
     ok(initialWordApp === expectedWordApp, "ThinkTrace：単語アプリは今日の日付で固定される");
     await page.evaluate(() => {
       const words = {};
@@ -772,6 +774,57 @@ const PLAY = {
     await checkMascot(page, "#resMascot", "SquareKnot（答えを見ておわる）", "cheer");
     ok(await page.evaluate(() => { const v = Store.read("squareKnotV1", {}); return v.played["5"] === 2 && v.cleared["5"] === 1; }), "SquareKnot：答えを見ておわっても、遊んだ回数だけ数える");
   },
+  async cluebridge(page) {
+    // いまの問題（画面の左右のヒントから探す）
+    const cur = () => page.evaluate(() => {
+      const t = id => document.getElementById(id).textContent.toLowerCase(), label = document.getElementById("playLabel").textContent;
+      const q = BRIDGE_QUESTIONS.find(q => q[3] === t("left") && q[4] === t("right") && label.startsWith(q[1] + "級") && label.includes(q[2] === "phrase" ? "連語" : "意味連想"));
+      return { id: q[0], word: q[5], wrong: q[6][0], order: [...document.querySelectorAll("#options .option")].map(b => b.dataset.word).join() };
+    });
+    const pick = word => page.click(`#options [data-word="${word}"]`);
+    const playAll = async () => { const seen = []; for (let i = 0; i < 5; i++) { const q = await cur(); seen.push(`${q.id}:${q.order}`); await pick(q.word); await page.click("#nextBtn"); } return seen.join("|"); };
+    await page.click('#gradeOpts [data-grade="5"]');
+    // 今日のパズル：5問全部に正解する
+    await page.click("#dailyBtn");
+    ok((await page.textContent("#playLabel")).includes("今日のパズル") && await page.locator("#options .option").count() === 4, "ClueBridge：今日のパズルで4つの選択肢が出る");
+    const daily = await playAll();
+    ok(await page.locator("#result").isVisible() && (await page.textContent("#resTitle")).includes("全問正解"), "ClueBridge：5問に正解すると全問正解と出る");
+    await checkMascot(page, "#resMascot", "ClueBridge（全問正解）", "happy");
+    ok(await page.evaluate(() => { const v = Store.read("clueBridgeV1", {}); return v.played === 1 && v.correct === 5 && v.best["5"] === 5 && v.daily["5-phrase"] === Study.today(); }), "ClueBridge：正解数・自己ベスト・今日のパズルの記録が残る");
+    ok(await page.evaluate(() => Study.state().today.apps.cluebridge) === 5, "ClueBridge：答えた1問が今日の学習1回分になる");
+    await page.reload(); await page.waitForTimeout(250);
+    await page.click("#dailyBtn");
+    ok(await playAll() === daily, "ClueBridge：今日のパズルは、開き直しても同じ問題・同じならび");
+    ok(await page.evaluate(() => Study.state().today.apps.cluebridge) === 5, "ClueBridge：同じ問題は1日1回分まで");
+    // まちがえる → 途中で「答えを見て終わる」（2回押す）
+    await page.click("#againBtn");
+    const missed = await cur(); await pick(missed.wrong);
+    ok(await page.evaluate(w => WordCards.read().words[w].review, missed.word), "ClueBridge：まちがえた単語は要復習になる");
+    await page.click("#giveupBtn");
+    ok(await page.locator("#result").isHidden(), "ClueBridge：「答えを見て終わる」は1回押しただけでは終わらない");
+    await page.click("#giveupBtn");
+    ok(await page.locator("#review .rrow").count() === 5 && (await page.textContent("#review")).includes(missed.word), "ClueBridge：途中で終わっても、5問全部の答えが出る");
+    await checkMascot(page, "#resMascot", "ClueBridge（途中で終わる）", "cheer");
+    // まちがえた問題は、次に開いたときの新しいパズルに出る
+    await page.reload(); await page.waitForTimeout(250); await page.click("#newBtn");
+    ok((await playAll()).includes(missed.id + ":"), "ClueBridge：まちがえた問題を先に選ぶ");
+    ok(await page.evaluate(() => Store.read("clueBridgeV1", {}).wrong.length) === 0, "ClueBridge：正解すると、まちがえた問題から外れる");
+    // 「あとで」は最後にもう一度出る。2回目もとばすと答えが出る
+    const played = await page.evaluate(() => Store.read("clueBridgeV1", {}).played);
+    await page.click("#againBtn"); const skipped = await cur();
+    for (let i = 0; i < 5; i++) await page.click("#skipBtn");
+    ok((await cur()).id === skipped.id && (await page.textContent("#progress")).includes("あとで"), "ClueBridge：「あとで」の問題が、もう一度出る");
+    for (let i = 0; i < 5; i++) await page.click("#skipBtn");
+    ok((await page.textContent("#resSub")).includes("答えた問題はありません") && await page.evaluate(() => Store.read("clueBridgeV1", {}).played) === played, "ClueBridge：1問も答えていないセットは、遊んだ数に入れない");
+    // 意味連想・ほかの級。4セットで20問がひと回りし、横にはみ出さない
+    await page.click("#backBtn"); await page.click('#gradeOpts [data-grade="3"]'); await page.click('#modeOpts [data-mode="semantic"]'); await page.click("#newBtn");
+    const ids = new Set(); let fits = true;
+    for (let s = 0; s < 4; s++) { for (const x of (await playAll()).split("|")) ids.add(x.split(":")[0]); fits = fits && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth); if (s < 3) await page.click("#againBtn"); }
+    ok(ids.size === 20 && fits, `ClueBridge：意味連想は4セットで20問がひと回りし、横にはみ出さない（いま ${ids.size}問）`);
+    // キーボード：1〜4 で選ぶと「次の問題へ」にうつる
+    await page.click("#againBtn"); await page.keyboard.press("1");
+    ok(await page.evaluate(() => document.activeElement.id) === "nextBtn", "ClueBridge：数字キーで答えられ、「次の問題へ」にうつる");
+  },
   async wordnexus(page) {
     ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");
     ok(await page.evaluate(() => solve("ABILITYX".split("")).some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も候補になる");
@@ -1105,7 +1158,7 @@ for (const app of APPS) {
   const go = async p => { await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(300); await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); };
   const isOpen = id => page.evaluate(id => document.getElementById(id).open, id);
   const focused = () => page.evaluate(() => document.activeElement && document.activeElement.id);
-  for (const [name, p, btn, dlg] of [["ThinkTrace", "", "helpBtn", "helpDlg"], ["ThreeStep（使い方）", "reading/", "helpBtn", "helpDlg"], ["WordSphere", "sphere/", "helpBtn", "helpDlg"], ["WordNexus", "nexus/", "helpBtn", "helpDlg"], ["GroupBundle", "bundle/", "helpBtn", "helpDlg"], ["SquareKnot", "knot/", "helpBtn", "helpDlg"], ["ThreeStep", "reading/", "colBtn", "colDlg"]]) {
+  for (const [name, p, btn, dlg] of [["ThinkTrace", "", "helpBtn", "helpDlg"], ["ThreeStep（使い方）", "reading/", "helpBtn", "helpDlg"], ["WordSphere", "sphere/", "helpBtn", "helpDlg"], ["WordNexus", "nexus/", "helpBtn", "helpDlg"], ["GroupBundle", "bundle/", "helpBtn", "helpDlg"], ["SquareKnot", "knot/", "helpBtn", "helpDlg"], ["ClueBridge", "bridge/", "helpBtn", "helpDlg"], ["ThreeStep", "reading/", "colBtn", "colDlg"]]) {
     await go(p); if (await page.isVisible("#introOk")) await page.click("#introOk");
     await page.focus(`#${btn}`); await page.keyboard.press("Enter"); await page.waitForTimeout(100);
     ok(await isOpen(dlg), `${name}：ボタンでダイアログが開く`);
@@ -1126,9 +1179,9 @@ for (const app of APPS) {
   console.log(`  WordSphere・WordNexus・GroupBundle のヘルプ、ThreeStep のカード${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
-// 単語カード（shared/word-cards.js）：★は正解した日の数（最大3）、まちがえると要復習。4つの単語アプリで共通
+// 単語カード（shared/word-cards.js）：★は正解した日の数（最大3）、まちがえると要復習。5つの単語アプリで共通
 {
-  console.log("単語カード（WordSphere・WordNexus・GroupBundle・SquareKnot）");
+  console.log("単語カード（WordSphere・WordNexus・GroupBundle・SquareKnot・ClueBridge）");
   const f0 = failures;
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.addInitScript(QUIET);
@@ -1278,16 +1331,19 @@ for (const app of APPS) {
   await page.click("#submitBtn"); await page.waitForTimeout(200);
   const n = +(await page.textContent("#cardsBtn [data-cards]"));
   ok(n >= 4, `GroupBundle：見つけたなかまの単語がカードになる（いま ${n}枚）`);
-  // WordNexus・SquareKnot：4つの単語アプリで同じカードを使う
+  // WordNexus・SquareKnot：5つの単語アプリで同じカードを使う
   await go("nexus/");
   ok(+(await page.textContent("#cardsBtn [data-cards]")) === n, "WordNexus：ほかのアプリで手に入れたカードの数が出る");
   await go("knot/");
   ok(+(await page.textContent("#cardsBtn [data-cards]")) === n, "SquareKnot：ほかのアプリで手に入れたカードの数が出る");
+  await go("bridge/");
+  ok(+(await page.textContent("#cardsBtn [data-cards]")) === n, "ClueBridge：ほかのアプリで手に入れたカードの数が出る");
+  await go("knot/");
   await page.click("#cardsBtn"); await page.waitForTimeout(150);
   ok(await page.locator("#wcDlg").isVisible() && await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1, "SquareKnot：📖 で共通の単語カードを開ける");
   ok((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "単語カードのボタンを足しても横にはみ出さない");
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
-  console.log(`  ★・要復習・復習クイズ・4つの単語アプリで共通${failures > f0 ? "" : " ✓"}`);
+  console.log(`  ★・要復習・復習クイズ・5つの単語アプリで共通${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
 // 同じアプリを2つのタブで開いても、片方の進み具合を消さない（shared/store.js の Store.watch）
@@ -1400,7 +1456,7 @@ for (const app of APPS) {
   console.log(`  ThreeStep${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
-// 共通の結果コピー：6アプリの名前・直接リンク、コピー方法、お知らせ文を確認する。
+// 共通の結果コピー：7アプリの名前・直接リンク、コピー方法、お知らせ文を確認する。
 {
   console.log("共通の結果コピー");
   const f0 = failures;
@@ -1414,6 +1470,7 @@ for (const app of APPS) {
     ["wordnexus", "nexus/", "https://yatti3g-byte.github.io/ThinkTrace/nexus/"],
     ["groupbundle", "bundle/", "https://yatti3g-byte.github.io/ThinkTrace/bundle/"],
     ["squareknot", "knot/", "https://yatti3g-byte.github.io/ThinkTrace/knot/"],
+    ["cluebridge", "bridge/", "https://yatti3g-byte.github.io/ThinkTrace/bridge/"],
   ];
   for (const [app, pathName, url] of apps) {
     await page.goto(`${ORIGIN}${BASE}${pathName}`); await page.waitForTimeout(180);

@@ -32,6 +32,7 @@
     { id: "wordnexus", name: "WordNexus", desc: "9枚の文字でいちばん長い英単語を作るパズル", path: "nexus/", tile: 3 },
     { id: "groupbundle", name: "GroupBundle", desc: "16個の英単語を4つのなかまに分けるパズル", path: "bundle/" }, // 5つ目からは tile なし（StudyDesk のロゴ）
     { id: "squareknot", name: "SquareKnot", desc: "12文字をしりとりで使い切る英単語パズル", path: "knot/" },
+    { id: "cluebridge", name: "ClueBridge", desc: "2つのヒントの両方とつながる英単語を選ぶパズル", path: "bridge/" },
   ];
   const BLUE = "#315fce", LIGHT = "#cdd9f6", NAVY = "#101a2c";
 

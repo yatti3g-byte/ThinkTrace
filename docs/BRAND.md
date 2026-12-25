@@ -1,6 +1,6 @@
 # StudyDesk の表記ルール
 
-6つのアプリをまとめるシリーズ名は **StudyDesk** です。表示は `shared/series-nav.js` がまとめて出すので、各ページには書かない。
+7つのアプリをまとめるシリーズ名は **StudyDesk** です。表示は `shared/series-nav.js` がまとめて出すので、各ページには書かない。
 
 ## 1. シリーズ名
 
@@ -11,7 +11,7 @@
 
 ## 2. アプリ名
 
-ThinkTrace　ThreeStep　WordSphere　WordNexus　GroupBundle　SquareKnot
+ThinkTrace　ThreeStep　WordSphere　WordNexus　GroupBundle　SquareKnot　ClueBridge
 
 大文字で始まる2語を、スペースなしでつなぐ。カタカナにしない。新しいアプリも同じ形にする。
 
@@ -25,6 +25,7 @@ ThinkTrace　ThreeStep　WordSphere　WordNexus　GroupBundle　SquareKnot
 | WordNexus | 9枚の文字でいちばん長い英単語を作るパズル |
 | GroupBundle | 16個の英単語を4つのなかまに分けるパズル |
 | SquareKnot | 12文字をしりとりで使い切る英単語パズル |
+| ClueBridge | 2つのヒントの両方とつながる英単語を選ぶパズル |
 
 一覧はいつもこの順番。表示しているアプリ自身はリンクを付けず「いまここ」と書く。
 
@@ -35,21 +36,21 @@ ThinkTrace　ThreeStep　WordSphere　WordNexus　GroupBundle　SquareKnot
 - StudyDesk のロゴ：4枚とも濃い青（`#315fce`）、机は紺（`#101a2c`）。
 - 各アプリのロゴ：自分のカード1枚だけ濃い青、ほかの3枚は薄い青（`#cdd9f6`）。
   ThinkTrace 左上・ThreeStep 右上・WordSphere 左下・WordNexus 右下。
-- 5つ目以降のアプリ（GroupBundle・SquareKnot など）：カードの割り当てはない。StudyDesk のロゴ（4枚とも濃い青）を使い、アプリ名で区別する。`shared/series-nav.js` の `APPS` には `tile` を書かない。ファビコンも StudyDesk のロゴにする。
+- 5つ目以降のアプリ（GroupBundle・SquareKnot・ClueBridge など）：カードの割り当てはない。StudyDesk のロゴ（4枚とも濃い青）を使い、アプリ名で区別する。`shared/series-nav.js` の `APPS` には `tile` を書かない。ファビコンも StudyDesk のロゴにする。
 - ファビコンも各アプリのロゴにする。ロゴを傾けない・色を変えない・影や縁取りを付けない。
 - 絵文字をロゴの代わりにしない。
 
 ## 5. ヘッダー（各アプリの画面のいちばん上）
 
 - 左にアプリのロゴとアプリ名。その下に小さく「StudyDesk」。アプリ名が主役。
-- 右に🔥連続記録・🛡️シールドのボタンと、そのアプリの道具（級・効果音など）、6つのアプリ共通の「使い方」ボタン。
+- 右に🔥連続記録・🛡️シールドのボタンと、そのアプリの道具（級・効果音など）、7つのアプリ共通の「使い方」ボタン。
 - **ヘッダーにはほかのアプリへのリンクを置かない。**
 - スマホ幅では、1行目にアプリ名と連続記録、2行目にそのアプリの道具。
 
 ## 6. フッター（全アプリ同じ形）
 
 1. 「ThinkTrace · StudyDesk」（今のアプリ · シリーズ名）
-2. StudyDeskのアプリ（上の表の6つ。説明つき）
+2. StudyDeskのアプリ（上の表の7つ。説明つき）
 3. ☕ StudyDeskを応援する（https://buymeacoffee.com/formnote）
 4. 同じ作者の学習アプリ：LinkChain（中学の6教科をつなげて覚える）・GeoDrill（世界地理を地図で練習）。StudyDeskのアプリではないので、アプリの一覧には入れない。同じタブで開く
 5. 同じ作者のサイト：DugoutTools（野球の無料ツール）（https://yatti3g-byte.github.io/。同じアドレスの中なので同じタブで開く。アプリの一覧には入れない）

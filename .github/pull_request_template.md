@@ -17,6 +17,7 @@
 - [ ] `node tools/test-rand.mjs`
 - [ ] `node tools/check-brand.mjs`
 - [ ] `node tools/check-questions.mjs`
+- [ ] `node tools/check-bridge.mjs`
 - [ ] `node tools/check-version.mjs`
 
 画面や `shared/` を変えたとき（手元で）：
@@ -30,7 +31,7 @@ GitHub Actions：
 - [ ] 保存のキー名・保存データの形・公開した問題の id を変えていない（変えたときは、古い形を直す処理とテストを入れた）
 - [ ] `shared/` を変えたときは、すべてのページの `?v=` と `sw.js` の `VERSION` を同じ新しい番号にした
 - [ ] SNS投稿用の結果コピーは `shared/result-share.js` の共通機能を使っている
-- [ ] 使い方のダイアログ・「〇〇について」・よくある質問の形を6つのアプリでそろえている（共通の4問は同じ文）
+- [ ] 使い方のダイアログ・「〇〇について」・よくある質問の形を7つのアプリでそろえている（共通の4問は同じ文）
 - [ ] 結果画面のキャラクターは `shared/mascot.js` の共通機能で出している（名前は画面に出さない）
 - [ ] `shared/mascot.js`・`shared/mascot/` の場所・名前・`StudyDeskMascot` の形を変えたときは、TapRhythm も合わせて直した
 - [ ] 単語を追加・変更したとき、CEFR-J だけで級を決めず、基本語とGroupBundleのなかまの級をそろえた

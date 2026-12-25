@@ -2585,7 +2585,7 @@ const QUESTIONS = [
       "シンプルな生活は心の平穏をもたらしてくれます。"
     ],
     question: "What should you do if something does not make you happy?",
-    choices: ["Give it away.", "Keep it anyway.", "Make it simple."],
+    choices: ["Do not hold on to it.", "Keep it anyway.", "Make it simple."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "let it go", meaning: "それを手放す" }, { word: "peace", meaning: "平穏、平和" }]
@@ -2609,7 +2609,7 @@ const QUESTIONS = [
       "しかし、成功は毎日の小さな努力から生まれるのです。"
     ],
     question: "Where does success come from, according to the speaker?",
-    choices: ["From working a little each day.", "From talent and results.", "From focusing on important results."],
+    choices: ["From doing small things each day.", "From talent and results.", "From focusing on important results."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "Although ~", meaning: "〜だけれども" }, { word: "effort", meaning: "努力" }]
@@ -2875,7 +2875,7 @@ const QUESTIONS = [
       "もし練習を続ければ、彼らは着実に上達するでしょう。"
     ],
     question: "What does the speaker say is more important than talent alone?",
-    choices: ["Working hard.", "Advice.", "Young talent."],
+    choices: ["Lots of effort.", "Advice.", "Young talent."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "talent", meaning: "才能" }, { word: "steadily", meaning: "着実に" }]
@@ -2973,7 +2973,7 @@ const QUESTIONS = [
       "変化に適応する人々は、多くの機会を見つけることができます。"
     ],
     question: "Who can find many opportunities?",
-    choices: ["Those who get used to new ways.", "Those who build computers.", "Those who stay the same."],
+    choices: ["Those who change with the times.", "Those who build computers.", "Those who stay the same."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "powerful", meaning: "強力な、高性能な" }, { word: "adapt", meaning: "適応する" }]
@@ -2997,7 +2997,7 @@ const QUESTIONS = [
       "多くの成功したプロジェクトはシンプルな構想から始まりました。"
     ],
     question: "How did many successful projects start?",
-    choices: ["From easy, basic plans.", "From difficult processes.", "From large efforts."],
+    choices: ["From easy, basic thoughts.", "From difficult processes.", "From large efforts."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "process", meaning: "過程、プロセス" }, { word: "be worth ~", meaning: "〜の価値がある" }]
@@ -3070,7 +3070,7 @@ const QUESTIONS = [
       "この進歩を見ることはワクワクします。"
     ],
     question: "What are people excited by AI doing?",
-    choices: ["Getting new abilities.", "Developing new technology.", "Watching engineers work."],
+    choices: ["Learning to do new things.", "Developing new technology.", "Watching engineers work."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "engineer", meaning: "技術者、エンジニア" }, { word: "progress", meaning: "進歩、前進" }]
@@ -3142,7 +3142,7 @@ const QUESTIONS = [
       "毎日練習することが大切です。"
     ],
     question: "Who can learn a lot by watching professionals?",
-    choices: ["Players who are still young.", "The speaker's coach.", "Professionals."],
+    choices: ["Athletes in their youth.", "The speaker's coach.", "Professionals."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "advice", meaning: "助言、アドバイス" }, { word: "professional", meaning: "プロ、専門家" }]
@@ -3238,7 +3238,7 @@ const QUESTIONS = [
       "生活がシンプルだと集中しやすくなります。"
     ],
     question: "When is it easier to focus?",
-    choices: ["When your life is not busy.", "When people share ideas.", "When you have many things."],
+    choices: ["When your life has no extra things.", "When people share ideas.", "When you have many things."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "unnecessary", meaning: "不要な" }, { word: "focus", meaning: "集中する" }]

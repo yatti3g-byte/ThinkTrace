@@ -2536,7 +2536,7 @@ const QUESTIONS = [
       "その姿勢があなたの未来を変えることができます。"
     ],
     question: "According to the passage, where does great work often come from?",
-    choices: ["From people who love what they do.", "From people who find their work easy.", "From people who change their future."],
+    choices: ["From people who enjoy their jobs.", "From people who find their work easy.", "From people who change their future."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "attitude", meaning: "姿勢、態度" }, { word: "difficult", meaning: "困難な" }]
@@ -2585,7 +2585,7 @@ const QUESTIONS = [
       "シンプルな生活は心の平穏をもたらしてくれます。"
     ],
     question: "What should you do if something does not make you happy?",
-    choices: ["Let it go.", "Keep it anyway.", "Make it simple."],
+    choices: ["Give it away.", "Keep it anyway.", "Make it simple."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "let it go", meaning: "それを手放す" }, { word: "peace", meaning: "平穏、平和" }]
@@ -2609,7 +2609,7 @@ const QUESTIONS = [
       "しかし、成功は毎日の小さな努力から生まれるのです。"
     ],
     question: "Where does success come from, according to the speaker?",
-    choices: ["From small efforts every day.", "From talent and results.", "From focusing on important results."],
+    choices: ["From working a little each day.", "From talent and results.", "From focusing on important results."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "Although ~", meaning: "〜だけれども" }, { word: "effort", meaning: "努力" }]
@@ -2657,7 +2657,7 @@ const QUESTIONS = [
       "したがって、学び続けることが重要です。"
     ],
     question: "Who will have more opportunities in the future?",
-    choices: ["People who learn new technologies.", "People who develop AI quickly.", "People who have finished learning."],
+    choices: ["Those who keep learning about technology.", "People who develop AI quickly.", "People who have finished learning."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "develop", meaning: "発展する、開発する" }, { word: "Therefore", meaning: "したがって、それゆえに" }]
@@ -2681,7 +2681,7 @@ const QUESTIONS = [
       "多くの成功した企業はそのようにして始まりました。"
     ],
     question: "How can small projects become something valuable?",
-    choices: ["If you keep improving them.", "If they start as big projects.", "If a successful company buys them."],
+    choices: ["By making them better again and again.", "By starting them as big projects.", "By selling them to a successful company."],
     answerIndex: 0,
     evidence: [0, 1],
     multiSentence: true,
@@ -2754,7 +2754,7 @@ const QUESTIONS = [
       "その習慣が大きな違いを生み出すことができます。"
     ],
     question: "How will your skills improve if you work hard every day?",
-    choices: ["Little by little.", "Very quickly.", "Only overnight."],
+    choices: ["A little at a time.", "Very quickly.", "Only overnight."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "overnight", meaning: "一夜にして、急に" }, { word: "little by little", meaning: "少しずつ" }]
@@ -2875,7 +2875,7 @@ const QUESTIONS = [
       "もし練習を続ければ、彼らは着実に上達するでしょう。"
     ],
     question: "What does the speaker say is more important than talent alone?",
-    choices: ["Hard work.", "Advice.", "Young talent."],
+    choices: ["Working hard.", "Advice.", "Young talent."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "talent", meaning: "才能" }, { word: "steadily", meaning: "着実に" }]
@@ -2949,7 +2949,7 @@ const QUESTIONS = [
       "強い信頼関係が組織の成功を助けます。"
     ],
     question: "What two things does leadership require?",
-    choices: ["Confidence and kindness.", "Decisions and relationships.", "Listening and speaking."],
+    choices: ["Believing in yourself and being kind.", "Decisions and relationships.", "Listening and speaking."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "require", meaning: "必要とする" }, { word: "decision", meaning: "決断" }]
@@ -2973,7 +2973,7 @@ const QUESTIONS = [
       "変化に適応する人々は、多くの機会を見つけることができます。"
     ],
     question: "Who can find many opportunities?",
-    choices: ["Those who adapt.", "Those who build computers.", "Those who stay the same."],
+    choices: ["Those who get used to new ways.", "Those who build computers.", "Those who stay the same."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "powerful", meaning: "強力な、高性能な" }, { word: "adapt", meaning: "適応する" }]
@@ -2997,7 +2997,7 @@ const QUESTIONS = [
       "多くの成功したプロジェクトはシンプルな構想から始まりました。"
     ],
     question: "How did many successful projects start?",
-    choices: ["From simple concepts.", "From difficult processes.", "From large efforts."],
+    choices: ["From easy, basic plans.", "From difficult processes.", "From large efforts."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "process", meaning: "過程、プロセス" }, { word: "be worth ~", meaning: "〜の価値がある" }]
@@ -3046,7 +3046,7 @@ const QUESTIONS = [
       "顧客の声に注意深く耳を傾けることが必要です。"
     ],
     question: "What is necessary according to the speaker?",
-    choices: ["To listen to customers carefully.", "To read a book every day.", "To look for convenience."],
+    choices: ["To pay attention to what customers say.", "To read one interesting book every day.", "To look for more useful products."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "convenience", meaning: "利便性、便利さ" }, { word: "necessary", meaning: "必要な" }]
@@ -3070,7 +3070,7 @@ const QUESTIONS = [
       "この進歩を見ることはワクワクします。"
     ],
     question: "What are people excited by AI doing?",
-    choices: ["Learning new skills.", "Developing new technology.", "Watching engineers work."],
+    choices: ["Getting new abilities.", "Developing new technology.", "Watching engineers work."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "engineer", meaning: "技術者、エンジニア" }, { word: "progress", meaning: "進歩、前進" }]
@@ -3118,7 +3118,7 @@ const QUESTIONS = [
       "信頼を得ることは難しいことです。"
     ],
     question: "What do people satisfied with the product often do?",
-    choices: ["Recommend it.", "Design a new product.", "Use it only at home."],
+    choices: ["Tell others it is good.", "Design a new product.", "Use it only at home."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "satisfied with ~", meaning: "〜に満足している" }, { word: "recommend", meaning: "勧める、推薦する" }]
@@ -3142,7 +3142,7 @@ const QUESTIONS = [
       "毎日練習することが大切です。"
     ],
     question: "Who can learn a lot by watching professionals?",
-    choices: ["Young players.", "The speaker's coach.", "Professionals."],
+    choices: ["Players who are still young.", "The speaker's coach.", "Professionals."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "advice", meaning: "助言、アドバイス" }, { word: "professional", meaning: "プロ、専門家" }]
@@ -3190,7 +3190,7 @@ const QUESTIONS = [
       "新しい世界を想像することは素晴らしいことです。"
     ],
     question: "How long did it take to complete the movie?",
-    choices: ["Many years.", "A few weeks.", "One month."],
+    choices: ["A long time.", "A few weeks.", "One month."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "complete", meaning: "完成させる" }, { word: "imagine", meaning: "想像する" }]
@@ -3214,7 +3214,7 @@ const QUESTIONS = [
       "新しいものを作ることは楽しいことです。"
     ],
     question: "What is fun according to the speaker?",
-    choices: ["To create something new.", "To remember the experience.", "To make the game popular."],
+    choices: ["To make new things.", "To remember the experience.", "To make the game popular."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "popular", meaning: "人気のある" }, { word: "adventure", meaning: "冒険" }]
@@ -3238,7 +3238,7 @@ const QUESTIONS = [
       "生活がシンプルだと集中しやすくなります。"
     ],
     question: "When is it easier to focus?",
-    choices: ["When life is simple.", "When people share ideas.", "When you have many things."],
+    choices: ["When your life is not busy.", "When people share ideas.", "When you have many things."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "unnecessary", meaning: "不要な" }, { word: "focus", meaning: "集中する" }]
@@ -3286,7 +3286,7 @@ const QUESTIONS = [
       "十分な睡眠をとることが学習効率を高めるのは明らかです。"
     ],
     question: "When does the brain organize memories?",
-    choices: ["While we sleep.", "While we study.", "When we wonder about memory."],
+    choices: ["During sleep.", "While we study.", "When we wonder about memory."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "organize", meaning: "整理する" }, { word: "memory", meaning: "記憶" }]
@@ -3334,7 +3334,7 @@ const QUESTIONS = [
       "より賢明な社会を築けるように、私たちは歴史を学ぶのです。"
     ],
     question: "How can we avoid repeating mistakes?",
-    choices: ["By studying what happened in the past.", "By building a wiser society first.", "By learning a list of dates and names."],
+    choices: ["By looking back at earlier events.", "By building a wiser society first.", "By learning a list of dates and names."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "avoid", meaning: "避ける" }, { word: "so that ~", meaning: "〜するために" }]
@@ -3407,7 +3407,7 @@ const QUESTIONS = [
       "たった一曲の歌が、見知らぬ人々を一つにすることができます。"
     ],
     question: "What can people share through music even if they speak different languages?",
-    choices: ["The same emotion.", "The same language.", "The same singer."],
+    choices: ["The same feelings.", "The same language.", "The same singer."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "universal", meaning: "世界共通の、普遍的な" }, { word: "emotion", meaning: "感情" }]
@@ -3431,7 +3431,7 @@ const QUESTIONS = [
       "真の教育は若者に生涯学び続ける準備をさせます。"
     ],
     question: "What should students do instead of just memorizing facts?",
-    choices: ["Ask questions.", "Teach their teachers.", "Learn facts for life."],
+    choices: ["Ask things they want to know.", "Teach their teachers.", "Learn facts for life."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "instead of ~", meaning: "〜の代わりに" }, { word: "encourage", meaning: "促す、励ます" }]
@@ -3479,7 +3479,7 @@ const QUESTIONS = [
       "協働することで、一人で働くよりも速く問題を解決できます。"
     ],
     question: "What does collaboration allow us to do?",
-    choices: ["Solve problems faster than working alone.", "Work alone more easily.", "Build software without sharing it."],
+    choices: ["Fix problems more quickly than one person can.", "Work alone more easily.", "Build software without sharing it."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "contribute", meaning: "貢献する" }, { word: "collaboration", meaning: "協働、協力" }]

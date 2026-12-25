@@ -1715,7 +1715,7 @@ const QUESTIONS = [
       "将来、ロボットは親しみやすいパートナーになるでしょう。"
     ],
     question: "Why are they developing robots?",
-    choices: ["To take care of old people.", "To carry heavy machines.", "To help young people play."],
+    choices: ["To make life easier for old people.", "To carry heavy machines.", "To help young people play."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "elderly", meaning: "年配の、高齢の" }, { word: "safely", meaning: "安全に" }]
@@ -1739,7 +1739,7 @@ const QUESTIONS = [
       "素晴らしい俳優たちと働くことで、劇は素晴らしいものになります。"
     ],
     question: "How does the speaker feel before a show starts?",
-    choices: ["A little worried.", "Bored with the play.", "Ready to enjoy every moment."],
+    choices: ["A little tense.", "Bored with the play.", "Ready to enjoy every moment."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "nervous", meaning: "緊張して" }, { word: "moment", meaning: "瞬間" }]
@@ -2470,7 +2470,7 @@ const QUESTIONS = [
       "彼女の父親はクッキーを2枚食べ、おいしいと言いました。"
     ],
     question: "How many cookies did Sara's father eat?",
-    choices: ["Two of them.", "Three cookies.", "Four cookies."],
+    choices: ["He ate two.", "Three cookies.", "Four cookies."],
     answerIndex: 0,
     evidence: [2],
     keywords: [

@@ -146,6 +146,7 @@ async function checkLayout(app, page, view) {
       footVisible: visible(foot),
       legal: !!foot && foot.textContent.includes("日本英語検定協会の登録商標です"),
       support: !!(foot && foot.querySelector(".sd-support")),
+      study: foot ? [...foot.querySelectorAll(".sd-study a")].filter(a => !a.closest(".sd-apps") && !a.target).map(a => a.getAttribute("href")).join(" ") : "",
       portal: (() => { const a = foot && foot.querySelector("a.sd-portal"); return !!a && a.getAttribute("href") === "https://yatti3g-byte.github.io/" && !a.closest(".sd-apps") && !a.target; })(),
       icon: !!document.querySelector('link[rel="icon"]'),
       warn: !!document.getElementById("sdWarn"),
@@ -303,6 +304,7 @@ async function checkLayout(app, page, view) {
   ok(r.current.includes(app.name) && r.current.includes("いまここ"), "フッターで今のアプリに「いまここ」");
   ok(r.legal, "フッターに商標の文がある");
   ok(r.support, "フッターに応援リンクがある");
+  ok(r.study === "https://yatti3g-byte.github.io/LinkChain/ https://yatti3g-byte.github.io/GeoDrill/", "フッターに LinkChain・GeoDrill へのリンクがある（アプリの一覧の外・同じタブで開く）");
   ok(r.portal, "フッターに DugoutTools へのリンクがある（アプリの一覧の外・同じタブで開く）");
   ok(r.icon, "ファビコンがある");
   ok(!r.warn, "保存できるブラウザでは、保存できないお知らせは出ない");

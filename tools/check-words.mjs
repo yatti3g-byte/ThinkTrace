@@ -20,7 +20,7 @@ const GRADE5_A1 = new Set([
   // 体の部分
   "head", "hand", "eye", "ear", "nose", "mouth", "face", "foot", "leg", "arm", "hair",
   // 数
-  "one", "two", "three", "four", "five", "seven", "eight", "nine", "ten",
+  "one", "two", "three", "four", "five", "seven", "eight", "nine", "ten", "twenty", "thirty",
   // 曜日
   "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
   // 月

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SNS で共有したときの画像（OGP 画像、1200×630）を6つのアプリ分つくる。
+// SNS で共有したときの画像（OGP 画像、1200×630）を7つのアプリ分つくる。
 // 使い方（リポジトリのルートで。開発のときだけ使う道具。browser-check.mjs と同じ Playwright を使う）:
 //   node tools/make-ogp.mjs
 //   CHROME=/usr/bin/google-chrome node tools/make-ogp.mjs   # 入っている Chrome を使うとき

@@ -21,21 +21,22 @@
   - 保存のキー名は変えない。
   - 保存データの形を変えるときは、古い形を新しい形に直す処理とテストを入れる。
   - 公開した問題の id を消さない・変えない。
-- **SNS投稿用の結果コピーは共通部品を使う。** 6アプリの結果画面では `StudyDeskResultShare.copy({ app, result })` を使い、アプリごとのコピー処理を重複させない。
-- **使い方とよくある質問は6つのアプリでそろえる。** ヘッダーに「使い方」ボタン（「遊び方」とは書かない）と「📖 〇〇の使い方」のダイアログを置く。「〇〇について」は説明 → こんな人におすすめ → よくある質問の順で、共通の4問（`tools/check-brand.mjs` の `COMMON_FAQ`）を同じ文で入れる。検索向けの説明は削りすぎない。 よくある質問は1問ずつ `<details>` でたたみ、質問を `<summary>`、答えを `<p>` に入れる（最初は閉じる）。答えの文はページに直接書き、JavaScript で作らない。
+- **SNS投稿用の結果コピーは共通部品を使う。** 7アプリの結果画面では `StudyDeskResultShare.copy({ app, result })` を使い、アプリごとのコピー処理を重複させない。
+- **使い方とよくある質問は7つのアプリでそろえる。** ヘッダーに「使い方」ボタン（「遊び方」とは書かない）と「📖 〇〇の使い方」のダイアログを置く。「〇〇について」は説明 → こんな人におすすめ → よくある質問の順で、共通の4問（`tools/check-brand.mjs` の `COMMON_FAQ`）を同じ文で入れる。検索向けの説明は削りすぎない。 よくある質問は1問ずつ `<details>` でたたみ、質問を `<summary>`、答えを `<p>` に入れる（最初は閉じる）。答えの文はページに直接書き、JavaScript で作らない。
 - **結果画面のキャラクターは共通部品を使う。** `StudyDeskMascot.show(要素, ポーズ)`（`shared/mascot.js`）で出し、結果の見出し・点数・ひとことの横に `sd-result-head` でならべる（上に大きく置かない）。名前は画面に出さない。出すのは結果画面と🔥連続記録の画面だけ（毎問の答え合わせ・スタート画面・SNS 用の画像には出さない）。画像（`shared/mascot/`）を変えたら版の番号を上げる。 TapRhythm（別リポジトリ）も `/ThinkTrace/shared/mascot.js` と画像を読み込んでいるので、場所・名前・`StudyDeskMascot` の形を変えるときは TapRhythm も直す。
 - **`shared/` を変えたら、版の番号を上げる。** すべてのページの `?v=` と `sw.js` の `VERSION` を、同じ新しい番号にする。
 - **ビルドも外部ライブラリも使わない**（CDN も使わない）。`package.json` や `node_modules/` はコミットしない。開発の道具の Playwright（`tools/browser-check.mjs`・`tools/make-ogp.mjs`）だけは例外。
 - **SNS 用の画像は `node tools/make-ogp.mjs` で作る。** アプリ名・一言説明・ロゴを変えたら、画像も作り直す（手で描かない）。
 - **単語の級を機械的に決めない。** CEFR-J は参考にするが、A2 は4級か3級、B1 は3級を基本にする。基本語（曜日・月・数・体の部分・文ぼう具）は5級、服・乗り物・食器は4級にそろえる。同じGroupBundleのなかまは原則同じ級にし、派生語には `from` にもとの単語のつづりを書く。比較級・過去形などの規則的な変化形は1語として足さない。詳しいルールは `CLAUDE.md` と `tools/check-words.mjs` に合わせる。
 - **ThreeStep の問題は、決めた文法タグと質問の種類のバランスを守る。** 文法のタグは `tools/check-questions.mjs` の `GRAMMAR_TAGS` の言い方だけを使い、本文にある文法だけに付ける（質問文の疑問詞は数えない）。質問の種類は1つを級の半分まで。複数の文をつなげて読む必要がある問題だけ `multiSentence: true` を付け、その級の15%以上にする。`evidence` は答えに必要な最小限の文番号にし、複数文が本当に必要かは人の目で確かめる。公開した問題の質問を直すときは、id と本文はそのまま。4級・5級では上の級の文法（a dog named 〜・現在完了・関係代名詞・間接疑問・ask 人 to・受け身など）を使わない（`check-questions` が止める）。問題の下書きの作り方は `docs/threestep-prompt.md`。
+- **ClueBridge の問題は、正解が1つに決まるようにする。** 誤答に、左右のヒントの両方に合う語を入れない。連語は「左＋正解」「正解＋右」の順にする。公開した id は変えない。
 - **ほかのアプリへのリンク**：原則フッター（アプリの一覧と、同じ作者のアプリ・サイトの行）だけ。ただし ThreeStep の不正解結果画面と要復習の英文カードから ThinkTrace の考え方の練習へ進むリンクだけは例外として認める。リンクは JavaScript で生成し、HTML に他アプリへの href を直接書かない。GitHub Actions のリンクチェックは残す。
 - **派生語は、もとの単語と家族ごとに足す。** 単語カードの法則の意味は `shared/word-cards.js` の表で決める（`shared/words.js` には説明を書き足さない）。
 - **事実と違う説明を書かない。** 単語数などの数は、実際のデータと合わせる。
 - **画面の文言は、中学生が読みやすい日本語にする。**（中学生が読める漢字は使ってよい。むずかしい言葉は使わない）
 
 ## PR を出す前に、手元で通すチェック（CLAUDE.md の「作業の流れ」と同じ）
-**毎回**、次の7つを通す。
+**毎回**、次の8つを通す。
 
 ```sh
 node tools/check-words.mjs      # 共通の単語リスト・GroupBundle のなかま・SquareKnot の盤面
@@ -44,13 +45,14 @@ node tools/test-store.mjs       # 保存と読み込み・保存のキー名
 node tools/test-rand.mjs        # 乱数とシャッフル
 node tools/check-brand.mjs      # StudyDesk の名前の書き方
 node tools/check-questions.mjs  # ThreeStep の問題データ
+node tools/check-bridge.mjs     # ClueBridge の問題データ
 node tools/check-version.mjs    # shared/ を変えたら版の番号が上がっているか
 ```
 
-**画面（6つのページ）や `shared/` を変えたとき**は、次も通す。はじめての1回だけ、先に `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る。
+**画面（7つのページ）や `shared/` を変えたとき**は、次も通す。はじめての1回だけ、先に `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る。
 
 ```sh
-node tools/browser-check.mjs    # 6つのアプリをブラウザで開いて確かめる
+node tools/browser-check.mjs    # 7つのアプリをブラウザで開いて確かめる
 ```
 
 - これとは別に、GitHub Actions が、ページ・`shared/`・`tools/`・ドキュメントなど関係するファイルを変えた PR で、上のチェック（`browser-check` もふくむ）とページの部品のチェックを自動で動かす。手元のチェックの代わりにはしない。結果は PR の画面で確かめる。

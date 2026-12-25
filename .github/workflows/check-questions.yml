@@ -9,6 +9,7 @@ on:
       - "nexus/**"
       - "bundle/**"
       - "knot/**"
+      - "bridge/**"
       - "shared/**"
       - "README.md"
       - "CLAUDE.md"
@@ -28,6 +29,7 @@ on:
       - "nexus/**"
       - "bundle/**"
       - "knot/**"
+      - "bridge/**"
       - "shared/**"
       - "README.md"
       - "CLAUDE.md"
@@ -63,6 +65,8 @@ jobs:
         run: node tools/check-brand.mjs
       - name: ThreeStep の問題データをチェック
         run: node tools/check-questions.mjs
+      - name: ClueBridge の問題データをチェック
+        run: node tools/check-bridge.mjs
       - name: shared/ を変えたら版の番号が上がっているか
         env:
           EVENT: ${{ github.event_name }}
@@ -85,7 +89,7 @@ jobs:
           fi
       - name: ページが必要なファイルを読み込んでいるか
         run: |
-          PAGES="index.html reading/index.html sphere/index.html nexus/index.html bundle/index.html knot/index.html"
+          PAGES="index.html reading/index.html sphere/index.html nexus/index.html bundle/index.html knot/index.html bridge/index.html"
           # shared/ のファイルは必ず ?v=<版の番号> を付けて読み込む（古いキャッシュを使わせないため）。番号はすべてのページで同じにする
           if grep -nE '(src|href)="(\.\./)?shared/[a-z-]+\.(js|css)"' $PAGES; then echo "shared/ のファイルに版の番号（?v=）が付いていません"; exit 1; fi
           V=$(grep -ohE 'shared/[a-z-]+\.(js|css)\?v=[0-9]+' $PAGES | sed 's/.*?v=//' | sort -u)
@@ -98,31 +102,33 @@ jobs:
           done
           need() { grep -qF "$2" "$1" || { echo "$1 に必要なものがありません: $2"; exit 1; }; }
           need reading/index.html '<script src="questions.js"></script>'
-          for page in reading/index.html sphere/index.html nexus/index.html bundle/index.html knot/index.html; do
+          for page in reading/index.html sphere/index.html nexus/index.html bundle/index.html knot/index.html bridge/index.html; do
             for f in store.js ui.js rand.js study.js study-ui.js speech.js; do need "$page" "<script src=\"../shared/$f?v=$V\"></script>"; done
             need "$page" "<link rel=\"stylesheet\" href=\"../shared/base.css?v=$V\">"
             need "$page" "<script src=\"../shared/series-nav.js?v=$V\" data-app="
           done
           need bundle/index.html '<script src="themes.js"></script>'
           need knot/index.html '<script src="puzzles.js"></script>'
-          for page in sphere/index.html nexus/index.html bundle/index.html knot/index.html; do
+          need bridge/index.html '<script src="questions.js"></script>'
+          need bridge/index.html '<script src="game.js"></script>'
+          for page in sphere/index.html nexus/index.html bundle/index.html knot/index.html bridge/index.html; do
             for f in words.js sfx.js word-cards.js; do need "$page" "<script src=\"../shared/$f?v=$V\"></script>"; done
           done
           for f in store.js ui.js rand.js study.js study-ui.js; do need index.html "<script src=\"shared/$f?v=$V\"></script>"; done
           need index.html "<link rel=\"stylesheet\" href=\"shared/base.css?v=$V\">"
           need index.html "<script src=\"shared/series-nav.js?v=$V\" data-app="
-          # 結果画面のキャラクター（shared/mascot.js）は6つのページで読み込む
+          # 結果画面のキャラクター（shared/mascot.js）は7つのページで読み込む
           for page in $PAGES; do grep -qE "shared/mascot\.js\?v=$V\"" "$page" || { echo "$page に shared/mascot.js がありません"; exit 1; }; done
           for p in happy sit cheer; do [ -f "shared/mascot/$p.webp" ] || { echo "shared/mascot/$p.webp がありません"; exit 1; }; done
           for page in $PAGES; do
             for f in '<div id="seriesBrand"></div>' 'id="seriesFoot"' '日本英語検定協会の登録商標です' 'rel="icon"' 'rel="manifest"' 'rel="apple-touch-icon"'; do need "$page" "$f"; done
           done
           # アプリの一覧はフッター（shared/series-nav.js）だけ。ページの中に、ほかのアプリへのリンクを書かない
-          if grep -nE 'href="(\.\./)+"|href="(\.\./)?(reading|sphere|nexus|bundle|knot)/"' $PAGES; then echo "ほかのアプリへのリンクはフッターのアプリ一覧だけにしてください"; exit 1; fi
+          if grep -nE 'href="(\.\./)+"|href="(\.\./)?(reading|sphere|nexus|bundle|knot|bridge)/"' $PAGES; then echo "ほかのアプリへのリンクはフッターのアプリ一覧だけにしてください"; exit 1; fi
           if grep -q 'const QUESTIONS = ' reading/index.html; then echo "reading/index.html に問題データが残っています（questions.js に移してください）"; exit 1; fi
 
   browser:
-    # 6つのアプリをブラウザで実際に開いて確かめる（tools/browser-check.mjs）。
+    # 7つのアプリをブラウザで実際に開いて確かめる（tools/browser-check.mjs）。
     # Playwright は開発のときだけ使う道具で、アプリのページからは読み込まない
     runs-on: ubuntu-latest
     steps:
@@ -134,5 +140,5 @@ jobs:
         run: |
           npm install --no-save playwright@1.63.0
           npx playwright install --with-deps chromium
-      - name: 6つのアプリをブラウザで確かめる
+      - name: 7つのアプリをブラウザで確かめる
         run: node tools/browser-check.mjs

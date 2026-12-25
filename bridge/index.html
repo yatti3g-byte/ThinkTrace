@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2c">
+<title>英検5級・4級・3級の英単語をつなげて覚えるパズル｜ClueBridge（StudyDesk）</title>
+<meta name="description" content="左右2つのヒントの両方とつながる英単語を選ぶ無料パズル。play soccer・soccer ball のような連語と、単語の意味のつながりを、英検5級・4級・3級の全120問で練習できます。StudyDeskのアプリです。">
+<link rel="canonical" href="https://yatti3g-byte.github.io/ThinkTrace/bridge/">
+<meta property="og:title" content="英検5級・4級・3級の英単語をつなげて覚えるパズル｜ClueBridge（StudyDesk）">
+<meta property="og:description" content="左右2つのヒントの両方とつながる英単語を選ぶ無料パズル。play soccer・soccer ball のような連語と、単語の意味のつながりを、英検5級・4級・3級の全120問で練習できます。StudyDeskのアプリです。">
+<meta property="og:site_name" content="StudyDesk">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://yatti3g-byte.github.io/ThinkTrace/bridge/">
+<meta property="og:image" content="https://yatti3g-byte.github.io/ThinkTrace/icons/ogp-cluebridge.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClueBridge（StudyDesk）：2つのヒントの両方とつながる英単語を選ぶパズル">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-title" content="ClueBridge">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icons/cluebridge-192.png">
+<link rel="apple-touch-icon" href="../icons/cluebridge-apple-180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ClueBridge","url":"https://yatti3g-byte.github.io/ThinkTrace/bridge/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isPartOf":{"@type":"WebSite","name":"StudyDesk","url":"https://yatti3g-byte.github.io/ThinkTrace/"}}</script><link rel="stylesheet" href="../shared/base.css?v=2026122505">
+<style>
+a{color:var(--blue)}
+.app{max-width:760px;margin:auto;padding:22px 24px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:34px}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:750;font-size:13px;box-shadow:0 5px 12px #315fce22;min-height:42px}
+.subtle{font-size:12px;color:var(--muted)}
+.choice-row{display:flex;gap:6px;flex-wrap:wrap}.opt{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 16px;font-size:13px;font-weight:750;color:#4a566c;min-height:44px}.opt[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.label{font-size:12px;font-weight:800;color:var(--muted);margin:16px 0 6px;letter-spacing:.04em}.label:first-child{margin-top:0}
+/* はじめる画面 */
+.setup{margin-top:16px}
+.start-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.start-btns .btn{min-height:64px;font-size:14px}.start-btns .btn small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.stats{margin:12px 0 0;font-size:12px;color:var(--muted)}.stats b{color:var(--ink)}
+/* 問題 */
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.status .tag{font-size:12px;font-weight:800;color:var(--blue);background:var(--blue2);border-radius:99px;padding:5px 11px}
+.progress{font-size:13px;font-weight:750;color:#45536b}
+.ask{margin:0;font-size:13px;color:#45536b}
+.bridge{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);align-items:center;gap:3px;margin:16px 0;border-radius:13px}
+.bridge-word{display:grid;place-items:center;min-height:64px;text-align:center;border:2px solid transparent;border-radius:13px;background:var(--blue2);padding:8px 3px;font-weight:800;overflow-wrap:anywhere;font-size:clamp(13px,3.7vw,21px);color:var(--navy)}
+.bridge-word.missing{border:2px dashed var(--blue);background:var(--paper);color:var(--blue)}
+.bridge-word.ok{background:var(--greenbg);border-color:var(--green);color:var(--green)}
+.bridge-word.miss{background:var(--amberbg);border-color:var(--amber);color:var(--amber)}
+.bridge-arrow{text-align:center;color:var(--muted);font-weight:800;font-size:14px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.option{display:flex;align-items:center;gap:8px;min-height:54px;border:1px solid #cfd8e8;border-radius:12px;background:#fff;color:var(--ink);font-size:17px;font-weight:750;padding:8px 10px;text-align:left}
+.option:hover:enabled{border-color:var(--blue)}.option i{font-style:normal;font-size:11px;font-weight:800;color:var(--muted);flex:none;width:18px;text-align:center}
+.option span{overflow-wrap:anywhere}.option:disabled{cursor:default;color:#68758a;background:#f7f8fb}
+.option.right{background:var(--greenbg);border-color:var(--green);color:#0f6447}.option.wrong{background:var(--redbg);border-color:var(--red);color:#963b3b}
+.feedback{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--amberbg);font-size:13px;line-height:1.75}.feedback.ok{background:var(--greenbg)}
+.feedback h3{margin:0;font-size:15px}.feedback p{margin:2px 0 0}
+.feedback .say{margin-top:8px;background:#fff}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.acts .wide{grid-column:1/-1;min-height:50px;font-size:15px}
+#skipBtn[hidden]+#giveupBtn{grid-column:1/-1}
+/* 結果 */
+.result h2{margin:0 0 4px;font-size:19px}.result .sd-result-text p{margin:0}
+.review h3{font-size:13px;color:var(--muted);margin:16px 0 6px}
+.rrow{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:6px;font-size:12.5px;color:#45536b;display:flex;gap:10px;align-items:center}
+.rrow>div{flex:1;min-width:0}.rrow b{font-size:15px;color:var(--navy);overflow-wrap:anywhere}.rrow b u{text-decoration:none;color:var(--blue)}.rrow p{margin:2px 0 0}
+.mark{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px;margin-right:6px;background:#eef2fa;color:#45536b}.mark.ok{background:var(--greenbg);color:#0f6447}.mark.miss{background:var(--amberbg);color:#8a5509}
+.say{border:1px solid var(--line);background:#fff;border-radius:99px;min-height:44px;min-width:44px;padding:4px 12px;font-size:13px;font-weight:750;color:#45536b;flex:none}
+.study-note{font-size:12px;margin:12px 0 0;color:var(--muted)}.study-note.ok{color:var(--green);font-weight:750}
+.res-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.res-acts .wide{grid-column:1/-1;min-height:50px;font-size:15px}
+dialog.help{width:min(460px,calc(100% - 32px))}
+.dlg-body ul{margin:0;padding-left:18px;display:grid;gap:4px}
+@media(max-width:600px){.app{padding:14px 12px 50px}.card{padding:16px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div id="seriesBrand"></div>
+  <div class="header-right">
+    <button class="pill" id="streakBtn">🔥 <b data-streak>0</b>日 <span aria-hidden="true">·</span> 🛡️ <b data-shields>1</b></button>
+    <button class="pill" id="cardsBtn" aria-label="単語カード">📖 <b data-cards>0</b></button>
+    <button class="pill" id="soundBtn" aria-pressed="true" aria-label="効果音">🔊</button>
+    <button class="pill" id="helpBtn">使い方</button>
+  </div>
+</header>
+
+<!-- 1. はじめる -->
+<section id="setup">
+  <div class="hero sd-hero">
+    <div class="eyebrow">TWO CLUES, ONE WORD.</div>
+    <h1>2つのヒントを、<br>1つの単語でつなごう。</h1>
+    <p>左右のヒントを手がかりに、真ん中に入る英単語を選ぶ5問のパズルです。</p>
+  </div>
+  <div class="card setup">
+    <div class="label">級</div>
+    <div class="choice-row" id="gradeOpts" role="group" aria-label="級"></div>
+    <div class="label">モード</div>
+    <div class="choice-row" id="modeOpts" role="group" aria-label="モード"></div>
+    <p class="subtle" style="margin:8px 0 0" id="modeNote"></p>
+    <div class="start-btns">
+      <button class="btn" id="dailyBtn">📅 今日のパズル<small>今日はみんな同じ問題</small></button>
+      <button class="btn secondary" id="newBtn">🔀 新しいパズル<small>何回でも遊べる</small></button>
+    </div>
+    <p class="stats" id="stats"></p>
+  </div>
+</section>
+
+<!-- 2. 問題 -->
+<section id="play" hidden>
+  <div class="status"><span class="tag" id="playLabel"></span><span class="progress" id="progress"></span></div>
+  <div class="card">
+    <p class="ask" id="ask"></p>
+    <div class="bridge" id="bridge" role="group" tabindex="-1">
+      <div class="bridge-word" id="left" lang="en"></div><div class="bridge-arrow" aria-hidden="true"></div>
+      <div class="bridge-word missing" id="middle" lang="en">?</div><div class="bridge-arrow" aria-hidden="true"></div>
+      <div class="bridge-word" id="right" lang="en"></div>
+    </div>
+    <div class="options" id="options" role="group" aria-label="選択肢"></div>
+    <div id="feedback" class="feedback" role="status" hidden></div>
+    <div class="acts">
+      <button class="btn wide" id="nextBtn" hidden>次の問題へ ▶</button>
+      <button class="btn secondary" id="skipBtn">⏭ あとで</button>
+      <button class="btn secondary" id="giveupBtn">答えを見て終わる</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 結果 -->
+<section id="result" hidden>
+  <div class="card result">
+    <div class="sd-result-head start"><div class="sd-mascot-box" id="resMascot" hidden></div><div class="sd-result-text"><h2 id="resTitle" tabindex="-1"></h2><p class="subtle" id="resSub"></p></div></div>
+    <div class="review" id="review"></div>
+    <p class="study-note" id="studyNote"></p>
+    <div class="res-acts"><button class="btn wide" id="againBtn">新しいパズル ▶</button><button class="btn secondary" id="copyResultBtn">📋 結果をコピー</button><button class="btn secondary" id="backBtn">級・モードを選ぶ</button></div>
+  </div>
+</section>
+
+<section class="about">
+  <h2>ClueBridgeについて</h2>
+  <p>ClueBridge（クルーブリッジ）は、左右の英単語をヒントに、真ん中に入る単語を考える無料の学習パズルです。連語モードでは、play soccer や soccer ball のような英語の自然な組み合わせを練習します。意味連想モードでは、2つのヒントの両方と関係のある単語を探します。</p>
+  <p>問題は、5級・4級・3級のそれぞれに、連語が20問、意味連想が20問の全120問です。答えたあとに短い解説を読めます。読み上げは、お使いの端末・ブラウザの読み上げ機能を使います。</p>
+  <h3>こんな人におすすめ</h3>
+  <p>単語の意味は覚えたけれど、使い方や関連する言葉も学びたい人におすすめです。1回5問なので、短い時間で英単語を練習したい人にも向いています。</p>
+  <h3>よくある質問</h3>
+  <div class="faq">
+    <details><summary>無料ですか？ 登録は必要ですか？</summary><p>無料で、会員登録もいりません。ページを開けばすぐに始められます。</p></details>
+    <details><summary>スマートフォンでも使えますか？</summary><p>はい。スマートフォン・タブレット・パソコンのブラウザで使えます。ホーム画面に追加すると、アプリのように開けます。</p></details>
+    <details><summary>学習の記録はどこに保存されますか？</summary><p>使っているブラウザの中だけに保存され、外には送られません。そのため、別の端末とは記録を共有できません。端末を変えるときは、🔥のボタンの画面にある「記録のバックアップ」を使ってください。</p></details>
+    <details><summary>どうして2つのモードがあるのですか？</summary><p>連語モードでは英語の自然な組み合わせ、意味連想モードでは単語どうしの意味の関係を練習できます。同じ単語でも、使い方と意味の両方から覚えられます。</p></details>
+    <details><summary>今日のパズルは何回できますか？</summary><p>何回でも取り組めます。ただし、同じ問題は、今日の学習回数には1日1回だけ数えられます。</p></details>
+    <details><summary>まちがえた問題はもう一度出ますか？</summary><p>「新しいパズル」では、前にまちがえた問題を1回に2問まで先に選びます。正解すると、この先に選ぶ問題から外れます。まちがえた単語は、単語カードの「要復習」にも入ります。</p></details>
+    <details><summary>英検の公式アプリですか？</summary><p>いいえ。個人が作った学習アプリで、公益財団法人 日本英語検定協会とは関係ありません。</p></details>
+  </div>
+  <p class="ai-consult-note">AIに相談すると、いまの問題と、7つのアプリの保存済み学習記録のまとめを含む相談文を作ります。共有したあと、送る前に共有先で内容を確かめられます。AIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使いましょう。</p>
+</section>
+<footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p><p>英文はすべて学習用に作成したものです。</p></footer>
+</div>
+
+<dialog class="help sd-help sd-dialog" id="helpDlg" aria-labelledby="helpTitle">
+  <div class="dlg-head"><h2 id="helpTitle">📖 ClueBridgeの使い方</h2><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div class="dlg-body">
+    <h3>やること</h3>
+    <ul>
+      <li>級とモードを選び、左右の<b>両方</b>とつながる単語を4つから選びます。5問で1セットです。</li>
+      <li>連語モードは、「左＋答え」「答え＋右」の順で読みます。例：play → <b>soccer</b> → ball（play soccer／soccer ball）。a や the は省いてあります。</li>
+      <li>意味連想モードは、左右のどちらとも意味でつながる単語を選びます。例：winter ↔ <b>snow</b> ↔ white</li>
+    </ul>
+    <h3>ボタン</h3>
+    <ul>
+      <li>「あとで」にした問題は、ほかの問題のあとにもう一度出ます。もう一度とばすと、結果の画面で答えを見られます。</li>
+      <li>「答えを見て終わる」を2回押すと、残りの答えを見て終わります。</li>
+      <li>パソコンでは、1〜4のキーでも選べます。</li>
+      <li>今日のパズル：同じ日・同じ級・同じモードなら、だれでも同じ問題です。</li>
+    </ul>
+    <h3>今日の学習</h3>
+    <ul><li>答えを選ぶと、正解・不正解に関係なく、1問が今日の学習1回分になります。同じ問題は1日1回分までです。</li></ul>
+  </div>
+</dialog>
+
+<script src="../shared/store.js?v=2026122505"></script>
+<script src="../shared/ui.js?v=2026122505"></script>
+<script src="../shared/rand.js?v=2026122505"></script>
+<script src="../shared/words.js?v=2026122505"></script>
+<script src="../shared/study.js?v=2026122505"></script>
+<script src="../shared/study-ui.js?v=2026122505"></script>
+<script src="../shared/speech.js?v=2026122505"></script>
+<script src="../shared/sfx.js?v=2026122505"></script>
+<script src="../shared/word-cards.js?v=2026122505"></script>
+<script src="../shared/series-nav.js?v=2026122505" data-app="cluebridge"></script>
+<script src="../shared/ai-consult.js?v=2026122505" data-app="cluebridge"></script>
+<script src="../shared/result-share.js?v=2026122505"></script>
+<script src="../shared/mascot.js?v=2026122505"></script>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -68,6 +68,13 @@
 - `AGENTS.md` は、Claude 以外の AI のためのルールの入口。Codex など `AGENTS.md` に対応したコーディングエージェントは自動で読む。ふつうの ChatGPT などに作業を頼むときは、はじめに「`AGENTS.md` を読んでから作業して」と指示する。ここ（`CLAUDE.md`）のルールは、AI の種類にかかわらず当てはまる。
 - ルールを変えたら、`AGENTS.md`（「とくに大事なこと」・チェック）と `.github/pull_request_template.md`（確認項目）も合わせて直す。
 
+## AI どうしの分担
+
+- **原本は GitHub に置く。** 大きめの作業は Brief の Issue（`.github/ISSUE_TEMPLATE/brief.yml`）を先に作り、PR の説明に `Closes #番号` と書く。どの AI も、要約ではなく Brief・`CLAUDE.md`・差分をじかに読む。小さな直しは、PR の説明の「目的」を原本とする。
+- **レビューは自動で最大2回**（`.github/workflows/ai-review.yml`）。直すのは、持ち主が PR に `@claude 直して` と書いたときだけ（`.github/workflows/ai-fix.yml`）。AI どうしで自動の往復をさせない。下書きの PR は数えない。上限のあとにもう一度見せるときは `@claude レビューして` と書く。
+- **1つのアプリで同時に作る AI は1つ。** muse・Grok などの指摘は参考で、直すかどうかは持ち主が決める。Claude・ChatGPT・muse・Grok はマージしない。
+- **秘密のことは Issue・PR に書かない。** このリポジトリは公開されている。
+
 ## データを変えるとき
 
 - **共通の単語**：WordSphere・WordNexus・GroupBundle・SquareKnot・ClueBridge で使う単語は `shared/words.js` に1語1行で書く。2つ以上の級に出てくる語は、いちばんやさしい級にする。CEFR-J は参考にするが、A1だから一律に4級とはしない。A2 は4級か3級、B1 は3級を基本にする。曜日・月・数・体の部分・文ぼう具のような基本語は5級に置き、同じGroupBundleのなかまの語は原則として同じ級にそろえる。服・乗り物・食器のなかまは4級にそろえる。5級に置くA1語は `tools/check-words.mjs` の許可リストで管理する。WordNexusで使う単語も例外にせず、共通辞書に追加する。派生語は、もとの単語と家族ごとに足し、派生語には `from` にもとの単語のつづりを書く。単語カードに出す接尾辞・接頭辞の法則の意味は `shared/word-cards.js` の表で `word` と `from` から決める（`shared/words.js` には書き足さない）。比較級・過去形などの規則的な変化形は1語として足さない。

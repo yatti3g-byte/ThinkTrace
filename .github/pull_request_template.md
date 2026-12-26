@@ -29,6 +29,7 @@ GitHub Actions：
 
 ## ルールの確認
 - [ ] Brief の Issue があるときは、「目的」に `Closes #番号` を書いた
+- [ ] 下書き（Draft）で出し、GitHub Actions の検査がすべて成功してから「Ready for review」にした
 - [ ] 保存のキー名・保存データの形・公開した問題の id を変えていない（変えたときは、古い形を直す処理とテストを入れた）
 - [ ] `shared/` を変えたときは、すべてのページの `?v=` と `sw.js` の `VERSION` を同じ新しい番号にした
 - [ ] SNS投稿用の結果コピーは `shared/result-share.js` の共通機能を使っている

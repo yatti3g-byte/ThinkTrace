@@ -66,3 +66,4 @@ node tools/browser-check.mjs    # 7つのアプリをブラウザで開いて確
   - main とくらべて実際に変わったことだけを書く（PR の途中で作って消したものは書かない）。
 - 1つの PR では、1つの目的だけをあつかう。
 - **PR に結びついた Brief の Issue があれば、作業の前に必ず読む。** 分担とレビューの回数は `CLAUDE.md` の「AI どうしの分担」に従う。
+- PR はまず下書き（Draft）で出し、GitHub Actions の検査がすべて成功してから「Ready for review」にする。

@@ -77,7 +77,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 
 
 [hidden]{display:none!important}
-@media(max-width:600px){.app{padding:14px 12px 50px}header{margin-bottom:14px}.hero{padding:22px 20px 20px}.status{margin-bottom:8px}.stage{padding:8px}.ring{width:min(100%,330px)}.node{width:23px;height:23px;font-size:12px}.slots span{width:17px;height:21px;font-size:13px}.core{inset:15%;gap:4px;padding:8px}.core .clue{font-size:16px;line-height:1.25}.feedback{margin:6px 0 2px;min-height:22px}.key{min-height:44px}}
+@media(max-width:600px){.app{padding:14px 12px 50px}header{margin-bottom:14px}.hero{padding:22px 20px 20px}.status{margin-bottom:8px}.stage{padding:8px}.ring{width:min(100%,330px)}.node{width:23px;height:23px;font-size:12px}.slots span{width:17px;height:21px;font-size:13px}.core{inset:15%;gap:4px;padding:8px}.core .clue{font-size:16px;line-height:1.25}.feedback{margin:6px 0 2px;min-height:22px}.key{min-height:44px}
+/* スマホでは、日本語の意味・答えのらん・「答える」が1画面に入るように、数字を1行にして、円を画面の高さに合わせる */
+.status>div{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 5px;padding:3px 4px}.status b{font-size:16px}
+.ring{width:min(100%,clamp(215px,calc(100vh - 372px),330px))}.controls{padding:12px;margin-top:0}.controls .row{margin-bottom:6px}.acts{margin-top:8px}}
+@media(max-width:600px) and (max-height:620px){.node{width:19px;height:19px}.core{inset:12%;gap:2px;padding:4px}.core .clue{font-size:15px}.core .rule{padding:2px 8px}.slots span{width:15px;height:19px}.feedback{margin:3px 0 1px;min-height:20px}.controls .opt{min-height:34px;padding:5px 14px}.key{min-height:40px}.acts{margin-top:5px}}
 </style>
 </head>
 <body>
@@ -288,7 +292,9 @@ function startGame(daily) {
   renderRing(); renderQuestion(); renderStatus();
   clearInterval(game.timer);
   if (game.time) game.timer = setInterval(tick, 1000);
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  // スマホでは、のこり時間から「答える」までが見えるように、ヘッダーの下まで動かす
+  const phone = matchMedia("(max-width:600px)").matches;
+  window.scrollTo({ top: phone ? $("game").getBoundingClientRect().top + scrollY - 8 : 0, behavior: "smooth" });
 }
 function tick() {
   if (!game || !game.playing) return;

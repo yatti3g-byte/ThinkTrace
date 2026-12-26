@@ -899,7 +899,13 @@ function buildSession(mode){
 }
 let sess=null,perm=[],selected=null,answered=false,trOpen=false;
 
-function startSession(mode){sess=buildSession(mode);switchTab("lesson")}
+function startSession(mode){sess=buildSession(mode);switchTab("lesson");if(isPhoneWidth())scrollToQuestion()}
+// スマホでは、見出しや問題のえらび方より下にある問題のカードまで動かす（すぐに解けるように）。パソコンでは今までどおり
+function isPhoneWidth(){return matchMedia("(max-width:760px)").matches}
+function scrollToQuestion(){
+ const el=isPhoneWidth()?[$("qCard"),$("emptyCard"),$("lesson")].find(x=>!x.hidden):$("lesson");
+ window.scrollTo({top:el.getBoundingClientRect().top+scrollY-10,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
 
 function renderModes(){
  const nm=missed().length;
@@ -1026,7 +1032,7 @@ function trapHtml(q){
   <p class="fb-tip">次へのヒント：${esc(T.tip)}</p>`;
 }
 function next(){
- if(sess.i<sess.list.length-1){sess.i++;showQ();window.scrollTo({top:$("lesson").offsetTop-10,behavior:"smooth"})}
+ if(sess.i<sess.list.length-1){sess.i++;showQ();scrollToQuestion()}
  else showSummary();
 }
 function showSummary(){

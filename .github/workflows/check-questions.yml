@@ -125,3 +125,23 @@ jobs:
           npx playwright install --with-deps chromium
       - name: 7つのアプリをブラウザで確かめる
         run: node tools/browser-check.mjs
+
+  linkchain:
+    # LinkChain（別リポジトリ）は、ここのデータを読んで出題している。この変更で LinkChain の問題が
+    # 出なくならないかを、LinkChain の main にある検査で確かめる
+    name: LinkChain がこわれないか
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: ThinkTrace }
+      - uses: actions/checkout@v4
+        with: { repository: yatti3g-byte/LinkChain, path: LinkChain }
+      - uses: actions/checkout@v4
+        with: { repository: yatti3g-byte/GeoDrill, path: GeoDrill }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: LinkChain のチェック
+        working-directory: LinkChain
+        run: node tools/check.mjs ../ThinkTrace ../GeoDrill

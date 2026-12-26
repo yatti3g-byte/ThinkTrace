@@ -36,6 +36,7 @@ GitHub Actions：
 - [ ] 使い方のダイアログ・「〇〇について」・よくある質問の形を7つのアプリでそろえている（共通の4問は同じ文）
 - [ ] 結果画面のキャラクターは `shared/mascot.js` の共通機能で出している（名前は画面に出さない）
 - [ ] `shared/mascot.js`・`shared/mascot/` の場所・名前・`StudyDeskMascot` の形を変えたときは、TapRhythm も合わせて直した
+- [ ] 単語を消す・つづりを変えるときは、先に LinkChain の `chains.js` からその単語を外した
 - [ ] 単語を追加・変更したとき、CEFR-J だけで級を決めず、基本語とGroupBundleのなかまの級をそろえた
 - [ ] 5級に置くA1語は `tools/check-words.mjs` の許可リストに反映した
 - [ ] ThreeStep の問題を変えたとき、文法のタグは `GRAMMAR_TAGS` の言い方を使って本文にある文法だけに付け、複数文が必要な問題だけ `multiSentence: true` を付け、`evidence` を目視確認した。公開した問題の id と本文（`sentences`）は変えていない。新しい問題について `check-questions` の「注意」（本文の丸写し・似た場面）を確かめた

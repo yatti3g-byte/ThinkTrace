@@ -96,7 +96,7 @@
   - `docs/BRAND.md` の一言説明の表（一覧の順番）。アプリ名は `docs/BRAND.md` の形にする
   - ロゴのカードの割り当て：4枚は4つのアプリで使い切っている。5つ目以降は `tile` を書かず、StudyDesk のロゴ（4枚とも濃い青）を使い、アプリ名で区別する（`docs/BRAND.md` の「ロゴ」）
   - ページ：ヘッダーに `<div id="seriesBrand"></div>`、最後に `<footer class="sd-foot" id="seriesFoot">`（商標の文はページに直接書く）、`shared/` の読み込みに版の番号、ファビコンはそのアプリのロゴ。ほかのアプリへのリンクはページに書かない
-  - `.github/workflows/check-questions.yml` のページ一覧（`PAGES`。版の番号・seriesBrand・seriesFoot・商標の文・ファビコン・リンクの重複のチェック）と `paths`
+  - `.github/workflows/check-questions.yml` のページ一覧（`PAGES`。版の番号・seriesBrand・seriesFoot・商標の文・ファビコン・リンクの重複のチェック）と `paths`（main への push のとき）
   - `manifest.webmanifest`（そのアプリのフォルダ。`scope` は StudyDesk のトップ）、`icons/` のアイコン（192・512・apple-180）、ページの `<link rel="manifest">`・`<link rel="apple-touch-icon">`
   - SNS 用の画像（`node tools/make-ogp.mjs` で `icons/ogp-<アプリのid>.png` を作る）と、ページの `og:image`・`og:image:width`・`og:image:height`・`og:image:alt`・`twitter:card`（`summary_large_image`）。`tools/check-brand.mjs` の `APPS` にも足す
   - `sw.js` の `PRECACHE`（ページ・manifest・アイコン）

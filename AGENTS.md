@@ -55,7 +55,7 @@ node tools/check-version.mjs    # shared/ を変えたら版の番号が上が�
 node tools/browser-check.mjs    # 7つのアプリをブラウザで開いて確かめる
 ```
 
-- これとは別に、GitHub Actions が、ページ・`shared/`・`tools/`・ドキュメントなど関係するファイルを変えた PR で、上のチェック（`browser-check` もふくむ）とページの部品のチェックを自動で動かす。手元のチェックの代わりにはしない。結果は PR の画面で確かめる。
+- これとは別に、GitHub Actions が、すべての PR で、上のチェック（`browser-check` もふくむ）とページの部品のチェックを自動で動かす。手元のチェックの代わりにはしない。結果は PR の画面で確かめる。
 - 手元で動かせなかったチェックは、「動かせなかった」と書く（GitHub Actions で通ったことと、手元で通したことは分けて書く）。
 
 ## PR とコミット

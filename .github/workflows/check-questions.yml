@@ -1,25 +1,8 @@
 name: データのチェックとテスト
 
 on:
+  # PR では、変えたファイルにかかわらずいつも動かす（main を守る設定で必須にしたとき、動かない PR がマージできなくなるため）
   pull_request:
-    paths:
-      - "index.html"
-      - "reading/**"
-      - "sphere/**"
-      - "nexus/**"
-      - "bundle/**"
-      - "knot/**"
-      - "bridge/**"
-      - "shared/**"
-      - "README.md"
-      - "CLAUDE.md"
-      - "AGENTS.md"
-      - "docs/**"
-      - "tools/**"
-      - "sw.js"
-      - "icons/**"
-      - "**/manifest.webmanifest"
-      - ".github/workflows/check-questions.yml"
   push:
     branches: [main]
     paths:

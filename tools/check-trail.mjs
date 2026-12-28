@@ -66,12 +66,13 @@ for (const row of TRAIL_PUZZLES) {
 for (const g of ["5", "4", "3"]) if (counts[g] !== PER_GRADE) err(`${g}級`, `${counts[g] || 0}問あります（${PER_GRADE}問にしてください）`);
 if (TRAIL_PUZZLES.length !== TOTAL) err("合計", `${TRAIL_PUZZLES.length}問あります（${TOTAL}問にしてください）`);
 
-// 今日のパズル：同じ日は同じ問題、となりの日はちがう問題。1年で60問すべてが出る
-const dates = Array.from({ length: 366 }, (_, i) => new Date(Date.UTC(2026, 11, 20 + i)).toISOString().slice(0, 10));
+// 今日のパズル：同じ日は同じ問題、となりの日はちがう問題。60日ごとのまとまりで60問すべてが出る（30年分。まとまりの境目は数が少なく、1年分では見のがすため）
+const dates = Array.from({ length: 365 * 30 }, (_, i) => new Date(Date.UTC(2026, 11, 20 + i)).toISOString().slice(0, 10));
 const daily = dates.map(d => trailDaily(TRAIL_PUZZLES, d, Rand)[0]);
 if (dates.some((d, i) => trailDaily(TRAIL_PUZZLES, d, Rand)[0] !== daily[i])) err("今日のパズル", "同じ日に、ちがう問題が出ます");
 daily.forEach((id, i) => { if (i && id === daily[i - 1]) err("今日のパズル", `${dates[i]} が前の日と同じ問題です`); });
-if (new Set(daily).size !== TRAIL_PUZZLES.length) err("今日のパズル", "1年たっても出ない問題があります");
+const size = TRAIL_PUZZLES.length, from = dates.findIndex(d => (Date.parse(d) / 86400000) % size === 0);
+for (let i = from; i + size <= daily.length; i += size) if (new Set(daily.slice(i, i + size)).size !== size) err("今日のパズル", `${dates[i]} からの${size}日で、出ない問題があります`);
 
 if (errors) process.exit(1);
 console.log(`LetterTrail ${TRAIL_PUZZLES.length}問（各級${PER_GRADE}問）・今日のパズル：エラーはありません ✓`);

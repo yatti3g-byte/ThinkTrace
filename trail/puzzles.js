@@ -108,6 +108,7 @@ function trailDaily(puzzles, date, rand) {
   const [y, m, d] = date.split("-").map(Number), day = Math.floor(Date.UTC(y, m - 1, d) / 86400000), n = puzzles.length;
   const round = r => rand.shuffle(puzzles, rand.seeded(`lettertrail:${r}`));
   const r = Math.floor(day / n), list = round(r);
-  if (list[0] === round(r - 1)[n - 1]) list.push(list.shift()); // 前の回の最後と同じ問題から始めない
+  // 前の回の最後と同じ問題から始めない。1番目と2番目だけを入れかえるので、どの回も最後の問題は変わらない（前の回とくらべるため）
+  if (list[0] === round(r - 1)[n - 1]) [list[0], list[1]] = [list[1], list[0]];
   return list[day % n];
 }

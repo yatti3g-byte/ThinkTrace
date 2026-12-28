@@ -33,6 +33,7 @@
     { id: "groupbundle", name: "GroupBundle", desc: "16個の英単語を4つのなかまに分けるパズル", path: "bundle/" }, // 5つ目からは tile なし（StudyDesk のロゴ）
     { id: "squareknot", name: "SquareKnot", desc: "12文字をしりとりで使い切る英単語パズル", path: "knot/" },
     { id: "cluebridge", name: "ClueBridge", desc: "2つのヒントの両方とつながる英単語を選ぶパズル", path: "bridge/" },
+    { id: "lettertrail", name: "LetterTrail", desc: "1文字ずつ変えて、英単語をつないでいくパズル", path: "trail/" },
   ];
   const BLUE = "#315fce", LIGHT = "#cdd9f6", NAVY = "#101a2c";
 

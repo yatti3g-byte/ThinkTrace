@@ -6,14 +6,14 @@
   "use strict";
   const script = document.currentScript;
   const appId = script && script.dataset.app;
-  const APP_NAMES = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot", cluebridge:"ClueBridge" };
+  const APP_NAMES = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot", cluebridge:"ClueBridge", lettertrail:"LetterTrail" };
   const appName = APP_NAMES[appId] || "StudyDesk";
-  const CONSENT_TEXT = "いまの問題と、StudyDeskの7つのアプリに保存された学習記録のまとめを相談文に含めます。共有したあと、送る前に共有先で内容を確かめられます。送るかどうかは自分で決めます。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
+  const CONSENT_TEXT = "いまの問題と、StudyDeskの8つのアプリに保存された学習記録のまとめを相談文に含めます。共有したあと、送る前に共有先で内容を確かめられます。送るかどうかは自分で決めます。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
   const RECORD_KEYS = {
     common: "thinkTraceStudyV1", thinktrace: "thinkTraceV4", threestep: "threeStepV1",
-    wordsphere: "wordSphereV1", wordnexus: "wordNexusV1", groupbundle: "groupBundleV1", squareknot: "squareKnotV1", cluebridge: "clueBridgeV1", cards: "wordCardsV1",
+    wordsphere: "wordSphereV1", wordnexus: "wordNexusV1", groupbundle: "groupBundleV1", squareknot: "squareKnotV1", cluebridge: "clueBridgeV1", lettertrail: "letterTrailV1", cards: "wordCardsV1",
   };
-  const APP_NAMES_BY_ID = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot", cluebridge:"ClueBridge" };
+  const APP_NAMES_BY_ID = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot", cluebridge:"ClueBridge", lettertrail:"LetterTrail" };
   let contextProvider = null, dialog = null, personaDialog = null;
   const PERSONA_KEY = "thinkTraceAIPersonaV1";
   const PERSONA_DEFAULT = { relation: "先生", personality: "やさしい", tone: "標準語", name: "" };
@@ -212,6 +212,15 @@
         "自己ベスト（5問中）：" + (["5", "4", "3"].filter(g => count(best[g])).map(g => `${g}級 ${count(best[g])}問`).join("・") || "まだありません")], 150));
     }
 
+    const trail = readRecord(RECORD_KEYS.lettertrail);
+    if (trail.status === "broken") sections.push(fitSection("【LetterTrail】", ["読めませんでした"], 120));
+    else if (trail.status === "missing" || !isObj(trail.value) || !count(trail.value.played)) sections.push(fitSection("【LetterTrail】", ["まだ記録がありません"], 120));
+    else {
+      const ids = key => (Array.isArray(trail.value[key]) ? trail.value[key] : []), of = (key, g) => ids(key).filter(id => String(id).startsWith(`t${g}-`)).length;
+      sections.push(fitSection("【LetterTrail】", [`遊んだ${count(trail.value.played)}回`,
+        "クリアした問題（★は最短）：" + (["5", "4", "3"].filter(g => of("cleared", g)).map(g => `${g}級 ${of("cleared", g)}問・★${of("stars", g)}`).join("／") || "まだありません")], 120));
+    }
+
     const cards = readRecord(RECORD_KEYS.cards);
     if (cards.status === "broken") sections.push(fitSection("【単語カード】", ["読めませんでした"], 550));
     else if (cards.status === "missing" || !isObj(cards.value) || !isObj(cards.value.words) || !Object.keys(cards.value.words).length) sections.push(fitSection("【単語カード】", ["まだ記録がありません"], 550));
@@ -241,7 +250,7 @@
       "間違いを責めず、できている点を認めてください。記録にない情報を知っているふりはせず、不明な点は質問してください。",
       "", personaInstruction(), "", "【相談を始めたアプリ】" + appName,
       "【今の学習内容】", learningContext(),
-      "", "【StudyDesk全7アプリの学習記録のまとめ】",
+      "", "【StudyDesk全8アプリの学習記録のまとめ】",
       "以下は端末に保存されている学習記録のまとめです。アプリをまたいだ得意・苦手、学習の変化、継続状況を踏まえて相談に乗ってください。記録にないことは推測で断定しないでください。",
       summary,
       "", "この学習内容と記録のまとめを踏まえて、学習者の相談に乗ってください。まず記録から分かることを短く整理し、会話を始めてください。",

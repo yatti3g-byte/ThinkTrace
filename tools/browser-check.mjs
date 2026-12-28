@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 7つのアプリをブラウザで実際に開いて確かめる（Playwright）。
+// 8つのアプリをブラウザで実際に開いて確かめる（Playwright）。
 //
 // 使い方（リポジトリのルートで）:
 //   npm install --no-save playwright@1.63.0   # はじめての1回だけ（開発のときだけ使う道具。アプリには入らない）
@@ -7,10 +7,10 @@
 //   node tools/browser-check.mjs
 //   CHROME=/usr/bin/google-chrome node tools/browser-check.mjs   # 入っている Chrome を使うとき
 //
-// 確かめること（7つのページ × スマホ幅 390px・パソコン幅 1280px）：
+// 確かめること（8つのページ × スマホ幅 390px・パソコン幅 1280px）：
 // - JavaScript のエラー・コンソールのエラーが出ない。読み込めないファイル（404）がない
 // - 外のサイトに通信しない（CDN などを使わない決まり）
-// - ヘッダーにアプリのロゴと名前、🔥連続記録のボタン。フッターにアプリ一覧（7つ・今のアプリは「いまここ」）と商標の文
+// - ヘッダーにアプリのロゴと名前、🔥連続記録のボタン。フッターにアプリ一覧（8つ・今のアプリは「いまここ」）と商標の文
 // - 横にはみ出さない
 // それぞれのアプリで、いちばん基本の操作（1問答える・ゲームを始める）をしてもエラーが出ないこと、
 // 記録を保存できないブラウザでもエラーにならず、お知らせが出ることも確かめる。
@@ -52,6 +52,7 @@ const APPS = [
   { id: "groupbundle", name: "GroupBundle", path: "bundle/" },
   { id: "squareknot", name: "SquareKnot", path: "knot/" },
   { id: "cluebridge", name: "ClueBridge", path: "bridge/" },
+  { id: "lettertrail", name: "LetterTrail", path: "trail/" },
 ];
 const VIEWS = [{ name: "スマホ", width: 390, height: 844, isMobile: true, hasTouch: true }, { name: "パソコン", width: 1280, height: 800 }];
 
@@ -195,6 +196,7 @@ async function checkLayout(app, page, view) {
     Store.write("wordNexusV1", { best: { standard: 42, practice: 18, endless: 76 } });
     Store.write("squareKnotV1", { played: { "5": 4 }, cleared: { "5": 3 }, par: { "5": 2 } });
     Store.write("clueBridgeV1", { played: 6, correct: 21, best: { "5": 5, "4": 3 }, wrong: ["p5-01"], daily: {} });
+    Store.write("letterTrailV1", { played: 9, cleared: ["t5-01", "t5-02", "t4-01"], stars: ["t5-01"], seen: {}, daily: {} });
     Store.write("groupBundleV1", {
       played: { "5": 10, "4": 5, mix: 3 },
       cleared: { "5": 8, "4": 4, mix: 2 },
@@ -269,7 +271,7 @@ async function checkLayout(app, page, view) {
   ok(!!sharedConsult && sharedConsult.title === "StudyDeskの学習相談", "「共有する」でOS共有機能を呼び出す");
   ok(!!sharedConsult && sharedConsult.text.includes(app.name) && sharedConsult.text.includes("今の学習内容"), "AI相談文にアプリ名と学習内容が入る");
   ok(!!sharedConsult && sharedConsult.text.length <= 6000, `${app.name}：120日分・全単語を含めても相談文は6000文字以下（${sharedConsult ? sharedConsult.text.length : 0}文字）`);
-  ok(!!sharedConsult && ["120日", "ThinkTrace", "ThreeStep", "WordSphere", "WordNexus", "GroupBundle", "SquareKnot", "ClueBridge"].every(x => sharedConsult.text.includes(x)), `${app.name}：連続記録の日数と7アプリ名を相談文に含める`);
+  ok(!!sharedConsult && ["120日", "ThinkTrace", "ThreeStep", "WordSphere", "WordNexus", "GroupBundle", "SquareKnot", "ClueBridge", "LetterTrail"].every(x => sharedConsult.text.includes(x)), `${app.name}：連続記録の日数と8アプリ名を相談文に含める`);
   const reviewWord = await page.evaluate(() => {
     const cards = Store.read("wordCardsV1", {}).words || {};
     return WORDS.find(word => {
@@ -338,9 +340,9 @@ const PLAY = {
     } else {
       ok((await page.locator("#focusDesc").innerText()).includes("問題は準備中"), "ThinkTrace：問題がない考え方には準備中と表示する");
     }
-    const initialWordApp = await page.locator("#todayPlanItems .today-plan-item").evaluateAll(els => els.map(el => el.dataset.planApp).find(app => ["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge"].includes(app)));
-    ok(["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge"].includes(initialWordApp), "ThinkTrace：単語アプリは5つから1つ選ばれる");
-    const expectedWordApp = await page.evaluate(() => Rand.pick(["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge"], Rand.seeded("today-plan-word-" + Study.today())));
+    const initialWordApp = await page.locator("#todayPlanItems .today-plan-item").evaluateAll(els => els.map(el => el.dataset.planApp).find(app => ["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge", "lettertrail"].includes(app)));
+    ok(["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge", "lettertrail"].includes(initialWordApp), "ThinkTrace：単語アプリは6つから1つ選ばれる");
+    const expectedWordApp = await page.evaluate(() => Rand.pick(["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge", "lettertrail"], Rand.seeded("today-plan-word-" + Study.today())));
     ok(initialWordApp === expectedWordApp, "ThinkTrace：単語アプリは今日の日付で固定される");
     await page.evaluate(() => {
       const words = {};
@@ -837,6 +839,108 @@ const PLAY = {
     await page.click("#againBtn"); await page.keyboard.press("1");
     ok(await page.evaluate(() => document.activeElement.id) === "nextBtn", "ClueBridge：数字キーで答えられ、「次の問題へ」にうつる");
   },
+  async lettertrail(page) {
+    const stats = () => page.evaluate(() => Store.read("letterTrailV1", {}));
+    const text = id => page.textContent(`#${id}`);
+    // いまの問題と、画面に出ている単語
+    const cur = () => page.evaluate(() => {
+      const start = document.getElementById("startWord").textContent, goal = document.getElementById("goalWord").textContent;
+      const p = TRAIL_PUZZLES.find(p => p[2] === start && p[3] === goal), word = [...document.querySelectorAll("#tiles .tile")].map(b => b.textContent).join("");
+      return { id: p[0], level: p[1], start, goal, word, best: trailRules(WORDS).shortest(word, goal, p[1]) };
+    });
+    // 1文字を変えて to にする（文字を押す → キーを押す）
+    const move = async to => { const { word } = await cur(), i = [...word].findIndex((c, k) => c !== to[k]); await page.click(`#tiles [data-pos="${i}"]`); await page.click(`#keys [data-key="${to[i]}"]`); };
+    const solve = async () => { for (const w of (await cur()).best.slice(1)) await move(w); };
+    await page.click('#gradeOpts [data-grade="5"]');
+    // 最短でゴール：★
+    await page.click("#newBtn");
+    const first = await cur();
+    ok(first.level === "5" && first.word === first.start && (await text("progress")) === "0手", "LetterTrail：選んだ級の問題が、スタートの単語・0手から始まる");
+    await page.click('#keys [data-key="a"]');
+    ok((await text("msg")).includes("先に、変える文字を押してください") && (await cur()).word === first.start, "LetterTrail：変える文字を選ぶ前にキーを押しても、進まない");
+    await page.click('#tiles [data-pos="0"]'); await page.click('#keys [data-key="q"]');
+    ok((await text("msg")).includes("このアプリの単語リストにない語です") && !(await text("msg")).includes("まちがい") && (await text("progress")) === "0手", "LetterTrail：リストにない語は、決まった文を出し、手数に入れない");
+    ok(await page.evaluate(() => !Study.state().today.apps.lettertrail), "LetterTrail：リストにない語を入れただけでは、今日の学習に数えない");
+    await page.click('#tiles [data-pos="0"]');
+    await solve();
+    ok(await page.locator("#result").isVisible() && (await text("resTitle")).includes("★") && (await text("resSub")).includes("いちばん少ない手数"), "LetterTrail：最短でゴールすると★がつく");
+    await checkMascot(page, "#resMascot", "LetterTrail（★）", "happy");
+    { const s = await stats(); ok(s.played === 1 && s.cleared.join() === first.id && s.stars.join() === first.id && s.seen["5"].join() === first.id, "LetterTrail：クリア・★の記録が残る"); }
+    ok(await page.evaluate(() => Study.state().today.apps.lettertrail) === 1, "LetterTrail：1つのパズルが今日の学習1回分になる");
+    ok(await page.evaluate(ws => ws.every(w => WordCards.read().words[w].okDays.length === 1), first.best.slice(1, -1)), "LetterTrail：自分で作れた単語がカードになる");
+    ok(await page.evaluate(ws => ws.every(w => !(WordCards.read().words[w].okDays || []).length), [first.start, first.goal]), "LetterTrail：はじめから見えているスタートとゴールは、正解に数えない");
+    // 遠回り：1手よけいに進んでもクリア。★はつかない。もどした手は数えない
+    await page.click("#retryBtn");
+    const detour = await page.evaluate(() => {
+      const start = document.getElementById("startWord").textContent, goal = document.getElementById("goalWord").textContent, r = trailRules(WORDS), best = r.shortest(start, goal).length - 1;
+      // スタートから、最短より長い道を1つさがす
+      let paths = [[start]];
+      for (let n = 0; n < 8; n++) { const next = []; for (const p of paths) for (const w of r.next(p[p.length - 1])) { if (p.includes(w)) continue; const q = [...p, w]; if (w === goal) { if (q.length - 1 > best) return q; } else next.push(q); } paths = next.slice(0, 4000); }
+      return null;
+    });
+    if (detour) {
+      for (const w of detour.slice(1)) await move(w);
+      ok((await text("resTitle")).includes("クリア") && !(await text("resTitle")).includes("★") && (await text("resSub")).includes(`${detour.length - 1}手でクリア`), "LetterTrail：遠回りでもクリアになり、★はつかない");
+      await checkMascot(page, "#resMascot", "LetterTrail（遠回り）", "sit");
+      ok(await page.locator("#route details").count() === 1 && !(await page.locator("#route details").evaluate(d => d.open)), "LetterTrail：遠回りのときは、最短の道の例をたたんで出す（すぐには見せない）");
+      ok((await stats()).stars.join() === first.id, "LetterTrail：あとから遠回りしても、前にとった★は消えない");
+      await page.click("#retryBtn");
+    }
+    // 1手もどる・最初から・前に通った単語
+    await move(first.best[1]);
+    ok((await text("progress")) === "1手", "LetterTrail：1文字変えると1手進む");
+    await page.click("#undoBtn");
+    ok((await text("progress")) === "0手" && (await cur()).word === first.start, "LetterTrail：「1手もどる」で、手数ももどる");
+    await move(first.best[1]); await move(first.start);
+    ok((await text("progress")) === "0手", "LetterTrail：前に通った単語にすると、そこまでもどる");
+    await move(first.best[1]); await page.click("#resetBtn");
+    ok((await text("progress")) === "0手" && await page.locator("#undoBtn").isDisabled(), "LetterTrail：「最初から」でスタートにもどる");
+    // ヒント：1回目は変える文字、2回目は次の単語の意味
+    await page.click("#hintBtn"); const h1 = await text("msg"); await page.click("#hintBtn"); const h2 = await text("msg");
+    ok(/^\d文字目を変えてみよう$/.test(h1) && h2.includes("という意味の単語にしよう") && !h2.includes(first.best[1]), "LetterTrail：ヒントは、変える文字 → 次の単語の意味の順に出る（つづりは出さない）");
+    const consult = await page.evaluate(() => StudyDeskAIConsult.makePrompt());
+    ok(consult.includes(`スタート：${first.start}`) && !consult.includes("最短の道の例"), "LetterTrail：とちゅうの相談文に、答えの道を入れない");
+    // 答えを見て終わる（2回押す）
+    await page.click("#giveupBtn");
+    ok(await page.locator("#result").isHidden(), "LetterTrail：「答えを見て終わる」は1回押しただけでは終わらない");
+    await page.click("#giveupBtn");
+    ok((await text("resTitle")).includes("答えを確かめました") && await page.locator("#route .rrow").count() === first.best.length && await page.locator("#copyResultBtn").isHidden(), "LetterTrail：答えを見ると、最短の道の例が出る");
+    await checkMascot(page, "#resMascot", "LetterTrail（答えを見て終わる）", "cheer");
+    // 今日のパズル：開き直しても同じ問題。級ごとの進み具合には入れない
+    await page.click("#backBtn"); const before = await stats();
+    await page.click("#dailyBtn"); const daily = await cur();
+    ok((await text("playLabel")).includes("今日のパズル"), "LetterTrail：今日のパズルが始まる");
+    await page.reload(); await page.waitForTimeout(250); await page.click("#dailyBtn");
+    ok((await cur()).id === daily.id, "LetterTrail：今日のパズルは、開き直しても同じ問題");
+    await solve();
+    { const s = await stats(), today = await page.evaluate(() => Study.today()); ok(s.daily.date === today && s.daily.result === "star" && s.cleared.join() === before.cleared.join() && JSON.stringify(s.seen) === JSON.stringify(before.seen), "LetterTrail：今日のパズルの結果は別に残り、級ごとの進み具合は変わらない"); }
+    await page.click("#backBtn");
+    ok((await text("dailyNote")).includes("★"), "LetterTrail：はじめる画面に、今日のパズルの結果が出る");
+    // 20問がひと通り出るまで、同じ問題は出ない（とちゅうで開き直しても続きから）。はみ出さない
+    await page.click('#gradeOpts [data-grade="3"]');
+    const ids = []; let fits = true;
+    for (let i = 0; i < 21; i++) {
+      if (i === 7) { await page.reload(); await page.waitForTimeout(250); }
+      await page.click("#newBtn"); const q = await cur(); ids.push(q.id);
+      if (i < 3) { await solve(); fits = fits && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth); await page.click("#backBtn"); }
+      else { fits = fits && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth); await page.click("#quitBtn"); }
+    }
+    ok(new Set(ids.slice(0, 20)).size === 20 && ids[20] !== ids[19], `LetterTrail：3級の20問がひと通り出るまで、同じ問題を出さない（いま ${new Set(ids.slice(0, 20)).size}問）`);
+    ok(fits, "LetterTrail：3級の問題・結果の画面が、横にはみ出さない");
+    // 押しやすい大きさと、始めてすぐにキーまで見えること（390×664 は iPhone の Safari で見える範囲のめやす）
+    await page.click("#newBtn");
+    const small = await page.evaluate(() => [...document.querySelectorAll("#play button")].filter(b => b.getBoundingClientRect().height < 44).map(b => b.textContent));
+    ok(small.length === 0, `LetterTrail：ボタンの高さが44px以上${small.length ? "：" + small.join("、") : ""}`);
+    const keysBottom = await page.evaluate(() => document.getElementById("keys").getBoundingClientRect().bottom + scrollY);
+    ok(keysBottom <= 664, `LetterTrail：始めてすぐに、文字のキーまで見える（下の端 ${Math.round(keysBottom)}px）`);
+    // キーボード：矢印で文字を選び、文字キーで変え、Backspace でもどる
+    const k = await cur(), to = k.best[1], at = [...k.word].findIndex((c, i) => c !== to[i]);
+    for (let i = 0; i <= at; i++) await page.keyboard.press("ArrowRight");
+    await page.keyboard.press(to[at]);
+    ok((await cur()).word === to, "LetterTrail：矢印キーと文字キーで進める");
+    await page.keyboard.press("Backspace");
+    ok((await cur()).word === k.word, "LetterTrail：Backspace で1手もどる");
+  },
   async wordnexus(page) {
     ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");
     ok(await page.evaluate(() => solve("ABILITYX".split("")).some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も候補になる");
@@ -1170,7 +1274,7 @@ for (const app of APPS) {
   const go = async p => { await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(300); await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); };
   const isOpen = id => page.evaluate(id => document.getElementById(id).open, id);
   const focused = () => page.evaluate(() => document.activeElement && document.activeElement.id);
-  for (const [name, p, btn, dlg] of [["ThinkTrace", "", "helpBtn", "helpDlg"], ["ThreeStep（使い方）", "reading/", "helpBtn", "helpDlg"], ["WordSphere", "sphere/", "helpBtn", "helpDlg"], ["WordNexus", "nexus/", "helpBtn", "helpDlg"], ["GroupBundle", "bundle/", "helpBtn", "helpDlg"], ["SquareKnot", "knot/", "helpBtn", "helpDlg"], ["ClueBridge", "bridge/", "helpBtn", "helpDlg"], ["ThreeStep", "reading/", "colBtn", "colDlg"]]) {
+  for (const [name, p, btn, dlg] of [["ThinkTrace", "", "helpBtn", "helpDlg"], ["ThreeStep（使い方）", "reading/", "helpBtn", "helpDlg"], ["WordSphere", "sphere/", "helpBtn", "helpDlg"], ["WordNexus", "nexus/", "helpBtn", "helpDlg"], ["GroupBundle", "bundle/", "helpBtn", "helpDlg"], ["SquareKnot", "knot/", "helpBtn", "helpDlg"], ["ClueBridge", "bridge/", "helpBtn", "helpDlg"], ["LetterTrail", "trail/", "helpBtn", "helpDlg"], ["ThreeStep", "reading/", "colBtn", "colDlg"]]) {
     await go(p); if (await page.isVisible("#introOk")) await page.click("#introOk");
     await page.focus(`#${btn}`); await page.keyboard.press("Enter"); await page.waitForTimeout(100);
     ok(await isOpen(dlg), `${name}：ボタンでダイアログが開く`);
@@ -1191,9 +1295,9 @@ for (const app of APPS) {
   console.log(`  WordSphere・WordNexus・GroupBundle のヘルプ、ThreeStep のカード${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
-// 単語カード（shared/word-cards.js）：★は正解した日の数（最大3）、まちがえると要復習。5つの単語アプリで共通
+// 単語カード（shared/word-cards.js）：★は正解した日の数（最大3）、まちがえると要復習。6つの単語アプリで共通
 {
-  console.log("単語カード（WordSphere・WordNexus・GroupBundle・SquareKnot・ClueBridge）");
+  console.log("単語カード（WordSphere・WordNexus・GroupBundle・SquareKnot・ClueBridge・LetterTrail）");
   const f0 = failures;
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.addInitScript(QUIET);
@@ -1343,19 +1447,21 @@ for (const app of APPS) {
   await page.click("#submitBtn"); await page.waitForTimeout(200);
   const n = +(await page.textContent("#cardsBtn [data-cards]"));
   ok(n >= 4, `GroupBundle：見つけたなかまの単語がカードになる（いま ${n}枚）`);
-  // WordNexus・SquareKnot：5つの単語アプリで同じカードを使う
+  // WordNexus・SquareKnot：6つの単語アプリで同じカードを使う
   await go("nexus/");
   ok(+(await page.textContent("#cardsBtn [data-cards]")) === n, "WordNexus：ほかのアプリで手に入れたカードの数が出る");
   await go("knot/");
   ok(+(await page.textContent("#cardsBtn [data-cards]")) === n, "SquareKnot：ほかのアプリで手に入れたカードの数が出る");
   await go("bridge/");
   ok(+(await page.textContent("#cardsBtn [data-cards]")) === n, "ClueBridge：ほかのアプリで手に入れたカードの数が出る");
+  await go("trail/");
+  ok(+(await page.textContent("#cardsBtn [data-cards]")) === n, "LetterTrail：ほかのアプリで手に入れたカードの数が出る");
   await go("knot/");
   await page.click("#cardsBtn"); await page.waitForTimeout(150);
   ok(await page.locator("#wcDlg").isVisible() && await page.locator(`#wcDlg .wc-item[data-wc-say="${w2}"]`).count() === 1, "SquareKnot：📖 で共通の単語カードを開ける");
   ok((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "単語カードのボタンを足しても横にはみ出さない");
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
-  console.log(`  ★・要復習・復習クイズ・5つの単語アプリで共通${failures > f0 ? "" : " ✓"}`);
+  console.log(`  ★・要復習・復習クイズ・6つの単語アプリで共通${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
 // 同じアプリを2つのタブで開いても、片方の進み具合を消さない（shared/store.js の Store.watch）
@@ -1468,7 +1574,7 @@ for (const app of APPS) {
   console.log(`  ThreeStep${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
-// 共通の結果コピー：7アプリの名前・直接リンク、コピー方法、お知らせ文を確認する。
+// 共通の結果コピー：8アプリの名前・直接リンク、コピー方法、お知らせ文を確認する。
 {
   console.log("共通の結果コピー");
   const f0 = failures;
@@ -1483,6 +1589,7 @@ for (const app of APPS) {
     ["groupbundle", "bundle/", "https://yatti3g-byte.github.io/ThinkTrace/bundle/"],
     ["squareknot", "knot/", "https://yatti3g-byte.github.io/ThinkTrace/knot/"],
     ["cluebridge", "bridge/", "https://yatti3g-byte.github.io/ThinkTrace/bridge/"],
+    ["lettertrail", "trail/", "https://yatti3g-byte.github.io/ThinkTrace/trail/"],
   ];
   for (const [app, pathName, url] of apps) {
     await page.goto(`${ORIGIN}${BASE}${pathName}`); await page.waitForTimeout(180);

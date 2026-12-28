@@ -12,6 +12,7 @@
     groupbundle: { name: "GroupBundle", url: "https://yatti3g-byte.github.io/ThinkTrace/bundle/" },
     squareknot: { name: "SquareKnot", url: "https://yatti3g-byte.github.io/ThinkTrace/knot/" },
     cluebridge: { name: "ClueBridge", url: "https://yatti3g-byte.github.io/ThinkTrace/bridge/" },
+    lettertrail: { name: "LetterTrail", url: "https://yatti3g-byte.github.io/ThinkTrace/trail/" },
   };
   const URL_RE = /https?:\/\/[^\s<>"']+/giu;
   const URL_END_PUNCTUATION = /[.,!?;:。、「」『』（）)\]}]+$/u;

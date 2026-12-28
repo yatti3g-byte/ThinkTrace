@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2c">
+<title>英検5級・4級・3級の英単語を1文字ずつ変えてつなぐパズル｜LetterTrail（StudyDesk）</title>
+<meta name="description" content="cat → cut → put のように、英単語を1文字ずつ変えて、スタートからゴールまでつなぐ無料パズル。英検5級・4級・3級の全60問で、つづりと意味をいっしょに練習できます。StudyDeskのアプリです。">
+<link rel="canonical" href="https://yatti3g-byte.github.io/ThinkTrace/trail/">
+<meta property="og:title" content="英検5級・4級・3級の英単語を1文字ずつ変えてつなぐパズル｜LetterTrail（StudyDesk）">
+<meta property="og:description" content="cat → cut → put のように、英単語を1文字ずつ変えて、スタートからゴールまでつなぐ無料パズル。英検5級・4級・3級の全60問で、つづりと意味をいっしょに練習できます。StudyDeskのアプリです。">
+<meta property="og:site_name" content="StudyDesk">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://yatti3g-byte.github.io/ThinkTrace/trail/">
+<meta property="og:image" content="https://yatti3g-byte.github.io/ThinkTrace/icons/ogp-lettertrail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LetterTrail（StudyDesk）：1文字ずつ変えて、英単語をつないでいくパズル">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-title" content="LetterTrail">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icons/lettertrail-192.png">
+<link rel="apple-touch-icon" href="../icons/lettertrail-apple-180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LetterTrail","url":"https://yatti3g-byte.github.io/ThinkTrace/trail/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isPartOf":{"@type":"WebSite","name":"StudyDesk","url":"https://yatti3g-byte.github.io/ThinkTrace/"}}</script><link rel="stylesheet" href="../shared/base.css?v=2026122801">
+<style>
+a{color:var(--blue)}
+.app{max-width:760px;margin:auto;padding:22px 24px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:34px}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:750;font-size:13px;box-shadow:0 5px 12px #315fce22;min-height:42px}
+.btn:disabled{opacity:.45;cursor:default}
+.subtle{font-size:12px;color:var(--muted)}
+.choice-row{display:flex;gap:6px;flex-wrap:wrap}.opt{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 16px;font-size:13px;font-weight:750;color:#4a566c;min-height:44px}.opt[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.label{font-size:12px;font-weight:800;color:var(--muted);margin:0 0 6px;letter-spacing:.04em}
+/* はじめる画面 */
+.setup{margin-top:16px}
+.start-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.start-btns .btn{min-height:64px;font-size:14px}.start-btns .btn small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.stats{margin:12px 0 0;font-size:12px;color:var(--muted)}
+/* 問題 */
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.status .tag{font-size:12px;font-weight:800;color:var(--blue);background:var(--blue2);border-radius:99px;padding:5px 11px}
+.progress{font-size:14px;font-weight:800;color:var(--ink)}
+#play .card{padding:14px}
+.ends{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:4px}
+.end{border-radius:12px;background:var(--blue2);padding:6px 8px;text-align:center;line-height:1.35}
+.end.goal{background:var(--greenbg)}
+.end small{display:block;font-size:11px;font-weight:800;color:#45536b}.end b{font-size:22px;letter-spacing:.06em;color:var(--navy)}.end span{display:block;font-size:12px;color:#45536b;overflow-wrap:anywhere}
+.arrow{text-align:center;color:var(--muted);font-weight:800}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0 0;padding:0;list-style:none;font-size:14px;font-weight:750;color:#45536b;min-height:24px}
+.path li+li::before{content:"→";margin-right:4px;color:var(--muted);font-weight:700}
+.path li:last-child{color:var(--blue)}
+.tiles{display:flex;justify-content:center;gap:8px;margin:10px 0 4px}
+.tile{position:relative;width:58px;height:58px;border:2px solid #cfd8e8;border-radius:14px;background:#fff;font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+.tile.same{border-color:var(--green);background:var(--greenbg);color:#0f6447}
+.tile.same::after{content:"✓";position:absolute;right:4px;top:3px;font-size:11px}
+.tile[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff}
+.now{margin:0;text-align:center;font-size:13px;color:#45536b}
+.msg{display:flex;align-items:center;justify-content:center;margin:6px 0 8px;padding:6px 12px;border-radius:10px;background:#f1f4f9;font-size:13px;font-weight:700;color:#34435e;text-align:center;line-height:1.45;min-height:52px}
+.msg.warn{background:var(--amberbg);color:#7a4a08}.msg.hint{background:var(--blue2);color:#234a9f}.msg.ok{background:var(--greenbg);color:#0f6447}
+.keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.key{min-height:44px;border:1px solid #cfd8e8;border-radius:10px;background:#fff;font-size:18px;font-weight:750;color:var(--ink);padding:0}
+.key:hover:enabled{border-color:var(--blue)}.keys.off .key{color:#8390a5;background:#f7f8fb}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.acts .btn{padding:8px 6px;min-height:44px}
+.outs{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.quiet{border:0;background:transparent;color:#45536b;font-size:12px;font-weight:750;text-decoration:underline;min-height:44px;padding:4px 6px}
+/* 結果 */
+.result h2{margin:0 0 4px;font-size:19px}.result .sd-result-text p{margin:0}
+.route h3{font-size:13px;color:var(--muted);margin:16px 0 6px}
+.route details{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 12px}.route summary{min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:750;color:var(--blue);cursor:pointer}
+.route details[open]{padding-bottom:12px}
+.rrow{border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-top:6px;font-size:13px;color:#45536b;display:flex;gap:10px;align-items:center}
+.rrow>div{flex:1;min-width:0;overflow-wrap:anywhere}.rrow b{font-size:17px;letter-spacing:.04em;color:var(--navy);margin-right:8px}.rrow b u{text-decoration:none;color:var(--blue)}
+.say{border:1px solid var(--line);background:#fff;border-radius:99px;min-height:44px;min-width:44px;padding:4px 12px;font-size:13px;font-weight:750;color:#45536b;flex:none}
+.study-note{font-size:12px;margin:12px 0 0;color:var(--muted)}.study-note.ok{color:var(--green);font-weight:750}
+.res-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.res-acts .wide{grid-column:1/-1;min-height:50px;font-size:15px}
+dialog.help{width:min(460px,calc(100% - 32px))}
+.dlg-body ul{margin:0;padding-left:18px;display:grid;gap:4px}
+@media(max-width:600px){.app{padding:14px 12px 50px}.card{padding:16px}header{margin-bottom:12px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div id="seriesBrand"></div>
+  <div class="header-right">
+    <button class="pill" id="streakBtn">🔥 <b data-streak>0</b>日 <span aria-hidden="true">·</span> 🛡️ <b data-shields>1</b></button>
+    <button class="pill" id="cardsBtn" aria-label="単語カード">📖 <b data-cards>0</b></button>
+    <button class="pill" id="soundBtn" aria-pressed="true" aria-label="効果音">🔊</button>
+    <button class="pill" id="helpBtn">使い方</button>
+  </div>
+</header>
+
+<!-- 1. はじめる -->
+<section id="setup">
+  <div class="hero sd-hero">
+    <div class="eyebrow">ONE LETTER AT A TIME.</div>
+    <h1>1文字ずつ変えて、<br>ゴールの単語へ。</h1>
+    <p>cat → cut → put のように、1回に1文字だけ変えて、英単語をつないでいくパズルです。</p>
+  </div>
+  <div class="card setup">
+    <div class="label">級</div>
+    <div class="choice-row" id="gradeOpts" role="group" aria-label="級"></div>
+    <p class="subtle" style="margin:8px 0 0" id="gradeNote"></p>
+    <div class="start-btns">
+      <button class="btn" id="newBtn">▶ パズルを始める<small id="newNote"></small></button>
+      <button class="btn secondary" id="dailyBtn">📅 今日のパズル<small id="dailyNote"></small></button>
+    </div>
+    <p class="stats" id="stats"></p>
+  </div>
+</section>
+
+<!-- 2. 問題 -->
+<section id="play" hidden>
+  <div class="status"><span class="tag" id="playLabel"></span><span class="progress" id="progress"></span></div>
+  <div class="card">
+    <div class="ends">
+      <div class="end"><small>スタート</small><b id="startWord" lang="en"></b><span id="startJa"></span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="end goal"><small>ゴール</small><b id="goalWord" lang="en"></b><span id="goalJa"></span></div>
+    </div>
+    <ol class="path" id="path" lang="en" aria-label="ここまでの道"></ol>
+    <div class="tiles" id="tiles" role="group" aria-label="いまの単語" lang="en"></div>
+    <p class="now" id="now"></p>
+    <p class="msg" id="msg" role="status"></p>
+    <div class="keys" id="keys" role="group" aria-label="入れる文字" lang="en"></div>
+    <div class="acts">
+      <button class="btn secondary" id="undoBtn">↩ 1手もどる</button>
+      <button class="btn secondary" id="resetBtn">⏮ 最初から</button>
+      <button class="btn secondary" id="hintBtn">💡 ヒント</button>
+    </div>
+    <div class="outs"><button class="quiet" id="quitBtn">← 級を選ぶ</button><button class="quiet" id="giveupBtn">答えを見て終わる</button></div>
+  </div>
+</section>
+
+<!-- 3. 結果 -->
+<section id="result" hidden>
+  <div class="card result">
+    <div class="sd-result-head start"><div class="sd-mascot-box" id="resMascot" hidden></div><div class="sd-result-text"><h2 id="resTitle" tabindex="-1"></h2><p class="subtle" id="resSub"></p></div></div>
+    <div class="route" id="route"></div>
+    <p class="study-note" id="studyNote"></p>
+    <div class="res-acts"><button class="btn wide" id="nextBtn">次のパズル ▶</button><button class="btn secondary" id="retryBtn">🔁 同じ問題をもう一度</button><button class="btn secondary" id="copyResultBtn">📋 結果をコピー</button><button class="btn secondary" id="backBtn">級を選ぶ</button></div>
+  </div>
+</section>
+
+<section class="about">
+  <h2>LetterTrailについて</h2>
+  <p>LetterTrail（レタートレイル）は、英単語を1文字ずつ変えて、スタートの単語からゴールの単語までつなぐ無料の学習パズルです。どの文字を変えれば知っている単語になるかを考えるうちに、つづりのちがいと意味をいっしょに確かめられます。</p>
+  <p>問題は、5級・4級・3級のそれぞれに20問、全60問です。5級は3文字、4級と3級は4文字の単語で、3級はゴールまでの道のりが長くなります。遠回りをしてもゴールに着けばクリアで、いちばん少ない手数でゴールすると★がつきます。</p>
+  <h3>こんな人におすすめ</h3>
+  <p>短い英単語のつづりをまちがえやすい人や、cat と cut のような似た単語を区別できるようになりたい人におすすめです。1問ずつ遊べるので、短い時間で英単語を練習したい人にも向いています。</p>
+  <h3>よくある質問</h3>
+  <div class="faq">
+    <details><summary>無料ですか？ 登録は必要ですか？</summary><p>無料で、会員登録もいりません。ページを開けばすぐに始められます。</p></details>
+    <details><summary>スマートフォンでも使えますか？</summary><p>はい。スマートフォン・タブレット・パソコンのブラウザで使えます。ホーム画面に追加すると、アプリのように開けます。</p></details>
+    <details><summary>学習の記録はどこに保存されますか？</summary><p>使っているブラウザの中だけに保存され、外には送られません。そのため、別の端末とは記録を共有できません。端末を変えるときは、🔥のボタンの画面にある「記録のバックアップ」を使ってください。</p></details>
+    <details><summary>知っている英単語なのに、使えないのはなぜですか？</summary><p>使えるのは、StudyDeskのアプリで共通の単語リストにある、同じ文字数の単語だけです。正しい英単語でも、リストにないものや、人の名前・月の名前などは使えません。</p></details>
+    <details><summary>最短の道は1つだけですか？</summary><p>2つ以上ある問題もあります。どの道でも、いちばん少ない手数でゴールすれば★がつきます。</p></details>
+    <details><summary>「1手もどる」を使っても★はとれますか？</summary><p>とれます。もどした分は手数に入りません。ヒントを使っても★はとれます。</p></details>
+    <details><summary>今日のパズルは何回できますか？</summary><p>何回でも取り組めます。ただし、同じ問題は、今日の学習回数には1日1回だけ数えられます。</p></details>
+    <details><summary>英検の公式アプリですか？</summary><p>いいえ。個人が作った学習アプリで、公益財団法人 日本英語検定協会とは関係ありません。</p></details>
+  </div>
+  <p class="ai-consult-note">AIに相談すると、いまの問題と、8つのアプリの保存済み学習記録のまとめを含む相談文を作ります。共有したあと、送る前に共有先で内容を確かめられます。AIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使いましょう。</p>
+</section>
+<footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
+</div>
+
+<dialog class="help sd-help sd-dialog" id="helpDlg" aria-labelledby="helpTitle">
+  <div class="dlg-head"><h2 id="helpTitle">📖 LetterTrailの使い方</h2><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div class="dlg-body">
+    <h3>やること</h3>
+    <ul>
+      <li>スタートの単語を<b>1文字ずつ</b>変えて、ゴールの単語まで進みます。例：cat → c<b>u</b>t → <b>p</b>ut</li>
+      <li>変える文字を押してから、下のキーで新しい文字を選びます。文字をふやす・へらす・ならべかえることはできません。</li>
+      <li>とちゅうも、英単語になっていないと進めません。使えるのは、このアプリの単語リストにある単語です。</li>
+      <li>遠回りしてもクリアです。いちばん少ない手数でゴールすると<b>★</b>がつきます。</li>
+    </ul>
+    <h3>ボタン</h3>
+    <ul>
+      <li>緑の✓がついた文字は、ゴールと同じ文字です。</li>
+      <li>「1手もどる」でもどした分は、手数に入りません。</li>
+      <li>「ヒント」は、1回目に変える文字、2回目に次の単語の意味を教えます。</li>
+      <li>「答えを見て終わる」は、2回押すと終わります。</li>
+      <li>パソコンでは、←→で変える文字を選び、文字キーで入力、Backspaceで1手もどれます。</li>
+      <li>今日のパズル：60問から日替わりで1問。同じ日なら、だれでも同じ問題です。</li>
+    </ul>
+    <h3>今日の学習</h3>
+    <ul><li>1手でも進めると、クリアしてもしなくても、そのパズルが今日の学習1回分になります。同じパズルは1日1回分までです。</li></ul>
+  </div>
+</dialog>
+
+<script src="../shared/store.js?v=2026122801"></script>
+<script src="../shared/ui.js?v=2026122801"></script>
+<script src="../shared/rand.js?v=2026122801"></script>
+<script src="../shared/words.js?v=2026122801"></script>
+<script src="../shared/study.js?v=2026122801"></script>
+<script src="../shared/study-ui.js?v=2026122801"></script>
+<script src="../shared/speech.js?v=2026122801"></script>
+<script src="../shared/sfx.js?v=2026122801"></script>
+<script src="../shared/word-cards.js?v=2026122801"></script>
+<script src="../shared/series-nav.js?v=2026122801" data-app="lettertrail"></script>
+<script src="../shared/ai-consult.js?v=2026122801" data-app="lettertrail"></script>
+<script src="../shared/result-share.js?v=2026122801"></script>
+<script src="../shared/mascot.js?v=2026122801"></script>
+<script src="puzzles.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

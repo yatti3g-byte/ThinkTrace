@@ -63,7 +63,7 @@ test("pick・int：範囲の中から選ぶ。空の配列は undefined", () => 
 });
 
 test("ページは Math.random を直接使わない（Rand を使う）", () => {
-  const direct = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html", "knot/index.html", "bridge/index.html", "trail/index.html", "trail/game.js", "trail/puzzles.js"].filter(f => /Math\.random/.test(fs.readFileSync(path.join(root, f), "utf8")));
+  const direct = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html", "knot/index.html", "bridge/index.html", "trail/index.html", "trail/game.js", "trail/puzzles.js", "scout/index.html", "scout/game.js", "scout/questions.js"].filter(f => /Math\.random/.test(fs.readFileSync(path.join(root, f), "utf8")));
   assert.deepEqual(direct, []);
 });
 

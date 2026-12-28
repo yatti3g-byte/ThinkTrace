@@ -13,6 +13,7 @@
     squareknot: { name: "SquareKnot", url: "https://yatti3g-byte.github.io/ThinkTrace/knot/" },
     cluebridge: { name: "ClueBridge", url: "https://yatti3g-byte.github.io/ThinkTrace/bridge/" },
     lettertrail: { name: "LetterTrail", url: "https://yatti3g-byte.github.io/ThinkTrace/trail/" },
+    grammarscout: { name: "GrammarScout", url: "https://yatti3g-byte.github.io/ThinkTrace/scout/" },
   };
   const URL_RE = /https?:\/\/[^\s<>"']+/giu;
   const URL_END_PUNCTUATION = /[.,!?;:。、「」『』（）)\]}]+$/u;

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 8つのアプリをブラウザで実際に開いて確かめる（Playwright）。
+// 9つのアプリをブラウザで実際に開いて確かめる（Playwright）。
 //
 // 使い方（リポジトリのルートで）:
 //   npm install --no-save playwright@1.63.0   # はじめての1回だけ（開発のときだけ使う道具。アプリには入らない）
@@ -7,10 +7,10 @@
 //   node tools/browser-check.mjs
 //   CHROME=/usr/bin/google-chrome node tools/browser-check.mjs   # 入っている Chrome を使うとき
 //
-// 確かめること（8つのページ × スマホ幅 390px・パソコン幅 1280px）：
+// 確かめること（9つのページ × スマホ幅 390px・パソコン幅 1280px）：
 // - JavaScript のエラー・コンソールのエラーが出ない。読み込めないファイル（404）がない
 // - 外のサイトに通信しない（CDN などを使わない決まり）
-// - ヘッダーにアプリのロゴと名前、🔥連続記録のボタン。フッターにアプリ一覧（8つ・今のアプリは「いまここ」）と商標の文
+// - ヘッダーにアプリのロゴと名前、🔥連続記録のボタン。フッターにアプリ一覧（9つ・今のアプリは「いまここ」）と商標の文
 // - 横にはみ出さない
 // それぞれのアプリで、いちばん基本の操作（1問答える・ゲームを始める）をしてもエラーが出ないこと、
 // 記録を保存できないブラウザでもエラーにならず、お知らせが出ることも確かめる。
@@ -53,6 +53,7 @@ const APPS = [
   { id: "squareknot", name: "SquareKnot", path: "knot/" },
   { id: "cluebridge", name: "ClueBridge", path: "bridge/" },
   { id: "lettertrail", name: "LetterTrail", path: "trail/" },
+  { id: "grammarscout", name: "GrammarScout", path: "scout/" },
 ];
 const VIEWS = [{ name: "スマホ", width: 390, height: 844, isMobile: true, hasTouch: true }, { name: "パソコン", width: 1280, height: 800 }];
 
@@ -197,6 +198,7 @@ async function checkLayout(app, page, view) {
     Store.write("squareKnotV1", { played: { "5": 4 }, cleared: { "5": 3 }, par: { "5": 2 } });
     Store.write("clueBridgeV1", { played: 6, correct: 21, best: { "5": 5, "4": 3 }, wrong: ["p5-01"], daily: {} });
     Store.write("letterTrailV1", { played: 9, cleared: ["t5-01", "t5-02", "t4-01"], stars: ["t5-01"], seen: {}, daily: {} });
+    Store.write("grammarScoutV1", { qs: { "s5-01": { n: 2, ok: 1, last: "ok" }, "s5-02": { n: 1, ok: 0, last: "fixed" }, "s4-01": { n: 1, ok: 0, last: "seen" } }, seen: {} });
     Store.write("groupBundleV1", {
       played: { "5": 10, "4": 5, mix: 3 },
       cleared: { "5": 8, "4": 4, mix: 2 },
@@ -271,7 +273,7 @@ async function checkLayout(app, page, view) {
   ok(!!sharedConsult && sharedConsult.title === "StudyDeskの学習相談", "「共有する」でOS共有機能を呼び出す");
   ok(!!sharedConsult && sharedConsult.text.includes(app.name) && sharedConsult.text.includes("今の学習内容"), "AI相談文にアプリ名と学習内容が入る");
   ok(!!sharedConsult && sharedConsult.text.length <= 6000, `${app.name}：120日分・全単語を含めても相談文は6000文字以下（${sharedConsult ? sharedConsult.text.length : 0}文字）`);
-  ok(!!sharedConsult && ["120日", "ThinkTrace", "ThreeStep", "WordSphere", "WordNexus", "GroupBundle", "SquareKnot", "ClueBridge", "LetterTrail"].every(x => sharedConsult.text.includes(x)), `${app.name}：連続記録の日数と8アプリ名を相談文に含める`);
+  ok(!!sharedConsult && ["120日", "ThinkTrace", "ThreeStep", "WordSphere", "WordNexus", "GroupBundle", "SquareKnot", "ClueBridge", "LetterTrail", "GrammarScout"].every(x => sharedConsult.text.includes(x)), `${app.name}：連続記録の日数と9アプリ名を相談文に含める`);
   const reviewWord = await page.evaluate(() => {
     const cards = Store.read("wordCardsV1", {}).words || {};
     return WORDS.find(word => {
@@ -340,10 +342,10 @@ const PLAY = {
     } else {
       ok((await page.locator("#focusDesc").innerText()).includes("問題は準備中"), "ThinkTrace：問題がない考え方には準備中と表示する");
     }
-    const initialWordApp = await page.locator("#todayPlanItems .today-plan-item").evaluateAll(els => els.map(el => el.dataset.planApp).find(app => ["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge", "lettertrail"].includes(app)));
-    ok(["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge", "lettertrail"].includes(initialWordApp), "ThinkTrace：単語アプリは6つから1つ選ばれる");
-    const expectedWordApp = await page.evaluate(() => Rand.pick(["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge", "lettertrail"], Rand.seeded("today-plan-word-" + Study.today())));
-    ok(initialWordApp === expectedWordApp, "ThinkTrace：単語アプリは今日の日付で固定される");
+    const initialWordApp = await page.locator("#todayPlanItems .today-plan-item").evaluateAll(els => els.map(el => el.dataset.planApp).find(app => ["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge", "lettertrail", "grammarscout"].includes(app)));
+    ok(["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge", "lettertrail", "grammarscout"].includes(initialWordApp), "ThinkTrace：日替わりの枠は、単語アプリ6つとGrammarScoutから1つ選ばれる");
+    const expectedWordApp = await page.evaluate(() => Rand.pick(["wordsphere", "wordnexus", "groupbundle", "squareknot", "cluebridge", "lettertrail", "grammarscout"], Rand.seeded("today-plan-word-" + Study.today())));
+    ok(initialWordApp === expectedWordApp, "ThinkTrace：日替わりの枠は今日の日付で固定される");
     await page.evaluate(() => {
       const words = {};
       for (const g of ["5", "4", "3"]) {
@@ -354,18 +356,27 @@ const PLAY = {
       Store.write("thinkTraceV4", { skills: { "5:主語に合うbe動詞を選ぶ": { status: "review" } }, qs: {} });
       Store.write("threeStepV1", { qs: { "g5-1": { n: 1, ok: false, day: Study.today() } } });
       Store.write("wordCardsV1", { v: 1, words });
+      const miss = { n: 1, ok: 0, last: "fixed" };
+      Store.write("grammarScoutV1", { qs: { "s5-01": miss, "s5-02": { n: 1, ok: 1, last: "ok" }, "s4-01": miss, "s4-02": miss, "s3-01": miss, "s3-02": miss, "s3-03": miss } });
     });
+    // 日替わりの枠の理由：単語アプリの日は要復習の単語、GrammarScout の日はその級のまちがえた問題
+    const daily = n => (expectedWordApp === "grammarscout" ? `まちがえた問題が${n}問` : `要復習の単語が${n}語`);
     await page.reload(); await page.waitForTimeout(180);
     const plan = await page.locator("#todayPlanItems").innerText();
-    ok(plan.includes("要復習の考え方・問題が1件") && plan.includes("まちがえた問題が1問") && plan.includes("要復習の単語が1語"), "ThinkTrace：5級の要復習記録をおすすめ理由に反映する");
+    ok(plan.includes("要復習の考え方・問題が1件") && plan.includes("まちがえた問題が1問") && plan.includes(daily(1)), "ThinkTrace：5級の要復習記録をおすすめ理由に反映する");
     await page.evaluate(() => Store.setGrade("4"));
     await page.reload(); await page.waitForTimeout(120);
-    ok((await page.locator("#todayPlanItems").innerText()).includes("要復習の単語が2語"), "ThinkTrace：4級では5級・4級の要復習単語を数える");
+    ok((await page.locator("#todayPlanItems").innerText()).includes(daily(2)), "ThinkTrace：4級では5級・4級の要復習単語を数える");
     await page.evaluate(() => Store.setGrade("3"));
     await page.reload(); await page.waitForTimeout(120);
-    ok((await page.locator("#todayPlanItems").innerText()).includes("要復習の単語が3語"), "ThinkTrace：3級では5級・4級・3級の要復習単語を数える");
+    ok((await page.locator("#todayPlanItems").innerText()).includes(daily(3)), "ThinkTrace：3級では5級・4級・3級の要復習単語を数える");
     await page.evaluate(() => Store.setGrade("5"));
     await page.reload(); await page.waitForTimeout(120);
+    // 今日の日付に関係なく、GrammarScout の日と単語アプリの日の両方を確かめる
+    for (const [i, text] of [[6, "まちがえた問題が1問"], [0, "要復習の単語が1語"]]) {
+      const shown = await page.evaluate(i => { const was = Rand.pick; try { Rand.pick = list => list[i]; renderTodayPlan(); const li = [...document.querySelectorAll("#todayPlanItems li")].find(li => !["thinktrace", "threestep"].includes(li.dataset.planApp)); return { app: li.dataset.planApp, text: li.innerText, n: document.querySelectorAll("#todayPlanItems li").length }; } finally { Rand.pick = was; renderTodayPlan(); } }, i);
+      ok(shown.app === (i ? "grammarscout" : "wordsphere") && shown.text.includes(text) && shown.n === 3, `ThinkTrace：日替わりの枠が${i ? "GrammarScout" : "単語アプリ"}の日の理由（${JSON.stringify(shown)}）`);
+    }
     ok(await page.locator("#todayPlanItems .today-plan-item").count() === 3, "ThinkTrace：おすすめは最大3アプリ");
     // おすすめから、ほかのアプリをすぐ始められる。行き先はフッターの一覧と同じ
     const planLinks = await page.evaluate(() => [...document.querySelectorAll("#todayPlanItems a")].map(a => ({ app: a.closest("li").dataset.planApp, href: a.href, foot: [...document.querySelectorAll("#seriesFoot .sd-apps a")].some(f => f.href === a.href), h: a.getBoundingClientRect().height })));
@@ -941,6 +952,88 @@ const PLAY = {
     await page.keyboard.press("Backspace");
     ok((await cur()).word === k.word, "LetterTrail：Backspace で1手もどる");
   },
+  async grammarscout(page) {
+    const stats = () => page.evaluate(() => Store.read("grammarScoutV1", { qs: {}, seen: {} }));
+    const text = id => page.textContent(`#${id}`);
+    // いま画面に出ている問題（意味の文でさがす）
+    const cur = () => page.evaluate(() => { const ja = document.getElementById("ja").textContent, q = SCOUT_QUESTIONS.map(scoutRules.parse).find(q => q.ja === ja); return { id: q.id, tag: q.tag, from: q.from, to: q.to, fix: q.fix, hint: q.hint, answer: q.answer, n: q.words.length }; });
+    const pick = async (from, to = from) => { await page.click(`#words [data-word="${from}"]`); for (let i = from; i < to; i++) await page.click("#rightBtn"); };
+    const answer = async (q, fix = q.fix) => { await pick(q.from, q.to); await page.fill("#fixInput", fix); await page.click("#checkBtn"); };
+    await page.click('#gradeOpts [data-grade="5"]');
+    ok(await page.locator("#reviewBtn").isDisabled() && await page.locator("#weak").isHidden(), "GrammarScout：記録がないときは、復習と苦手な文法のすすめを出さない");
+    ok(await page.locator("#cardsBtn").count() === 0, "GrammarScout：単語カードのボタンはない");
+    await page.click("#newBtn");
+    let q = await cur();
+    ok((await text("progress")) === "1 / 5問" && await page.locator("#fix").isHidden() && await page.locator("#hint").isHidden(), "GrammarScout：1回5問で、最初は入力らんもヒントも出さない");
+    // 1問目：場所ちがい → 直し方ちがい → 直せた
+    const wrongAt = q.from > 0 ? 0 : q.n - 1;
+    await pick(wrongAt);
+    ok(await page.evaluate(() => document.activeElement.id === "fixInput" && document.getElementById("fixInput").value === document.getElementById("fixTarget").textContent), "GrammarScout：語を押すと、その語が入った入力らんにカーソルが入る");
+    await page.click("#checkBtn");
+    ok((await text("msg")).includes("もとのまま") && await page.locator("#hint").isHidden(), "GrammarScout：何も変えずに押しても、まちがいに数えない");
+    await page.fill("#fixInput", " "); await page.click("#checkBtn");
+    ok((await text("msg")).includes("何も書かれていません") && await page.evaluate(() => !Study.state().today.apps.grammarscout), "GrammarScout：空のままでは答え合わせをせず、今日の学習にも数えない");
+    await page.fill("#fixInput", "zzz"); await page.click("#checkBtn");
+    ok((await text("msg")).includes("ほかの場所をさがしてみよう") && await page.locator("#fix").isHidden() && (await text("hint")).includes(q.hint), "GrammarScout：場所がちがうときは、もう一度さがすように伝え、ヒントを出す");
+    ok(await page.evaluate(() => Study.state().today.apps.grammarscout) === 1, "GrammarScout：答え合わせをすると、今日の学習1回分になる");
+    await answer(q, "zzz");
+    ok((await text("msg")).includes("場所は合っています") && await page.locator("#fix").isVisible(), "GrammarScout：場所が合っているときは、直し方だけをやり直せる");
+    const asking = await page.evaluate(() => StudyDeskAIConsult.makePrompt());
+    ok(asking.includes("まちがいのある英文") && !asking.includes(q.answer), "GrammarScout：とちゅうの相談文に、答えを入れない");
+    await page.fill("#fixInput", `  ${q.fix.toUpperCase()} `); await page.press("#fixInput", "Enter");
+    ok((await text("verdict")).includes("直せた") && (await text("sentences")).includes(q.answer) && (await text("point")).includes(q.tag), "GrammarScout：大文字や空白のちがいは正解になり、正しい文と解説が出る（Enter でも答え合わせできる）");
+    { const r = (await stats()).qs[q.id]; ok(r.n === 1 && r.ok === 0 && r.last === "fixed", "GrammarScout：あとから直せた問題は、正解に数えず復習に残す"); }
+    const first = q.id;
+    // 2〜4問目：1回目で正解。5問目：答えを見る（2回押す）
+    const tags = [q.tag], ids = [q.id];
+    for (let i = 0; i < 3; i++) { await page.click("#nextBtn"); q = await cur(); tags.push(q.tag); ids.push(q.id); await answer(q); ok((await text("verdict")).includes("正解"), `GrammarScout：1回目で直せたら正解（${q.id}）`); }
+    await page.click("#nextBtn"); q = await cur(); ids.push(q.id);
+    await page.click("#giveupBtn");
+    ok(await page.locator("#done").isHidden(), "GrammarScout：「答えを見る」は1回押しただけでは出ない");
+    await page.click("#giveupBtn");
+    ok((await text("verdict")).includes("答えを確かめよう") && await page.evaluate(() => Study.state().today.apps.grammarscout) === 4, "GrammarScout：答えを見ただけの問題は、今日の学習に数えない");
+    await page.click("#nextBtn");
+    ok((await text("resTitle")).includes("3 / 5問") && await page.locator("#rows .rrow").count() === 5, "GrammarScout：結果に、1回目で正解した数と5問の正しい文が出る");
+    await checkMascot(page, "#resMascot", "GrammarScout（5問中3問）", "sit");
+    // まちがえた問題：直せた問題と答えを見た問題だけが出る。1回目で正解すると外れる
+    await page.click("#resReviewBtn");
+    ok((await text("progress")).endsWith("/ 2問"), "GrammarScout：まちがえた問題の復習に、2問が出る");
+    const review = []; for (let i = 0; i < 2; i++) { q = await cur(); review.push(q.id); await answer(q); await page.click("#nextBtn"); }
+    ok(review.sort().join() === [first, ids[4]].sort().join(), "GrammarScout：復習に出るのは、まちがえた問題だけ");
+    await checkMascot(page, "#resMascot", "GrammarScout（全問正解）", "happy");
+    ok(await page.locator("#resReviewBtn").isDisabled(), "GrammarScout：1回目で正解すると、復習から外れる");
+    ok(await page.evaluate(() => Study.state().today.apps.grammarscout) === 5, "GrammarScout：同じ問題を同じ日にもう一度解いても、今日の学習は増えない");
+    // 苦手な文法
+    await page.evaluate(() => { const s = Store.read("grammarScoutV1", {}); s.qs = { "s5-14": { n: 3, ok: 0, last: "fixed" }, "s5-04": { n: 2, ok: 1, last: "ok" }, "s5-01": { n: 1, ok: 1, last: "ok" } }; Store.write("grammarScoutV1", s); });
+    await page.reload(); await page.waitForTimeout(250);
+    ok((await text("weakText")).includes("代名詞") && (await text("weakText")).includes("0/3"), "GrammarScout：いちばん苦手な文法をすすめる");
+    await page.click(".tags summary");
+    ok(await page.locator("#tagList li").count() === 7 && (await text("tagList")).includes("三人称単数1回目で正解 1/2"), "GrammarScout：文法ごとの正解が見られる");
+    await page.click("#weakBtn");
+    ok((await cur()).tag === "代名詞" && (await text("progress")).endsWith("/ 3問"), "GrammarScout：苦手な文法の問題だけを練習できる");
+    await page.click("#quitBtn");
+    // 3級：20問がひと通り出るまで、同じ問題は出ない（とちゅうで開き直しても続きから）。全問がスマホ幅に収まり、画面の操作だけで正解できる
+    await page.click('#gradeOpts [data-grade="3"]');
+    const all = []; let fits = true, right = 0;
+    for (let set = 0; set < 5; set++) {
+      if (set === 2) { await page.reload(); await page.waitForTimeout(250); }
+      await page.click("#newBtn");
+      for (let i = 0; i < 5; i++) {
+        q = await cur(); all.push(q.id);
+        await answer(q); right += (await text("verdict")).includes("正解") ? 1 : 0;
+        fits = fits && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+        await page.click("#nextBtn");
+      }
+      await page.click("#backBtn");
+    }
+    ok(new Set(all.slice(0, 20)).size === 20 && !all.slice(20).some(id => all.slice(15, 20).includes(id)), `GrammarScout：3級の20問がひと通り出るまで、同じ問題を出さない（いま ${new Set(all.slice(0, 20)).size}問）`);
+    ok(right === 25 && fits, `GrammarScout：3級の全問が、語を選んで直す操作だけで正解でき、横にはみ出さない（${right}/25）`);
+    // 押しやすい大きさ・文字の大きさ・始めてすぐに英文と入力らんが見えること（390×664 は iPhone の Safari で見える範囲のめやす）
+    await page.click("#newBtn"); await pick(0);
+    const size = await page.evaluate(() => ({ small: [...document.querySelectorAll("#play button")].filter(b => b.offsetParent && b.getBoundingClientRect().height < 44).map(b => b.textContent), font: parseFloat(getComputedStyle(document.getElementById("fixInput")).fontSize), bottom: document.getElementById("checkBtn").getBoundingClientRect().bottom + scrollY }));
+    ok(size.small.length === 0 && size.font >= 16, `GrammarScout：ボタンの高さが44px以上、入力らんの文字が16px以上（${JSON.stringify(size)}）`);
+    ok(size.bottom <= 664, `GrammarScout：語を選ぶと、答え合わせのボタンまで見える（下の端 ${Math.round(size.bottom)}px）`);
+  },
   async wordnexus(page) {
     ok(await page.evaluate(() => solve("APPLEXXXX".split("")).some(w => w.word === "apple")), "WordNexus：共通辞書の単語が正解候補になる");
     ok(await page.evaluate(() => solve("ABILITYX".split("")).some(w => w.word === "ability")), "WordNexus：共通辞書の追加語も候補になる");
@@ -1274,7 +1367,7 @@ for (const app of APPS) {
   const go = async p => { await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(300); await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); };
   const isOpen = id => page.evaluate(id => document.getElementById(id).open, id);
   const focused = () => page.evaluate(() => document.activeElement && document.activeElement.id);
-  for (const [name, p, btn, dlg] of [["ThinkTrace", "", "helpBtn", "helpDlg"], ["ThreeStep（使い方）", "reading/", "helpBtn", "helpDlg"], ["WordSphere", "sphere/", "helpBtn", "helpDlg"], ["WordNexus", "nexus/", "helpBtn", "helpDlg"], ["GroupBundle", "bundle/", "helpBtn", "helpDlg"], ["SquareKnot", "knot/", "helpBtn", "helpDlg"], ["ClueBridge", "bridge/", "helpBtn", "helpDlg"], ["LetterTrail", "trail/", "helpBtn", "helpDlg"], ["ThreeStep", "reading/", "colBtn", "colDlg"]]) {
+  for (const [name, p, btn, dlg] of [["ThinkTrace", "", "helpBtn", "helpDlg"], ["ThreeStep（使い方）", "reading/", "helpBtn", "helpDlg"], ["WordSphere", "sphere/", "helpBtn", "helpDlg"], ["WordNexus", "nexus/", "helpBtn", "helpDlg"], ["GroupBundle", "bundle/", "helpBtn", "helpDlg"], ["SquareKnot", "knot/", "helpBtn", "helpDlg"], ["ClueBridge", "bridge/", "helpBtn", "helpDlg"], ["LetterTrail", "trail/", "helpBtn", "helpDlg"], ["GrammarScout", "scout/", "helpBtn", "helpDlg"], ["ThreeStep", "reading/", "colBtn", "colDlg"]]) {
     await go(p); if (await page.isVisible("#introOk")) await page.click("#introOk");
     await page.focus(`#${btn}`); await page.keyboard.press("Enter"); await page.waitForTimeout(100);
     ok(await isOpen(dlg), `${name}：ボタンでダイアログが開く`);
@@ -1574,7 +1667,7 @@ for (const app of APPS) {
   console.log(`  ThreeStep${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
-// 共通の結果コピー：8アプリの名前・直接リンク、コピー方法、お知らせ文を確認する。
+// 共通の結果コピー：9アプリの名前・直接リンク、コピー方法、お知らせ文を確認する。
 {
   console.log("共通の結果コピー");
   const f0 = failures;
@@ -1590,6 +1683,7 @@ for (const app of APPS) {
     ["squareknot", "knot/", "https://yatti3g-byte.github.io/ThinkTrace/knot/"],
     ["cluebridge", "bridge/", "https://yatti3g-byte.github.io/ThinkTrace/bridge/"],
     ["lettertrail", "trail/", "https://yatti3g-byte.github.io/ThinkTrace/trail/"],
+    ["grammarscout", "scout/", "https://yatti3g-byte.github.io/ThinkTrace/scout/"],
   ];
   for (const [app, pathName, url] of apps) {
     await page.goto(`${ORIGIN}${BASE}${pathName}`); await page.waitForTimeout(180);

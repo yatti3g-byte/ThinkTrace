@@ -6,14 +6,14 @@
   "use strict";
   const script = document.currentScript;
   const appId = script && script.dataset.app;
-  const APP_NAMES = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot", cluebridge:"ClueBridge", lettertrail:"LetterTrail" };
+  const APP_NAMES = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot", cluebridge:"ClueBridge", lettertrail:"LetterTrail", grammarscout:"GrammarScout" };
   const appName = APP_NAMES[appId] || "StudyDesk";
-  const CONSENT_TEXT = "いまの問題と、StudyDeskの8つのアプリに保存された学習記録のまとめを相談文に含めます。共有したあと、送る前に共有先で内容を確かめられます。送るかどうかは自分で決めます。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
+  const CONSENT_TEXT = "いまの問題と、StudyDeskの9つのアプリに保存された学習記録のまとめを相談文に含めます。共有したあと、送る前に共有先で内容を確かめられます。送るかどうかは自分で決めます。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
   const RECORD_KEYS = {
     common: "thinkTraceStudyV1", thinktrace: "thinkTraceV4", threestep: "threeStepV1",
-    wordsphere: "wordSphereV1", wordnexus: "wordNexusV1", groupbundle: "groupBundleV1", squareknot: "squareKnotV1", cluebridge: "clueBridgeV1", lettertrail: "letterTrailV1", cards: "wordCardsV1",
+    wordsphere: "wordSphereV1", wordnexus: "wordNexusV1", groupbundle: "groupBundleV1", squareknot: "squareKnotV1", cluebridge: "clueBridgeV1", lettertrail: "letterTrailV1", grammarscout: "grammarScoutV1", cards: "wordCardsV1",
   };
-  const APP_NAMES_BY_ID = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot", cluebridge:"ClueBridge", lettertrail:"LetterTrail" };
+  const APP_NAMES_BY_ID = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot", cluebridge:"ClueBridge", lettertrail:"LetterTrail", grammarscout:"GrammarScout" };
   let contextProvider = null, dialog = null, personaDialog = null;
   const PERSONA_KEY = "thinkTraceAIPersonaV1";
   const PERSONA_DEFAULT = { relation: "先生", personality: "やさしい", tone: "標準語", name: "" };
@@ -116,8 +116,8 @@
   function learningSummary() {
     const sections = [];
     const common = readRecord(RECORD_KEYS.common);
-    if (common.status === "broken") sections.push(fitSection("【共通】", ["読めませんでした"], 580));
-    else if (common.status === "missing" || !isObj(common.value)) sections.push(fitSection("【共通】", ["まだ記録がありません"], 580));
+    if (common.status === "broken") sections.push(fitSection("【共通】", ["読めませんでした"], 520));
+    else if (common.status === "missing" || !isObj(common.value)) sections.push(fitSection("【共通】", ["まだ記録がありません"], 520));
     else {
       const d = common.value, items = [
         `連続記録：${d.pending ? 0 : count(d.streak)}日`,
@@ -134,12 +134,12 @@
           items.push(`${day}：${count(x.n)}回${apps.length ? `（${apps.join("、")}）` : ""}`);
         }
       } else items.push("この2週間：まだ記録がありません");
-      sections.push(fitSection("【共通】", items, 580));
+      sections.push(fitSection("【共通】", items, 520));
     }
 
     const think = readRecord(RECORD_KEYS.thinktrace);
-    if (think.status === "broken") sections.push(fitSection("【ThinkTrace】", ["読めませんでした"], 570));
-    else if (think.status === "missing" || !isObj(think.value) || !Object.keys(isObj(think.value.qs) ? think.value.qs : {}).length) sections.push(fitSection("【ThinkTrace】", ["まだ記録がありません"], 570));
+    if (think.status === "broken") sections.push(fitSection("【ThinkTrace】", ["読めませんでした"], 500));
+    else if (think.status === "missing" || !isObj(think.value) || !Object.keys(isObj(think.value.qs) ? think.value.qs : {}).length) sections.push(fitSection("【ThinkTrace】", ["まだ記録がありません"], 500));
     else {
       const qs = isObj(think.value.qs) ? think.value.qs : {}, skills = isObj(think.value.skills) ? think.value.skills : {};
       const questions = typeof ALLQ !== "undefined" && Array.isArray(ALLQ) ? ALLQ : [];
@@ -159,7 +159,7 @@
       const items = [`答えた問題：${answered}問`, ...skillRows.map(x => `${x.name}：正解${x.ok}・まちがい${x.miss}`)];
       const worst = skillRows.filter(x => x.miss > 0).sort((a, b) => b.miss - a.miss || a.name.localeCompare(b.name, "ja")).slice(0, 5);
       items.push("まちがいが多い考え方（上位5つ）：" + (worst.length ? worst.map(x => `${x.name} ${x.miss}回`).join("、") : "まだありません"));
-      sections.push(fitSection("【ThinkTrace】", items, 570));
+      sections.push(fitSection("【ThinkTrace】", items, 500));
     }
 
     const reading = readRecord(RECORD_KEYS.threestep);
@@ -185,22 +185,22 @@
     }
 
     const bundle = readRecord(RECORD_KEYS.groupbundle);
-    if (bundle.status === "broken") sections.push(fitSection("【GroupBundle】", ["読めませんでした"], 300));
-    else if (bundle.status === "missing" || !isObj(bundle.value) || !isObj(bundle.value.played) || !Object.keys(bundle.value.played).length) sections.push(fitSection("【GroupBundle】", ["まだ記録がありません"], 300));
+    if (bundle.status === "broken") sections.push(fitSection("【GroupBundle】", ["読めませんでした"], 250));
+    else if (bundle.status === "missing" || !isObj(bundle.value) || !isObj(bundle.value.played) || !Object.keys(bundle.value.played).length) sections.push(fitSection("【GroupBundle】", ["まだ記録がありません"], 250));
     else {
       const labels = { "5":"5級", "4":"4級", "3":"3級", mix:"全級ミックス", "challenge-5":"チャレンジ（5級）", "challenge-4":"チャレンジ（4級）", "challenge-3":"チャレンジ（3級）" };
       const keys = [...new Set([...Object.keys(bundle.value.played || {}), ...Object.keys(bundle.value.cleared || {}), ...Object.keys(bundle.value.perfect || {})])];
       const items = keys.map(key => `${labels[key] || key}：遊んだ${count(bundle.value.played && bundle.value.played[key])}回・クリア${count(bundle.value.cleared && bundle.value.cleared[key])}回・ノーミス${count(bundle.value.perfect && bundle.value.perfect[key])}回`);
-      sections.push(fitSection("【GroupBundle】級・モードごとの記録", items, 300));
+      sections.push(fitSection("【GroupBundle】級・モードごとの記録", items, 250));
     }
 
     const knot = readRecord(RECORD_KEYS.squareknot);
-    if (knot.status === "broken") sections.push(fitSection("【SquareKnot】", ["読めませんでした"], 250));
-    else if (knot.status === "missing" || !isObj(knot.value) || !isObj(knot.value.played) || !Object.keys(knot.value.played).length) sections.push(fitSection("【SquareKnot】", ["まだ記録がありません"], 250));
+    if (knot.status === "broken") sections.push(fitSection("【SquareKnot】", ["読めませんでした"], 200));
+    else if (knot.status === "missing" || !isObj(knot.value) || !isObj(knot.value.played) || !Object.keys(knot.value.played).length) sections.push(fitSection("【SquareKnot】", ["まだ記録がありません"], 200));
     else {
       const labels = { "5":"5級", "4":"4級", "3":"3級" };
       const items = Object.keys(knot.value.played).map(key => `${labels[key] || key}：遊んだ${count(knot.value.played[key])}回・クリア${count(knot.value.cleared && knot.value.cleared[key])}回・目標の語数以内${count(knot.value.par && knot.value.par[key])}回`);
-      sections.push(fitSection("【SquareKnot】級ごとの記録", items, 250));
+      sections.push(fitSection("【SquareKnot】級ごとの記録", items, 200));
     }
 
     const bridge = readRecord(RECORD_KEYS.cluebridge);
@@ -221,9 +221,17 @@
         "クリアした問題（★は最短）：" + (["5", "4", "3"].filter(g => of("cleared", g)).map(g => `${g}級 ${of("cleared", g)}問・★${of("stars", g)}`).join("／") || "まだありません")], 120));
     }
 
+    const scout = readRecord(RECORD_KEYS.grammarscout), scoutQs = isObj(scout.value) && isObj(scout.value.qs) ? Object.entries(scout.value.qs).filter(([, r]) => isObj(r)) : [];
+    if (scout.status === "broken") sections.push(fitSection("【GrammarScout】", ["読めませんでした"], 130));
+    else if (!scoutQs.length) sections.push(fitSection("【GrammarScout】", ["まだ記録がありません"], 130));
+    else {
+      const rows = ["5", "4", "3"].map(g => [g, scoutQs.filter(([id]) => id.startsWith(`s${g}-`)).map(([, r]) => r)]).filter(([, list]) => list.length);
+      sections.push(fitSection("【GrammarScout】英文のまちがい探し", rows.map(([g, list]) => `${g}級 1回目で正解${list.filter(r => r.last === "ok").length}問・まちがえた問題${list.filter(r => r.last !== "ok").length}問`), 130));
+    }
+
     const cards = readRecord(RECORD_KEYS.cards);
-    if (cards.status === "broken") sections.push(fitSection("【単語カード】", ["読めませんでした"], 550));
-    else if (cards.status === "missing" || !isObj(cards.value) || !isObj(cards.value.words) || !Object.keys(cards.value.words).length) sections.push(fitSection("【単語カード】", ["まだ記録がありません"], 550));
+    if (cards.status === "broken") sections.push(fitSection("【単語カード】", ["読めませんでした"], 420));
+    else if (cards.status === "missing" || !isObj(cards.value) || !isObj(cards.value.words) || !Object.keys(cards.value.words).length) sections.push(fitSection("【単語カード】", ["まだ記録がありません"], 420));
     else {
       const entries = Object.entries(cards.value.words).filter(([word, e]) => /^[a-z]+$/.test(word) && isObj(e));
       const star = e => Math.min(3, Array.isArray(e.okDays) ? e.okDays.length : 0);
@@ -236,7 +244,7 @@
         const info = words.get(word); return info && info.ja ? `${word}（${String(info.ja).replace(/\s+/g, " ").slice(0, 24)}）` : word;
       }));
       else items.push("ありません");
-      sections.push(fitSection("【単語カード】", items, 550));
+      sections.push(fitSection("【単語カード】", items, 420));
     }
 
     return sections.join("\n").slice(0, 3000);
@@ -250,7 +258,7 @@
       "間違いを責めず、できている点を認めてください。記録にない情報を知っているふりはせず、不明な点は質問してください。",
       "", personaInstruction(), "", "【相談を始めたアプリ】" + appName,
       "【今の学習内容】", learningContext(),
-      "", "【StudyDesk全8アプリの学習記録のまとめ】",
+      "", "【StudyDesk全9アプリの学習記録のまとめ】",
       "以下は端末に保存されている学習記録のまとめです。アプリをまたいだ得意・苦手、学習の変化、継続状況を踏まえて相談に乗ってください。記録にないことは推測で断定しないでください。",
       summary,
       "", "この学習内容と記録のまとめを踏まえて、学習者の相談に乗ってください。まず記録から分かることを短く整理し、会話を始めてください。",

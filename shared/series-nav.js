@@ -20,7 +20,7 @@
   const PORTAL_URL = "https://yatti3g-byte.github.io/"; // 同じ作者のポータル（DugoutTools）。同じアドレスの中なので、同じタブで開く
   // 同じ作者の、StudyDesk ではない学習アプリ。アプリの一覧（APPS）には入れず、フッターに1行で出す（docs/BRAND.md の6）
   const STUDY_LINKS = [
-    { name: "LinkChain", desc: "中学の6教科をつなげて覚える", url: PORTAL_URL + "LinkChain/" },
+    { name: "LinkChain", desc: "中学の社会・理科・国語・英語をつながりで覚える一問一答", url: PORTAL_URL + "LinkChain/" },
     { name: "GeoDrill", desc: "世界地理を地図で練習", url: PORTAL_URL + "GeoDrill/" },
   ];
   // tile：ロゴの4枚のうち、どれを濃い青にするか（0 左上・1 右上・2 左下・3 右下）。

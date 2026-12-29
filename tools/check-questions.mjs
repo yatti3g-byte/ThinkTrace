@@ -283,6 +283,9 @@ const LEVEL_RULES = [
   { name: "未来（will・be going to）", grades: ["5"], re: /\b(will|won't|going to)\b|'ll\b/i },
   { name: "比較級・最上級", grades: ["5"], re: /\b(\w+er than|more \w+ than|the \w+est|the most)\b/i },
   { name: "must・have to・should", grades: ["5"], re: /\b(must|have to|has to|had to|should)\b/i },
+  // 5級で使ってよい「〜すること」は、決まった言い方の want to・like to・like 〜ing・love 〜ing だけ（docs/threestep-prompt.md）。
+  // enjoy 〜ing・stop 〜ing や hope to・need to などは4級（中2）で学ぶので、5級では使わない。
+  { name: "動名詞・不定詞（want to・like to・like 〜ing・love 〜ing のほか）", grades: ["5"], re: /\b(enjoys?|finish(?:es)?|stops?|starts?|begins?|practices?|keeps?)\s+(?!(?:building|morning|evening|something|nothing|everything|anything|thing)\b)\w{2,}ing\b|\b(hopes?|tries|try|decides?|needs?|plans?|wish(?:es)?|learns?|forgets?|remembers?|starts?|begins?)\s+to\s+(?!(?:school|the|a|an|my|your|his|her|our|their|me|him|us|them|bed|work|class|home)\b)[a-z]+/i },
 ];
 const GRAMMAR_LEVEL_TESTS = [
   ["5", "Rina has a dog named Pochi.", true],
@@ -311,16 +314,41 @@ const GRAMMAR_LEVEL_TESTS = [
   ["4", "I want a new bike to go to school.", false],
   ["4", "She wants her friends to come.", true],
   ["4", "I visited the zoo.", false],
+  ["5", "I enjoy playing tennis.", true],
+  ["5", "She stops talking.", true],
+  ["5", "I hope to see you again.", true],
+  ["5", "We need to go home.", true],
+  ["5", "I like playing tennis.", false],
+  ["5", "I love singing.", false],
+  ["5", "I like to read books.", false],
+  ["5", "I want to play soccer.", false],
+  ["5", "The bus stops near the building.", false],
+  ["5", "I need some water.", false],
+  ["4", "I enjoy playing tennis.", false],
 ];
+// 公開ずみの問題で、本文（sentences）を変えられないために残す例外（id と、ゆるす決まりの名前）。
+// 新しい問題には足さない。例外が要らなくなったら、ここから消す（使われていない例外はエラーにする）。
+const LEVEL_EXCEPTIONS = {
+  "g5-25": ["動名詞・不定詞（want to・like to・like 〜ing・love 〜ing のほか）"], // I enjoy connecting different countries.（答えに使わない3文目）
+};
 const levelHit = (grade, text) => LEVEL_RULES.find(r => r.grades.includes(grade) && r.re.test(text));
 for (const [grade, sentence, expected] of GRAMMAR_LEVEL_TESTS) {
   if (!!levelHit(grade, sentence) !== expected) err("級の文法の検査", `${grade}級で「${sentence}」の判定が正しくありません`);
 }
+const usedExceptions = new Set();
 for (const q of QUESTIONS) {
   if (!q || !Array.isArray(q.sentences) || !Array.isArray(q.choices)) continue;
   for (const s of [...q.sentences, ...q.choices]) {
-    const rule = LEVEL_RULES.find(r => r.grades.includes(q.grade) && r.re.test(s));
-    if (rule) err(q.id, `${q.grade}級では使わない文法「${rule.name}」があります：${s}`);
+    for (const rule of LEVEL_RULES.filter(r => r.grades.includes(q.grade) && r.re.test(s))) {
+      if ((LEVEL_EXCEPTIONS[q.id] || []).includes(rule.name) && q.sentences.includes(s)) { usedExceptions.add(q.id + "|" + rule.name); continue; }
+      err(q.id, `${q.grade}級では使わない文法「${rule.name}」があります：${s}`);
+    }
+  }
+}
+for (const [id, names] of Object.entries(LEVEL_EXCEPTIONS)) {
+  for (const name of names) {
+    if (!LEVEL_RULES.some(r => r.name === name)) err(id, `LEVEL_EXCEPTIONS の決まりの名前「${name}」が LEVEL_RULES にありません`);
+    else if (!usedExceptions.has(id + "|" + name)) err(id, `LEVEL_EXCEPTIONS の「${name}」は、もう使われていません（消してください）`);
   }
 }
 

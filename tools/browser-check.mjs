@@ -150,7 +150,7 @@ async function checkLayout(app, page, view) {
       legal: !!foot && foot.textContent.includes("日本英語検定協会の登録商標です"),
       support: !!(foot && foot.querySelector(".sd-support")),
       study: foot ? [...foot.querySelectorAll(".sd-study a")].filter(a => !a.closest(".sd-apps") && !a.target).map(a => a.getAttribute("href")).join(" ") : "",
-      portal: (() => { const a = foot && foot.querySelector("a.sd-portal"); return !!a && a.getAttribute("href") === "https://yatti3g-byte.github.io/" && !a.closest(".sd-apps") && !a.target; })(),
+      portal: (() => { const a = foot && foot.querySelector("a.sd-portal"); return !!a && a.getAttribute("href") === "https://yatti3g-byte.github.io/DugoutTools/" && !a.closest(".sd-apps") && !a.target; })(),
       icon: !!document.querySelector('link[rel="icon"]'),
       warn: !!document.getElementById("sdWarn"),
       overflow: document.documentElement.scrollWidth - innerWidth,

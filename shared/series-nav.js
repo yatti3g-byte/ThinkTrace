@@ -17,11 +17,13 @@
   const base = me ? new URL("../", me.src).href : "./";
   const SERIES = "StudyDesk";
   const SUPPORT_URL = "https://buymeacoffee.com/formnote";
-  const PORTAL_URL = "https://yatti3g-byte.github.io/"; // 同じ作者のポータル（DugoutTools）。同じアドレスの中なので、同じタブで開く
-  // 同じ作者の、StudyDesk ではない学習アプリ。アプリの一覧（APPS）には入れず、フッターに1行で出す（docs/BRAND.md の6）
+  const SITE_URL = "https://yatti3g-byte.github.io/"; // 同じ作者のアプリは、どれも同じアドレスの中にある。同じタブで開く
+  const DUGOUT_URL = SITE_URL + "DugoutTools/"; // 野球アプリのシリーズ DugoutTools の専用ページ
+  // 同じ作者の、StudyDesk ではない学習アプリ。アプリの一覧（APPS）には入れず、フッターに1行で出す（docs/BRAND.md の6）。
+  // 一言説明は、同じ作者のアプリの台帳（yatti3g-byte.github.io の apps.json）の tagline と同じにする
   const STUDY_LINKS = [
-    { name: "LinkChain", desc: "中学の社会・理科・国語・英語をつながりで覚える一問一答", url: PORTAL_URL + "LinkChain/" },
-    { name: "GeoDrill", desc: "世界地理を地図で練習", url: PORTAL_URL + "GeoDrill/" },
+    { name: "LinkChain", desc: "中学の社会・理科・国語・英語をつながりで覚える一問一答", url: SITE_URL + "LinkChain/" },
+    { name: "GeoDrill", desc: "地図で覚える中学の世界地理", url: SITE_URL + "GeoDrill/" },
   ];
   // tile：ロゴの4枚のうち、どれを濃い青にするか（0 左上・1 右上・2 左下・3 右下）。
   // 5つ目以降のアプリは tile を書かない（StudyDesk のロゴ＝4枚とも濃い青になり、アプリ名で区別する。docs/BRAND.md）
@@ -105,7 +107,7 @@
         + `<nav aria-label="${SERIES}のアプリ"><p>${SERIES}のアプリ</p><ul class="sd-apps">${items}</ul></nav>`
         + `<p><a class="sd-support" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ ${SERIES}を応援する</a></p>`
         + `<p class="sd-study">同じ作者の学習アプリ：${STUDY_LINKS.map(a => `<a class="sd-study-link" href="${a.url}"><b>${a.name}</b>（${a.desc}）</a>`).join("・")}</p>`
-        + `<p><a class="sd-portal" href="${PORTAL_URL}">同じ作者のサイト：<b>DugoutTools</b>（野球の無料ツール）</a></p>`;
+        + `<p><a class="sd-portal" href="${DUGOUT_URL}">同じ作者のサイト：<b>DugoutTools</b>（野球のアプリ集）</a></p>`;
       foot.insertAdjacentHTML("afterbegin", head);
     }
   }

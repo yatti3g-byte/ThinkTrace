@@ -28,7 +28,7 @@
 - **ビルドも外部ライブラリも使わない**（CDN も使わない）。`package.json` や `node_modules/` はコミットしない。開発の道具の Playwright（`tools/browser-check.mjs`・`tools/make-ogp.mjs`）だけは例外。
 - **SNS 用の画像は `node tools/make-ogp.mjs` で作る。** アプリ名・一言説明・ロゴを変えたら、画像も作り直す（手で描かない）。
 - **単語の級を機械的に決めない。** CEFR-J は参考にするが、A2 は4級か3級、B1 は3級を基本にする。基本語（曜日・月・数・体の部分・文ぼう具）は5級、服・乗り物・食器は4級にそろえる。同じGroupBundleのなかまは原則同じ級にし、派生語には `from` にもとの単語のつづりを書く。比較級・過去形などの規則的な変化形は1語として足さない。詳しいルールは `CLAUDE.md` と `tools/check-words.mjs` に合わせる。
-- **ThreeStep の問題は、決めた文法タグと質問の種類のバランスを守る。** 文法のタグは `tools/check-questions.mjs` の `GRAMMAR_TAGS` の言い方だけを使い、本文にある文法だけに付ける（質問文の疑問詞は数えない）。質問の種類は1つを級の半分まで。複数の文をつなげて読む必要がある問題だけ `multiSentence: true` を付け、その級の15%以上にする。`evidence` は答えに必要な最小限の文番号にし、複数文が本当に必要かは人の目で確かめる。公開した問題の質問を直すときは、id と本文はそのまま。4級・5級では上の級の文法（a dog named 〜・現在完了・関係代名詞・間接疑問・ask 人 to・受け身など）を使わない（`check-questions` が止める）。問題の下書きの作り方は `docs/threestep-prompt.md`。
+- **ThreeStep の問題は、決めた文法タグと質問の種類のバランスを守る。** 文法のタグは `tools/check-questions.mjs` の `GRAMMAR_TAGS` の言い方だけを使い、本文にある文法だけに付ける（質問文の疑問詞は数えない）。質問の種類は1つを級の半分まで。複数の文をつなげて読む必要がある問題だけ `multiSentence: true` を付け、その級の15%以上にする。`evidence` は答えに必要な最小限の文番号にし、複数文が本当に必要かは人の目で確かめる。公開した問題の質問を直すときは、id と本文はそのまま。4級・5級では上の級の文法（a dog named 〜・現在完了・関係代名詞・間接疑問・ask 人 to・受け身など）を使わない。5級の「〜すること」は want to・like to・like 〜ing・love 〜ing だけ（enjoy 〜ing・hope to などは4級から）（`check-questions` が止める）。問題の下書きの作り方は `docs/threestep-prompt.md`。
 - **ClueBridge の問題は、正解が1つに決まるようにする。** 誤答に、左右のヒントの両方に合う語を入れない。連語は「左＋正解」「正解＋右」の順にする。公開した id は変えない。
 - **LetterTrail の問題に、最短の手数を書かない。** いつも単語リストから計算する。3文字・4文字の単語を足す・消すと最短が変わることがあるので、`tools/check-trail.mjs` で確かめる。公開した id は変えない。
 - **GrammarScout の問題は、正しくなる直し方をすべて書く。** 書きもらすと、正しい答えがまちがいになる。ヒントに答えの語を書かない。公開した id は変えない（`tools/check-scout.mjs`）。

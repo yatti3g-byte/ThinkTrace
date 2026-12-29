@@ -20,7 +20,7 @@ ThreeStep（`reading/`）の問題を、ほかの AI（ChatGPT・Gemini など�
 ・英文は学習用に作ったものにする。実在の人物・有名人・会社・テレビ番組・商品の名前は使わない。人の名前は Ken・Yuna・Tom のような短い名前にする。
 ・3文で、話の始まりから終わりまでが分かるようにする。3文の合計の語数は、5級 12〜23語、4級 16〜29語、3級 20〜35語。
 ・使う文法は、その級までにする。
-  - 5級：現在形・be動詞・三人称単数・現在進行形・can・命令文・want to・like to・like 〜ing・疑問詞・前置詞。過去形・未来（will・be going to）・比較・must・have to・should は使わない。
+  - 5級：現在形・be動詞・三人称単数・現在進行形・can・命令文・want to・like to・like 〜ing・love 〜ing・疑問詞・前置詞。過去形・未来（will・be going to）・比較・must・have to・should は使わない。「〜すること」は want to・like to・like 〜ing・love 〜ing の決まった言い方だけにし、enjoy 〜ing・stop 〜ing・start 〜ing や hope to・need to・try to などは使わない（4級で習う）。
   - 4級：5級の文法に加えて、過去形・過去進行形・will・be going to・must・have to・should・比較級・最上級・不定詞・動名詞・when・if・because・so・there is。
   - 3級：4級の文法に加えて、現在完了・受け身・関係代名詞・分詞（a dog named Pochi など）・間接疑問（how the pandas live など）・ask／tell／want 人 to。
   - 4級と5級では、次の形は使わない：a dog named 〜／have＋過去分詞／who・which・whose を使った説明／the fruit Mika bought のように who・which を省いた説明（選択肢でも使わない。Tom's friend's dog. のように言う）／文の中に入れる疑問文／ask・tell・want 人 to／受け身。

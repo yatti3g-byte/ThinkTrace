@@ -285,7 +285,7 @@ const LEVEL_RULES = [
   { name: "must・have to・should", grades: ["5"], re: /\b(must|have to|has to|had to|should)\b/i },
   // 5級で使ってよい「〜すること」は、決まった言い方の want to・like to・like 〜ing・love 〜ing だけ（docs/threestep-prompt.md）。
   // enjoy 〜ing・stop 〜ing や hope to・need to などは4級（中2）で学ぶので、5級では使わない。
-  { name: "動名詞・不定詞（want to・like to・like 〜ing・love 〜ing のほか）", grades: ["5"], re: /\b(enjoys?|finish(?:es)?|stops?|starts?|begins?|practices?|keeps?)\s+(?!(?:building|morning|evening|something|nothing|everything|anything|thing)\b)\w{2,}ing\b|\b(hopes?|tries|try|decides?|needs?|plans?|wish(?:es)?|learns?|forgets?|remembers?|starts?|begins?)\s+to\s+(?!(?:school|the|a|an|my|your|his|her|our|their|me|him|us|them|bed|work|class|home)\b)[a-z]+/i },
+  { name: "動名詞・不定詞（want to・like to・like 〜ing・love 〜ing のほか）", grades: ["5"], re: /\b(enjoys?|finish(?:es)?|stops?|starts?|begins?|practices?|keeps?)\s+(?!(?:morning|evening|something|nothing|everything|anything|thing)\b)\w{2,}ing\b|\b(hopes?|tries|try|decides?|needs?|plans?|wish(?:es)?|learns?|forgets?|remembers?|starts?|begins?)\s+to\s+(?!(?:school|the|a|an|my|your|his|her|our|their|me|him|us|them|bed|class|home)\b)[a-z]+/i },
 ];
 const GRAMMAR_LEVEL_TESTS = [
   ["5", "Rina has a dog named Pochi.", true],
@@ -324,6 +324,8 @@ const GRAMMAR_LEVEL_TESTS = [
   ["5", "I want to play soccer.", false],
   ["5", "The bus stops near the building.", false],
   ["5", "I need some water.", false],
+  ["5", "I need to work hard.", true],
+  ["5", "I enjoy building models.", true],
   ["4", "I enjoy playing tennis.", false],
 ];
 // 公開ずみの問題で、本文（sentences）を変えられないために残す例外（id と、ゆるす決まりの名前）。
@@ -338,10 +340,13 @@ for (const [grade, sentence, expected] of GRAMMAR_LEVEL_TESTS) {
 const usedExceptions = new Set();
 for (const q of QUESTIONS) {
   if (!q || !Array.isArray(q.sentences) || !Array.isArray(q.choices)) continue;
-  for (const s of [...q.sentences, ...q.choices]) {
-    for (const rule of LEVEL_RULES.filter(r => r.grades.includes(q.grade) && r.re.test(s))) {
-      if ((LEVEL_EXCEPTIONS[q.id] || []).includes(rule.name) && q.sentences.includes(s)) { usedExceptions.add(q.id + "|" + rule.name); continue; }
-      err(q.id, `${q.grade}級では使わない文法「${rule.name}」があります：${s}`);
+  // 例外は本文（sentences）にだけ効かせる。選択肢は、本文と同じ文でも例外にしない。
+  for (const [texts, isBody] of [[q.sentences, true], [q.choices, false]]) {
+    for (const s of texts) {
+      for (const rule of LEVEL_RULES.filter(r => r.grades.includes(q.grade) && r.re.test(s))) {
+        if (isBody && (LEVEL_EXCEPTIONS[q.id] || []).includes(rule.name)) { usedExceptions.add(q.id + "|" + rule.name); continue; }
+        err(q.id, `${q.grade}級では使わない文法「${rule.name}」があります：${s}`);
+      }
     }
   }
 }

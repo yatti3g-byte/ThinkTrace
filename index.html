@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="./icons/thinktrace-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="ThinkTrace">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='22' height='18' rx='4' fill='%23315fce'/%3E%3Crect x='34' y='4' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='8' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='34' y='26' width='22' height='18' rx='4' fill='%23cdd9f6'/%3E%3Crect x='2' y='48' width='60' height='7' rx='3' fill='%23101a2c'/%3E%3Crect x='8' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3Crect x='50' y='53' width='6' height='9' rx='2' fill='%23101a2c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="shared/base.css?v=2026122801">
+<link rel="stylesheet" href="shared/base.css?v=2026122901">
 <style>
 
 .app{max-width:1120px;margin:auto;padding:22px 24px 60px}
@@ -238,7 +238,7 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
     <details><summary>長文の読み取りを練習したいときは？</summary><p>同じStudyDeskのアプリ「ThreeStep」で、1回3文の短い英文を、スラッシュと音声で読む練習ができます。ページのいちばん下のアプリ一覧から開けます。</p></details>
     <details><summary>英検の公式アプリですか？</summary><p>いいえ。個人が作った学習アプリで、公益財団法人 日本英語検定協会とは関係ありません。</p></details>
   </div>
-  <p class="ai-consult-note">AIに相談すると、いまの問題と、8つのアプリの保存済み学習記録のまとめを含む相談文を作ります。共有したあと、送る前に共有先で内容を確かめられます。AIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使いましょう。</p>
+  <p class="ai-consult-note">AIに相談すると、いまの問題と、9つのアプリの保存済み学習記録のまとめを含む相談文を作ります。共有したあと、送る前に共有先で内容を確かめられます。AIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使いましょう。</p>
 </section>
 <footer class="sd-foot" id="seriesFoot"><p class="sd-legal">英文はすべて学習用に作成したものです。英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。</p></footer>
 </div>
@@ -275,16 +275,16 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
   </div>
 </dialog>
 
-<script src="shared/store.js?v=2026122801"></script>
-<script src="shared/ui.js?v=2026122801"></script>
-<script src="shared/rand.js?v=2026122801"></script>
-<script src="shared/words.js?v=2026122801"></script>
-<script src="shared/study.js?v=2026122801"></script>
-<script src="shared/study-ui.js?v=2026122801"></script>
-<script src="shared/series-nav.js?v=2026122801" data-app="thinktrace"></script>
-<script src="shared/ai-consult.js?v=2026122801" data-app="thinktrace"></script>
-<script src="shared/result-share.js?v=2026122801"></script>
-<script src="shared/mascot.js?v=2026122801"></script>
+<script src="shared/store.js?v=2026122901"></script>
+<script src="shared/ui.js?v=2026122901"></script>
+<script src="shared/rand.js?v=2026122901"></script>
+<script src="shared/words.js?v=2026122901"></script>
+<script src="shared/study.js?v=2026122901"></script>
+<script src="shared/study-ui.js?v=2026122901"></script>
+<script src="shared/series-nav.js?v=2026122901" data-app="thinktrace"></script>
+<script src="shared/ai-consult.js?v=2026122901" data-app="thinktrace"></script>
+<script src="shared/result-share.js?v=2026122901"></script>
+<script src="shared/mascot.js?v=2026122901"></script>
 <script>
 const RAW5=[
 // ===== 文法を見抜く力 =====
@@ -1059,19 +1059,26 @@ function renderTodayPlan(){
  const tsWeak=Object.entries(tsQs).filter(([id,r])=>id.startsWith("g"+grade+"-")&&r&&r.ok===false).length;
  const cards=Store.read("wordCardsV1",{words:{}}),cardWords=cards&&cards.words&&typeof cards.words==="object"?cards.words:{};
  const wordWeak=WORDS.filter(w=>Number(w.grade)>=Number(grade)&&cardWords[w.word]&&cardWords[w.word].review===true).length;
+ // 日替わりの枠：単語アプリ6つと GrammarScout から1つ
  const wordApps=[
   {app:"wordsphere",name:"WordSphere",desc:"単語のつづりを練習"},
   {app:"wordnexus",name:"WordNexus",desc:"文字をならべて単語を作る"},
   {app:"groupbundle",name:"GroupBundle",desc:"単語を4つのなかまに分ける"},
   {app:"squareknot",name:"SquareKnot",desc:"文字をしりとりで使い切る"},
   {app:"cluebridge",name:"ClueBridge",desc:"2つのヒントを単語でつなぐ"},
-  {app:"lettertrail",name:"LetterTrail",desc:"1文字ずつ変えて単語をつなぐ"}
+  {app:"lettertrail",name:"LetterTrail",desc:"1文字ずつ変えて単語をつなぐ"},
+  {app:"grammarscout",name:"GrammarScout",desc:"英文のまちがいを見つけて直す"}
  ];
  const wordApp=Rand.pick(wordApps,Rand.seeded("today-plan-word-"+Study.today()));
+ const gs=Store.read("grammarScoutV1",{qs:{}}),gsQs=gs&&gs.qs&&typeof gs.qs==="object"?gs.qs:{};
+ const gsWeak=Object.entries(gsQs).filter(([id,r])=>id.startsWith("s"+grade+"-")&&r&&r.last!=="ok").length;
+ const daily=wordApp.app==="grammarscout"
+  ?{count:gsWeak,reason:gsWeak?"まちがえた問題が"+gsWeak+"問":"最後に英文のまちがいをさがそう"}
+  :{count:wordWeak,reason:wordWeak?"要復習の単語が"+wordWeak+"語":"最後に単語で練習しよう"};
  const defaults=[
   {app:"thinktrace",name:"ThinkTrace",desc:"考え方を3問練習",count:ttWeak,reason:ttWeak?"要復習の考え方・問題が"+ttWeak+"件":"まずは考え方を3問練習"},
   {app:"threestep",name:"ThreeStep",desc:"短い英文を3文ずつ読む",count:tsWeak,reason:tsWeak?"まちがえた問題が"+tsWeak+"問":"次は短い英文を読んでみよう"},
-  {...wordApp,count:wordWeak,reason:wordWeak?"要復習の単語が"+wordWeak+"語":"最後に単語で練習しよう"}
+  {...wordApp,...daily}
  ];
  const weak=defaults.filter(x=>x.count>0).sort((a,b)=>b.count-a.count);
  const ordered=weak.length?[...weak,...defaults.filter(x=>!weak.some(w=>w.app===x.app))]:defaults;

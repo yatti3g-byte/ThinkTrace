@@ -1,6 +1,6 @@
 // StudyDesk 共通の保存と読み込み（ブラウザの localStorage）
 //
-// 8つのアプリは、保存と読み込みをすべてこの Store を通して行う（localStorage を直接さわらない）。
+// 9つのアプリは、保存と読み込みをすべてこの Store を通して行う（localStorage を直接さわらない）。
 //   Store.read("threeStepV1", {})          保存した JSON を読む。ないとき・読めないときは fallback
 //   Store.write("threeStepV1", st)          JSON にして保存する。保存できたら true
 //   Store.readText("thinkTraceGrade")       文字のまま読む（ないときは null）
@@ -10,7 +10,7 @@
 //   Store.watch("threeStepV1", fn)         ほかのタブ（別のアプリ・同じアプリ）がこのキーを書きかえたら fn() を呼ぶ。
 //                                           タブにもどってきたとき（スマホで裏にあったタブなど）にも確かめる。
 //                                           ページは fn の中で記録を読み直す（古い記録で上書きして、ほかのタブの進み具合を消さないため）
-//   Store.exportAll()                      バックアップ：8つのアプリの記録を1つのオブジェクトにまとめる（ファイルに書き出す用）
+//   Store.exportAll()                      バックアップ：9つのアプリの記録を1つのオブジェクトにまとめる（ファイルに書き出す用）
 //   Store.importAll(バックアップ)            バックアップの記録に置きかえる。置きかえる前の記録は thinkTraceBeforeRestore に残す
 //   Store.undoImport()                     読み込む前の記録にもどす（Store.canUndoImport() で、もどせるか分かる）
 //   Store.grade()                           全アプリ共通の「選んだ級」{ grade: "5"|"4"|"3", at: 選んだ時刻 }（まだないときは null）
@@ -36,6 +36,7 @@
     squareKnotV1: "SquareKnot の記録（級ごとのクリア数など）",
     clueBridgeV1: "ClueBridge の記録（正解数・自己ベスト・まちがえた問題など）",
     letterTrailV1: "LetterTrail の記録（クリアした問題・★・今日のパズルなど）",
+    grammarScoutV1: "GrammarScout の記録（問題ごとの正解・まちがえた問題など）",
     wordCardsV1: "単語カード（WordSphere・WordNexus・GroupBundle・SquareKnot・ClueBridge・LetterTrail で共通）",
     thinkTraceSfxMuted: "効果音を消しているか（全アプリ共通）",
     thinkTraceSharedGrade: "選んだ級（全アプリ共通）",
@@ -143,6 +144,7 @@
       squareKnotV1: json(v => isObj(v) && ["played", "cleared", "par", "daily"].every(k => v[k] === undefined || isObj(v[k]))),
       clueBridgeV1: json(v => isObj(v) && ["best", "daily"].every(k => v[k] === undefined || isObj(v[k])) && (v.wrong === undefined || Array.isArray(v.wrong))),
       letterTrailV1: json(v => isObj(v) && ["cleared", "stars"].every(k => v[k] === undefined || Array.isArray(v[k])) && ["seen", "daily"].every(k => v[k] === undefined || isObj(v[k]))),
+      grammarScoutV1: json(v => isObj(v) && ["qs", "seen"].every(k => v[k] === undefined || isObj(v[k]))),
       thinkTraceSharedGrade: json(v => isObj(v) && ["5", "4", "3"].includes(v.grade)),
       thinkTraceAIPersonaV1: json(v => isObj(v) && ["先生", "同級生", "先輩", "ライバル"].includes(v.relation) && ["やさしい", "厳しめ", "毒舌だけど褒め上手", "熱血", "冷静・論理的", "褒め上手"].includes(v.personality) && ["標準語", "関西弁", "友達のようなタメ口", "丁寧な敬語", "ギャル口調"].includes(v.tone) && typeof v.name === "string" && v.name.length <= 16),
       thinkTraceGrade: raw => ["5", "4", "3"].includes(raw),

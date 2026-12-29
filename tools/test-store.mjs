@@ -214,6 +214,19 @@ test("バックアップ：LetterTrail の記録（letterTrailV1）も書き出�
   assert.equal(st.getItem("letterTrailV1"), raw);
 });
 
+test("バックアップ：GrammarScout の記録（grammarScoutV1）も書き出し・読み込みでき、形がちがえば読まない", () => {
+  const raw = JSON.stringify({ qs: { "s5-01": { n: 2, ok: 1, last: "ok", day: "2026-12-29" } }, seen: { "5": ["s5-01"] } });
+  const file = create(memStorage({ grammarScoutV1: raw })).exportAll();
+  assert.equal(file.data.grammarScoutV1, raw);
+  const st = memStorage(), S = create(st);
+  assert.equal(S.importAll(file).ok, true);
+  assert.equal(st.getItem("grammarScoutV1"), raw);
+  for (const bad of ['{"qs":[]}', '{"seen":"s5-01"}', "[]", "{"]) {
+    assert.equal(S.checkBackup({ ...file, data: { grammarScoutV1: bad } }).ok, false, bad);
+  }
+  assert.equal(st.getItem("grammarScoutV1"), raw);
+});
+
 test("バックアップ：もどす用の記録（thinkTraceBeforeRestore）は書き出さない", () => {
   const S = create(memStorage({ thinkTraceBeforeRestore: "{}", threeStepV1: "{}" }));
   assert.deepEqual(Object.keys(S.exportAll().data), ["threeStepV1"]);
@@ -228,13 +241,13 @@ console.log("保存のキー名");
 
 const S = create(memStorage());
 const known = new Set([...Object.keys(S.KEYS), ...Object.keys(S.LEGACY_KEYS)]);
-const sources = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html", "bundle/themes.js", "knot/index.html", "knot/puzzles.js", "bridge/game.js", "trail/game.js", "trail/puzzles.js", "trail/index.html", "bridge/questions.js",
+const sources = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html", "bundle/themes.js", "knot/index.html", "knot/puzzles.js", "bridge/game.js", "scout/game.js", "scout/questions.js", "scout/index.html", "trail/game.js", "trail/puzzles.js", "trail/index.html", "bridge/questions.js",
   ...fs.readdirSync(path.join(root, "shared")).filter(f => f.endsWith(".js")).map(f => `shared/${f}`)];
 
 test("ページと shared/ で使っているキーは、すべて Store.KEYS か LEGACY_KEYS にある", () => {
   const unknown = [];
   for (const f of sources) {
-    for (const m of read(f).matchAll(/["'`]((?:thinkTrace|thinkEnglish|threeStep|wordSphere|wordNexus|groupBundle|squareKnot|clueBridge|letterTrail|wordCards)[A-Za-z0-9]*)["'`]/g)) {
+    for (const m of read(f).matchAll(/["'`]((?:thinkTrace|thinkEnglish|threeStep|wordSphere|wordNexus|groupBundle|squareKnot|clueBridge|letterTrail|grammarScout|wordCards)[A-Za-z0-9]*)["'`]/g)) {
       if (!known.has(m[1])) unknown.push(`${f}: ${m[1]}`);
     }
   }
@@ -242,7 +255,7 @@ test("ページと shared/ で使っているキーは、すべて Store.KEYS �
 });
 
 test("ページは localStorage を直接さわらない（Store を通す）", () => {
-  const direct = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html", "knot/index.html", "bridge/index.html", "trail/index.html", "trail/game.js", "trail/puzzles.js"].filter(f => /localStorage/.test(read(f)));
+  const direct = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html", "knot/index.html", "bridge/index.html", "trail/index.html", "trail/game.js", "trail/puzzles.js", "scout/index.html", "scout/game.js", "scout/questions.js"].filter(f => /localStorage/.test(read(f)));
   assert.deepEqual(direct, []);
 });
 

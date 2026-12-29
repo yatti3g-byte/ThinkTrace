@@ -86,7 +86,7 @@ const QUESTIONS = [
       "私は素晴らしい選手になりたいです。"
     ],
     question: "How often does the speaker practice?",
-    choices: ["Every day.", "Once a week.", "Only on Sunday."],
+    choices: ["Seven days a week.", "Once a week.", "Only on Sunday."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "practice", meaning: "練習する" }, { word: "great", meaning: "素晴らしい、偉大な" }]
@@ -110,7 +110,7 @@ const QUESTIONS = [
       "私はそれらから新しいことを学びます。"
     ],
     question: "When does the speaker read books?",
-    choices: ["Every day.", "Before bed.", "On weekends."],
+    choices: ["Each day.", "Before bed.", "On weekends."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "important", meaning: "大切な、重要な" }, { word: "learn", meaning: "学ぶ" }]
@@ -183,7 +183,7 @@ const QUESTIONS = [
       "たくさんのファンが私の歌を楽しみます。"
     ],
     question: "Who enjoys the speaker's songs?",
-    choices: ["Many fans.", "Music teachers.", "Only the people at home."],
+    choices: ["A lot of fans.", "Music teachers.", "Only the people at home."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "enjoy", meaning: "〜を楽しむ" }, { word: "song", meaning: "歌" }]
@@ -255,7 +255,7 @@ const QUESTIONS = [
       "それらは仕事や学校で私たちを助けてくれます。"
     ],
     question: "Where do computers help us?",
-    choices: ["At work and at school.", "Only at school at night.", "Only at work on Sunday."],
+    choices: ["At our jobs and in class.", "Only at school at night.", "Only at work on Sunday."],
     answerIndex: 0,
     evidence: [0, 2],
     multiSentence: true,
@@ -304,7 +304,7 @@ const QUESTIONS = [
       "私にはたくさんのファンがいます。"
     ],
     question: "What is the speaker writing today?",
-    choices: ["A new song.", "A letter to fans.", "A list of listeners."],
+    choices: ["Some new music.", "A letter to fans.", "A list of listeners."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "write", meaning: "書く、作曲する" }, { word: "listen to ~", meaning: "〜を聴く" }]
@@ -426,7 +426,7 @@ const QUESTIONS = [
       "彼らはお金をもっと増やしたいのです。"
     ],
     question: "Why do people invest in businesses?",
-    choices: ["They want to make more money.", "They want to study a company.", "They want to work at a company."],
+    choices: ["They want more money.", "They want to study a company.", "They want to work at a company."],
     answerIndex: 0,
     evidence: [1, 2],
     multiSentence: true,
@@ -765,7 +765,7 @@ const QUESTIONS = [
       "私たちはそれらを昼食のお弁当箱に入れます。"
     ],
     question: "What do the students put in their lunch boxes?",
-    choices: ["Tomatoes and carrots.", "Apples and oranges.", "Bread and cheese."],
+    choices: ["Two kinds of vegetables.", "Apples and oranges.", "Bread and cheese."],
     answerIndex: 0,
     evidence: [1, 2],
     multiSentence: true,
@@ -962,7 +962,7 @@ const QUESTIONS = [
       "図書館は静かなので、私たちは気に入っています。"
     ],
     question: "Why do the students like the library?",
-    choices: ["Because it is quiet.", "Because it is big.", "Because it has games."],
+    choices: ["Because it is not noisy.", "Because it is big.", "Because it has games."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "library", meaning: "図書館" }, { word: "quiet", meaning: "静かな" }]

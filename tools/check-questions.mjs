@@ -275,6 +275,8 @@ const LEVEL_RULES = [
   { name: "名詞のあとに置く過去分詞（a dog named Pochi など）", grades: ["5", "4"], re: /\b(named|called)\s+[A-Z]/ },
   { name: "現在完了（have＋過去分詞）", grades: ["5", "4"], re: new RegExp("\\b(have|has|haven't|hasn't)\\s+(never\\s+|ever\\s+|just\\s+|already\\s+|not\\s+)?(\\w{3,}ed|" + IRREGULAR_PP + ")\\b", "i") },
   { name: "関係代名詞を省いた形（the fruit Mika bought など）", grades: ["5", "4"], re: /\b([Tt]he|[Aa]n?)\s+[a-z]+\s+[A-Z][a-z]+(?:'s\s+[a-z]+)?\s+(?:did not\s+|does not\s+)?(?:has|have|had|bought|took|made|takes|likes|wants|uses|gets|[a-z]{2,}ed)\b/ },
+  // 名詞＋代名詞（I・you・we・they・he・she）＋動詞（vegetables they grow・the book I read）。選択肢のような短い名詞句ごと、または the・some などのあとで見つける。
+  { name: "関係代名詞を省いた形（vegetables they grow など）", grades: ["5", "4"], re: /^(?!(?:Yes|No|Now|Then|So|And|But|Because|When|If|Today|Here|There|Maybe|Sometimes|Often|Always|Usually|Please|Every|After|Before|How|What|Where|When|Why|Who|Which)\b)(?:(?:The|A|An|Some|Many|Two|Three)\s+)?(?:[A-Za-z]+\s+)?[A-Za-z]+\s+(I|you|we|they|he|she)\s+[a-z]+\.?$|\b(?:the|some|many)\s+[a-z]+\s+(I|you|we|they|he|she)\s+(?:grow|grows|make|makes|have|has|like|likes|want|wants|use|uses|buy|buys|eat|eats|need|needs|read|reads|see|sees|play|plays|cook|cooks|love|loves)\b/ },
   { name: "関係代名詞（who・which・whose）", grades: ["5", "4"], re: /\b[a-z]+\s+(who|which|whose)\s+[a-z]+/i },
   { name: "文の中に入れる疑問文（間接疑問）", grades: ["5", "4"], re: /\b(know|knows|knew|tell|tells|told|ask|asks|asked|wonder|wonders|show|shows|showed|learn|learns|learned|understand|understands)\s+([a-z]+\s+)?(how|what|where|when|why|who|which)\s+(?!to\b)\w+/i },
   { name: "人に〜するように言う・頼む（ask・tell・want 人 to）", grades: ["5", "4"], re: /\b(ask|asks|asked|tell|tells|told|want|wants|wanted)\s+(me|him|her|us|them|you|[A-Z][a-z]+|(?:the|a|an|my|your|his|her|our|their)\s+(?:[a-z]+\s+)?(?:children|child|students|student|friends|friend|brother|sister|mother|father|parents|teacher|teachers|classmates|family|members|people|boy|girl|team|players|visitors|son|daughter))\s+to\b/ },
@@ -327,6 +329,15 @@ const GRAMMAR_LEVEL_TESTS = [
   ["5", "I need to work hard.", true],
   ["5", "I enjoy building models.", true],
   ["4", "I enjoy playing tennis.", false],
+  ["5", "Vegetables they grow.", true],
+  ["4", "The book I read.", true],
+  ["4", "I like the songs we play at school.", true],
+  ["5", "How we feel.", false],
+  ["5", "Two kinds of vegetables.", false],
+  ["5", "Yes, they do.", false],
+  ["5", "Now we eat lunch.", false],
+  ["5", "Because they grow.", false],
+  ["5", "I know they play tennis.", false],
 ];
 // 公開ずみの問題で、本文（sentences）を変えられないために残す例外（id と、ゆるす決まりの名前）。
 // 新しい問題には足さない。例外が要らなくなったら、ここから消す（使われていない例外はエラーにする）。

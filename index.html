@@ -931,7 +931,7 @@ const dayName=d=>d===today()?"今日":d===Study.today(-1)?"昨日":`${+d.slice(5
 const isOpen=s=>isDue(s)||["review","learning"].includes(statusOf(s));
 // 続きがあれば {name, desc, skill?}。skill がないときは、途中の3問の続き
 function resumePlan(){
- if(midSession())return {name:sess.title,desc:`あと${sess.list.length-sess.res.length}問です。まだ答えていない問題から始まります。`};
+ if(midSession())return {name:{rec:"おすすめ3問",rand:"ランダム3問"}[sess.mode]||sess.title,desc:`あと${sess.list.length-sess.res.length}問です。まだ答えていない問題から始まります。`};
  const last=lastAnswered();if(!last)return null;
  const s=last.q.s,when=`前回（${dayName(last.day)}）`;
  if(isOpen(s))return {skill:s,name:s,desc:`${when}に練習した考え方です。いまは「${isDue(s)?"定着候補":LABEL[statusOf(s)]}」です。`};

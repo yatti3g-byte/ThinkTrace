@@ -507,6 +507,8 @@ const PLAY = {
     for (let i = 1; i < total; i++) { await page.locator(".method").first().click(); await page.waitForTimeout(80); await page.click("#nextBtn"); await page.waitForTimeout(100); }
     ok(await page.locator("#sumCard").isVisible() && (await page.textContent("#sumCard .big")).endsWith(`/ ${total}`) && await page.locator("#dots i").count() === total, "ThinkTrace：途中でもどっても、同じ問題を2回数えない");
     ok(await page.evaluate(() => Object.keys(localStorage).sort().join()) === savedKeys, "ThinkTrace：「続きから始める」で保存のキーはふえない");
+    await page.click('#sumCard [data-mode="rec"]'); await page.locator(".method").first().click(); await page.waitForTimeout(80); await page.click('[data-tab="home"]');
+    ok((await resumeCard()).name === "おすすめ3問", "ThinkTrace：おすすめの途中だと分かる名前を出す");
     const wait = await setRecords(two, { [skillA]: learning, [skillB]: { status: "candidate", candDay: await page.evaluate(() => Study.today()) } });
     ok(wait.shown && wait.name === skillA && wait.desc.includes(skillB) && wait.desc.includes("定着候補"), `ThinkTrace：前回の考え方が確認の日の前なら、次の考え方をすすめる（いま: ${JSON.stringify(wait)}）`);
     const due = await setRecords(two, { [skillA]: learning, [skillB]: { status: "candidate", candDay: await page.evaluate(() => Study.today(-1)) } });

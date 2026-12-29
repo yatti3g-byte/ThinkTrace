@@ -456,6 +456,72 @@ const PLAY = {
       return saved.g === grade && saved.s === skill && saved.n >= 1;
     }, savedSkill);
     ok(migrated, "ThinkTrace：古い回答記録に級・考え方を補い、元の回答記録を残す");
+    // 続きから始める：いまある記録だけから、前回の考え方と、途中の3問の続きを出す
+    const resumeCard = () => page.evaluate(() => { const c = document.getElementById("resumeCard"), b = document.getElementById("resumeBtn").getBoundingClientRect(); return { shown: !c.hidden, name: document.getElementById("resumeName").textContent, desc: document.getElementById("resumeDesc").textContent, second: document.getElementById("startBtn").classList.contains("secondary"), bottom: b.bottom + scrollY, h: b.height, cardH: c.getBoundingClientRect().height }; });
+    // answers：[日のずれ, 問題の id] を答えた順に。status：考え方ごとの判定
+    const setRecords = async (answers, status = {}) => {
+      await page.evaluate(({ answers, status }) => {
+        Store.setGrade("5");
+        const days = {}, qs = {}, skills = {};
+        for (const [off, id] of answers) {
+          const d = Study.today(off), day = days[d] || (days[d] = { n: 0, apps: {}, keys: [] });
+          day.n++; day.keys.push(id.includes(":") ? id : "thinktrace:" + id);
+          if (!id.includes(":")) qs[id] = { n: 1, ok: true, day: d, okDays: [d] };
+        }
+        for (const [s, v] of Object.entries(status)) skills["5:" + s] = { ok: [], ...v };
+        Store.write(Study.KEY, { v: 1, streak: 1, best: 1, last: Study.today(), shields: 1, days, migrated: ["threeStepV1"] });
+        Store.write("thinkTraceV4", { skills, qs, traps: {} });
+      }, { answers, status });
+      await page.reload(); await page.waitForTimeout(180);
+      return resumeCard();
+    };
+    const fresh = await setRecords([]);
+    ok(!fresh.shown && !fresh.second, "ThinkTrace：記録がない人には「続きから始める」を出さず、おすすめ3問が目立つまま");
+    const [skillA, skillB] = await page.evaluate(() => [...document.querySelectorAll("#fullMap .map-item:not(:disabled)")].slice(0, 2).map(b => b.dataset.skill));
+    await page.evaluate(s => { [...document.querySelectorAll("#fullMap .map-item")].find(b => b.dataset.skill === s).click(); }, skillA);
+    const idA = await page.textContent("#qId");
+    await page.evaluate(s => { [...document.querySelectorAll("#fullMap .map-item")].find(b => b.dataset.skill === s).click(); }, skillB);
+    const idB = await page.textContent("#qId");
+    const two = [[-3, idA], [-1, idA], [-1, idB], [0, "threestep:g5-1"]], learning = { status: "learning" };
+    const last = await setRecords(two, { [skillA]: learning, [skillB]: learning });
+    ok(last.shown && last.second && last.name === skillB && last.desc.includes("昨日") && last.desc.includes("学習中"), `ThinkTrace：最後に答えた問題の考え方を「前回の続き」に出す（いま: ${JSON.stringify(last)}）`);
+    ok(last.bottom <= page.viewportSize().height && last.h >= 44, `ThinkTrace：「続きから始める」はスクロールしなくても見える（下の端 ${Math.round(last.bottom)}px）`);
+    ok(last.cardH < 260 && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `ThinkTrace：「続きから始める」の欄がたてに間のびせず、横にはみ出さない（高さ ${Math.round(last.cardH)}px）`);
+    const phoneSize = page.viewportSize();
+    await page.setViewportSize({ width: 1280, height: 800 }); await page.waitForTimeout(80);
+    const wide = await resumeCard();
+    ok(wide.cardH < 160 && wide.bottom <= 800, `ThinkTrace：パソコン幅でも「続きから始める」の欄がたてに間のびしない（高さ ${Math.round(wide.cardH)}px）`);
+    await page.setViewportSize(phoneSize); await page.waitForTimeout(80);
+    const savedKeys = await page.evaluate(() => Object.keys(localStorage).sort().join());
+    await page.click("#resumeBtn"); await page.waitForTimeout(120);
+    ok(await page.locator("#lesson").isVisible() && await page.locator("#modes .mode.active").innerText() === skillB, "ThinkTrace：「続きから始める」で前回の考え方の練習が始まる");
+    // 途中でホームにもどる：残りの数を出し、まだ答えていない問題から始める
+    const total = await page.locator("#dots i").count(), firstId = await page.textContent("#qId");
+    await page.locator(".method").first().click(); await page.waitForTimeout(100);
+    await page.click('#lesson .side-card [data-go="home"]'); await page.waitForTimeout(120);
+    const mid = await resumeCard();
+    ok(total > 1 && mid.shown && mid.name === skillB && mid.desc.includes(`あと${total - 1}問`), `ThinkTrace：途中でホームにもどると、残りの問題の数を出す（いま: ${JSON.stringify(mid)}）`);
+    await page.click("#resumeBtn"); await page.waitForTimeout(120);
+    ok(await page.textContent("#qCounter") === `第2問 / ${total}問` && await page.textContent("#qId") !== firstId, "ThinkTrace：続きは、まだ答えていない問題から始まる");
+    await page.click('[data-tab="home"]'); await page.click('[data-tab="lesson"]'); await page.waitForTimeout(100);
+    for (let i = 1; i < total; i++) { await page.locator(".method").first().click(); await page.waitForTimeout(80); await page.click("#nextBtn"); await page.waitForTimeout(100); }
+    ok(await page.locator("#sumCard").isVisible() && (await page.textContent("#sumCard .big")).endsWith(`/ ${total}`) && await page.locator("#dots i").count() === total, "ThinkTrace：途中でもどっても、同じ問題を2回数えない");
+    ok(await page.evaluate(() => Object.keys(localStorage).sort().join()) === savedKeys, "ThinkTrace：「続きから始める」で保存のキーはふえない");
+    await page.click('#sumCard [data-mode="rec"]'); await page.locator(".method").first().click(); await page.waitForTimeout(80); await page.click('[data-tab="home"]');
+    ok((await resumeCard()).name === "おすすめ3問", "ThinkTrace：おすすめの途中だと分かる名前を出す");
+    const wait = await setRecords(two, { [skillA]: learning, [skillB]: { status: "candidate", candDay: await page.evaluate(() => Study.today()) } });
+    ok(wait.shown && wait.name === skillA && wait.desc.includes(skillB) && wait.desc.includes("定着候補"), `ThinkTrace：前回の考え方が確認の日の前なら、次の考え方をすすめる（いま: ${JSON.stringify(wait)}）`);
+    const due = await setRecords(two, { [skillA]: learning, [skillB]: { status: "candidate", candDay: await page.evaluate(() => Study.today(-1)) } });
+    ok(due.shown && due.name === skillB, "ThinkTrace：前回の考え方が確認の日なら、その考え方を出す");
+    const allDone = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll("#fullMap .map-item")].map(b => [b.dataset.skill, { status: "mastered" }])));
+    ok(!(await setRecords(two, allDone)).shown, "ThinkTrace：全部の考え方が定着していたら「続きから始める」を出さない");
+    await setRecords(two, { [skillB]: learning });
+    await page.locator('#grades [data-grade="4"]').click(); await page.waitForTimeout(100);
+    ok(!(await resumeCard()).shown, "ThinkTrace：記録がない級では「続きから始める」を出さない");
+    await page.locator('#grades [data-grade="5"]').click(); await page.waitForTimeout(100);
+    ok((await resumeCard()).shown, "ThinkTrace：記録がある級にもどすと「続きから始める」が出る");
+    await page.click("#resetBtn"); await page.click("#resetBtn"); await page.waitForTimeout(100);
+    ok(!(await resumeCard()).shown, "ThinkTrace：学習の記録を消すと「続きから始める」も消える");
   },
   async threestep(page) {
     if (await page.isVisible("#introOk")) await page.click("#introOk");

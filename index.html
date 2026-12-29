@@ -36,6 +36,8 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 .view{display:none}.view.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;margin:24px 0 13px;gap:15px}.section-head h2{margin:0;font-size:19px;letter-spacing:-.02em}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.subtle{font-size:11px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.card h3{font-size:14px;margin:0 0 14px}.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.progress-top strong{font-size:25px}.bar{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue);border-radius:20px;transition:width .25s}.stat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:16px}.mini-stat{background:#f7f8fb;border-radius:11px;padding:11px}.mini-stat b{display:block;font-size:19px}.mini-stat span{font-size:10px;color:var(--muted)}
 .focus{background:#f7f9ff;border:1px solid #e4eaff;border-radius:13px;padding:14px;margin-top:14px}.focus small{color:var(--blue);font-weight:800;letter-spacing:.06em}.focus strong{display:block;margin:4px 0;font-size:13px}.focus p{margin:0;color:var(--muted);font-size:11px}.focus-action{margin-top:10px}
+.resume{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;padding:16px 18px;margin:20px 0 0;border-color:var(--blue)}.resume[hidden]{display:none}.resume-copy{min-width:0}.resume h2{margin:0;font-size:13px;color:var(--blue)}.resume strong{display:block;margin-top:3px;font-size:17px;line-height:1.5}.resume p{margin:3px 0 0;font-size:12px;color:var(--muted)}.resume .btn{flex:none;font-size:15px;padding:14px 22px}
+@media(max-width:760px){.resume{flex-direction:column;align-items:stretch;margin-top:14px}}
 .today-plan{padding:16px 18px;margin:0 0 16px}.today-plan-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.today-plan h3{margin:0;font-size:15px}.today-plan-head p,.today-plan-note{margin:3px 0 0;font-size:11px;color:var(--muted)}.today-plan-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}.today-plan-item{display:flex;align-items:center;gap:10px;border-top:1px solid #f0f2f6;padding:9px 0}.today-plan-num{width:27px;height:27px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--blue2);color:var(--blue);font-size:12px;font-weight:850}.today-plan-copy{flex:1;min-width:0}.today-plan-copy strong{display:block;font-size:12px}.today-plan-copy small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}.today-plan-action{display:inline-flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:9px;padding:7px 12px;font:inherit;font-size:12px;font-weight:800;white-space:nowrap;min-height:44px;text-decoration:none}.today-plan-action:hover{filter:brightness(.96)}.today-plan-item.done .today-plan-num{background:var(--greenbg);color:var(--green)}.today-plan-item.done .today-plan-copy small{color:var(--green);font-weight:750}.today-plan-item.done .today-plan-action{border-color:var(--line);background:#fff;color:#45536b}.today-plan-count{font-size:12px;font-weight:750;color:#45536b}.today-plan-count b{color:var(--ink)}.today-plan-done{padding:12px;background:#f7f8fb;border-radius:10px;font-size:12px;color:var(--muted);margin-top:12px}
 .category-list{display:grid;gap:11px}.category{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:white}.cat-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.cat-title{font-size:13px;font-weight:750}.cat-count{font-size:10px;color:var(--muted)}.cat-bar{height:6px;background:#edf0f5;border-radius:20px;margin:9px 0 10px;overflow:hidden}.cat-bar span{display:block;height:100%;background:#4d78d9;border-radius:20px}.skill-chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);background:#fafbfc;border-radius:99px;padding:5px 9px;font-size:10px;color:#647187}.chip:hover{border-color:#9db4ef}.chip.mastered{background:var(--greenbg);border-color:#ccebd9;color:var(--green)}.chip.review{background:var(--amberbg);border-color:#f3dfb6;color:var(--amber)}.chip.candidate{background:#fff;border-color:#8fd0b0;color:var(--green);border-style:dashed}.chip.learning{background:var(--blue2);border-color:#d3defb;color:var(--blue)}.chip.new{color:#7d8797}
 .btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font-weight:750;font-size:12px;box-shadow:0 5px 12px #315fce22;min-height:40px}.btn.ghost{background:transparent;color:var(--muted);box-shadow:none;border:1px solid var(--line)}.btn.danger{background:#fbeaea;color:var(--red);box-shadow:none}.btn:disabled{opacity:.55;cursor:not-allowed}
@@ -140,6 +142,7 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 
 <main>
 <section class="view active" id="home">
+  <section class="card resume" id="resumeCard" aria-labelledby="resumeTitle" hidden><div class="resume-copy"><h2 id="resumeTitle">前回の続き</h2><strong id="resumeName"></strong><p id="resumeDesc"></p></div><button class="btn" id="resumeBtn">続きから始める →</button></section>
   <div class="section-head"><div><h2 id="homeTitle">英検3級で学ぶこと</h2><p id="homeLead">正解の数だけでなく、答えにたどり着くための考え方が身についたかを確かめます。</p></div><div class="head-actions"><button class="btn secondary" id="missBtn" data-mode="miss" hidden></button><button class="btn" id="startBtn">学習を始める →</button></div></div>
   <section class="card today-plan" aria-labelledby="todayPlanTitle"><div class="today-plan-head"><div><h3 id="todayPlanTitle">今日のおすすめ</h3><p>苦手なところを先に、1〜3アプリだけ進めよう。</p></div><span class="today-plan-count">今日の学習 <b id="todayCount">0</b>回</span></div><div id="todayPlanItems" aria-live="polite"></div><p class="today-plan-note">ほかのアプリは、ページ下のアプリ一覧から開けます。</p></section>
   <div class="grid">
@@ -251,6 +254,7 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
       <li><b>考え方を選ぶ。</b>どこに注目すれば答えが分かるかを選びます。どの考え方もヒントにはなりますが、いちばん早く確実に答えを決められるものを選びましょう。</li>
       <li><b>ふり返る。</b>いちばん良い考え方と、自分が選んだ考え方のちがいを確かめます。</li>
     </ol>
+    <p>前に学習したことがあるときは、学習ホームの「続きから始める」で、前回の続きから練習できます。</p>
     <h3>考え方の身につき具合</h3>
     <p>ちがう問題でも同じ考え方を選べると「定着」に近づきます。くわしくは、ホームの「？ 判定のルールを見る」で確かめられます。いちばん良い考え方を選べた問題は、🏆の問題カードになります。</p>
     <h3>今日の学習</h3>
@@ -907,6 +911,44 @@ function scrollToQuestion(){
  window.scrollTo({top:el.getBoundingClientRect().top+scrollY-10,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 
+/* ---- 続きから始める ---- */
+// 3問の途中か（1問以上答えて、まだ答えていない問題がある）。途中の3問は保存していないので、ページを閉じるまで
+const midSession=()=>!!sess&&sess.res.length>0&&sess.res.length<sess.list.length;
+// 選んでいる級で、最後に答えた問題。共通の学習記録（shared/study.js）の keys に、答えた順に「thinktrace:問題の id」が残っている
+function lastAnswered(){
+ const saved=Store.read(Study.KEY,null),days=saved&&saved.days&&typeof saved.days==="object"?saved.days:{};
+ for(const day of Object.keys(days).sort().reverse()){
+  const keys=days[day]&&Array.isArray(days[day].keys)?days[day].keys:[];
+  for(const k of keys.slice().reverse()){
+   if(typeof k!=="string"||!k.startsWith("thinktrace:"))continue;
+   const q=QBY.get(k.slice(11));
+   if(q&&q.g===grade&&st.qs[q.id])return {q,day}; /* 記録を消したあとは出さない */
+  }
+ }
+ return null;
+}
+const dayName=d=>d===today()?"今日":d===Study.today(-1)?"昨日":`${+d.slice(5,7)}月${+d.slice(8,10)}日`;
+const isOpen=s=>isDue(s)||["review","learning"].includes(statusOf(s));
+// 続きがあれば {name, desc, skill?}。skill がないときは、途中の3問の続き
+function resumePlan(){
+ if(midSession())return {name:{rec:"おすすめ3問",rand:"ランダム3問"}[sess.mode]||sess.title,desc:`あと${sess.list.length-sess.res.length}問です。まだ答えていない問題から始まります。`};
+ const last=lastAnswered();if(!last)return null;
+ const s=last.q.s,when=`前回（${dayName(last.day)}）`;
+ if(isOpen(s))return {skill:s,name:s,desc:`${when}に練習した考え方です。いまは「${isDue(s)?"定着候補":LABEL[statusOf(s)]}」です。`};
+ const next=SK.filter(x=>qCount(x)&&(isOpen(x)||statusOf(x)==="new")).sort((x,y)=>pri(x)-pri(y)||SK.indexOf(x)-SK.indexOf(y))[0];
+ return next?{skill:next,name:next,desc:`${when}の「${s}」は「${LABEL[statusOf(s)]}」になっています。次はこの考え方です。`}:null;
+}
+function renderResume(){
+ const p=resumePlan();
+ $("resumeCard").hidden=!p;$("startBtn").classList.toggle("secondary",!!p); /* 目立つボタンは1つだけにする */
+ if(p){$("resumeName").textContent=p.name;$("resumeDesc").textContent=p.desc}
+}
+function resume(){
+ const p=resumePlan();if(!p)return render();
+ if(p.skill)return startSession("s:"+p.skill);
+ switchTab("lesson");if(isPhoneWidth())scrollToQuestion();
+}
+
 function renderModes(){
  const nm=missed().length;
  const ms=[["rec","おすすめ3問"],["rand","ランダム3問"],["miss",`まちがえた問題（${nm}）`],...groups.map((g,i)=>["g:"+i,g.name])];
@@ -933,7 +975,8 @@ function showLesson(){
   $("pointBox").hidden=true;$("sideHidden").hidden=true;$("sessTitle").textContent=GRADES[grade].label;$("sessCount").textContent="";$("dots").innerHTML="";
   return;
  }
- if(sess.res.length===sess.list.length)showSummary();else showQ();
+ if(sess.res.length===sess.list.length)showSummary();
+ else{sess.i=sess.res.length;showQ()} /* 途中でもどってきたら、まだ答えていない問題から（同じ問題を2回数えない） */
 }
 const NUM="①②③④";
 function showQ(){
@@ -1096,7 +1139,7 @@ function renderTodayPlan(){
 }
 function render(){
  const G=GRADES[grade],c=counts(),pct=Math.round(c.mastered/SK.length*100);
- renderCardNum();renderTodayPlan();
+ renderCardNum();renderTodayPlan();renderResume();
  $("grades").innerHTML=["5","4","3"].map(k=>`<button class="grade ${k===grade?"active":""}" data-grade="${k}" aria-pressed="${k===grade}">${GRADES[k].label}</button>`).join("");
  $("homeTitle").textContent=`英検${G.label}で学ぶこと`;
  $("homeLead").textContent=`${G.theme}（${G.level}レベル）。正解の数だけでなく、答えにたどり着くための考え方が身についたかを確かめます。`;
@@ -1147,6 +1190,7 @@ document.addEventListener("click",e=>{
  if(t.id==="trBtn"){trOpen=true;renderTr(sess.list[sess.i]);return}
  if(t.id==="nextBtn")return next();
  if(t.id==="focusStartBtn")return startSession("s:"+t.dataset.skill);
+ if(t.id==="resumeBtn")return resume();
  if(t.id==="startBtn")return QS.length?startSession("rec"):switchTab("map");
  if(t.id==="resetBtn"){
   if(t.dataset.confirm){st={skills:{},qs:{},traps:{}};save();sess=null;delete t.dataset.confirm;t.textContent="学習の記録を消す";t.className="btn ghost";render()}
@@ -1157,7 +1201,7 @@ document.addEventListener("click",e=>{
 function ttToast(msg){UI.toast(msg)} /* 短いお知らせは全アプリ共通（shared/ui.js） */
 const studyUI=StudyUI.mount({button:$("streakBtn")});studyUI.setToast(ttToast);
 Study.subscribe(renderTodayPlan);
-Store.watch(Study.KEY,renderTodayPlan); // ほかのアプリで学習して「もどる」で帰ってきたときも、学習ずみと回数を新しくする
+Store.watch(Study.KEY,()=>{renderTodayPlan();renderResume()}); // ほかのアプリで学習して「もどる」で帰ってきたときも、学習ずみと回数を新しくする
 Store.watch("threeStepV1",renderTodayPlan);
 Store.watch("wordCardsV1",renderTodayPlan);
 StudyDeskAIConsult.setContext(() => {

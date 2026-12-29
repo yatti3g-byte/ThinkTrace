@@ -765,7 +765,7 @@ const QUESTIONS = [
       "私たちはそれらを昼食のお弁当箱に入れます。"
     ],
     question: "What do the students put in their lunch boxes?",
-    choices: ["Vegetables they grow.", "Apples and oranges.", "Bread and cheese."],
+    choices: ["Two kinds of vegetables.", "Apples and oranges.", "Bread and cheese."],
     answerIndex: 0,
     evidence: [1, 2],
     multiSentence: true,

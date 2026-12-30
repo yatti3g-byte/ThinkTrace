@@ -286,7 +286,7 @@
     if (dialog) return dialog;
     installCss();
     dialog = document.createElement("dialog"); dialog.id = "aiConsultDialog"; dialog.className = "sd-dialog ai-dialog";
-    dialog.setAttribute("aria-labelledby", "aiConsultTitle");
+    dialog.setAttribute("aria-labelledby", "aiConsultTitle"); dialog.setAttribute("data-form", "");
     dialog.innerHTML = `<div class="ai-head"><h2 id="aiConsultTitle">AIに相談する前に</h2><button class="ai-x" type="button" data-close aria-label="閉じる">✕</button></div>
       <div class="ai-body"><p class="ai-consult-consent"></p>
       <div class="ai-actions">
@@ -304,7 +304,7 @@
     installCss();
     personaDialog = document.createElement("dialog");
     personaDialog.id = "aiPersonaDialog"; personaDialog.className = "sd-dialog ai-dialog";
-    personaDialog.setAttribute("aria-labelledby", "aiPersonaTitle");
+    personaDialog.setAttribute("aria-labelledby", "aiPersonaTitle"); personaDialog.setAttribute("data-form", "");
     const p = getPersona();
     const select = (id, label, options, value) => '<label class="ai-field">' + label + '<select id="' + id + '">' + options.map(x => '<option' + (x === value ? ' selected' : '') + '>' + x + '</option>').join("") + '</select></label>';
     personaDialog.innerHTML = '<div class="ai-head"><h2 id="aiPersonaTitle">AIパートナーをカスタマイズ</h2><button class="ai-x" type="button" data-close aria-label="閉じる">✕</button></div><div class="ai-body"><p>好きな先生や相棒に変えてみよう。設定はこの端末に保存されます。</p><div class="ai-fields">' +

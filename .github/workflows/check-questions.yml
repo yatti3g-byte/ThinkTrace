@@ -76,6 +76,9 @@ jobs:
               echo "くらべる先がない（最初のコミット）ので、版の番号の上げ忘れはチェックしません"
             fi
           fi
+      - name: 画面を変えたら更新日を直しているか
+        if: github.event_name == 'pull_request'
+        run: node tools/check-updated.mjs "${{ github.event.pull_request.base.sha }}"
       - name: ページが必要なファイルを読み込んでいるか
         run: |
           PAGES="index.html reading/index.html sphere/index.html nexus/index.html bundle/index.html knot/index.html bridge/index.html trail/index.html scout/index.html"

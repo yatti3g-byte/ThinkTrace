@@ -21,6 +21,7 @@
 - [ ] `node tools/check-trail.mjs`
 - [ ] `node tools/check-scout.mjs`
 - [ ] `node tools/check-version.mjs`
+- [ ] `node tools/check-updated.mjs`
 
 画面や `shared/` を変えたとき（手元で）：
 - [ ] `node tools/browser-check.mjs`

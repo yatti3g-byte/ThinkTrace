@@ -107,7 +107,8 @@
         + `<nav aria-label="${SERIES}のアプリ"><p>${SERIES}のアプリ</p><ul class="sd-apps">${items}</ul></nav>`
         + `<p><a class="sd-support" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ ${SERIES}を応援する</a></p>`
         + `<p class="sd-study">同じ作者の学習アプリ：${STUDY_LINKS.map(a => `<a class="sd-study-link" href="${a.url}"><b>${a.name}</b>（${a.desc}）</a>`).join("・")}</p>`
-        + `<p><a class="sd-portal" href="${DUGOUT_URL}">同じ作者のサイト：<b>DugoutTools</b>（野球のアプリ集）</a></p>`;
+        + `<p><a class="sd-portal" href="${DUGOUT_URL}">同じ作者のサイト：<b>DugoutTools</b>（野球のアプリ集）</a></p>`
+        + (/^\d{4}-\d{2}-\d{2}$/.test(foot.dataset.updated || "") ? `<p class="sd-updated">更新日 <time datetime="${foot.dataset.updated}">${foot.dataset.updated}</time></p>` : ""); // 公開中の画面が新しい版かを確かめるため
       foot.insertAdjacentHTML("afterbegin", head);
     }
   }

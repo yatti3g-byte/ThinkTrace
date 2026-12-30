@@ -15,7 +15,7 @@
 - **記録の保護**：既存のlocalStorageキー・保存データの形・公開した問題idを維持する。変更が必要な場合は移行処理とテストを用意する。
 - **新規追加語の級**：CEFR-J A1 は語の基本性と GroupBundle のなかまを見て5級または4級、A2 は4級か3級、B1 は3級を基本にする。5級に置くA1語は `tools/check-words.mjs` の許可リストで管理する。
 - **アプリ名のメモ**：円環スペリングは WordSphere（`sphere/`）、最長単語パズルは WordNexus（`nexus/`）。フォルダ名に番組名は使わない。App Store には「Word Sphere: 3D Word Puzzle」「Words Sphere」という単語ゲームがある（2026-12 時点）。商標の調査はしていない。
-- **品質確認**：PR前に10個のNodeチェックを実行する。画面または `shared/` を変えた場合は `node tools/browser-check.mjs` も実行し、390px幅で実際の表示を確認する。実行できなかった確認は明記する。
+- **品質確認**：PR前に11個のNodeチェックを実行する。画面または `shared/` を変えた場合は `node tools/browser-check.mjs` も実行し、390px幅で実際の表示を確認する。実行できなかった確認は明記する。
 
 ## 終わったこと
 - 2026-12-29：検索結果に出る説明を整えた。9ページの description に「中学生」「無料」「登録不要・スマホ対応」と、そのアプリでできることをそろえて入れた。WordSphere・WordNexus・GroupBundle・SquareKnot の title は、遊び方の説明より先に「英単語のスペル練習ゲーム」「英単語のなかま分けパズル」など、探されそうな言葉が来る形にした。og:description・アプリ名・保存データは変えていない。

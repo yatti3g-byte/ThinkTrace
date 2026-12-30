@@ -1974,6 +1974,7 @@ for (const app of APPS) {
       if (kind === "form") { await page.keyboard.press("Escape"); } await page.waitForTimeout(150);
     }
     ok(await depth() === 0, `${p || "ThinkTrace"}：閉じたあとに履歴が残らない`);
+    ok(await page.evaluate(() => { const t = document.querySelector("#seriesFoot .sd-updated time"); return !!t && t.textContent === document.getElementById("seriesFoot").dataset.updated; }), `${p || "ThinkTrace"}：フッターに更新日が出る`);
     await page.goBack(); ok(page.url() === FROM, `${p || "ThinkTrace"}：もう一度戻ると、前のページへ行く（いま: ${page.url()}）`);
   }
   // 重ねて開いたとき：上から1つずつ閉じる。書きかけは、外側では消えない

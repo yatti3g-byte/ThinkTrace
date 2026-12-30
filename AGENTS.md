@@ -23,6 +23,7 @@
   - 公開した問題の id を消さない・変えない。
 - **SNS投稿用の結果コピーは共通部品を使う。** 9アプリの結果画面では `StudyDeskResultShare.copy({ app, result })` を使い、アプリごとのコピー処理を重複させない。
 - **使い方とよくある質問は9つのアプリでそろえる。** ヘッダーに「使い方」ボタン（「遊び方」とは書かない）と「📖 〇〇の使い方」のダイアログを置く。「〇〇について」は説明 → こんな人におすすめ → よくある質問の順で、共通の4問（`tools/check-brand.mjs` の `COMMON_FAQ`）を同じ文で入れる。検索向けの説明は削りすぎない。 よくある質問は1問ずつ `<details>` でたたみ、質問を `<summary>`、答えを `<p>` に入れる（最初は閉じる）。答えの文はページに直接書き、JavaScript で作らない。
+- **ページか `shared/` を変えたら、そのページの更新日（フッターの `data-updated`）を直す。** 直し忘れは検査で止まる。
 - **ダイアログの閉じ方は `shared/ui.js` でそろえる。** ✕・戻る・Esc・外側で閉じる。入力や確認の画面（`data-form`）は、外側では閉じない。
 - **結果画面のキャラクターは共通部品を使う。** `StudyDeskMascot.show(要素, ポーズ)`（`shared/mascot.js`）で出し、結果の見出し・点数・ひとことの横に `sd-result-head` でならべる（上に大きく置かない）。名前は画面に出さない。出すのは結果画面と🔥連続記録の画面だけ（毎問の答え合わせ・スタート画面・SNS 用の画像には出さない）。画像（`shared/mascot/`）を変えたら版の番号を上げる。 TapRhythm（別リポジトリ）も `/ThinkTrace/shared/mascot.js` と画像を読み込んでいるので、場所・名前・`StudyDeskMascot` の形を変えるときは TapRhythm も直す。
 - **`shared/` を変えたら、版の番号を上げる。** すべてのページの `?v=` と `sw.js` の `VERSION` を、同じ新しい番号にする。
@@ -40,7 +41,7 @@
 - **画面の文言は、中学生が読みやすい日本語にする。**（中学生が読める漢字は使ってよい。むずかしい言葉は使わない）
 
 ## PR を出す前に、手元で通すチェック（CLAUDE.md の「作業の流れ」と同じ）
-**毎回**、次の10個を通す。
+**毎回**、次の11個を通す。
 
 ```sh
 node tools/check-words.mjs      # 共通の単語リスト・GroupBundle のなかま・SquareKnot の盤面
@@ -53,6 +54,7 @@ node tools/check-bridge.mjs     # ClueBridge の問題データ
 node tools/check-trail.mjs      # LetterTrail の問題データ
 node tools/check-scout.mjs      # GrammarScout の問題データ
 node tools/check-version.mjs    # shared/ を変えたら版の番号が上がっているか
+node tools/check-updated.mjs   # 画面を変えたら更新日を直しているか
 ```
 
 **画面（9つのページ）や `shared/` を変えたとき**は、次も通す。はじめての1回だけ、先に `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る。

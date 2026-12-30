@@ -23,6 +23,7 @@
 - **見た目は ThinkTrace にそろえる。** 色の CSS 変数（`--navy`・`--blue` など）は `shared/base.css` の `:root` にあり、9つのアプリが読み込む。名前と値は変えない（足すのはよい）。9つのアプリで同じ見た目（土台・キーボード操作の枠・カード・動きを減らす設定など）は `shared/base.css` に、そのアプリだけの形は各ページの `<style>` に書く（ページの `<style>` があとに読まれるので、同じものを書けばページが勝つ）。
 - **利用者は中学生。** 画面の文言は中学生が読みやすい日本語で、何をすればよいか迷わないようにする。中学生が読める漢字は使ってよい（ひらがなにしすぎない）。むずかしい言葉・大人向けの言い回しは使わない。
 - **短いお知らせは `UI.toast(文)`、ダイアログは `<dialog class="sd-dialog">` と `UI.open(id)`**（`shared/ui.js`）。ページで自分のトーストを作らない。ダイアログは右上の ✕（`data-close`）・戻る・Esc・外側で閉じる。入力や確認の画面（`data-form` を付けた所か、文字の入力欄が出ている間）は、外側では閉じない。戻るはいちばん上のダイアログだけを閉じ、ページで `history` を使って作らない。閉じたら開く前のボタンにもどる（自動で設定される）。
+- **更新日**：ページか `shared/` を変えたら、そのページの `<footer id="seriesFoot" data-updated="YYYY-MM-DD">` を作業した日（日本時間）に直す（`shared/` を変えたら9ページとも）。画面の一番下に「更新日」として出る。公開中の画面が新しい版かを、スマホで確かめるため。直し忘れは `tools/check-updated.mjs` が PR で止める。
 - **英文は学習用に作ったものにする。** 実在の人物と分かる語り手や、有名人の言葉に近い文は使わない。
 - **テレビ番組や他社の名前・ロゴを使わない。** 「El Rosco」「Cifras y Letras」「本家準拠」などの表現も使わない。URL（フォルダ名）にも使わない。
 - **「英検」はアプリ名に入れない。** ページには「英検®は公益財団法人 日本英語検定協会の登録商標です。」と書く。
@@ -46,7 +47,7 @@
 ## 作業の流れ
 
 - `main` には直接 push しない。ブランチを作って PR を出し、マージは持ち主（yatti3g-byte）がする。
-- PR を出す前に、次の10個がすべて通ることを確かめる（GitHub Actions でも動く）。
+- PR を出す前に、次の11個がすべて通ることを確かめる（GitHub Actions でも動く）。
 
   ```sh
   node tools/check-words.mjs      # 共通の単語リスト・GroupBundle のなかま・SquareKnot の盤面
@@ -59,9 +60,10 @@
   node tools/check-trail.mjs      # LetterTrail の問題データ
   node tools/check-scout.mjs      # GrammarScout の問題データ
   node tools/check-version.mjs    # shared/ を変えたら版の番号が上がっているか（origin/main とくらべる）
+  node tools/check-updated.mjs    # 画面を変えたら更新日を直しているか（origin/main とくらべる）
   ```
 
-  GitHub Actions は、この10個に加えて、9つのページの部品も確かめる：`shared/` のファイルを版の番号つきで読み込んでいるか（番号が9ページでそろっているか）、`<div id="seriesBrand">`・`<footer id="seriesFoot">`・商標の文・ファビコンがあるか、ページの中にほかのアプリへのリンク（フッターの一覧と重なるもの）を書いていないか。
+  GitHub Actions は、この11個に加えて、9つのページの部品も確かめる：`shared/` のファイルを版の番号つきで読み込んでいるか（番号が9ページでそろっているか）、`<div id="seriesBrand">`・`<footer id="seriesFoot">`・商標の文・ファビコンがあるか、ページの中にほかのアプリへのリンク（フッターの一覧と重なるもの）を書いていないか。
 
 - 画面や `shared/` を変えたら、`node tools/browser-check.mjs` も通す（GitHub Actions でも動く）。9つのアプリをスマホ幅（390px）とパソコン幅（1280px）で開き、エラー・外への通信・ヘッダーとフッター・はみ出し・基本の操作（1問答える・ゲームを始める）・記録を保存できないときのお知らせを確かめる。はじめての1回だけ `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る（入っている Chrome を使うときは `CHROME=/path/to/chrome`）。
 - 新しい画面や操作を足したら、`tools/browser-check.mjs` の確かめる内容も足す。

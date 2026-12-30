@@ -204,6 +204,7 @@ node tools/test-store.mjs      # 保存と読み込み・保存のキー名の�
 node tools/test-rand.mjs       # 乱数とシャッフルのテスト
 node tools/check-brand.mjs     # StudyDesk の名前の書き方（タイトル・説明・構造化データなど）
 node tools/check-version.mjs   # shared/ を変えたら版の番号が上がっているか
+node tools/check-updated.mjs   # 画面を変えたら更新日を直しているか
 node tools/check-questions.mjs # ThreeStep の問題データのチェック
 node tools/check-bridge.mjs    # ClueBridge の問題データのチェック
 node tools/check-trail.mjs     # LetterTrail の問題データのチェック（--report で1問ずつの道すじ）

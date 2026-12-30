@@ -1941,6 +1941,67 @@ for (const app of APPS) {
   await ctx.close();
 }
 
+// ダイアログの閉じ方（shared/ui.js）：✕・戻る・外側。戻るはダイアログだけを閉じ、足した履歴は残らない
+{
+  console.log("ダイアログの閉じ方（戻る・✕・外側）");
+  const f0 = failures;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(QUIET);
+  const page = await ctx.newPage(); page.setDefaultTimeout(5000);
+  const errors = []; page.on("pageerror", e => errors.push(e.message));
+  const opened = () => page.evaluate(() => [...document.querySelectorAll("dialog[open]")].map(d => d.id || d.className));
+  const back = async () => { await page.evaluate(() => history.back()); await page.waitForTimeout(150); };
+  const outside = async () => { await page.evaluate(() => { const o = [...document.querySelectorAll("dialog[open]")].pop(); o.dispatchEvent(new MouseEvent("click", { bubbles: true })); }); await page.waitForTimeout(100); };
+  const depth = () => page.evaluate(() => (history.state && history.state.sdDialog) || 0);
+  const FROM = `${ORIGIN}${BASE}icons/ogp-thinktrace.png`;
+  const start = async p => { await page.goto(FROM); await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(700); if (p === "reading/" && await page.isVisible("#introOk")) await page.click("#introOk"); };
+  const APPS_ = ["", "reading/", "sphere/", "nexus/", "bundle/", "knot/", "bridge/", "trail/", "scout/"];
+  for (const p of APPS_) {
+    await start(p);
+    const url = page.url();
+    const list = [["使い方", () => page.click("#helpBtn"), "view"], ["連続記録", () => page.evaluate(() => document.querySelector("[data-streak]").closest("button").click()), "view"], ["AI相談", () => page.click("#aiConsultBtn"), "form"]];
+    if (await page.locator("#cardsBtn [data-cards]").count()) list.push(["カード", () => page.click("#cardsBtn"), "view"]);
+    for (const [name, open, kind] of list) {
+      await open(); await page.waitForTimeout(100);
+      ok((await opened()).length === 1 && await depth() === 1, `${p || "ThinkTrace"}：${name}が開く`);
+      const x = await page.evaluate(() => { const b = document.querySelector("dialog[open] [aria-label='閉じる']"), r = b.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
+      ok(x[0] >= 44 && x[1] >= 44, `${p || "ThinkTrace"}：${name}の✕は44px以上（いま: ${x}）`);
+      await back(); ok((await opened()).length === 0 && page.url() === url, `${p || "ThinkTrace"}：${name}は、戻るでダイアログだけが閉じる`);
+      await open(); await page.waitForTimeout(100); await page.click("dialog[open] [aria-label='閉じる']"); await page.waitForTimeout(150);
+      ok((await opened()).length === 0 && await depth() === 0, `${p || "ThinkTrace"}：${name}は✕で閉じ、足した履歴も戻る`);
+      await open(); await page.waitForTimeout(100); await outside();
+      ok((await opened()).length === (kind === "form" ? 1 : 0), `${p || "ThinkTrace"}：${name}は、外側を押すと${kind === "form" ? "閉じない" : "閉じる"}`);
+      if (kind === "form") { await page.keyboard.press("Escape"); } await page.waitForTimeout(150);
+    }
+    ok(await depth() === 0, `${p || "ThinkTrace"}：閉じたあとに履歴が残らない`);
+    await page.goBack(); ok(page.url() === FROM, `${p || "ThinkTrace"}：もう一度戻ると、前のページへ行く（いま: ${page.url()}）`);
+  }
+  // 重ねて開いたとき：上から1つずつ閉じる。書きかけは、外側では消えない
+  await start("");
+  await page.click("#aiConsultBtn"); await page.waitForTimeout(100); await page.click("#aiPersonaChange"); await page.waitForTimeout(100);
+  await page.fill("#aiPersonaName", "テスト"); await outside();
+  ok((await opened()).length === 2 && await page.inputValue("#aiPersonaName") === "テスト", "AIパートナーの設定：外側を押しても書きかけが消えない");
+  await back(); ok((await opened()).join() === "aiConsultDialog", `重ねたダイアログ：戻ると上だけが閉じる（いま: ${await opened()}）`);
+  await back(); ok((await opened()).length === 0, "重ねたダイアログ：もう一度戻ると下も閉じる");
+  // 記録の置きかえの確認・復習クイズの間は、外側では閉じない
+  await page.evaluate(() => document.querySelector("[data-streak]").closest("button").click()); await page.waitForTimeout(100);
+  await page.evaluate(() => { document.querySelector("[data-sui-confirm]").hidden = false; }); await outside();
+  ok((await opened()).length === 1, "記録の置きかえの確認：外側を押しても閉じない");
+  // 開いたまま読み込み直しても、戻るが空ぶりしない
+  await page.reload(); await page.waitForTimeout(700); ok(await depth() === 0, "開いたまま読み込み直すと、足した履歴を戻す");
+  await page.goBack(); ok(page.url() === FROM, "読み込み直したあとの戻るで、前のページへ行く");
+  // 閉じるのと同時に読み込み直しても、取り消さない
+  await start(""); await page.click("#helpBtn"); await page.waitForTimeout(100);
+  await page.evaluate(() => { window.mark = 1; UI.close("helpDlg"); location.reload(); }); await page.waitForTimeout(700);
+  ok(await page.evaluate(() => window.mark === undefined), "閉じてすぐ読み込み直せる");
+  await start("sphere/"); await page.evaluate(() => WordCards.record({ word: "am", result: "miss", app: "wordsphere" }));
+  await page.click("#cardsBtn"); await page.click('#wcDlg [data-wc-tab="review"]'); await page.click("#wcDlg [data-wc-start]"); await outside();
+  ok((await opened()).length === 1, "単語カードの復習クイズ：入力欄が出ている間は、外側では閉じない");
+  await page.click("#wcDlg [data-wc-stop]"); await outside(); ok((await opened()).length === 0, "単語カード：一覧にもどれば、外側で閉じる");
+  ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
+  console.log(`  9つのアプリの使い方・連続記録・AI相談・カード${failures > f0 ? "" : " ✓"}`);
+  await ctx.close();
+}
 await browser.close();
 server.close();
 if (failures) { console.error(`\n${checks}件のうち ${failures}件が失敗しました`); process.exit(1); }

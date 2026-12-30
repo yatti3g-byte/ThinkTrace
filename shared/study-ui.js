@@ -73,7 +73,7 @@
       <p class="sui-note">機種を変えるときや、ブラウザのデータを消す前に、記録をファイルに書き出しておけます。StudyDesk の9つのアプリの記録が、まとめて入ります。</p>
       <div class="sui-acts"><button data-sui-export>記録を書き出す</button><button data-sui-import>ファイルから読み込む</button></div>
       <input type="file" accept=".json,application/json" data-sui-file hidden>
-      <div class="sui-confirm" data-sui-confirm hidden>
+      <div class="sui-confirm" data-sui-confirm data-form hidden>
         <p data-sui-confirmtext></p>
         <div class="sui-acts"><button class="sui-go" data-sui-go>置きかえる</button><button data-sui-cancel>やめる</button></div>
       </div>
@@ -92,6 +92,7 @@
     const dlg = document.createElement("dialog");
     dlg.className = "sui-dlg"; dlg.setAttribute("aria-labelledby", "suiTitle"); dlg.innerHTML = HTML;
     document.body.appendChild(dlg);
+    if (root.UI) root.UI.setup(dlg); // 閉じ方（戻る・外側など）は shared/ui.js
     const q = sel => dlg.querySelector(sel);
     let lastPose = "";
 
@@ -128,7 +129,7 @@
       q("[data-sui-export]").disabled = q("[data-sui-import]").disabled = !(S && S.available);
       if (onChange) onChange(s);
     }
-    const open = () => { render(); if (!dlg.open) dlg.showModal(); };
+    const open = () => { render(); if (root.UI) root.UI.open(dlg); else if (!dlg.open) dlg.showModal(); };
 
     // ---- 記録のバックアップ（書き出し・読み込み。shared/store.js） ----
     let pending = null; // 読み込もうとしているファイルの中身（「置きかえる」を押すまで使わない）
@@ -171,7 +172,7 @@
     q("[data-sui-file]").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) readFile(f); });
 
     dlg.addEventListener("click", e => {
-      if (e.target === dlg || e.target.closest("[data-sui-close]")) dlg.close();
+      if (e.target.closest("[data-sui-close]")) dlg.close();
       else if (e.target.closest("[data-sui-use]")) { if (root.Study.useShield()) toastIn(`🛡️ シールドを使って、${root.Study.state().streak}日の連続記録を続けました`); }
       else if (e.target.closest("[data-sui-reset]")) { root.Study.resetStreak(); toastIn("連続記録をリセットしました。今日からまた始めましょう"); }
       else if (e.target.closest("[data-sui-export]")) exportFile();

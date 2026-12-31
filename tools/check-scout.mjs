@@ -14,7 +14,7 @@ vm.runInNewContext(["shared/words.js", "scout/questions.js"].map(f => fs.readFil
 const { WORDS, SCOUT_TAGS, SCOUT_QUESTIONS, scoutRules: R } = c.V;
 // 級ごとの問題数と、文法ごとのいちばん少ない問題数。問題を増やすときは、ページ・README・CLAUDE.md・AGENTS.md の数も合わせる
 // （Brief #118：各級40問・どの文法も4問以上にする。5級 → 4級 → 3級の順に PR を分けてふやしている）
-const PER_GRADE_BY = { "5": 40, "4": 20, "3": 20 }, MIN_PER_TAG_BY = { "5": 4, "4": 1, "3": 1 }, TOTAL = 80;
+const PER_GRADE_BY = { "5": 40, "4": 40, "3": 20 }, MIN_PER_TAG_BY = { "5": 4, "4": 4, "3": 1 }, TOTAL = 100;
 let errors = 0;
 const err = (id, msg) => { console.error(`✗ ${id}：${msg}`); errors++; };
 const words = new Set(WORDS.map(w => w.word.toLowerCase()));

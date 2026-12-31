@@ -73,13 +73,15 @@
   .sd-brand svg{flex:none;display:block}
   .sd-brand b{display:block;font-size:18px;font-weight:850;line-height:1.15;color:var(--navy,#101a2c);letter-spacing:-.01em}
   .sd-brand small{display:block;font-size:11px;font-weight:700;color:var(--muted,#68758a);line-height:1.3}
-  .sd-foot{margin:34px 0 0;padding:22px 12px 8px;border-top:1px solid var(--line,#e4e9f1);text-align:center;color:var(--muted,#68758a);font-size:12px;line-height:1.7}
-  .sd-foot p{margin:0 0 6px}
-  .sd-foot .sd-me{font-size:13px;color:var(--ink,#172033)}
-  .sd-foot .sd-me b{color:var(--navy,#101a2c)}
-  .sd-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:640px;margin:6px auto 14px;padding:0;list-style:none;text-align:left}
-  .sd-foot .sd-group{max-width:640px;margin:14px auto 0;text-align:left;font-size:12px;font-weight:800;color:var(--navy,#101a2c)}
-  .sd-apps a,.sd-apps span{display:flex;align-items:center;gap:10px;min-height:52px;box-sizing:border-box;height:100%;padding:8px 12px;border-radius:14px;border:1px solid var(--line,#e4e9f1);background:#fff;text-decoration:none;color:var(--ink,#172033)}
+  .sd-foot{margin:34px 0 0;padding:20px 12px 8px;border-top:1px solid var(--line,#e4e9f1);text-align:left;color:var(--muted,#68758a);font-size:12px;line-height:1.6}
+  .sd-foot>*{max-width:640px;margin-left:auto;margin-right:auto}
+  .sd-foot p{margin-top:0;margin-bottom:6px}
+  .sd-foot .sd-title{font-size:13px;font-weight:800;color:var(--ink,#172033);margin:0 auto 2px}
+  .sd-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:640px;margin:4px auto 10px;padding:0;list-style:none}
+  .sd-foot .sd-group{max-width:640px;margin:10px auto 0;font-size:12px;font-weight:700;color:var(--muted,#68758a)}
+  .sd-foot .sd-more{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e4e9f1)}
+  .sd-foot .sd-legal,.sd-foot .sd-updated,.sd-foot .sd-legal~p{font-size:11px;margin-bottom:2px}
+  .sd-apps a,.sd-apps span{display:flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;height:100%;padding:8px 12px;border-radius:14px;border:1px solid var(--line,#e4e9f1);background:#fff;text-decoration:none;color:var(--ink,#172033)}
   .sd-apps a:hover{border-color:#9db4ef}
   .sd-apps b{display:block;font-size:13px;font-weight:800;line-height:1.3}
   .sd-apps small{display:block;font-size:11px;font-weight:600;line-height:1.4;color:var(--muted,#68758a)}
@@ -95,7 +97,8 @@
   .sd-warn{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--amberbg,#fff4df);color:var(--amber,#a86a13);font-size:13px;font-weight:700;line-height:1.6}
   /* スマホ：1行目にアプリ名と連続記録、2行目にそのアプリの道具（級・音・遊び方など） */
   @media(max-width:600px){
-    .sd-apps{grid-template-columns:1fr}
+    .sd-apps small,.sd-apps em,.sd-foot .sd-d{display:none}
+    .sd-apps a,.sd-apps span{gap:8px;padding:6px 10px;min-height:44px}
     .sd-head{row-gap:8px!important;column-gap:8px!important;justify-content:flex-start!important}
     .sd-head .header-right{display:contents}
     .sd-head>*,.sd-head .header-right>*{order:3}
@@ -125,12 +128,12 @@
       const groups = [];
       for (const a of APPS) { const last = groups[groups.length - 1]; if (last && last.name === a.group) last.apps.push(a); else groups.push({ name: a.group, apps: [a] }); }
       const items = groups.map(g => `<p class="sd-group">${g.name}</p><ul class="sd-apps">${g.apps.map(item).join("")}</ul>`).join("");
-      const head = `<p class="sd-me">${app ? `<b>${app.name}</b> · ` : ""}${SERIES}</p>`
-        + `<nav aria-label="${SERIES}のアプリ"><p>${SERIES}のアプリ</p>${items}</nav>`
-        + `<p><a class="sd-support" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ ${SERIES}を応援する</a></p>`
-        + `<p class="sd-study">同じ作者の学習アプリ：${STUDY_LINKS.map(a => `<a class="sd-study-link" href="${a.url}"><b>${a.name}</b>（${a.desc}）</a>`).join("・")}</p>`
-        + `<p><a class="sd-portal" href="${DUGOUT_URL}">同じ作者のサイト：<b>DugoutTools</b>（野球のアプリ集）</a></p>`
-        + (/^\d{4}-\d{2}-\d{2}$/.test(foot.dataset.updated || "") ? `<p class="sd-updated">更新日 <time datetime="${foot.dataset.updated}">${foot.dataset.updated}</time></p>` : ""); // 公開中の画面が新しい版かを確かめるため
+      // スマホ幅では、一言説明（small・.sd-d）を出さず、アプリ名だけを2列にならべる（フッターを短くするため）
+      const head = `<nav aria-label="${SERIES}のアプリ"><p class="sd-title">${SERIES}のアプリ</p>${items}</nav>`
+        + `<div class="sd-more"><p><a class="sd-support" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ ${SERIES}を応援する</a></p>`
+        + `<p class="sd-study">同じ作者のアプリ・サイト：${STUDY_LINKS.map(a => `<a class="sd-study-link" href="${a.url}"><b>${a.name}</b><span class="sd-d">（${a.desc}）</span></a>`).join("・")}・`
+        + `<a class="sd-portal" href="${DUGOUT_URL}"><b>DugoutTools</b><span class="sd-d">（野球のアプリ集）</span></a></p>`
+        + (/^\d{4}-\d{2}-\d{2}$/.test(foot.dataset.updated || "") ? `<p class="sd-updated">更新日 <time datetime="${foot.dataset.updated}">${foot.dataset.updated}</time></p>` : "") + `</div>`; // 更新日：公開中の画面が新しい版かを確かめるため
       foot.insertAdjacentHTML("afterbegin", head);
     }
   }

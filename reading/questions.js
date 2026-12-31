@@ -819,7 +819,8 @@ const QUESTIONS = [
     question: "Who gives Pochi food every morning?",
     choices: ["Rina's brother.", "Her father.", "Her friend."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [0, 1],
+    multiSentence: true,
     keywords: [{ word: "dog", meaning: "犬" }, { word: "morning", meaning: "朝" }]
   },
   {

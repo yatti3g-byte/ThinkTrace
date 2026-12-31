@@ -74,7 +74,7 @@ ThinkTrace　ThreeStep　GrammarScout　ClueBridge　GroupBundle　WordSphere　
 1. StudyDeskのアプリ（上の3の表のとおり、グループの見出しの下に9つ）。パソコン幅は2列で一言説明つき、スマホ幅（600px 以下）は2列でアプリ名だけ（一言説明と「いまここ」は出さず、今のアプリは色で示す）
 2. 線で区切って、その下に小さく：
    - ☕ StudyDeskを応援する（https://buymeacoffee.com/formnote）
-   - 同じ作者のアプリ・サイト：LinkChain・GeoDrill・DugoutTools を1行にまとめる。パソコン幅では、名前のあとに一言説明（LinkChain（中学の社会・理科・国語・英語をつながりで覚える一問一答）・GeoDrill（地図で覚える中学の世界地理）・DugoutTools（野球のアプリ集））を付ける。一言説明は台帳（yatti3g-byte.github.io の `apps.json`）と同じにする。StudyDeskのアプリではないので、アプリの一覧には入れない。同じタブで開く（DugoutTools は https://yatti3g-byte.github.io/DugoutTools/ の専用ページ）
+   - 同じ作者のアプリ・サイト：見出しの下に、LinkChain・GeoDrill・DugoutTools を1つずつ行を分けてならべる（1行につなげると、変な所で改行されて読みにくいため）。パソコン幅では、名前のあとに一言説明（LinkChain（中学の社会・理科・国語・英語をつながりで覚える一問一答）・GeoDrill（地図で覚える中学の世界地理）・DugoutTools（野球のアプリ集））を付ける。一言説明は台帳（yatti3g-byte.github.io の `apps.json`）と同じにする。StudyDeskのアプリではないので、アプリの一覧には入れない。同じタブで開く（DugoutTools は https://yatti3g-byte.github.io/DugoutTools/ の専用ページ）
    - 更新日
 3. 「英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。」（英文があるアプリは「英文はすべて学習用に作成したものです。」も）
 

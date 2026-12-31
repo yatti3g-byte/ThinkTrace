@@ -79,6 +79,9 @@
   .sd-foot .sd-title{font-size:13px;font-weight:800;color:var(--ink,#172033);margin:0 auto 2px}
   .sd-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:640px;margin:4px auto 10px;padding:0;list-style:none}
   .sd-foot .sd-group{max-width:640px;margin:10px auto 0;font-size:12px;font-weight:700;color:var(--muted,#68758a)}
+  .sd-foot .sd-study-head{margin-bottom:2px}
+  .sd-foot .sd-study{margin:0 0 8px;padding:0 0 0 1em;list-style:disc}
+  .sd-foot .sd-study li{margin:0 0 2px}
   .sd-foot .sd-more{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e4e9f1)}
   .sd-foot .sd-legal,.sd-foot .sd-updated,.sd-foot .sd-legal~p{font-size:11px;margin-bottom:2px}
   .sd-apps a,.sd-apps span{display:flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;height:100%;padding:8px 12px;border-radius:14px;border:1px solid var(--line,#e4e9f1);background:#fff;text-decoration:none;color:var(--ink,#172033)}
@@ -131,8 +134,9 @@
       // スマホ幅では、一言説明（small・.sd-d）を出さず、アプリ名だけを2列にならべる（フッターを短くするため）
       const head = `<nav aria-label="${SERIES}のアプリ"><p class="sd-title">${SERIES}のアプリ</p>${items}</nav>`
         + `<div class="sd-more"><p><a class="sd-support" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ ${SERIES}を応援する</a></p>`
-        + `<p class="sd-study">同じ作者のアプリ・サイト：${STUDY_LINKS.map(a => `<a class="sd-study-link" href="${a.url}"><b>${a.name}</b><span class="sd-d">（${a.desc}）</span></a>`).join("・")}・`
-        + `<a class="sd-portal" href="${DUGOUT_URL}"><b>DugoutTools</b><span class="sd-d">（野球のアプリ集）</span></a></p>`
+        + `<p class="sd-study-head">同じ作者のアプリ・サイト</p><ul class="sd-study">`
+        + STUDY_LINKS.map(a => `<li><a class="sd-study-link" href="${a.url}"><b>${a.name}</b><span class="sd-d">（${a.desc}）</span></a></li>`).join("")
+        + `<li><a class="sd-portal" href="${DUGOUT_URL}"><b>DugoutTools</b><span class="sd-d">（野球のアプリ集）</span></a></li></ul>`
         + (/^\d{4}-\d{2}-\d{2}$/.test(foot.dataset.updated || "") ? `<p class="sd-updated">更新日 <time datetime="${foot.dataset.updated}">${foot.dataset.updated}</time></p>` : "") + `</div>`; // 更新日：公開中の画面が新しい版かを確かめるため
       foot.insertAdjacentHTML("afterbegin", head);
     }

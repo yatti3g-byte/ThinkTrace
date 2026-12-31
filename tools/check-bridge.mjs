@@ -12,7 +12,8 @@ const load = (file, name) => { const c = {}; vm.runInNewContext(fs.readFileSync(
 const words = new Map(load("shared/words.js", "WORDS").map(w => [w.word, w]));
 const questions = load("bridge/questions.js", "BRIDGE_QUESTIONS");
 const RANK = { 5: 0, 4: 1, 3: 2 }, MODES = { phrase: "p", semantic: "s" };
-const PER_POOL = 20, TOTAL = 120; // 各級・各モードの問題数と合計。問題を増やすときは、ページ・README・CLAUDE.md の数も合わせる
+// 各級・各モードの問題数と合計。問題を増やすときは、ページ・README・CLAUDE.md の数も合わせる（Brief #124 で各級40問にふやしている）
+const PER_POOL_BY = { 5: 40, 4: 20, 3: 20 }, TOTAL = 160;
 let errors = 0;
 const err = (id, msg) => { console.error(`✗ ${id}：${msg}`); errors++; };
 const ids = new Set(), pools = {}, counts = {};
@@ -42,8 +43,8 @@ for (const [id, grade, mode, left, right, answer, wrong, note] of questions) {
 }
 for (const g of ["5", "4", "3"]) for (const m of Object.keys(MODES)) {
   const n = counts[`${g}級・${m}`] || 0;
-  if (n !== PER_POOL) err(`${g}級・${m}`, `${n}問あります（${PER_POOL}問にしてください）`);
+  if (n !== PER_POOL_BY[g]) err(`${g}級・${m}`, `${n}問あります（${PER_POOL_BY[g]}問にしてください）`);
 }
 if (questions.length !== TOTAL) err("合計", `${questions.length}問あります（${TOTAL}問にしてください）`);
 if (errors) process.exit(1);
-console.log(`ClueBridge ${questions.length}問（各級・連語${PER_POOL}問・意味連想${PER_POOL}問）：エラーはありません ✓`);
+console.log(`ClueBridge ${questions.length}問（${["5", "4", "3"].map(g => `${g}級：連語${PER_POOL_BY[g]}問・意味連想${PER_POOL_BY[g]}問`).join("、")}）：エラーはありません ✓`);

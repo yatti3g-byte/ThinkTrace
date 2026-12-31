@@ -8,13 +8,13 @@
 |---|---|---|
 | ThinkTrace | https://yatti3g-byte.github.io/ThinkTrace/ | どこに注目すれば解けるかを練習する問題 |
 | ThreeStep | https://yatti3g-byte.github.io/ThinkTrace/reading/ | 1回3文ずつ、英文を読む練習 |
-| WordSphere | https://yatti3g-byte.github.io/ThinkTrace/sphere/ | A〜Zの26文字で英単語をつづるクイズ |
-| WordNexus | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字でいちばん長い英単語を作るパズル |
-| GroupBundle | https://yatti3g-byte.github.io/ThinkTrace/bundle/ | 16個の英単語を4つのなかまに分けるパズル |
-| SquareKnot | https://yatti3g-byte.github.io/ThinkTrace/knot/ | 12文字をしりとりで使い切る英単語パズル |
-| ClueBridge | https://yatti3g-byte.github.io/ThinkTrace/bridge/ | 2つのヒントの両方とつながる英単語を選ぶパズル |
-| LetterTrail | https://yatti3g-byte.github.io/ThinkTrace/trail/ | 1文字ずつ変えて、英単語をつないでいくパズル |
 | GrammarScout | https://yatti3g-byte.github.io/ThinkTrace/scout/ | 英文の中のまちがいを1つ見つけて、正しく直すパズル |
+| ClueBridge | https://yatti3g-byte.github.io/ThinkTrace/bridge/ | 2つのヒントの両方とつながる英単語を選ぶパズル |
+| GroupBundle | https://yatti3g-byte.github.io/ThinkTrace/bundle/ | 16個の英単語を4つのなかまに分けるパズル |
+| WordSphere | https://yatti3g-byte.github.io/ThinkTrace/sphere/ | A〜Zの26文字で英単語をつづるクイズ |
+| LetterTrail | https://yatti3g-byte.github.io/ThinkTrace/trail/ | 1文字ずつ変えて、英単語をつないでいくパズル |
+| SquareKnot | https://yatti3g-byte.github.io/ThinkTrace/knot/ | 12文字をしりとりで使い切る英単語パズル |
+| WordNexus | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字でいちばん長い英単語を作るパズル |
 
 **StudyDesk** はシリーズ名、**ThinkTrace** はその中の1つのアプリの名前です。リポジトリ名と公開アドレスの `ThinkTrace` は、最初のアプリの名前が残っているものです（学習の記録はアドレスごとに保存されるので、アドレスは変えません）。名前・ロゴ・表記のルールは `docs/BRAND.md` にあります。
 

@@ -18,6 +18,7 @@
 - **品質確認**：PR前に11個のNodeチェックを実行する。画面または `shared/` を変えた場合は `node tools/browser-check.mjs` も実行し、390px幅で実際の表示を確認する。実行できなかった確認は明記する。
 
 ## 終わったこと
+- 2026-12-31：GrammarScout の5級に20問を足し、5級40問・全80問に（Brief #118 の1つ目）。どの文法も4問以上になった（be動詞6・三人称単数6・疑問文・否定文7・単数・複数5・代名詞6・一般動詞5・語順5）。20問とも ThinkTrace 5級の穴うめ問題・ならべかえ問題から作り、ThinkTrace の空らんと同じ所をまちがいにした（まちがいは ThinkTrace の誤答の選択肢、直し方は正解の選択肢）。
 - 2026-12-29：検索結果に出る説明を整えた。9ページの description に「中学生」「無料」「登録不要・スマホ対応」と、そのアプリでできることをそろえて入れた。WordSphere・WordNexus・GroupBundle・SquareKnot の title は、遊び方の説明より先に「英単語のスペル練習ゲーム」「英単語のなかま分けパズル」など、探されそうな言葉が来る形にした。og:description・アプリ名・保存データは変えていない。
 - 2026-12-29：ThreeStep の5級で、正解が本文の言葉そのままだった20問のうち8問の正解を、5級の文法の範囲で言いかえにした（例：Every day. → Seven days a week.、Because it is quiet. → Because it is not noisy.）。誤答・id・本文・質問は変えていない。「正解が本文の言葉そのまま」は23問→15問。
 - 2026-12-29：ThreeStep の5級の文法の範囲を決めた。「〜すること」は want to・like to・like 〜ing・love 〜ing の決まった言い方だけにし、enjoy 〜ing・stop 〜ing・hope to・need to などは4級から。`check-questions` の級の文法の検査に足し、公開ずみで本文を変えられない g5-25（I enjoy connecting different countries.）は `LEVEL_EXCEPTIONS` に例外として残した。

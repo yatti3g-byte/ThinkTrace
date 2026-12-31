@@ -82,7 +82,7 @@ function spread(list) {
   }
   return out;
 }
-// その級の20問がひと通り出るまで、同じ問題は出さない（ページを開き直しても続きから）
+// その級の問題がひと通り出るまで、同じ問題は出さない（ページを開き直しても続きから）
 function pickNew() {
   const s = readStats(), list = pool(grade);
   let seen = s.seen[grade].filter(id => BY_ID.has(id)), picked = Rand.shuffle(list.filter(q => !seen.includes(q.id))).slice(0, SIZE);

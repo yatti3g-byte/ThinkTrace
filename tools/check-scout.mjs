@@ -12,12 +12,14 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const c = {};
 vm.runInNewContext(["shared/words.js", "scout/questions.js"].map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n") + "\n;this.V = { WORDS, SCOUT_TAGS, SCOUT_QUESTIONS, scoutRules };", c);
 const { WORDS, SCOUT_TAGS, SCOUT_QUESTIONS, scoutRules: R } = c.V;
-const PER_GRADE = 20, TOTAL = 60; // 問題を増やすときは、ページ・README・CLAUDE.md の数も合わせる
+// 級ごとの問題数と、文法ごとのいちばん少ない問題数。問題を増やすときは、ページ・README・CLAUDE.md・AGENTS.md の数も合わせる
+// （Brief #118：各級40問・どの文法も4問以上にする。5級 → 4級 → 3級の順に PR を分けてふやしている）
+const PER_GRADE_BY = { "5": 40, "4": 20, "3": 20 }, MIN_PER_TAG_BY = { "5": 4, "4": 1, "3": 1 }, TOTAL = 80;
 let errors = 0;
 const err = (id, msg) => { console.error(`✗ ${id}：${msg}`); errors++; };
 const words = new Set(WORDS.map(w => w.word.toLowerCase()));
 
-const ids = new Set(), texts = new Set(), counts = {}, tags = {};
+const ids = new Set(), texts = new Set(), counts = {}, tags = {}, tagCounts = {};
 for (const row of SCOUT_QUESTIONS) {
   const [id, grade, tag, text, ja, fixes, hint, point, also = []] = row;
   if (ids.has(id)) err(id, "id が重なっています");
@@ -27,6 +29,7 @@ for (const row of SCOUT_QUESTIONS) {
   counts[grade] = (counts[grade] || 0) + 1;
   if (!SCOUT_TAGS[grade].includes(tag)) err(id, `${grade}級の文法「${tag}」は SCOUT_TAGS にありません`);
   (tags[grade] ||= new Set()).add(tag);
+  (tagCounts[grade] ||= {})[tag] = (tagCounts[grade][tag] || 0) + 1;
   if (!/^[^[\]]*\[[^[\]]+\][^[\]]*$/.test(text)) { err(id, "まちがいを [ ] で1か所だけかこんでください"); continue; }
   if (!/^[A-Z[][^ぁ-んァ-ヶ一-龥]*[.?!]$/.test(text) || / {2}/.test(text)) err(id, "英文の書き方を見直してください（大文字で始め、. ? ! で終わる。空白は1つ）");
   if (!Array.isArray(fixes) || !fixes.length || !fixes[0]) { err(id, "直し方がありません"); continue; }
@@ -64,8 +67,8 @@ for (const row of SCOUT_QUESTIONS) {
   }
 }
 for (const g of ["5", "4", "3"]) {
-  if (counts[g] !== PER_GRADE) err(`${g}級`, `${counts[g] || 0}問あります（${PER_GRADE}問にしてください）`);
-  for (const t of SCOUT_TAGS[g]) if (!tags[g]?.has(t)) err(`${g}級`, `文法「${t}」の問題がありません`);
+  if (counts[g] !== PER_GRADE_BY[g]) err(`${g}級`, `${counts[g] || 0}問あります（${PER_GRADE_BY[g]}問にしてください）`);
+  for (const t of SCOUT_TAGS[g]) if ((tagCounts[g]?.[t] || 0) < MIN_PER_TAG_BY[g]) err(`${g}級`, `文法「${t}」の問題が${tagCounts[g]?.[t] || 0}問です（${MIN_PER_TAG_BY[g]}問以上にしてください）`);
 }
 if (SCOUT_QUESTIONS.length !== TOTAL) err("合計", `${SCOUT_QUESTIONS.length}問あります（${TOTAL}問にしてください）`);
 // 判定の決まり
@@ -73,4 +76,4 @@ for (const [a, b, same] of [["don't", "do not", true], ["don’t", "DO NOT", tru
   if ((R.plain(a) === R.plain(b)) !== same) err("判定", `「${a}」と「${b}」のくらべ方がちがいます`);
 
 if (errors) process.exit(1);
-console.log(`GrammarScout ${SCOUT_QUESTIONS.length}問（各級${PER_GRADE}問）：エラーはありません ✓（英語が自然か・ほかの直し方がないかは、人の目で確かめてください）`);
+console.log(`GrammarScout ${SCOUT_QUESTIONS.length}問（5級${PER_GRADE_BY["5"]}問・4級${PER_GRADE_BY["4"]}問・3級${PER_GRADE_BY["3"]}問）：エラーはありません ✓（英語が自然か・ほかの直し方がないかは、人の目で確かめてください）`);

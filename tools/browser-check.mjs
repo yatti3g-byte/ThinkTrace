@@ -1080,10 +1080,11 @@ const PLAY = {
     const weakCount = await page.evaluate(() => Math.min(5, SCOUT_QUESTIONS.filter(r => r[1] === "5" && r[2] === "代名詞").length));
     ok((await cur()).tag === "代名詞" && (await text("progress")).endsWith(`/ ${weakCount}問`), "GrammarScout：苦手な文法の問題だけを練習できる");
     await page.click("#quitBtn");
-    // 3級：20問がひと通り出るまで、同じ問題は出ない（とちゅうで開き直しても続きから）。全問がスマホ幅に収まり、画面の操作だけで正解できる
+    // 3級：その級の問題がひと通り出るまで、同じ問題は出ない（とちゅうで開き直しても続きから）。全問がスマホ幅に収まり、画面の操作だけで正解できる
     await page.click('#gradeOpts [data-grade="3"]');
+    const n3 = await page.evaluate(() => SCOUT_QUESTIONS.filter(r => r[1] === "3").length), sets = n3 / 5 + 1;
     const all = []; let fits = true, right = 0;
-    for (let set = 0; set < 5; set++) {
+    for (let set = 0; set < sets; set++) {
       if (set === 2) { await page.reload(); await page.waitForTimeout(250); }
       await page.click("#newBtn");
       for (let i = 0; i < 5; i++) {
@@ -1094,8 +1095,8 @@ const PLAY = {
       }
       await page.click("#backBtn");
     }
-    ok(new Set(all.slice(0, 20)).size === 20 && !all.slice(20).some(id => all.slice(15, 20).includes(id)), `GrammarScout：3級の20問がひと通り出るまで、同じ問題を出さない（いま ${new Set(all.slice(0, 20)).size}問）`);
-    ok(right === 25 && fits, `GrammarScout：3級の全問が、語を選んで直す操作だけで正解でき、横にはみ出さない（${right}/25）`);
+    ok(new Set(all.slice(0, n3)).size === n3 && !all.slice(n3).some(id => all.slice(n3 - 5, n3).includes(id)), `GrammarScout：3級の${n3}問がひと通り出るまで、同じ問題を出さない（いま ${new Set(all.slice(0, n3)).size}問）`);
+    ok(right === all.length && fits, `GrammarScout：3級の全問が、語を選んで直す操作だけで正解でき、横にはみ出さない（${right}/${all.length}）`);
     // 押しやすい大きさ・文字の大きさ・始めてすぐに英文と入力らんが見えること（390×664 は iPhone の Safari で見える範囲のめやす）
     await page.click("#newBtn"); await pick(0);
     const size = await page.evaluate(() => ({ small: [...document.querySelectorAll("#play button")].filter(b => b.offsetParent && b.getBoundingClientRect().height < 44).map(b => b.textContent), font: parseFloat(getComputedStyle(document.getElementById("fixInput")).fontSize), bottom: document.getElementById("checkBtn").getBoundingClientRect().bottom + scrollY }));

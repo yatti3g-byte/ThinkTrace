@@ -88,7 +88,7 @@ const SCOUT_QUESTIONS = [
   ["s4-33", "4", "動名詞", "Ken finished [to do] his homework at nine.", "ケンは9時に宿題を終えました。", ["doing"], "finish のあとに動詞を続けるとき、どんな形にしますか？", "finish（終える）のあとは、to＋動詞ではなく ing 形を続けます。finished doing にします。"],
   ["s4-34", "4", "動名詞", "Thank you for [come] to my concert tonight!", "今夜はコンサートに来てくれてありがとう。", ["coming"], "for のような前置詞のあとに動詞を置くとき、どんな形にしますか？", "前置詞 for のあとに動詞を置くときは ing 形にします。come は e をとって coming にします。"],
   ["s4-35", "4", "助動詞", "Tomorrow is Sunday, so you don't [must] get up early.", "明日は日曜日なので、早く起きなくてもいいですよ。", ["have to", "need to"], "「〜しなくてもよい」を表す形を思い出そう。", "「〜しなくてもよい」は don't have to で表します。must は don't のあとには使いません。"],
-  ["s4-36", "4", "助動詞", "You [must to] exercise every morning to stay healthy.", "健康でいるために、毎朝運動しなければなりません。", ["must", "have to"], "must のあとの動詞は、どんな形ですか？", "must のあとは、to をつけずに動詞の原形を続けます。must to exercise ではなく must exercise です。"],
+  ["s4-36", "4", "助動詞", "You [must to] exercise every morning to stay healthy.", "健康でいるために、毎朝運動しなければなりません。", ["must", "have to", "need to"], "must のあとの動詞は、どんな形ですか？", "must のあとは、to をつけずに動詞の原形を続けます。must to exercise ではなく must exercise です。"],
   ["s4-37", "4", "前置詞", "I am interested [at] space.", "私は宇宙に興味があります。", ["in"], "「〜に興味がある」は、決まった言い方です。", "「〜に興味がある」は be interested in 〜 で表します。前置詞は at ではなく in です。"],
   ["s4-38", "4", "前置詞", "My brother takes care [for] our dog.", "兄は私たちの犬の世話をしています。", ["of"], "「〜の世話をする」は、決まった言い方です。", "「〜の世話をする」は take care of 〜 で表します。前置詞は for ではなく of です。", ["My brother looks after our dog."]],
   ["s4-39", "4", "接続詞", "I'll stay home [but] it rains tomorrow.", "明日雨が降ったら、私は家にいます。", ["if"], "「〜したら」と、条件を表す語を考えよう。", "「明日雨が降ったら」は条件なので、but（しかし）ではなく if（もし〜なら）を使います。"],

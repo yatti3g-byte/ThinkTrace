@@ -6,13 +6,13 @@
 |---|---|---|---|
 | ThinkTrace | `index.html` | https://yatti3g-byte.github.io/ThinkTrace/ | 文法・単語・読解の問題で「どこに注目すれば解けるか」を練習 |
 | ThreeStep | `reading/` | https://yatti3g-byte.github.io/ThinkTrace/reading/ | 1回3文のリーディング練習 |
-| WordSphere | `sphere/` | https://yatti3g-byte.github.io/ThinkTrace/sphere/ | A〜Z の円環スペリングクイズ |
-| WordNexus | `nexus/` | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字で最長の単語を作るパズル |
-| GroupBundle | `bundle/` | https://yatti3g-byte.github.io/ThinkTrace/bundle/ | 16個の英単語を4つのなかまに分けるパズル |
-| SquareKnot | `knot/` | https://yatti3g-byte.github.io/ThinkTrace/knot/ | 12文字をしりとりで使い切る英単語パズル |
-| ClueBridge | `bridge/` | https://yatti3g-byte.github.io/ThinkTrace/bridge/ | 2つのヒントの両方とつながる英単語を選ぶパズル |
-| LetterTrail | `trail/` | https://yatti3g-byte.github.io/ThinkTrace/trail/ | 1文字ずつ変えて、英単語をつないでいくパズル |
 | GrammarScout | `scout/` | https://yatti3g-byte.github.io/ThinkTrace/scout/ | 英文の中のまちがいを1つ見つけて、正しく直すパズル |
+| ClueBridge | `bridge/` | https://yatti3g-byte.github.io/ThinkTrace/bridge/ | 2つのヒントの両方とつながる英単語を選ぶパズル |
+| GroupBundle | `bundle/` | https://yatti3g-byte.github.io/ThinkTrace/bundle/ | 16個の英単語を4つのなかまに分けるパズル |
+| WordSphere | `sphere/` | https://yatti3g-byte.github.io/ThinkTrace/sphere/ | A〜Z の円環スペリングクイズ |
+| LetterTrail | `trail/` | https://yatti3g-byte.github.io/ThinkTrace/trail/ | 1文字ずつ変えて、英単語をつないでいくパズル |
+| SquareKnot | `knot/` | https://yatti3g-byte.github.io/ThinkTrace/knot/ | 12文字をしりとりで使い切る英単語パズル |
+| WordNexus | `nexus/` | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字で最長の単語を作るパズル |
 
 共通の部品は `shared/` にあります（共通の見た目 `base.css`、保存と読み込み `store.js`、短いお知らせとダイアログ `ui.js`、乱数とシャッフル `rand.js`、単語リスト `words.js`、連続記録・シールド `study.js` とその画面 `study-ui.js`、単語カード `word-cards.js`、ロゴ・アプリ名・フッターのアプリ一覧 `series-nav.js`、外部AI相談 `ai-consult.js`、SNS投稿用の結果コピー `result-share.js`、結果画面のキャラクター `mascot.js`（画像は `shared/mascot/`）、英語の読み上げ `speech.js`、効果音 `sfx.js`）。9つのアプリはどれも、ヘッダーにアプリのロゴと名前（`<div id="seriesBrand">`）と🔥連続記録・🛡️シールドのボタン、フッター（`<footer id="seriesFoot">`）にアプリの一覧を置く。ほかのアプリへのリンクはフッターの中だけに置き、ページの本文には足さない。フッターには、StudyDesk の9アプリの一覧のほかに、「同じ作者の学習アプリ・サイト」の案内の行（LinkChain・GeoDrill・DugoutTools。`docs/BRAND.md` の6）を置いてよい。ただし、次の2つだけは例外として認める：①ThreeStep の結果画面と英文カードから ThinkTrace の考え方の練習へ進むリンク、②ThinkTrace の学習ホームの「今日のおすすめ」から、すすめたアプリへ進むリンク（行き先は `SeriesNav.apps` から作る）。フッターのリンクも、この例外のリンクも JavaScript で生成し、HTML に他アプリへの href を直接書かない。GitHub Actions のリンクチェックは残す。詳しい仕組みは README.md を見てください。いまの進み具合と次の作業は `docs/ROADMAP.md` にあります。
 
@@ -102,8 +102,8 @@
 - **単語カード**（`shared/word-cards.js`）：WordSphere・WordNexus・GroupBundle・SquareKnot・ClueBridge・LetterTrail は、単語に答えたら `WordCards.record({ word, result, app })` を呼ぶ（`result` は `"ok"`：正解・`"miss"`：まちがえた／答えられなかった・`"seen"`：見ただけ）。★は正解した日の数（別の日にもう一度正解すると増える。最大3）、最後が `miss` の単語は「要復習」。カード一覧（「すべて」と級ごと）は★1つ以上、要復習一覧は★0も含む。ヘッダーの 📖 ボタン（`WordCards.mount({ button })`）で、どのアプリからも同じカードが見られる。要復習タブでは日本語の意味から英単語を入力する復習クイズができる。ほかのアプリの出題連携には `WordCards.reviewWords({ grade, limit })` を使い、各アプリの問題ルールに合う単語だけを出す。
 - **外部AI相談**（`shared/ai-consult.js`）：相談文には現在の学習内容と、保存済みの学習記録のまとめ（3000文字まで）を含める。保存データをそのまま入れない。共通の連続記録・2週間の学習日・各アプリの学習状況・単語カードを日本語で要約し、旧形式のキーと `thinkTraceBeforeRestore` は含めない。保存キーは変えない。ThinkTrace の `thinkTraceV4.qs` には考え方・級の `s` / `g` を追加し、古い回答記録には ThinkTrace 起動時に補う（問題カードの★の日付 `okDays` も同じ記録にある。既存の `n` / `ok` / `day` は残す）。保存済みデータは `Store.read` で読み取る。共有前の画面では、共有後に共有先で内容を確認してから送れることを説明する。 キャラクター設定（関係性・性格・話し方・呼び名）も相談文に反映し、会話の雰囲気だけを変える。 共通プロンプトでは先生・同級生などの役割を固定せず、相手の関係性はキャラクター設定に任せる。
 - **新しいアプリを足すとき**：次をすべて更新する。
-  - `shared/study.js` の `APPS` と `shared/series-nav.js` の `APPS`（`shared/` を変えるので、全ページの版の番号も上げる）
-  - `docs/BRAND.md` の一言説明の表（一覧の順番）。アプリ名は `docs/BRAND.md` の形にする
+  - `shared/study.js` の `APPS` と `shared/series-nav.js` の `APPS`（`shared/` を変えるので、全ページの版の番号も上げる）。`series-nav.js` には `group`（「英語：〜」のようなグループ名）を書き、同じグループのアプリのところに入れる（フッターの一覧はこの順にグループごとに出る）
+  - `docs/BRAND.md` のグループと一言説明の表（一覧の順番）。アプリ名は `docs/BRAND.md` の形にする
   - ロゴのカードの割り当て：4枚は4つのアプリで使い切っている。5つ目以降は `tile` を書かず、StudyDesk のロゴ（4枚とも濃い青）を使い、アプリ名で区別する（`docs/BRAND.md` の「ロゴ」）
   - ページ：ヘッダーに `<div id="seriesBrand"></div>`、最後に `<footer class="sd-foot" id="seriesFoot">`（商標の文はページに直接書く）、`shared/` の読み込みに版の番号、ファビコンはそのアプリのロゴ。ほかのアプリへのリンクはページに書かない
   - `.github/workflows/check-questions.yml` のページ一覧（`PAGES`。版の番号・seriesBrand・seriesFoot・商標の文・ファビコン・リンクの重複のチェック）と `paths`（main への push のとき）

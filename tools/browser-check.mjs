@@ -55,6 +55,9 @@ const APPS = [
   { id: "lettertrail", name: "LetterTrail", path: "trail/" },
   { id: "grammarscout", name: "GrammarScout", path: "scout/" },
 ];
+// フッターの一覧の順番とグループの見出し（docs/BRAND.md の3。Brief #129）
+const FOOT_ORDER = "ThinkTrace ThreeStep GrammarScout ClueBridge GroupBundle WordSphere LetterTrail SquareKnot WordNexus";
+const FOOT_GROUPS = "英語：読む・文法 / 英語：単語の意味とつながり / 英語：つづりのパズル";
 const VIEWS = [{ name: "スマホ", width: 390, height: 844, isMobile: true, hasTouch: true }, { name: "パソコン", width: 1280, height: 800 }];
 
 // 読み上げは、テストでは音を出さずに記録だけする
@@ -145,6 +148,8 @@ async function checkLayout(app, page, view) {
       streak: visible(document.getElementById("streakBtn")),
       apps: items.length,
       links: foot ? foot.querySelectorAll(".sd-apps a[href]").length : 0,
+      order: items.map(li => li.querySelector("b").firstChild.textContent).join(" "),
+      groups: foot ? [...foot.querySelectorAll(".sd-group")].map(g => g.textContent).join(" / ") : "",
       current: curItem ? curItem.textContent : "",
       footVisible: visible(foot),
       legal: !!foot && foot.textContent.includes("日本英語検定協会の登録商標です"),
@@ -308,6 +313,7 @@ async function checkLayout(app, page, view) {
   ok(r.footVisible, "フッターが見える");
   ok(r.apps === APPS.length && r.links === APPS.length - 1, `フッターのアプリ一覧が${APPS.length}つ（リンクは今のアプリ以外の${APPS.length - 1}つ）（いま: ${r.apps}・${r.links}）`);
   ok(r.current.includes(app.name) && r.current.includes("いまここ"), "フッターで今のアプリに「いまここ」");
+  ok(r.order === FOOT_ORDER && r.groups === FOOT_GROUPS, `フッターの一覧が、グループの見出しつきで決まった順にならぶ（docs/BRAND.md の3）（いま: ${r.groups}｜${r.order}）`);
   ok(r.legal, "フッターに商標の文がある");
   ok(r.support, "フッターに応援リンクがある");
   ok(r.study === "https://yatti3g-byte.github.io/LinkChain/ https://yatti3g-byte.github.io/GeoDrill/", "フッターに LinkChain・GeoDrill へのリンクがある（アプリの一覧の外・同じタブで開く）");

@@ -25,18 +25,20 @@
     { name: "LinkChain", desc: "中学の社会・理科・国語・英語をつながりで覚える一問一答", url: SITE_URL + "LinkChain/" },
     { name: "GeoDrill", desc: "地図で覚える中学の世界地理", url: SITE_URL + "GeoDrill/" },
   ];
+  // group：フッターの一覧の見出し（「教科：学ぶこと」）。一覧はこの配列の順にならべ、同じ group が続くところを1つのまとまりにする。
+  // 順番は、グループの中で基本から・短い時間でできるものから（docs/BRAND.md の3。Brief #129）。漢字のアプリは「漢字：〜」のグループであとから足す
   // tile：ロゴの4枚のうち、どれを濃い青にするか（0 左上・1 右上・2 左下・3 右下）。
   // 5つ目以降のアプリは tile を書かない（StudyDesk のロゴ＝4枚とも濃い青になり、アプリ名で区別する。docs/BRAND.md）
   const APPS = [
-    { id: "thinktrace", name: "ThinkTrace", desc: "どこに注目すれば解けるかを練習する問題", path: "", tile: 0 },
-    { id: "threestep", name: "ThreeStep", desc: "1回3文ずつ、英文を読む練習", path: "reading/", tile: 1 },
-    { id: "wordsphere", name: "WordSphere", desc: "A〜Zの26文字で英単語をつづるクイズ", path: "sphere/", tile: 2 },
-    { id: "wordnexus", name: "WordNexus", desc: "9枚の文字でいちばん長い英単語を作るパズル", path: "nexus/", tile: 3 },
-    { id: "groupbundle", name: "GroupBundle", desc: "16個の英単語を4つのなかまに分けるパズル", path: "bundle/" }, // 5つ目からは tile なし（StudyDesk のロゴ）
-    { id: "squareknot", name: "SquareKnot", desc: "12文字をしりとりで使い切る英単語パズル", path: "knot/" },
-    { id: "cluebridge", name: "ClueBridge", desc: "2つのヒントの両方とつながる英単語を選ぶパズル", path: "bridge/" },
-    { id: "lettertrail", name: "LetterTrail", desc: "1文字ずつ変えて、英単語をつないでいくパズル", path: "trail/" },
-    { id: "grammarscout", name: "GrammarScout", desc: "英文の中のまちがいを1つ見つけて、正しく直すパズル", path: "scout/" },
+    { id: "thinktrace", name: "ThinkTrace", desc: "どこに注目すれば解けるかを練習する問題", path: "", tile: 0, group: "英語：読む・文法" },
+    { id: "threestep", name: "ThreeStep", desc: "1回3文ずつ、英文を読む練習", path: "reading/", tile: 1, group: "英語：読む・文法" },
+    { id: "grammarscout", name: "GrammarScout", desc: "英文の中のまちがいを1つ見つけて、正しく直すパズル", path: "scout/", group: "英語：読む・文法" },
+    { id: "cluebridge", name: "ClueBridge", desc: "2つのヒントの両方とつながる英単語を選ぶパズル", path: "bridge/", group: "英語：単語の意味とつながり" },
+    { id: "groupbundle", name: "GroupBundle", desc: "16個の英単語を4つのなかまに分けるパズル", path: "bundle/", group: "英語：単語の意味とつながり" },
+    { id: "wordsphere", name: "WordSphere", desc: "A〜Zの26文字で英単語をつづるクイズ", path: "sphere/", tile: 2, group: "英語：つづりのパズル" },
+    { id: "lettertrail", name: "LetterTrail", desc: "1文字ずつ変えて、英単語をつないでいくパズル", path: "trail/", group: "英語：つづりのパズル" },
+    { id: "squareknot", name: "SquareKnot", desc: "12文字をしりとりで使い切る英単語パズル", path: "knot/", group: "英語：つづりのパズル" },
+    { id: "wordnexus", name: "WordNexus", desc: "9枚の文字でいちばん長い英単語を作るパズル", path: "nexus/", tile: 3, group: "英語：つづりのパズル" },
   ];
   const BLUE = "#315fce", LIGHT = "#cdd9f6", NAVY = "#101a2c";
 
@@ -60,7 +62,8 @@
   .sd-foot p{margin:0 0 6px}
   .sd-foot .sd-me{font-size:13px;color:var(--ink,#172033)}
   .sd-foot .sd-me b{color:var(--navy,#101a2c)}
-  .sd-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:640px;margin:10px auto 14px;padding:0;list-style:none;text-align:left}
+  .sd-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:640px;margin:6px auto 14px;padding:0;list-style:none;text-align:left}
+  .sd-foot .sd-group{max-width:640px;margin:14px auto 0;text-align:left;font-size:12px;font-weight:800;color:var(--navy,#101a2c)}
   .sd-apps a,.sd-apps span{display:flex;align-items:center;gap:10px;min-height:52px;box-sizing:border-box;height:100%;padding:8px 12px;border-radius:14px;border:1px solid var(--line,#e4e9f1);background:#fff;text-decoration:none;color:var(--ink,#172033)}
   .sd-apps a:hover{border-color:#9db4ef}
   .sd-apps b{display:block;font-size:13px;font-weight:800;line-height:1.3}
@@ -99,12 +102,16 @@
     }
     const foot = document.getElementById("seriesFoot");
     if (foot && !foot.querySelector(".sd-apps")) {
-      const items = APPS.map(a => {
+      const item = a => {
         const inner = `${logo(a.tile, 30)}<div><b>${a.name}${a.id === current ? "<em>いまここ</em>" : ""}</b><small>${a.desc}</small></div>`;
         return a.id === current ? `<li><span aria-current="page">${inner}</span></li>` : `<li><a href="${base}${a.path}">${inner}</a></li>`;
-      }).join("");
+      };
+      // グループ（group）ごとに、見出しと一覧を出す
+      const groups = [];
+      for (const a of APPS) { const last = groups[groups.length - 1]; if (last && last.name === a.group) last.apps.push(a); else groups.push({ name: a.group, apps: [a] }); }
+      const items = groups.map(g => `<p class="sd-group">${g.name}</p><ul class="sd-apps">${g.apps.map(item).join("")}</ul>`).join("");
       const head = `<p class="sd-me">${app ? `<b>${app.name}</b> · ` : ""}${SERIES}</p>`
-        + `<nav aria-label="${SERIES}のアプリ"><p>${SERIES}のアプリ</p><ul class="sd-apps">${items}</ul></nav>`
+        + `<nav aria-label="${SERIES}のアプリ"><p>${SERIES}のアプリ</p>${items}</nav>`
         + `<p><a class="sd-support" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ ${SERIES}を応援する</a></p>`
         + `<p class="sd-study">同じ作者の学習アプリ：${STUDY_LINKS.map(a => `<a class="sd-study-link" href="${a.url}"><b>${a.name}</b>（${a.desc}）</a>`).join("・")}</p>`
         + `<p><a class="sd-portal" href="${DUGOUT_URL}">同じ作者のサイト：<b>DugoutTools</b>（野球のアプリ集）</a></p>`

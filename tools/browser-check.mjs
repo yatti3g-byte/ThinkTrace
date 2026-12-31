@@ -148,13 +148,15 @@ async function checkLayout(app, page, view) {
       streak: visible(document.getElementById("streakBtn")),
       apps: items.length,
       links: foot ? foot.querySelectorAll(".sd-apps a[href]").length : 0,
+      footLeft: !!foot && getComputedStyle(foot).textAlign === "left",
+      descShown: !!foot && !!foot.querySelector(".sd-apps small") && getComputedStyle(foot.querySelector(".sd-apps small")).display !== "none",
       order: items.map(li => li.querySelector("b").firstChild.textContent).join(" "),
       groups: foot ? [...foot.querySelectorAll(".sd-group")].map(g => g.textContent).join(" / ") : "",
       current: curItem ? curItem.textContent : "",
       footVisible: visible(foot),
       legal: !!foot && foot.textContent.includes("日本英語検定協会の登録商標です"),
       support: !!(foot && foot.querySelector(".sd-support")),
-      study: foot ? [...foot.querySelectorAll(".sd-study a")].filter(a => !a.closest(".sd-apps") && !a.target).map(a => a.getAttribute("href")).join(" ") : "",
+      study: foot ? [...foot.querySelectorAll(".sd-study a.sd-study-link")].filter(a => !a.closest(".sd-apps") && !a.target).map(a => a.getAttribute("href")).join(" ") : "",
       portal: (() => { const a = foot && foot.querySelector("a.sd-portal"); return !!a && a.getAttribute("href") === "https://yatti3g-byte.github.io/DugoutTools/" && !a.closest(".sd-apps") && !a.target; })(),
       icon: !!document.querySelector('link[rel="icon"]'),
       warn: !!document.getElementById("sdWarn"),
@@ -318,6 +320,7 @@ async function checkLayout(app, page, view) {
   ok(r.support, "フッターに応援リンクがある");
   ok(r.study === "https://yatti3g-byte.github.io/LinkChain/ https://yatti3g-byte.github.io/GeoDrill/", "フッターに LinkChain・GeoDrill へのリンクがある（アプリの一覧の外・同じタブで開く）");
   ok(r.portal, "フッターに DugoutTools へのリンクがある（アプリの一覧の外・同じタブで開く）");
+  ok(r.footLeft && r.descShown === (view.width > 600), `フッターは左そろえで、アプリの一言説明はパソコン幅だけに出す（いま: ${r.footLeft}・${r.descShown}）`);
   ok(r.icon, "ファビコンがある");
   ok(!r.warn, "保存できるブラウザでは、保存できないお知らせは出ない");
   ok(r.overflow <= 0, `横にはみ出さない（${r.overflow}px はみ出し）`);

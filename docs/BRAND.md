@@ -69,16 +69,18 @@ ThinkTrace　ThreeStep　GrammarScout　ClueBridge　GroupBundle　WordSphere　
 
 ## 6. フッター（全アプリ同じ形）
 
-1. 「ThinkTrace · StudyDesk」（今のアプリ · シリーズ名）
-2. StudyDeskのアプリ（上の表の9つ。説明つき）
-3. ☕ StudyDeskを応援する（https://buymeacoffee.com/formnote）
-4. 同じ作者の学習アプリ：LinkChain（中学の社会・理科・国語・英語をつながりで覚える一問一答）・GeoDrill（地図で覚える中学の世界地理）。一言説明は台帳（yatti3g-byte.github.io の `apps.json`）と同じにする。StudyDeskのアプリではないので、アプリの一覧には入れない。同じタブで開く
-5. 同じ作者のサイト：DugoutTools（野球のアプリ集）（https://yatti3g-byte.github.io/DugoutTools/ 。DugoutTools の専用ページ。同じアドレスの中なので同じタブで開く。アプリの一覧には入れない）
-6. 「英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。」（英文があるアプリは「英文はすべて学習用に作成したものです。」も）
+短く・読みやすくするため、**左そろえ**にし、ヘッダーと同じ情報はくり返さない（今のアプリ名はヘッダーにあるので、フッターには書かない）。
 
-1〜5は `shared/series-nav.js` が出す。6はページの `<footer id="seriesFoot">` に書く（JavaScript が動かなくても出るように）。
+1. StudyDeskのアプリ（上の3の表のとおり、グループの見出しの下に9つ）。パソコン幅は2列で一言説明つき、スマホ幅（600px 以下）は2列でアプリ名だけ（一言説明と「いまここ」は出さず、今のアプリは色で示す）
+2. 線で区切って、その下に小さく：
+   - ☕ StudyDeskを応援する（https://buymeacoffee.com/formnote）
+   - 同じ作者のアプリ・サイト：見出しの下に、LinkChain・GeoDrill・DugoutTools を1つずつ行を分けてならべる（1行につなげると、変な所で改行されて読みにくいため）。パソコン幅では、名前のあとに一言説明（LinkChain（中学の社会・理科・国語・英語をつながりで覚える一問一答）・GeoDrill（地図で覚える中学の世界地理）・DugoutTools（野球のアプリ集））を付ける。一言説明は台帳（yatti3g-byte.github.io の `apps.json`）と同じにする。StudyDeskのアプリではないので、アプリの一覧には入れない。同じタブで開く（DugoutTools は https://yatti3g-byte.github.io/DugoutTools/ の専用ページ）
+   - 更新日
+3. 「英検®は公益財団法人 日本英語検定協会の登録商標です。このアプリは日本英語検定協会とは関係ありません。」（英文があるアプリは「英文はすべて学習用に作成したものです。」も）
 
-**ほかのアプリへのリンクは、このフッター（一覧と、4・5の行）だけ。** ページの中（カード・説明・よくある質問）にはリンクを書かず、アプリ名を書くだけにする。GitHub Actions がこれを確かめる。 例外は、ThreeStep から ThinkTrace の考え方の練習への案内と、ThinkTrace の学習ホームの「今日のおすすめ」の2つだけ（どちらも JavaScript で作る。`CLAUDE.md`）。
+1・2は `shared/series-nav.js` が出す。3はページの `<footer id="seriesFoot">` に書く（JavaScript が動かなくても出るように）。
+
+**ほかのアプリへのリンクは、このフッター（一覧と、同じ作者のアプリ・サイトの行）だけ。** ページの中（カード・説明・よくある質問）にはリンクを書かず、アプリ名を書くだけにする。GitHub Actions がこれを確かめる。 例外は、ThreeStep から ThinkTrace の考え方の練習への案内と、ThinkTrace の学習ホームの「今日のおすすめ」の2つだけ（どちらも JavaScript で作る。`CLAUDE.md`）。
 
 ## 7. 検索エンジン・SNS・ホーム画面向けの情報
 

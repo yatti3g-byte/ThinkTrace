@@ -171,7 +171,7 @@ const BRIDGE_QUESTIONS = [
   ["s4-19", "4", "semantic", "wife", "man", "husband", ["prince", "kitchen", "ticket"], "妻（wife）と結婚している男性（man）は夫。"],
   ["s4-20", "4", "semantic", "many", "tree", "forest", ["people", "leaf", "candy"], "たくさんの（many）木（tree）が生えている場所は森。"],
   ["s4-21", "4", "semantic", "tooth", "doctor", "dentist", ["toothbrush", "nurse", "zebra"], "歯（tooth）をみてくれる医者（doctor）は歯医者。"],
-  ["s4-22", "4", "semantic", "cook", "restaurant", "chef", ["dinner", "guest", "wolf"], "レストラン（restaurant）で料理する（cook）人はシェフ。"],
+  ["s4-22", "4", "semantic", "cook", "restaurant", "chef", ["pot", "guest", "wolf"], "レストラン（restaurant）で料理する（cook）人はシェフ。"],
   ["s4-23", "4", "semantic", "wind", "rain", "storm", ["windy", "umbrella", "sofa"], "強い風（wind）と雨（rain）がいっしょに来るのはあらし。"],
   ["s4-24", "4", "semantic", "farm", "vegetable", "farmer", ["cow", "salad", "ladder"], "農場（farm）で野菜（vegetable）を育てる人は農家の人。"],
   ["s4-25", "4", "semantic", "book", "buy", "bookstore", ["library", "market", "owl"], "本（book）を買う（buy）お店は本屋。"],

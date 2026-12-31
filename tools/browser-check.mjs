@@ -907,11 +907,12 @@ const PLAY = {
     ok((await cur()).id === skipped.id && (await page.textContent("#progress")).includes("あとで"), "ClueBridge：「あとで」の問題が、もう一度出る");
     for (let i = 0; i < 5; i++) await page.click("#skipBtn");
     ok((await page.textContent("#resSub")).includes("答えた問題はありません") && await page.evaluate(() => Store.read("clueBridgeV1", {}).played) === played, "ClueBridge：1問も答えていないセットは、遊んだ数に入れない");
-    // 意味連想・ほかの級。4セットで20問がひと回りし、横にはみ出さない
+    // 意味連想・ほかの級。問題の数÷5 セットでひと回りし、横にはみ出さない（問題の数は questions.js から読む）
     await page.click("#backBtn"); await page.click('#gradeOpts [data-grade="3"]'); await page.click('#modeOpts [data-mode="semantic"]'); await page.click("#newBtn");
+    const pool = await page.evaluate(() => BRIDGE_QUESTIONS.filter(q => q[1] === "3" && q[2] === "semantic").length), sets = pool / 5;
     const ids = new Set(); let fits = true;
-    for (let s = 0; s < 4; s++) { for (const x of (await playAll()).split("|")) ids.add(x.split(":")[0]); fits = fits && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth); if (s < 3) await page.click("#againBtn"); }
-    ok(ids.size === 20 && fits, `ClueBridge：意味連想は4セットで20問がひと回りし、横にはみ出さない（いま ${ids.size}問）`);
+    for (let s = 0; s < sets; s++) { for (const x of (await playAll()).split("|")) ids.add(x.split(":")[0]); fits = fits && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth); if (s < sets - 1) await page.click("#againBtn"); }
+    ok(pool >= 20 && ids.size === pool && fits, `ClueBridge：意味連想は${sets}セットで${pool}問がひと回りし、横にはみ出さない（いま ${ids.size}問）`);
     // キーボード：1〜4 で選ぶと「次の問題へ」にうつる
     await page.click("#againBtn"); await page.keyboard.press("1");
     ok(await page.evaluate(() => document.activeElement.id) === "nextBtn", "ClueBridge：数字キーで答えられ、「次の問題へ」にうつる");

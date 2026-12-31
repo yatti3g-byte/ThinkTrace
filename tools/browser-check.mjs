@@ -922,7 +922,8 @@ const PLAY = {
     // いまの問題と、画面に出ている単語
     const cur = () => page.evaluate(() => {
       const start = document.getElementById("startWord").textContent, goal = document.getElementById("goalWord").textContent;
-      const p = TRAIL_PUZZLES.find(p => p[2] === start && p[3] === goal), word = [...document.querySelectorAll("#tiles .tile")].map(b => b.textContent).join("");
+      // 手で書いた問題と、単語リストから作った問題（trailGenerated）の両方から探す
+      const all = (window.__trailAll ||= [...TRAIL_PUZZLES, ...trailGenerated(WORDS, TRAIL_PUZZLES)]), p = all.find(p => p[2] === start && p[3] === goal), word = [...document.querySelectorAll("#tiles .tile")].map(b => b.textContent).join("");
       return { id: p[0], level: p[1], start, goal, word, best: trailRules(WORDS).shortest(word, goal, p[1]) };
     });
     // 1文字を変えて to にする（文字を押す → キーを押す）
@@ -993,8 +994,10 @@ const PLAY = {
     { const s = await stats(), today = await page.evaluate(() => Study.today()); ok(s.daily.date === today && s.daily.result === "star" && s.cleared.join() === before.cleared.join() && JSON.stringify(s.seen) === JSON.stringify(before.seen), "LetterTrail：今日のパズルの結果は別に残り、級ごとの進み具合は変わらない"); }
     await page.click("#backBtn");
     ok((await text("dailyNote")).includes("★"), "LetterTrail：はじめる画面に、今日のパズルの結果が出る");
-    // 20問がひと通り出るまで、同じ問題は出ない（とちゅうで開き直しても続きから）。はみ出さない
+    // 3級：手で書いた問題と、単語リストから作った問題の両方が出る。同じ問題は続けて出ない（とちゅうで開き直しても続きから）。はみ出さない
     await page.click('#gradeOpts [data-grade="3"]');
+    const pool3 = await page.evaluate(() => [...TRAIL_PUZZLES, ...trailGenerated(WORDS, TRAIL_PUZZLES)].filter(r => r[1] === "3").map(r => r[0]));
+    ok(pool3.length > 300 && (await text("stats")).includes(`/ ${pool3.length}問`), `LetterTrail：3級は、自動の問題もふくめた ${pool3.length}問から出す`);
     const ids = []; let fits = true;
     for (let i = 0; i < 21; i++) {
       if (i === 7) { await page.reload(); await page.waitForTimeout(250); }
@@ -1002,7 +1005,13 @@ const PLAY = {
       if (i < 3) { await solve(); fits = fits && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth); await page.click("#backBtn"); }
       else { fits = fits && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth); await page.click("#quitBtn"); }
     }
-    ok(new Set(ids.slice(0, 20)).size === 20 && ids[20] !== ids[19], `LetterTrail：3級の20問がひと通り出るまで、同じ問題を出さない（いま ${new Set(ids.slice(0, 20)).size}問）`);
+    ok(new Set(ids).size === 21 && ids.every(id => pool3.includes(id)), `LetterTrail：3級で、同じ問題をくり返さずに出す（21問中 ${new Set(ids).size}問がちがう）`);
+    // ひと通り出たら、最後の問題をさけて、もう一度はじめから出す（残り1問にしてから2回出す）
+    const left = pool3[pool3.length - 1];
+    await page.evaluate(([all, left]) => { const s = Store.read("letterTrailV1", {}); s.seen = { ...(s.seen || {}), 3: all.filter(id => id !== left) }; Store.write("letterTrailV1", s); }, [pool3, left]);
+    await page.click("#newBtn"); const lastOne = (await cur()).id; await page.click("#quitBtn");
+    await page.click("#newBtn"); const nextRound = (await cur()).id; await page.click("#quitBtn");
+    ok(lastOne === left && nextRound !== left && pool3.includes(nextRound), "LetterTrail：ひと通り出たら、もう一度はじめから出す（さっきの問題は続けて出さない）");
     ok(fits, "LetterTrail：3級の問題・結果の画面が、横にはみ出さない");
     // 押しやすい大きさと、始めてすぐにキーまで見えること（390×664 は iPhone の Safari で見える範囲のめやす）
     await page.click("#newBtn");

@@ -103,6 +103,31 @@ function trailRules(words) {
   return { usable, oneApart, next, distances, shortest };
 }
 
+// 単語リストから自動で作る問題（Brief #122）。[id, 級, スタート, ゴール] の形で返す。ゲームと tools/check-trail.mjs が同じものを使う。
+// - 決まりは手で書いた問題と同じ（上の「決まり」）。スタートとゴールは、どちらもその級以下の語で、少なくとも一方はその級の語。
+// - 手で書いた問題と同じ組（向きを入れかえた組も）は作らない。
+// - 向きは、アルファベット順で先の語をスタートにする。id は「t級-スタート-ゴール」。同じ組なら、いつ作っても同じ id になる（記録のキー）。
+function trailGenerated(words, fixed) {
+  const LEVELS = { 5: { len: 3, min: 2, max: 4 }, 4: { len: 4, min: 3, max: 4 }, 3: { len: 4, min: 4, max: 6 } }, RANK = { 5: 0, 4: 1, 3: 2 };
+  const rules = trailRules(words), taken = new Set(fixed.map(([, , a, b]) => [a, b].sort().join("-"))), out = [];
+  for (const g of ["5", "4", "3"]) {
+    const { len, min, max } = LEVELS[g];
+    const list = [...rules.usable.keys()].filter(w => w.length === len && RANK[rules.usable.get(w).grade] <= RANK[g]).sort();
+    for (const goal of list) {
+      const all = rules.distances(goal), easy = rules.distances(goal, g);
+      for (const start of list) {
+        if (start >= goal) continue; // 向きはアルファベット順で先の語をスタートに
+        if (rules.usable.get(start).grade !== g && rules.usable.get(goal).grade !== g) continue;
+        const n = all.get(start);
+        if (n === undefined || n < min || n > max || easy.get(start) !== n) continue;
+        if (taken.has(`${start}-${goal}`)) continue;
+        out.push([`t${g}-${start}-${goal}`, g, start, goal]);
+      }
+    }
+  }
+  return out;
+}
+
 // 今日のパズル：60問を日付でひと回りさせる（同じ日ならだれでも同じ。となりの日とは必ずちがう問題）
 function trailDaily(puzzles, date, rand) {
   const [y, m, d] = date.split("-").map(Number), day = Math.floor(Date.UTC(y, m - 1, d) / 86400000), n = puzzles.length;

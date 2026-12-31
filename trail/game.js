@@ -21,8 +21,9 @@ function el(tag, props = {}, ...children) {
 }
 
 // ---- 問題 ----
+// 手で書いた問題（TRAIL_PUZZLES）と、単語リストから自動で作る問題（trailGenerated）の両方を使う
 const PUZZLES = [];
-for (const [id, level, start, goal] of TRAIL_PUZZLES) {
+for (const [id, level, start, goal] of [...TRAIL_PUZZLES, ...trailGenerated(WORDS, TRAIL_PUZZLES)]) {
   // 単語リストから語がなくなって道がつながらない問題は使わない（tools/check-trail.mjs が先に見つける）
   if (!rules.usable.has(start) || !rules.usable.has(goal) || !rules.distances(goal).has(start)) { console.error(`LetterTrail ${id}：ゴールまでの道がありません`); continue; }
   PUZZLES.push({ id, level, start, goal });
@@ -80,7 +81,7 @@ function renderSetup() {
 function showSetup() { Speech.cancel(); run = null; renderSetup(); show("setup"); }
 
 // ---- 出題 ----
-// その級の問題がひと通り出るまで、同じ問題は出さない（ページを開き直しても続きから）
+// その級の問題（手で書いた問題と自動の問題）がひと通り出るまで、同じ問題は出さない（ページを開き直しても続きから）
 function pickNext() {
   const s = readStats(), list = pool(grade), seen = s.seen[grade];
   let rest = list.filter(p => !seen.includes(p.id));
@@ -99,6 +100,7 @@ function start(puzzle, daily) {
   Sfx.play("deal"); show("play");
   render("変える文字を1つ押してください。遠回りしてもクリアできます");
 }
+// 今日のパズルは、手で書いた問題から出す（自動の問題は単語リストで数が変わり、日付の順番がずれるため）
 const startDaily = () => { const [id] = trailDaily(TRAIL_PUZZLES, Study.today(), Rand); const p = PUZZLES.find(x => x.id === id); if (p) start(p, true); else toast("今日のパズルを出せませんでした"); };
 
 function render(text, kind = "") {

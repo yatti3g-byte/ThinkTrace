@@ -327,10 +327,11 @@ const QUESTIONS = [
       "チームメイトたちは今日どこでトレーニングしているのかな。",
       "私たちは試合の準備をしています。"
     ],
-    question: "Where is the speaker now?",
-    choices: ["On the field.", "In the classroom.", "At home."],
+    question: "What is the speaker doing now?",
+    choices: ["Practicing for a game.", "Reading in the classroom.", "Watching a game at home."],
     answerIndex: 0,
-    evidence: [0],
+    evidence: [0,  2],
+    multiSentence: true,
     keywords: [{ word: "field", meaning: "グラウンド、競技場" }, { word: "get ready for ~", meaning: "〜の準備をする" }]
   },
   {
@@ -351,10 +352,11 @@ const QUESTIONS = [
       "素晴らしい本から私たちは何を学べるでしょうか。",
       "それらは私たちに多くのことを教えてくれます。"
     ],
-    question: "What is the speaker reading now?",
-    choices: ["An interesting book.", "A book about school.", "A list of great books."],
+    question: "What can great books do for us?",
+    choices: ["Help us learn a lot.", "Give us many friends.", "Tell us about school."],
     answerIndex: 0,
-    evidence: [0],
+    evidence: [1,  2],
+    multiSentence: true,
     keywords: [{ word: "interesting", meaning: "面白い、興味深い" }, { word: "learn from ~", meaning: "〜から学ぶ" }]
   },
   {
@@ -401,9 +403,9 @@ const QUESTIONS = [
       "多くの人々がそれを待っています。"
     ],
     question: "What are many people waiting for?",
-    choices: ["The show.", "A new song.", "Concert tickets."],
+    choices: ["The concert.", "A new song.", "Concert tickets."],
     answerIndex: 0,
-    evidence: [1, 2],
+    evidence: [0,  1,  2],
     multiSentence: true,
     keywords: [{ word: "prepare for ~", meaning: "〜の準備をする" }, { word: "wait for ~", meaning: "〜を待つ" }]
   },
@@ -474,10 +476,10 @@ const QUESTIONS = [
       "新鮮な野菜は私たちの健康に良いです。",
       "みんなおいしい食べ物が好きです。"
     ],
-    question: "What is good for our health?",
-    choices: ["Fresh vegetables.", "Big dinners.", "Sweet snacks."],
+    question: "What does the speaker do every evening?",
+    choices: ["Makes dinner.", "Eats fresh vegetables.", "Buys sweet snacks."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [0],
     keywords: [{ word: "fresh", meaning: "新鮮な" }, { word: "health", meaning: "健康" }]
   },
   {
@@ -522,8 +524,8 @@ const QUESTIONS = [
       "私の体は強くなってきています。",
       "私は来年、大きなレースで勝ちたいです。"
     ],
-    question: "Where does the speaker run every morning?",
-    choices: ["In the park.", "In a big race.", "Around the school."],
+    question: "When does the speaker run in the park?",
+    choices: ["Each morning.", "Every evening.", "Next year."],
     answerIndex: 0,
     evidence: [0],
     keywords: [{ word: "body", meaning: "体" }, { word: "race", meaning: "レース、競走" }]
@@ -594,10 +596,10 @@ const QUESTIONS = [
       "多くの病気の人々が私に会いに来ます。",
       "私はみんなを助けたいです。"
     ],
-    question: "Where does the speaker work?",
-    choices: ["At a small hospital.", "At a big hospital.", "At a small school."],
+    question: "What does the speaker want to do?",
+    choices: ["Help all the people.", "Work at a big hospital.", "See a doctor."],
     answerIndex: 0,
-    evidence: [0],
+    evidence: [2],
     keywords: [{ word: "hospital", meaning: "病院" }, { word: "sick", meaning: "病気の" }]
   },
   {
@@ -618,10 +620,10 @@ const QUESTIONS = [
       "雲の上の空はいつも青いです。",
       "私は異なる国々をつなぐことを楽しんでいます。"
     ],
-    question: "What is always blue?",
-    choices: ["The sky above the clouds.", "The ocean below the airplanes.", "The clouds above the ocean."],
+    question: "What does the speaker fly?",
+    choices: ["Large planes.", "Small boats.", "Blue birds."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [0],
     keywords: [{ word: "ocean", meaning: "海、大洋" }, { word: "cloud", meaning: "雲" }]
   },
   {
@@ -666,10 +668,10 @@ const QUESTIONS = [
       "水は涼しくて気持ちが良いです。",
       "私は金メダルを取りたいです。"
     ],
-    question: "Where does the speaker swim every day?",
-    choices: ["In the pool.", "In the sea.", "In a river."],
+    question: "What does the speaker want to win?",
+    choices: ["First place.", "A new pool.", "A cool drink."],
     answerIndex: 0,
-    evidence: [0],
+    evidence: [2],
     keywords: [{ word: "cool", meaning: "涼しい" }, { word: "medal", meaning: "メダル" }]
   },
   {
@@ -738,10 +740,10 @@ const QUESTIONS = [
       "多くの音楽家がステージで一緒に演奏します。",
       "私たちはお互いの音を聴き、私たちの音楽は素晴らしく響きます。"
     ],
-    question: "Where do many musicians play together?",
-    choices: ["On stage.", "At school.", "In a violin shop."],
+    question: "How does their music sound?",
+    choices: ["Very good.", "Very loud.", "Very sad."],
     answerIndex: 0,
-    evidence: [1],
+    evidence: [2],
     keywords: [{ word: "stage", meaning: "舞台、ステージ" }, { word: "each other", meaning: "お互い" }]
   },
 
@@ -815,7 +817,7 @@ const QUESTIONS = [
       "リナは放課後、ポチを散歩に連れて行きます。"
     ],
     question: "Who gives Pochi food every morning?",
-    choices: ["Her brother.", "Her father.", "Her friend."],
+    choices: ["Rina's brother.", "Her father.", "Her friend."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "dog", meaning: "犬" }, { word: "morning", meaning: "朝" }]
@@ -986,7 +988,7 @@ const QUESTIONS = [
       "この授業は金曜日の午後にあります。"
     ],
     question: "When do students have the cooking class?",
-    choices: ["On Friday afternoon.", "On Monday morning.", "On Friday morning."],
+    choices: ["On Friday, in the afternoon.", "On Monday, in the morning.", "On Friday, in the morning."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "cooking", meaning: "料理" }, { word: "soup", meaning: "スープ" }]
@@ -1181,7 +1183,7 @@ const QUESTIONS = [
       "富士山は今日、とても美しいです。"
     ],
     question: "What is Sho looking at?",
-    choices: ["Mt. Fuji.", "A long river.", "A tall tower."],
+    choices: ["A famous mountain.", "A long river.", "A tall tower."],
     answerIndex: 0,
     evidence: [1],
     keywords: [{ word: "grandfather", meaning: "祖父、おじいさん" }, { word: "train", meaning: "電車" }]
@@ -2106,7 +2108,7 @@ const QUESTIONS = [
       "彼らは池の近くで紙くずと空き缶を拾いました。"
     ],
     question: "What did the family pick up?",
-    choices: ["Paper and empty cans.", "Books and old toys.", "Leaves and small stones."],
+    choices: ["Some trash by the pond.", "Books and old toys.", "Leaves and small stones."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "pick up", meaning: "拾う" }, { word: "empty", meaning: "空の" }]
@@ -2178,7 +2180,7 @@ const QUESTIONS = [
       "生徒は帰る前にテーブルをきれいにしなければなりません。"
     ],
     question: "What must students do before they leave?",
-    choices: ["Clean the tables.", "Buy new paints.", "Close the school gate."],
+    choices: ["Make the tables clean.", "Buy new paints.", "Close the school gate."],
     answerIndex: 0,
     evidence: [2],
     keywords: [{ word: "paint", meaning: "絵の具" }, { word: "clean", meaning: "きれいにする" }]
@@ -2345,12 +2347,8 @@ const QUESTIONS = [
       "リンゴはオレンジより安かったです。",
       "彼女はリンゴを5個買い、家に持ち帰りました。"
     ],
-    question: "Which fruit was less expensive?",
-    choices: [
-      "The apples.",
-      "The oranges.",
-      "The bananas."
-    ],
+    question: "What was true about the apples?",
+    choices: ["They were not as expensive as the oranges.", "They were more expensive than the oranges.", "They were bigger than the oranges."],
     answerIndex: 0,
     evidence: [1],
     keywords: [

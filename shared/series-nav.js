@@ -27,27 +27,42 @@
   ];
   // group：フッターの一覧の見出し（「教科：学ぶこと」）。一覧はこの配列の順にならべ、同じ group が続くところを1つのまとまりにする。
   // 順番は、グループの中で基本から・短い時間でできるものから（docs/BRAND.md の3。Brief #129）。漢字のアプリは「漢字：〜」のグループであとから足す
-  // tile：ロゴの4枚のうち、どれを濃い青にするか（0 左上・1 右上・2 左下・3 右下）。
-  // 5つ目以降のアプリは tile を書かない（StudyDesk のロゴ＝4枚とも濃い青になり、アプリ名で区別する。docs/BRAND.md）
+  // mark：ロゴのカードに描く形（下の MARKS のどれか。アプリの仕組みを表す。docs/BRAND.md の4。Brief #129）
   const APPS = [
-    { id: "thinktrace", name: "ThinkTrace", desc: "どこに注目すれば解けるかを練習する問題", path: "", tile: 0, group: "英語：読む・文法" },
-    { id: "threestep", name: "ThreeStep", desc: "1回3文ずつ、英文を読む練習", path: "reading/", tile: 1, group: "英語：読む・文法" },
-    { id: "grammarscout", name: "GrammarScout", desc: "英文の中のまちがいを1つ見つけて、正しく直すパズル", path: "scout/", group: "英語：読む・文法" },
-    { id: "cluebridge", name: "ClueBridge", desc: "2つのヒントの両方とつながる英単語を選ぶパズル", path: "bridge/", group: "英語：単語の意味とつながり" },
-    { id: "groupbundle", name: "GroupBundle", desc: "16個の英単語を4つのなかまに分けるパズル", path: "bundle/", group: "英語：単語の意味とつながり" },
-    { id: "wordsphere", name: "WordSphere", desc: "A〜Zの26文字で英単語をつづるクイズ", path: "sphere/", tile: 2, group: "英語：つづりのパズル" },
-    { id: "lettertrail", name: "LetterTrail", desc: "1文字ずつ変えて、英単語をつないでいくパズル", path: "trail/", group: "英語：つづりのパズル" },
-    { id: "squareknot", name: "SquareKnot", desc: "12文字をしりとりで使い切る英単語パズル", path: "knot/", group: "英語：つづりのパズル" },
-    { id: "wordnexus", name: "WordNexus", desc: "9枚の文字でいちばん長い英単語を作るパズル", path: "nexus/", tile: 3, group: "英語：つづりのパズル" },
+    { id: "thinktrace", name: "ThinkTrace", desc: "どこに注目すれば解けるかを練習する問題", path: "", mark: "target", group: "英語：読む・文法" },
+    { id: "threestep", name: "ThreeStep", desc: "1回3文ずつ、英文を読む練習", path: "reading/", mark: "lines", group: "英語：読む・文法" },
+    { id: "grammarscout", name: "GrammarScout", desc: "英文の中のまちがいを1つ見つけて、正しく直すパズル", path: "scout/", mark: "magnifier", group: "英語：読む・文法" },
+    { id: "cluebridge", name: "ClueBridge", desc: "2つのヒントの両方とつながる英単語を選ぶパズル", path: "bridge/", mark: "bridge", group: "英語：単語の意味とつながり" },
+    { id: "groupbundle", name: "GroupBundle", desc: "16個の英単語を4つのなかまに分けるパズル", path: "bundle/", mark: "four", group: "英語：単語の意味とつながり" },
+    { id: "wordsphere", name: "WordSphere", desc: "A〜Zの26文字で英単語をつづるクイズ", path: "sphere/", mark: "ring", group: "英語：つづりのパズル" },
+    { id: "lettertrail", name: "LetterTrail", desc: "1文字ずつ変えて、英単語をつないでいくパズル", path: "trail/", mark: "steps", group: "英語：つづりのパズル" },
+    { id: "squareknot", name: "SquareKnot", desc: "12文字をしりとりで使い切る英単語パズル", path: "knot/", mark: "knot", group: "英語：つづりのパズル" },
+    { id: "wordnexus", name: "WordNexus", desc: "9枚の文字でいちばん長い英単語を作るパズル", path: "nexus/", mark: "nine", group: "英語：つづりのパズル" },
   ];
-  const BLUE = "#315fce", LIGHT = "#cdd9f6", NAVY = "#101a2c";
+  const BLUE = "#315fce", NAVY = "#101a2c";
 
-  // ロゴ：机の上に4枚のカード。tile を指定するとそのカードだけ濃い青（アプリのロゴ）、
-  // 指定しないと4枚とも濃い青（StudyDesk のロゴ）。
-  function logo(tile, size, label) {
-    const pos = [[8, 4], [34, 4], [8, 26], [34, 26]];
-    const cards = pos.map(([x, y], i) =>
-      `<rect x="${x}" y="${y}" width="22" height="18" rx="4" fill="${tile == null || tile === i ? BLUE : LIGHT}"/>`).join("");
+  // ロゴの形（カードの上に白で描く。64×64 の中で、カードは x10〜54・y4〜44）。字は使わない
+  const LINE = 'stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const dot = (x, y, r = 2.8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`;
+  const box = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6" fill="#fff"/>`;
+  const MARKS = {
+    target: `<circle cx="32" cy="24" r="11" ${LINE}/>${dot(32, 24, 3.2)}`, // 的＝注目する所（ThinkTrace）
+    lines: `<path d="M20 15H44M20 24H44M20 33H36" ${LINE}/>`, // 3本の線＝3文（ThreeStep）
+    magnifier: `<circle cx="29" cy="21" r="8" ${LINE}/><path d="M35 27L42 34" ${LINE}/>`, // 虫めがね＝まちがいを見つける（GrammarScout）
+    bridge: `<path d="M18 32Q32 10 46 32" ${LINE}/>${dot(18, 32, 3)}${dot(46, 32, 3)}`, // 2つの点をつなぐ橋（ClueBridge）
+    four: box(19, 12, 11, 10) + box(34, 12, 11, 10) + box(19, 26, 11, 10) + box(34, 26, 11, 10), // 4つのなかま（GroupBundle）
+    ring: [0, 1, 2, 3, 4, 5, 6, 7].map(i => dot((32 + 12 * Math.cos(i * Math.PI / 4)).toFixed(1), (24 + 12 * Math.sin(i * Math.PI / 4)).toFixed(1))).join(""), // A〜Z の輪（WordSphere）
+    steps: `<path d="M18 34H26V26H34V18H42" ${LINE}/>${dot(42, 13)}`, // 1文字ずつ進む階段（LetterTrail）
+    knot: `<rect x="20" y="12" width="24" height="24" rx="2" ${LINE}/><path d="M20 12L44 36" ${LINE}/>`, // 4辺をつなぐ（SquareKnot）
+    nine: [0, 1, 2].map(r => [0, 1, 2].map(c => box(19 + c * 10, 11 + r * 10, 7, 7)).join("")).join(""), // 9枚の文字（WordNexus）
+  };
+
+  // ロゴ：机の上のカード。mark を指定すると、大きなカード1枚にその形（アプリのロゴ）、
+  // 指定しないと4枚のカードがすべて濃い青（StudyDesk のロゴ）。
+  function logo(mark, size, label) {
+    const cards = MARKS[mark]
+      ? `<rect x="10" y="4" width="44" height="40" rx="6" fill="${BLUE}"/>${MARKS[mark]}`
+      : [[8, 4], [34, 4], [8, 26], [34, 26]].map(([x, y]) => `<rect x="${x}" y="${y}" width="22" height="18" rx="4" fill="${BLUE}"/>`).join("");
     const desk = `<rect x="2" y="48" width="60" height="7" rx="3" fill="${NAVY}"/><rect x="8" y="53" width="6" height="9" rx="2" fill="${NAVY}"/><rect x="50" y="53" width="6" height="9" rx="2" fill="${NAVY}"/>`;
     const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
     return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" ${a11y}>${cards}${desk}</svg>`;
@@ -98,12 +113,12 @@
     if (brand && app) {
       brand.className = "sd-brand";
       if (brand.parentElement && brand.parentElement.tagName === "HEADER") brand.parentElement.classList.add("sd-head");
-      brand.innerHTML = `${logo(app.tile, 40)}<div><b>${app.name}</b><small>${SERIES}</small></div>`;
+      brand.innerHTML = `${logo(app.mark, 40)}<div><b>${app.name}</b><small>${SERIES}</small></div>`;
     }
     const foot = document.getElementById("seriesFoot");
     if (foot && !foot.querySelector(".sd-apps")) {
       const item = a => {
-        const inner = `${logo(a.tile, 30)}<div><b>${a.name}${a.id === current ? "<em>いまここ</em>" : ""}</b><small>${a.desc}</small></div>`;
+        const inner = `${logo(a.mark, 30)}<div><b>${a.name}${a.id === current ? "<em>いまここ</em>" : ""}</b><small>${a.desc}</small></div>`;
         return a.id === current ? `<li><span aria-current="page">${inner}</span></li>` : `<li><a href="${base}${a.path}">${inner}</a></li>`;
       };
       // グループ（group）ごとに、見出しと一覧を出す

@@ -38,13 +38,26 @@ ThinkTrace　ThreeStep　GrammarScout　ClueBridge　GroupBundle　WordSphere　
 
 ## 4. ロゴ
 
-机の上に4枚のカード。
+机の上のカード。机は紺（`#101a2c`）、カードは濃い青（`#315fce`）。この2色だけを使う。
 
-- StudyDesk のロゴ：4枚とも濃い青（`#315fce`）、机は紺（`#101a2c`）。
-- 各アプリのロゴ：自分のカード1枚だけ濃い青、ほかの3枚は薄い青（`#cdd9f6`）。
-  ThinkTrace 左上・ThreeStep 右上・WordSphere 左下・WordNexus 右下。
-- 5つ目以降のアプリ（GroupBundle・SquareKnot・ClueBridge・LetterTrail・GrammarScout など）：カードの割り当てはない。StudyDesk のロゴ（4枚とも濃い青）を使い、アプリ名で区別する。`shared/series-nav.js` の `APPS` には `tile` を書かない。ファビコンも StudyDesk のロゴにする。
-- ファビコンも各アプリのロゴにする。ロゴを傾けない・色を変えない・影や縁取りを付けない。
+- StudyDesk のロゴ：机の上に4枚のカード（4枚とも濃い青）。
+- 各アプリのロゴ：机の上に大きなカード1枚。カードにアプリの仕組みを表す形を白で描く（字は使わない）。形は `shared/series-nav.js` の `MARKS`、どのアプリがどの形かは `APPS` の `mark` に書く。
+
+  | アプリ | 形（`mark`） |
+  |---|---|
+  | ThinkTrace | 的（`target`）＝注目する所 |
+  | ThreeStep | 3本の線（`lines`）＝3文 |
+  | GrammarScout | 虫めがね（`magnifier`）＝まちがいを見つける |
+  | ClueBridge | 2つの点をつなぐ橋（`bridge`） |
+  | GroupBundle | 2×2 の4つのマス（`four`）＝4つのなかま |
+  | WordSphere | 8つの点の輪（`ring`）＝A〜Z の輪 |
+  | LetterTrail | 階段と点（`steps`）＝1文字ずつ進む |
+  | SquareKnot | 四角と対角線（`knot`）＝4辺をしりとりでつなぐ |
+  | WordNexus | 3×3 の9つのマス（`nine`）＝9枚の文字 |
+
+- 新しいアプリには、ほかと重ならない形を足す（`MARKS` に足し、`APPS` に `mark` を書く）。小さく（ファビコンの 16〜32px）しても形が分かるよう、線は太く・数は少なくする。
+- ファビコン・ホーム画面のアイコン（`icons/<アプリのid>-192.png`・`-512.png`・`-apple-180.png`）・SNS 用の画像は、`node tools/make-ogp.mjs` でロゴから作る（手で描かない）。ページのファビコンは `icons/<アプリのid>-192.png` を指す。
+- ロゴを傾けない・色を変えない・影や縁取りを付けない。グループごとに色を分けない。
 - 絵文字をロゴの代わりにしない。
 
 ## 5. ヘッダー（各アプリの画面のいちばん上）

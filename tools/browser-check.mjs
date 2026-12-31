@@ -922,7 +922,8 @@ const PLAY = {
     // いまの問題と、画面に出ている単語
     const cur = () => page.evaluate(() => {
       const start = document.getElementById("startWord").textContent, goal = document.getElementById("goalWord").textContent;
-      const p = TRAIL_PUZZLES.find(p => p[2] === start && p[3] === goal), word = [...document.querySelectorAll("#tiles .tile")].map(b => b.textContent).join("");
+      // 手で書いた問題と、単語リストから作った問題（trailGenerated）の両方から探す
+      const all = (window.__trailAll ||= [...TRAIL_PUZZLES, ...trailGenerated(WORDS, TRAIL_PUZZLES)]), p = all.find(p => p[2] === start && p[3] === goal), word = [...document.querySelectorAll("#tiles .tile")].map(b => b.textContent).join("");
       return { id: p[0], level: p[1], start, goal, word, best: trailRules(WORDS).shortest(word, goal, p[1]) };
     });
     // 1文字を変えて to にする（文字を押す → キーを押す）

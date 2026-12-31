@@ -1076,7 +1076,9 @@ const PLAY = {
     await page.click(".tags summary");
     ok(await page.locator("#tagList li").count() === 7 && (await text("tagList")).includes("三人称単数1回目で正解 1/2"), "GrammarScout：文法ごとの正解が見られる");
     await page.click("#weakBtn");
-    ok((await cur()).tag === "代名詞" && (await text("progress")).endsWith("/ 3問"), "GrammarScout：苦手な文法の問題だけを練習できる");
+    // 苦手な文法の練習は、その文法の問題から5問まで（問題をふやしても、数はデータから決める）
+    const weakCount = await page.evaluate(() => Math.min(5, SCOUT_QUESTIONS.filter(r => r[1] === "5" && r[2] === "代名詞").length));
+    ok((await cur()).tag === "代名詞" && (await text("progress")).endsWith(`/ ${weakCount}問`), "GrammarScout：苦手な文法の問題だけを練習できる");
     await page.click("#quitBtn");
     // 3級：20問がひと通り出るまで、同じ問題は出ない（とちゅうで開き直しても続きから）。全問がスマホ幅に収まり、画面の操作だけで正解できる
     await page.click('#gradeOpts [data-grade="3"]');

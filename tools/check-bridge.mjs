@@ -13,7 +13,7 @@ const words = new Map(load("shared/words.js", "WORDS").map(w => [w.word, w]));
 const questions = load("bridge/questions.js", "BRIDGE_QUESTIONS");
 const RANK = { 5: 0, 4: 1, 3: 2 }, MODES = { phrase: "p", semantic: "s" };
 // 各級・各モードの問題数と合計。問題を増やすときは、ページ・README・CLAUDE.md の数も合わせる（Brief #124 で各級40問にふやしている）
-const PER_POOL_BY = { 5: 40, 4: 20, 3: 20 }, TOTAL = 160;
+const PER_POOL_BY = { 5: 40, 4: 40, 3: 20 }, TOTAL = 200;
 let errors = 0;
 const err = (id, msg) => { console.error(`✗ ${id}：${msg}`); errors++; };
 const ids = new Set(), pools = {}, counts = {};

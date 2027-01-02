@@ -9,7 +9,7 @@
 //   - 熟語の級（字と読みのいちばん上の級）が4級以上か。小学校の字と読みだけの熟語は入れない
 //   - 構成は漢字2字の語だけに書き、決まった記号を使う
 //   - 意味に、その熟語そのものを書いていないか（答えが見えてしまう）
-//   - 4級の字が、それぞれ2語以上の熟語で出てくるか（--report で字ごとの数と、1字ずつの読み方を出す）
+//   - 4級・3級の字が、それぞれ2語以上の熟語で出てくるか（--report で字ごとの数と、1字ずつの読み方を出す）
 //   - --jmdict を付けたときだけ：熟語と読みの組が JMdict（手元に置いた辞書。リポジトリには入れない）にあるか
 import fs from "node:fs";
 import vm from "node:vm";
@@ -25,11 +25,13 @@ const REPORT = process.argv.includes("--report");
 const JMDICT = (process.argv.find(a => a.startsWith("--jmdict=")) || "").slice(9);
 
 // 字ごとに、少なくともこの数の熟語に出てくるようにする（Brief #133：新しい字1つに3語ほど）
-const MIN_PER_KANJI = { "4": 2 };
+const MIN_PER_KANJI = { "4": 2, "3": 2 };
 // 熟語を作りにくい字は、少ない数でよいことにする（字: 数）
 //   壱・弐：お金の書類に使う字で、熟語がほとんどない　伺：常用漢字表の読みが「うかがう」の動詞だけで使われる
-//   寂・怖・肪・茂：中学生向けの熟語が1つしか見当たらない
-const FEW = { 壱: 1, 弐: 1, 伺: 0, 寂: 1, 怖: 1, 肪: 1, 茂: 1 };
+//   寂・怖・肪・茂（4級）、穫・欺・憩・娯・墾・祉・諮・牲・措・嬢・桑・逮・陪・赴・倣・妨・揺・吏・厘（3級）：中学生向けの熟語が1つしか見当たらない
+//   滝：常用漢字表の読みが訓の「たき」だけで、熟語がほとんどない
+const FEW = { 壱: 1, 弐: 1, 伺: 0, 寂: 1, 怖: 1, 肪: 1, 茂: 1,
+  穫: 1, 欺: 1, 憩: 1, 娯: 1, 墾: 1, 祉: 1, 諮: 1, 牲: 1, 措: 1, 嬢: 1, 桑: 1, 逮: 1, 陪: 1, 赴: 1, 倣: 1, 妨: 1, 揺: 1, 吏: 1, 厘: 1, 滝: 0 };
 const KOUSEI = ["", "似", "反", "修", "目", "否"];
 let errors = 0;
 const fail = (where, msg) => { console.error(`✗ ${where}：${msg}`); errors++; };
@@ -45,10 +47,10 @@ for (const row of JUKUGO_ROWS) {
   if (seen.has(w)) fail(where, "同じ熟語が2回あります");
   seen.add(w);
   const chars = [...w];
-  const kanji = chars.filter(c => !/^[ぁ-ゖ]$/.test(c));
+  const kanji = chars.filter(c => !/^[ぁ-ゖ]$/.test(c)); // 々 は前の字のくり返し
   if (kanji.length < 2) fail(where, "漢字が2字以上の語にします");
   if (/^[ぁ-ゖ]/.test(w)) fail(where, "かなで始まる語は入れません");
-  for (const c of kanji) if (!KanjiData.get(c)) fail(where, `「${c}」は漢字データ（常用漢字）にありません`);
+  for (const c of kanji) if (c !== "々" && !KanjiData.get(c)) fail(where, `「${c}」は漢字データ（常用漢字）にありません`);
   const rs = yomi.split("|");
   if (new Set(rs).size !== rs.length) fail(where, "同じ読みが2回あります");
   for (const s of rs) {
@@ -69,6 +71,8 @@ expectSplit("缶詰", "かんづめ", true); // 連濁・連用形
 expectSplit("稲妻", "いなずま", true); // つ がにごると ず
 expectSplit("一匹", "いっぴき", true); // 促音と半濁音
 expectSplit("手遅れ", "ておくれ", true); // 送り仮名が続くときは語幹
+expectSplit("徐々", "じょじょ", true); // 々 は前の字のくり返し
+expectSplit("切符", "きっぷ", true); // り の促音（きる→きり→きっ）
 expectSplit("白髪", "しらが", false); // 熟字訓は分けられない（! を付ける）
 expectSplit("握手", "あくしゅう", false); // ない読み
 

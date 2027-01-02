@@ -6,7 +6,9 @@
 //   KanjiRules.word("影響")           熟語データの1語（{ w, readings, grade, imi, … }）。ないときは null
 //   KanjiRules.judge(答え, 正解)       答えを判定する。{ ok, known, message }
 //                                      正解は熟語か、熟語の配列（別解）。データにない語は「まちがい」と言わない
-//   KanjiRules.sameSound("援", "4")    同じ音読みをもつ字（その級までの字だけ）。誤字・誤答を作るときに使う
+//   KanjiRules.sameSound("行", "4", "ギョウ")
+//                                      同じ音読みをもつ字。読みを入れると、その読みで同じ字だけ。
+//                                      一致した読みの級が、両方の字とも選んだ級以下のものだけ返す。誤字・誤答を作るときに使う
 //   KanjiRules.similarShape("末")      形の似た字（SHAPE_GROUPS から）
 //   KanjiRules.tiles({ answer, count, grade, rnd })
 //                                      タイル盤のタイル：答えの字に、同じ読み・形の似た字などをまぜる
@@ -58,12 +60,16 @@
   }
 
   const inGrade = (k, grade) => !!K().get(k) && K().rank(K().get(k).grade) <= K().rank(grade);
-  // 同じ音読み（特別な読みはのぞく）をもつ字。その級までの字だけ
-  function sameSound(k, grade = "p2") {
+  // 同じ音読み（特別な読みはのぞく）をもつ字。reading を入れると、その読みで同じ字だけ。
+  // 一致した読みの級（KanjiData の読みの級：字の級と学校段階の上のほう）が、両方の字とも grade 以下のものだけ。
+  // 例：押のオウは高校の読み（準2級）なので、4級では同じ読みの字を返さない
+  const yomiIn = (y, grade) => y.on && !y.special && K().rank(y.grade) <= K().rank(grade);
+  function sameSound(k, grade = "p2", reading = null) {
     const x = K().get(k);
     if (!x) return [];
-    const ons = new Set(x.yomi.filter(y => y.on && !y.special).map(y => y.r));
-    return K().list.filter(o => o.k !== k && inGrade(o.k, grade) && o.yomi.some(y => y.on && !y.special && ons.has(y.r))).map(o => o.k);
+    const ons = new Set(x.yomi.filter(y => yomiIn(y, grade) && (reading == null || y.r === reading)).map(y => y.r));
+    if (!ons.size) return [];
+    return K().list.filter(o => o.k !== k && o.yomi.some(y => yomiIn(y, grade) && ons.has(y.r))).map(o => o.k);
   }
   function similarShape(k, grade = "p2") {
     const out = new Set();
@@ -77,7 +83,7 @@
     const shuffle = arr => (root.Rand ? root.Rand.shuffle(arr, rnd) : arr);
     const picked = [...new Set(need)];
     const add = list => { for (const k of shuffle(list)) { if (picked.length >= count) return; if (!picked.includes(k)) picked.push(k); } };
-    for (const k of need) add([...similarShape(k, grade), ...sameSound(k, grade)].slice(0, 40));
+    for (const k of need) add(shuffle([...similarShape(k, grade), ...sameSound(k, grade)]).slice(0, 40));
     add(K().list.filter(o => o.grade === grade).map(o => o.k));
     return shuffle(picked);
   }

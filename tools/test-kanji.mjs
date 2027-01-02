@@ -46,6 +46,29 @@ test("同じ読みの字：その級までの字だけ", () => {
   assert.ok(KanjiRules.sameSound("援", "3").includes("宴"));
   same(KanjiRules.sameSound("あ"), []);
 });
+test("同じ読みの字：読みを入れると、その読みで同じ字だけ", () => {
+  const gyo = KanjiRules.sameSound("行", "4", "ギョウ"), ko = KanjiRules.sameSound("行", "4", "コウ");
+  assert.ok(gyo.includes("業") && !gyo.includes("皇"), gyo.join(""));
+  assert.ok(ko.includes("皇") && !ko.includes("業"), ko.join(""));
+  same(KanjiRules.sameSound("行", "4", "ない読み"), []);
+});
+test("同じ読みの字：一致した読みの級が、両方の字とも選んだ級以下のものだけ", () => {
+  same(KanjiRules.sameSound("押", "4"), []); // 押のオウは高校の読み（準2級）
+  assert.ok(KanjiRules.sameSound("押", "p2").includes("王"));
+  assert.ok(!KanjiRules.sameSound("悪", "4").includes("汚"), "悪のオは準2級の読み");
+  assert.ok(KanjiRules.sameSound("悪", "4").includes("握"), "アクは4級まででそろう");
+  for (const [k, g] of [["援", "4"], ["行", "3"], ["悪", "p2"]])
+    for (const o of KanjiRules.sameSound(k, g)) {
+      const a = KanjiData.get(k).yomi.filter(y => y.on && !y.special && KanjiData.rank(y.grade) <= KanjiData.rank(g)).map(y => y.r);
+      assert.ok(KanjiData.get(o).yomi.some(y => a.includes(y.r) && !y.special && KanjiData.rank(y.grade) <= KanjiData.rank(g)), `${k}→${o}（${g}）`);
+    }
+});
+test("タイル盤：まぜる字にも、読みの級のしぼり込みが効く", () => {
+  for (let i = 0; i < 20; i++) {
+    const t = KanjiRules.tiles({ answer: "押収", count: 6, grade: "4", rnd: Rand.seeded("押" + i) });
+    assert.ok(!t.includes("王"), t.join(""));
+  }
+});
 test("形の似た字：組は常用漢字だけ・2字以上・同じ組は1回だけ", () => {
   const bad = [];
   for (const g of KanjiRules.SHAPE_GROUPS) {

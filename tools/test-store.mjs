@@ -103,6 +103,27 @@ test("選んだ級（全アプリ共通）：ボタンを押したときだけ�
   assert.equal(JSON.stringify(S.grade()), '{"grade":"3","at":0}');
 });
 
+test("選んだ漢検の級：英検の級とは別に保存する。4級・3級・準2級だけ", () => {
+  const st = memStorage(), S = create(st);
+  assert.equal(S.kanjiGrade(), null);
+  assert.equal(S.setKanjiGrade("p2", 1000), true);
+  assert.equal(JSON.stringify(S.kanjiGrade()), '{"grade":"p2","at":1000}');
+  assert.equal(S.grade(), null, "英検の級は変わらない");
+  assert.equal(S.setKanjiGrade("5"), false); assert.equal(S.setKanjiGrade("2"), false);
+  S.setGrade("5", 2000);
+  assert.equal(S.kanjiGrade().grade, "p2", "英検の級を選んでも、漢検の級は変わらない");
+  st._m.set("kanjiGradeV1", "not json");
+  assert.equal(S.kanjiGrade(), null);
+});
+
+test("バックアップ：漢検の級と漢字カードも書き出し・読み込みできる", () => {
+  const S = create(memStorage({ kanjiGradeV1: '{"grade":"3","at":1}', kanjiCardsV1: '{"v":1,"items":{}}' }));
+  const b = S.exportAll();
+  assert.deepEqual(Object.keys(b.data).sort(), ["kanjiCardsV1", "kanjiGradeV1"]);
+  assert.equal(S.checkBackup(b).ok, true);
+  assert.equal(S.checkBackup({ ...b, data: { kanjiGradeV1: '{"grade":"5"}' } }).ok, false);
+});
+
 test("watch：ほかのタブが書きかえたときだけ知らせる（自分で書いたときは知らせない）", () => {
   const st = memStorage({ threeStepV1: '{"solved":[]}' }), S = create(st);
   let n = 0; S.watch("threeStepV1", () => n++);
@@ -247,7 +268,7 @@ const sources = ["index.html", "reading/index.html", "sphere/index.html", "nexus
 test("ページと shared/ で使っているキーは、すべて Store.KEYS か LEGACY_KEYS にある", () => {
   const unknown = [];
   for (const f of sources) {
-    for (const m of read(f).matchAll(/["'`]((?:thinkTrace|thinkEnglish|threeStep|wordSphere|wordNexus|groupBundle|squareKnot|clueBridge|letterTrail|grammarScout|wordCards)[A-Za-z0-9]*)["'`]/g)) {
+    for (const m of read(f).matchAll(/["'`]((?:thinkTrace|thinkEnglish|threeStep|wordSphere|wordNexus|groupBundle|squareKnot|clueBridge|letterTrail|grammarScout|wordCards|kanji[A-Z])[A-Za-z0-9]*)["'`]/g)) {
       if (!known.has(m[1])) unknown.push(`${f}: ${m[1]}`);
     }
   }

@@ -22,6 +22,7 @@
 - [ ] `node tools/check-scout.mjs`
 - [ ] `node tools/check-kanji.mjs`
 - [ ] `node tools/check-jukugo.mjs`
+- [ ] `node tools/test-kanji.mjs`
 - [ ] `node tools/check-version.mjs`
 - [ ] `node tools/check-updated.mjs`
 

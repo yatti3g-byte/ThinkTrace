@@ -37,7 +37,7 @@
 記録はブラウザの localStorage にあり、全アプリが同じアドレス（`yatti3g-byte.github.io`）なので共有されています。
 
 - **保存と読み込みは `shared/store.js` の `Store` を通す。** ページで `localStorage` を直接さわらない（`Store.read`・`Store.write`・`Store.readText`・`Store.writeText`）。こわれた記録は `キー名_broken` に残り、保存できないブラウザではヘッダーの下にお知らせが出る。
-- **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）、`thinkTraceGrade`（ThinkTrace で選んだ級）、`wordSphereV1`（WordSphere の設定と自己ベスト）、`wordNexusV1`（WordNexus の設定と自己ベスト）、`groupBundleV1`（GroupBundle の級ごとのクリア数・選んだモードなど）、`squareKnotV1`（SquareKnot の級ごとのクリア数など）、`clueBridgeV1`（ClueBridge の正解数・自己ベスト・まちがえた問題など）、`letterTrailV1`（LetterTrail のクリアした問題・★・今日のパズルなど）、`grammarScoutV1`（GrammarScout の問題ごとの正解・まちがえた問題など）、`wordCardsV1`（単語カード。WordSphere・WordNexus・GroupBundle・SquareKnot・ClueBridge・LetterTrail で共通）、`thinkTraceSfxMuted`（効果音の消音）、`thinkTraceSharedGrade`（全アプリ共通の選んだ級）、`thinkTraceBeforeRestore`（バックアップを読み込む前の記録。もとにもどす用）。シリーズ名が StudyDesk に変わっても、`thinkTrace…` で始まるキー名はそのまま使う（`studyDesk…` に変えない）。昔の ThinkTrace のキー（`thinkTraceV3`・`thinkTraceV2`・`thinkTraceProgress`・`thinkEnglishProgress`）は引き継ぎのために読むだけ。AIパートナー設定 `thinkTraceAIPersonaV1` も保存キーとして管理する。新しいキーを足すときは `shared/store.js` の `KEYS` とこの一覧に書く（`tools/test-store.mjs` が食い違いを止める）。
+- **保存のキー名は変えない。** `thinkTraceStudyV1`（シリーズ共通）、`threeStepV1`（ThreeStep）、`thinkTraceV4`（ThinkTrace）、`thinkTraceGrade`（ThinkTrace で選んだ級）、`wordSphereV1`（WordSphere の設定と自己ベスト）、`wordNexusV1`（WordNexus の設定と自己ベスト）、`groupBundleV1`（GroupBundle の級ごとのクリア数・選んだモードなど）、`squareKnotV1`（SquareKnot の級ごとのクリア数など）、`clueBridgeV1`（ClueBridge の正解数・自己ベスト・まちがえた問題など）、`letterTrailV1`（LetterTrail のクリアした問題・★・今日のパズルなど）、`grammarScoutV1`（GrammarScout の問題ごとの正解・まちがえた問題など）、`wordCardsV1`（単語カード。WordSphere・WordNexus・GroupBundle・SquareKnot・ClueBridge・LetterTrail で共通）、`thinkTraceSfxMuted`（効果音の消音）、`thinkTraceSharedGrade`（全アプリ共通の選んだ級）、`kanjiGradeV1`（漢字のアプリで共通の、選んだ漢検の級。英検の級とは別）、`kanjiCardsV1`（漢字カード。漢字のアプリで共通。単語カードとは別）、`thinkTraceBeforeRestore`（バックアップを読み込む前の記録。もとにもどす用）。シリーズ名が StudyDesk に変わっても、`thinkTrace…` で始まるキー名はそのまま使う（`studyDesk…` に変えない）。昔の ThinkTrace のキー（`thinkTraceV3`・`thinkTraceV2`・`thinkTraceProgress`・`thinkEnglishProgress`）は引き継ぎのために読むだけ。AIパートナー設定 `thinkTraceAIPersonaV1` も保存キーとして管理する。新しいキーを足すときは `shared/store.js` の `KEYS` とこの一覧に書く（`tools/test-store.mjs` が食い違いを止める）。
 - **ほかのタブが記録を変えたら読み直す。** 同じアプリを2つのタブで開くと、古い記録のまま保存してほかのタブの進み具合を消してしまう。記録を画面の中に持っているページは `Store.watch(キー名, 読み直す関数)` を使う（ほかのタブが書いたとき・タブにもどってきたときに呼ばれる）。自己ベストのように「高いほうを残す」ものは、保存の前に保存済みの値と合わせる。
 - **バックアップ**（🔥のボタンの画面の「記録のバックアップ」）は、`Store.exportAll()`・`Store.importAll()`・`Store.undoImport()` を使う。`Store.KEYS`・`Store.LEGACY_KEYS` のキーを、保存されている文字のまま書き出す。新しいキーは `KEYS` に足せば、自動でバックアップに入る。読み込みはそっくり置きかえで、読み込む前の記録は `thinkTraceBeforeRestore` に残して「読み込む前の記録にもどす」でもどせる。読み込む前に、キーごとの中身の形を `Store.checkBackup()` で確かめる（`KEYS` にキーを足したら、`SHAPES` にも形を足す）。
 - **保存データの形を変えるとき** は、読み込むときに古い形を新しい形に直す処理を入れ、テストを書く。
@@ -47,7 +47,7 @@
 ## 作業の流れ
 
 - `main` には直接 push しない。ブランチを作って PR を出し、マージは持ち主（yatti3g-byte）がする。
-- PR を出す前に、次の13個がすべて通ることを確かめる（GitHub Actions でも動く）。
+- PR を出す前に、次の14個がすべて通ることを確かめる（GitHub Actions でも動く）。
 
   ```sh
   node tools/check-words.mjs      # 共通の単語リスト・GroupBundle のなかま・SquareKnot の盤面
@@ -61,11 +61,12 @@
   node tools/check-scout.mjs      # GrammarScout の問題データ
   node tools/check-kanji.mjs      # 漢字データ（漢字のアプリの土台）
   node tools/check-jukugo.mjs     # 熟語データ（漢字のアプリの土台）
+  node tools/test-kanji.mjs       # 漢字のアプリ共通の部品（判定・同じ読みの字・形の似た字・タイル・漢字カード）
   node tools/check-version.mjs    # shared/ を変えたら版の番号が上がっているか（origin/main とくらべる）
   node tools/check-updated.mjs    # 画面を変えたら更新日を直しているか（origin/main とくらべる）
   ```
 
-  GitHub Actions は、この13個に加えて、9つのページの部品も確かめる：`shared/` のファイルを版の番号つきで読み込んでいるか（番号が9ページでそろっているか）、`<div id="seriesBrand">`・`<footer id="seriesFoot">`・商標の文・ファビコンがあるか、ページの中にほかのアプリへのリンク（フッターの一覧と重なるもの）を書いていないか。
+  GitHub Actions は、この14個に加えて、9つのページの部品も確かめる：`shared/` のファイルを版の番号つきで読み込んでいるか（番号が9ページでそろっているか）、`<div id="seriesBrand">`・`<footer id="seriesFoot">`・商標の文・ファビコンがあるか、ページの中にほかのアプリへのリンク（フッターの一覧と重なるもの）を書いていないか。
 
 - 画面や `shared/` を変えたら、`node tools/browser-check.mjs` も通す（GitHub Actions でも動く）。9つのアプリをスマホ幅（390px）とパソコン幅（1280px）で開き、エラー・外への通信・ヘッダーとフッター・はみ出し・基本の操作（1問答える・ゲームを始める）・記録を保存できないときのお知らせを確かめる。はじめての1回だけ `npm install --no-save playwright@1.63.0` と `npx playwright install chromium` が要る（入っている Chrome を使うときは `CHROME=/path/to/chrome`）。
 - 新しい画面や操作を足したら、`tools/browser-check.mjs` の確かめる内容も足す。
@@ -95,6 +96,12 @@
 - **GrammarScout の問題**：`scout/questions.js` に `[id, 級, 文法, 英文（まちがいを [ ] でかこむ）, 正しい文の意味, 直し方, ヒント, 解説, ほかの正しい文]` を1行1問で書く。5級・4級・3級を40問ずつ、合計120問。どの級も、文法ごとに4問以上にする（級ごとの数と、文法ごとのいちばん少ない数は `tools/check-scout.mjs` の `PER_GRADE_BY`・`MIN_PER_TAG_BY`）。問題を足すときは、ThinkTrace の穴うめ問題と同じ所をまちがいにする（Brief #118）。まちがいは1文に1か所。日本語の意味は最初から画面に出すので、意味といっしょに読めば直し方が1つに決まるようにする。別の直し方でも正しい文になるときは、`直し方` か `ほかの正しい文` にすべて書く（書きもらすと、正しい答えがまちがいになる）。判定は、直したあとの**文全体**でする（`scoutRules`。ゲームと検査で同じものを使う）。大文字・小文字、文の終わりの記号、空白、全角・半角は区別せず、短縮形はもとの形にそろえる（`'s` はそろえないので、必要なら直し方に書く）。ヒントに答えの語を書かない。文法の名前は `SCOUT_TAGS` にあるものだけを使う。`tools/check-scout.mjs` が形・判定・ヒント・解説を確かめる（`--report` で1問ずつ出す）。英語が自然か・ほかの直し方がないかは、人の目で確かめる。公開した id は変えない・消さない。正解に数えるのは1回目で直せたときだけで、あとから直せた問題は「まちがえた問題」に残す。級の難しさを、正解の数で変えない。単語カードは使わない。
 - **漢字データ**：`shared/kanji.js` に、常用漢字2,136字を `[字, 級, 読み]` の1字1行で書く（Brief #133。漢検4級・3級・準2級の漢字のアプリの土台で、まだどのページも読み込んでいない）。級は漢検の級で `"4"`・`"3"`・`"p2"`（準2級）・`"2"`、小学校の1,026字は `"5"`。漢検協会の「級別漢字表」（2020年2月発表）の、字が何級かという事実だけを使い、表は写さない。読みは「音訓の小・中・高等学校段階別割り振り表」（文部科学省、平成29年3月）の音訓と学校段階（小・中・高）をそのまま書く。読みの級は書かず、いつも `KanjiData.readingGrade`（字の級と、学校段階の級＝小→5・中→4・高→準2の、上のほう）で求める（漢検では中学校の読みは4級から、高校の読みは準2級から出る）。部首・画数・訓の送り仮名の位置は、それを使うアプリを作るときに資料を決めて足す。`tools/check-kanji.mjs` が、級ごとの字の数・全部で4,388音訓・形を確かめる。
 - **熟語データ**：`shared/jukugo.js` に `[熟語, 読み, 構成, 意味, 中学生が知っている語か(1/0)]` を1語1行で書く（Brief #133。4級・3級・準2級の字の熟語）。熟語の級は書かず、`JukugoData` が使っている字と読みの級のいちばん上から求める。読みはひらがなで、2つ以上なら `|` で区切る。読みは漢字データの音訓で1字ずつに分けられるようにする（連濁・半濁音・促音・連用形・送り仮名が続くときの語幹は認める）。分けられない特別な読み（付表の熟字訓など：芝生・吹雪・一人）は先頭に `!` を付ける。構成は漢字2字の語だけに、似・反・修・目・否 か空で書く。意味はこのアプリのために書いた中学生向けの短い文にし（辞書の文は写さない）、熟語そのものを書かない。小学校の字と読みだけの熟語は入れない。その級の字は、どれも2語以上の熟語に出てくるようにする（熟語を作りにくい字は `tools/check-jukugo.mjs` の `FEW`）。JMdict などの辞書はリポジトリに入れず、手元で `--jmdict=<パス>` を付けて照らし合わせるだけにする。言葉として正しいか・中学生に合うかは、持ち主が目で確かめる。
+- **漢字のアプリ共通の部品**（Brief #133。まだどのページも読み込んでいない）：読み込む順は `kanji.js` → `jukugo.js` → `kanji-rules.js` → `kanji-cards.js`（`store.js`・`rand.js`・`study.js` のあと）。
+  - 漢検の級は `Store.kanjiGrade()`・`Store.setKanjiGrade(g)`（保存先は `kanjiGradeV1`。`"4"`・`"3"`・`"p2"`）。英検の級（`thinkTraceSharedGrade`）とは別にし、漢字のアプリでは英検の級を読まない・書かない。級のボタンを押したときだけ書く。
+  - 答えの判定は `KanjiRules.judge(答え, 正解)` だけを使う（ゲームと検査で同じもの）。熟語データにある別解は、正解の配列に入れる。データにない語は「まちがい」と言わず「このアプリの熟語リストにない語です」と出す。
+  - 誤字・誤答・タイルにまぜる字は、`KanjiRules.sameSound`（同じ音読みの字。漢字データから作る）と `KanjiRules.similarShape`（形の似た字の組 `SHAPE_GROUPS`）から選び、アプリごとに組を作らない。タイル盤のタイルは `KanjiRules.tiles`。
+  - 漢字カードは `KanjiCards.record({ item, result, app })`（保存先は `kanjiCardsV1`。`item` は熟語データの熟語か漢字データの1字）。★と要復習の考え方は単語カードと同じで、記録も画面も単語カードとは別。カードを見る画面とタイル盤の画面は、それを使う最初のアプリといっしょに作る。
+  - `tools/test-kanji.mjs` が確かめる。
 - **ThreeStep の問題**：`reading/questions.js` に書く。問題を増やす・減らすときは、`tools/check-questions.mjs` の `EXPECTED` と、ページ・README の「全◯問」「◯級（◯問）」も合わせる。文法のタグ（`grammar`）は `tools/check-questions.mjs` の `GRAMMAR_TAGS` にある言い方だけを使う（同じものを「when」「接続詞when」のように別の言い方で書かない。まちがえた問題から ThinkTrace の同じ考え方へ案内するときの対応表の入口になる）。タグは本文（`sentences`）にある文法だけに付ける（質問文の疑問詞や、every Saturday を「頻度副詞」とするのはまちがい。every ～ は「every ～」）。言葉で決まるタグは `tools/check-questions.mjs` が本文と照らし合わせる。4級・5級の本文と選択肢に上の級の文法（a dog named 〜・現在完了・関係代名詞とそれを省いた形・間接疑問・ask 人 to・受け身、5級はさらに過去形・未来・比較・must、want to・like to・like 〜ing・love 〜ing のほかの動名詞・不定詞（enjoy 〜ing・hope to など）など）を使わない（`tools/check-questions.mjs` が止める。本文を変えられない公開ずみの問題は `LEVEL_EXCEPTIONS` に id ごとに書く）。ほかの AI に問題を下書きしてもらうときは `docs/threestep-prompt.md` を渡し、`node tools/check-questions.mjs --report` の場面の一覧と重ならないようにする。質問の種類（What・Who・Where・When・Why・How など）は、1つの種類をその級の半分までにする。複数の文をつなげて読む必要がある問題だけ `multiSentence: true` を付け、その級の15%以上にする。`evidence` は答えに必要な最小限の文番号にする。複数文が本当に必要かは自動では判定できないため、人の目で確かめる（`tools/check-questions.mjs` はフラグと文番号の整合性を検査する）。公開した問題の質問を直すときは、id はそのままにして本文（`sentences`）は変えない（記録とカードが別の英文を指さないように）。
 - **オフライン（PWA）**：トップの `sw.js`（サービスワーカー）が、9つのアプリをつながっていなくても開けるようにする。ページと版の番号がないファイルは「ネットワークが先」（つながっていればいつも最新）、`shared/` の `?v=` つきのファイルは「保存したものが先」。`sw.js` の `VERSION` は `shared/` の版の番号と同じにする（`tools/check-version.mjs` が止める）。各アプリのフォルダに `manifest.webmanifest`（ホーム画面に追加するための情報）、アイコンは `icons/`。
 - **`shared/` を変えたら版の番号を上げる。** ページは `shared/` のファイル（`base.css` も）を `?v=YYYYMMDD`（変えた日付。同じ日に2回目からは `YYYYMMDD02` のように2けたの番号を足す）を付けて読み込む。`store.js` はほかの `shared/` より先に読み込み、そのすぐあとに `ui.js`・`rand.js` を読み込む。どれか1つでも変えたら、すべてのページの `?v=` と `sw.js` の `VERSION` を同じ新しい番号にする（古いキャッシュと新しいページが組み合わさると、ロゴやフッターが出なくなるため）。番号の付け忘れ・食い違い・上げ忘れは `tools/check-version.mjs` と GitHub Actions が止める。

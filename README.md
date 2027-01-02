@@ -1,8 +1,8 @@
 # StudyDesk
 
-英検5級・4級・3級を目指す中学生向けの、無料・登録なしの英語学習アプリ集です。9つのアプリで連続記録・シールド・選んだ級を共有し、WordSphere・WordNexus・GroupBundle・SquareKnot・ClueBridge・LetterTrail は共通の単語リストを使っています。
+英検5級・4級・3級と漢検4級・3級・準2級を目指す中学生向けの、無料・登録なしの学習アプリ集です。英語のアプリと漢字のアプリで連続記録・シールド・選んだ級を共有し、WordSphere・WordNexus・GroupBundle・SquareKnot・ClueBridge・LetterTrail は共通の単語リストを使っています。
 
-公開ページ：https://yatti3g-byte.github.io/ThinkTrace/
+公開ページ：https://yatti3g-byte.github.io/ThinkTrace/（入り口ページ：https://yatti3g-byte.github.io/ThinkTrace/home/ 。英語と漢字のアプリを教科ごとにならべる）
 
 | アプリ | 公開ページ | 一言説明 |
 |---|---|---|
@@ -15,6 +15,7 @@
 | LetterTrail | https://yatti3g-byte.github.io/ThinkTrace/trail/ | 1文字ずつ変えて、英単語をつないでいくパズル |
 | SquareKnot | https://yatti3g-byte.github.io/ThinkTrace/knot/ | 12文字をしりとりで使い切る英単語パズル |
 | WordNexus | https://yatti3g-byte.github.io/ThinkTrace/nexus/ | 9枚の文字でいちばん長い英単語を作るパズル |
+| KanjiMend | https://yatti3g-byte.github.io/ThinkTrace/kanji/mend/ | 文の中の漢字のまちがいを1つ見つけて、正しい字に直すパズル |
 
 **StudyDesk** はシリーズ名、**ThinkTrace** はその中の1つのアプリの名前です。リポジトリ名と公開アドレスの `ThinkTrace` は、最初のアプリの名前が残っているものです（学習の記録はアドレスごとに保存されるので、アドレスは変えません）。名前・ロゴ・表記のルールは `docs/BRAND.md` にあります。
 
@@ -210,6 +211,7 @@ node tools/check-bridge.mjs    # ClueBridge の問題データのチェック
 node tools/check-trail.mjs     # LetterTrail の問題データのチェック（--report で1問ずつの道すじ）
 node tools/check-scout.mjs     # GrammarScout の問題データのチェック（--report で1問ずつの正しい文）
 node tools/check-kanji.mjs     # 漢字データ（shared/kanji.js）のチェック。漢字のアプリの土台（Brief #133）
+node tools/check-kanjimend.mjs # KanjiMend の問題データのチェック（--report で1問ずつ）
 node tools/test-kanji.mjs      # 漢字のアプリ共通の部品（判定・同じ読みの字・形の似た字・タイル・漢字カード）のテスト
 node tools/check-jukugo.mjs    # 熟語データ（shared/jukugo.js）のチェック。--report で1語ずつの読みの分け方と、字ごとの熟語の数
 ```
@@ -235,6 +237,15 @@ PR を作ると、GitHub Actions でこれらがすべて自動で動きます�
 | WordNexus | どの級でも、6〜9文字の語が15語以上ない |
 | GroupBundle | なかま（`bundle/themes.js`）の単語が単語リストにない、どれかの級でパズルが作れない、16語のどれかが選んだなかまの2つ以上に当てはまる（答えが1つに決まらない） |
 | SquareKnot | どれかの級で盤面が作れない、4辺×3文字（12種類）になっていない、解答例がしりとりでつながらない・12文字を使い切れない・盤面で作れない・級に合わない、受けつける答えが単語リストにない |
+
+
+### KanjiMend（`kanji/mend/`）
+
+漢検4級・3級・準2級の誤字訂正のパズルです（Brief #139）。文の中のまちがった漢字を1つ押し、タイルから正しい字を選びます。字は書きません。問題は `kanji/mend/questions.js` に1行1問（`[id, 級, 文（誤字を [誤|正] と書く）, 熟語, ヒント, 解説]`）で書き、処理は `kanji/mend/game.js` にあります。各級40問、全120問で、1回は5問です。
+
+- 誤字は、正しい字と同じ読みの字（`KanjiRules.sameSound`）か、形の似た字（`KanjiRules.similarShape`）。正しい字はその級の字、熟語は熟語データ（`shared/jukugo.js`）にある語にする。`tools/check-kanjimend.mjs` が確かめる（`--report` で1問ずつ）。
+- 正解に数えるのは1回目で直せたときだけ（GrammarScout と同じ）。答えた熟語は漢字カード（`kanjiCardsV1`）に入る。
+- 漢検の級は `kanjiGradeV1`（英検の級とは別）。記録は `kanjiMendV1`。
 
 ## 使い方
 

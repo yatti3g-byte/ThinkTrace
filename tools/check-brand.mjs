@@ -15,15 +15,20 @@ const APPS = [
   { id: "cluebridge", name: "ClueBridge", dir: "bridge/" },
   { id: "lettertrail", name: "LetterTrail", dir: "trail/" },
   { id: "grammarscout", name: "GrammarScout", dir: "scout/" },
+  { id: "kanjimend", name: "KanjiMend", dir: "kanji/mend/", kanji: true },
 ];
 // PNG の幅と高さ（ファイルの先頭の IHDR に書かれている）
 const pngSize = file => { const b = fs.readFileSync(file); return b.toString("ascii", 1, 4) === "PNG" ? { w: b.readUInt32BE(16), h: b.readUInt32BE(20) } : null; };
-// 9つのアプリの「よくある質問」に同じ文で入れる4問（変えるときは9ページとも直す）
+// StudyDesk のアプリの「よくある質問」に同じ文で入れる4問（変えるときは全ページとも直す）。
+// 4問目（公式かどうか）は、英語のアプリは英検、漢字のアプリは漢検の文にする（KANJI_FAQ）
 const COMMON_FAQ = [
   "<summary>無料ですか？ 登録は必要ですか？</summary><p>無料で、会員登録もいりません。ページを開けばすぐに始められます。</p>",
   "<summary>スマートフォンでも使えますか？</summary><p>はい。スマートフォン・タブレット・パソコンのブラウザで使えます。ホーム画面に追加すると、アプリのように開けます。</p>",
   "<summary>学習の記録はどこに保存されますか？</summary><p>使っているブラウザの中だけに保存され、外には送られません。そのため、別の端末とは記録を共有できません。端末を変えるときは、🔥のボタンの画面にある「記録のバックアップ」を使ってください。</p>",
   "<summary>英検の公式アプリですか？</summary><p>いいえ。個人が作った学習アプリで、公益財団法人 日本英語検定協会とは関係ありません。</p>",
+];
+const KANJI_FAQ = [...COMMON_FAQ.slice(0, 3),
+  "<summary>漢検の公式アプリですか？</summary><p>いいえ。個人が作った学習アプリで、公益財団法人 日本漢字能力検定協会とは関係ありません。問題は、このアプリのために作ったものです。</p>",
 ];
 let errors = 0;
 const fail = msg => { console.error(`✗ ${msg}`); errors++; };
@@ -46,14 +51,14 @@ for (const app of APPS) {
   if (site !== SERIES) fail(`${file}：og:site_name は ${SERIES}（いま: ${site}）`);
   if (appleTitle !== app.name) fail(`${file}：apple-mobile-web-app-title は ${app.name}（いま: ${appleTitle}）`);
 
-  // 9つのアプリで同じ形：ヘッダーの「使い方」ボタンとダイアログ、「〇〇について」の並び（説明 → こんな人におすすめ → よくある質問）
+  // どのアプリも同じ形：ヘッダーの「使い方」ボタンとダイアログ、「〇〇について」の並び（説明 → こんな人におすすめ → よくある質問）
   if (!/<button class="pill" id="helpBtn">使い方<\/button>/.test(html)) fail(`${file}：ヘッダーに「使い方」ボタン（<button class="pill" id="helpBtn">使い方</button>）を置く`);
   if (!html.includes(`<h2 id="helpTitle">📖 ${app.name}の使い方</h2>`) || !/<dialog class="[^"]*\bsd-help\b[^"]*" id="helpDlg"/.test(html)) fail(`${file}：「📖 ${app.name}の使い方」のダイアログ（class に sd-help、id="helpDlg"）を置く`);
   if (/遊び方<\/button>|の遊び方<\/h2>/.test(html)) fail(`${file}：説明のボタンとダイアログは「遊び方」ではなく「使い方」と書く`);
   const about = (html.match(/<section class="about"[\s\S]*?<\/section>/) || [""])[0];
   const iRec = about.indexOf("<h3>こんな人におすすめ</h3>"), iFaq = about.indexOf("<h3>よくある質問</h3>");
   if (!about.includes(`<h2`) || iRec < 0 || iFaq < 0 || iRec > iFaq) fail(`${file}：「${app.name}について」は、説明 → こんな人におすすめ → よくある質問 の順にする`);
-  for (const q of COMMON_FAQ) if (!about.includes(q)) fail(`${file}：よくある質問に、9つのアプリ共通の「${q.replace(/<\/?d[td]>/g, " ").trim()}」を同じ文で入れる`);
+  for (const q of app.kanji ? KANJI_FAQ : COMMON_FAQ) if (!about.includes(q)) fail(`${file}：よくある質問に、全アプリ共通の「${q.replace(/<\/?d[td]>/g, " ").trim()}」を同じ文で入れる`);
 
   // SNS で共有したときの画像（OGP 画像）。tools/make-ogp.mjs で作る 1200×630 の PNG
   const ogImage = attr(head, /<meta property="og:image" content="([^"]*)">/);
@@ -103,4 +108,4 @@ for (const f of texts) {
 }
 
 if (errors) process.exit(1);
-console.log(`${APPS.length}つのアプリの名前の書き方がそろっています ✓`);
+console.log(`${APPS.length}のアプリの名前の書き方がそろっています ✓`);

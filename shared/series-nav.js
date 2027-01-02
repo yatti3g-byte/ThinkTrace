@@ -26,7 +26,7 @@
     { name: "GeoDrill", desc: "地図で覚える中学の世界地理", url: SITE_URL + "GeoDrill/" },
   ];
   // group：フッターの一覧の見出し（「教科：学ぶこと」）。一覧はこの配列の順にならべ、同じ group が続くところを1つのまとまりにする。
-  // 順番は、グループの中で基本から・短い時間でできるものから（docs/BRAND.md の3。Brief #129）。漢字のアプリは「漢字：〜」のグループであとから足す
+  // 順番は、グループの中で基本から・短い時間でできるものから（docs/BRAND.md の3。Brief #129）。漢字のアプリは「漢字：〜」のグループ（英語のあと）
   // mark：ロゴのカードに描く形（下の MARKS のどれか。アプリの仕組みを表す。docs/BRAND.md の4。Brief #129）
   const APPS = [
     { id: "thinktrace", name: "ThinkTrace", desc: "どこに注目すれば解けるかを練習する問題", path: "", mark: "target", group: "英語：読む・文法" },
@@ -38,6 +38,7 @@
     { id: "lettertrail", name: "LetterTrail", desc: "1文字ずつ変えて、英単語をつないでいくパズル", path: "trail/", mark: "steps", group: "英語：つづりのパズル" },
     { id: "squareknot", name: "SquareKnot", desc: "12文字をしりとりで使い切る英単語パズル", path: "knot/", mark: "knot", group: "英語：つづりのパズル" },
     { id: "wordnexus", name: "WordNexus", desc: "9枚の文字でいちばん長い英単語を作るパズル", path: "nexus/", mark: "nine", group: "英語：つづりのパズル" },
+    { id: "kanjimend", name: "KanjiMend", desc: "文の中の漢字のまちがいを1つ見つけて、正しい字に直すパズル", path: "kanji/mend/", mark: "mend", group: "漢字：字の使い分け" },
   ];
   const BLUE = "#315fce", NAVY = "#101a2c";
 
@@ -55,6 +56,7 @@
     steps: `<path d="M18 34H26V26H34V18H42" ${LINE}/>${dot(42, 13)}`, // 1文字ずつ進む階段（LetterTrail）
     knot: `<rect x="20" y="12" width="24" height="24" rx="2" ${LINE}/><path d="M20 12L44 36" ${LINE}/>`, // 4辺をつなぐ（SquareKnot）
     nine: [0, 1, 2].map(r => [0, 1, 2].map(c => box(19 + c * 10, 11 + r * 10, 7, 7)).join("")).join(""), // 9枚の文字（WordNexus）
+    mend: `<rect x="17" y="10" width="18" height="18" rx="2" ${LINE}/><path d="M30 31L36 37L47 22" ${LINE}/>`, // 字のわくと、直したしるし（KanjiMend）
   };
 
   // ロゴ：机の上のカード。mark を指定すると、大きなカード1枚にその形（アプリのロゴ）、
@@ -97,6 +99,7 @@
   .sd-foot .sd-portal b,.sd-foot .sd-study-link b{color:var(--ink,#172033)}
   .sd-foot .sd-portal:hover,.sd-foot .sd-study-link:hover{text-decoration:underline}
   .sd-foot .sd-legal{font-size:11px}
+  .sd-foot .sd-home{color:inherit;text-decoration:none}.sd-foot .sd-home:hover{text-decoration:underline}
   .sd-warn{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--amberbg,#fff4df);color:var(--amber,#a86a13);font-size:13px;font-weight:700;line-height:1.6}
   /* スマホ：1行目にアプリ名と連続記録、2行目にそのアプリの道具（級・音・遊び方など） */
   @media(max-width:600px){
@@ -132,7 +135,8 @@
       for (const a of APPS) { const last = groups[groups.length - 1]; if (last && last.name === a.group) last.apps.push(a); else groups.push({ name: a.group, apps: [a] }); }
       const items = groups.map(g => `<p class="sd-group">${g.name}</p><ul class="sd-apps">${g.apps.map(item).join("")}</ul>`).join("");
       // スマホ幅では、一言説明（small・.sd-d）を出さず、アプリ名だけを2列にならべる（フッターを短くするため）
-      const head = `<nav aria-label="${SERIES}のアプリ"><p class="sd-title">${SERIES}のアプリ</p>${items}</nav>`
+      // 見出しは、英語と漢字のアプリをならべた入り口ページ（home/）へのリンク
+      const head = `<nav aria-label="${SERIES}のアプリ"><p class="sd-title"><a class="sd-home" href="${base}home/">${SERIES}のアプリ</a></p>${items}</nav>`
         + `<div class="sd-more"><p><a class="sd-support" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ ${SERIES}を応援する</a></p>`
         + `<p class="sd-study-head">同じ作者のアプリ・サイト</p><ul class="sd-study">`
         + STUDY_LINKS.map(a => `<li><a class="sd-study-link" href="${a.url}"><b>${a.name}</b><span class="sd-d">（${a.desc}）</span></a></li>`).join("")

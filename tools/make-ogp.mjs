@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// SNS で共有したときの画像（OGP 画像、1200×630）と、ホーム画面・ファビコン用のアイコン（192・512・apple-180）を、9つのアプリ分つくる。
+// SNS で共有したときの画像（OGP 画像、1200×630）と、ホーム画面・ファビコン用のアイコン（192・512・apple-180）を、StudyDesk のアプリ分つくる。
 // 使い方（リポジトリのルートで。開発のときだけ使う道具。browser-check.mjs と同じ Playwright を使う）:
 //   node tools/make-ogp.mjs
 //   CHROME=/usr/bin/google-chrome node tools/make-ogp.mjs   # 入っている Chrome を使うとき
+//   node tools/make-ogp.mjs --only=kanjimend                # 1つのアプリの画像だけ作る（ほかのアプリの画像を作り直さない）
 // 出力: icons/ogp-<アプリのid>.png（ページの og:image が指す。tools/check-brand.mjs が大きさを確かめる）
 //       icons/<アプリのid>-192.png・-512.png（manifest.webmanifest とファビコン）・-apple-180.png（apple-touch-icon）
 // アプリ名・一言説明・ロゴは shared/series-nav.js から読むので、名前や説明を変えたら、これを実行し直して画像も作り直す。
@@ -47,13 +48,16 @@ body{background:#f4f6fa;color:#172238;font-family:"Noto Sans CJK JP","Noto Sans 
 .url{position:absolute;left:64px;bottom:34px;font-size:22px;color:#68758a;margin:0}
 </style></head><body><div class="card"><div class="logo">${SeriesNav.logo(app.mark, 260)}</div><div class="text">
 <p class="series">StudyDesk</p><p class="name">${esc(app.name)}</p><p class="desc">${esc(app.desc)}</p>
-<div class="chips"><span>英検®5級・4級・3級</span><span>無料・登録不要</span></div></div>
+<div class="chips"><span>${/^漢字/.test(app.group) ? "漢検®4級・3級・準2級" : "英検®5級・4級・3級"}</span><span>無料・登録不要</span></div></div>
 <p class="url">yatti3g-byte.github.io/ThinkTrace/${esc(app.path)}</p></div>
 </body></html>`;
 
+const ONLY = (process.argv.find(a => a.startsWith("--only=")) || "").slice(7);
+const APPS_ = SeriesNav.apps.filter(a => !ONLY || a.id === ONLY);
+if (!APPS_.length) { console.error(`--only=${ONLY} のアプリがありません`); process.exit(1); }
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-for (const app of SeriesNav.apps) {
+for (const app of APPS_) {
   const id = app.id;
   await page.setContent(page_(app), { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
@@ -68,7 +72,7 @@ for (const app of SeriesNav.apps) {
   console.log(`icons/ogp-${id}.png`);
 }
 // ホーム画面・ファビコン用のアイコン：白い正方形の真ん中にロゴ。maskable（角を丸く切られる）でも欠けないよう、ロゴは一辺の6割にする
-for (const app of SeriesNav.apps) {
+for (const app of APPS_) {
   for (const [suffix, n] of [["192", 192], ["512", 512], ["apple-180", 180]]) {
     await page.setViewportSize({ width: n, height: n });
     await page.setContent(`<!DOCTYPE html><html><body style="margin:0;width:${n}px;height:${n}px;background:#fff;display:flex;align-items:center;justify-content:center">${SeriesNav.logo(app.mark, Math.round(n * 0.6))}</body></html>`);

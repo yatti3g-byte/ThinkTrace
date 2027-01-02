@@ -14,6 +14,7 @@
     cluebridge: { name: "ClueBridge", url: "https://yatti3g-byte.github.io/ThinkTrace/bridge/" },
     lettertrail: { name: "LetterTrail", url: "https://yatti3g-byte.github.io/ThinkTrace/trail/" },
     grammarscout: { name: "GrammarScout", url: "https://yatti3g-byte.github.io/ThinkTrace/scout/" },
+    kanjimend: { name: "KanjiMend", url: "https://yatti3g-byte.github.io/ThinkTrace/kanji/mend/", tags: "#StudyDesk #漢字学習" },
   };
   const URL_RE = /https?:\/\/[^\s<>"']+/giu;
   const URL_END_PUNCTUATION = /[.,!?;:。、「」『』（）)\]}]+$/u;
@@ -66,7 +67,7 @@
     const body = String(result || "").trim();
     if (!body) throw new Error("コピーする結果がありません。");
     const prefix = "【StudyDesk｜" + info.name + "】\n";
-    const suffix = "\n\nあなたも挑戦してみよう！\n" + info.url + "\n#StudyDesk #英語学習";
+    const suffix = "\n\nあなたも挑戦してみよう！\n" + info.url + "\n" + (info.tags || "#StudyDesk #英語学習");
     const budget = Math.max(0, TARGET_X_LENGTH - countXLength(prefix + suffix));
     const shortened = truncateWeighted(body, budget);
     const text = prefix + shortened + suffix;

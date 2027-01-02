@@ -15,7 +15,7 @@
 
   const KEY = "thinkTraceStudyV1";
   const MAX_SHIELDS = 3, STUDY_DAYS_PER_SHIELD = 5, KEEP_DAYS = 120;
-  const APPS = { thinktrace: "ThinkTrace", threestep: "ThreeStep", wordsphere: "WordSphere", wordnexus: "WordNexus", groupbundle: "GroupBundle", squareknot: "SquareKnot", cluebridge: "ClueBridge", lettertrail: "LetterTrail", grammarscout: "GrammarScout" };
+  const APPS = { thinktrace: "ThinkTrace", threestep: "ThreeStep", wordsphere: "WordSphere", wordnexus: "WordNexus", groupbundle: "GroupBundle", squareknot: "SquareKnot", cluebridge: "ClueBridge", lettertrail: "LetterTrail", grammarscout: "GrammarScout", kanjimend: "KanjiMend" };
 
   function createStudy({ storage, now = () => new Date() } = {}) {
     const listeners = new Set();

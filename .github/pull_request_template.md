@@ -20,6 +20,7 @@
 - [ ] `node tools/check-bridge.mjs`
 - [ ] `node tools/check-trail.mjs`
 - [ ] `node tools/check-scout.mjs`
+- [ ] `node tools/check-kanji.mjs`
 - [ ] `node tools/check-version.mjs`
 - [ ] `node tools/check-updated.mjs`
 

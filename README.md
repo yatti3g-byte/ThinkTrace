@@ -209,6 +209,7 @@ node tools/check-questions.mjs # ThreeStep の問題データのチェック
 node tools/check-bridge.mjs    # ClueBridge の問題データのチェック
 node tools/check-trail.mjs     # LetterTrail の問題データのチェック（--report で1問ずつの道すじ）
 node tools/check-scout.mjs     # GrammarScout の問題データのチェック（--report で1問ずつの正しい文）
+node tools/check-kanji.mjs     # 漢字データ（shared/kanji.js）のチェック。漢字のアプリの土台（Brief #133）
 ```
 
 9つのアプリをブラウザで実際に開いて確かめるチェックもあります（開発のときだけ使う道具 Playwright を使います。アプリのページからは読み込みません）。

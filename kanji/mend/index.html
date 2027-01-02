@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2c">
+<title>漢検4級・3級・準2級の誤字訂正（漢字のまちがい直し）｜KanjiMend（StudyDesk）</title>
+<meta name="description" content="文の中にある漢字のまちがいを1つ見つけて、正しい字に直す無料の学習アプリ。漢検4級・3級・準2級の誤字訂正を全120問で練習でき、同じ読みの字や形の似た字の使い分けが身につきます。字は書かずにタイルから選ぶので、スマホでも練習できます。登録不要。StudyDeskのアプリです。">
+<link rel="canonical" href="https://yatti3g-byte.github.io/ThinkTrace/kanji/mend/">
+<meta property="og:title" content="漢検4級・3級・準2級の誤字訂正（漢字のまちがい直し）｜KanjiMend（StudyDesk）">
+<meta property="og:description" content="文の中にある漢字のまちがいを1つ見つけて、正しい字に直す無料の学習アプリ。漢検4級・3級・準2級の誤字訂正を全120問で練習できます。StudyDeskのアプリです。">
+<meta property="og:site_name" content="StudyDesk">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://yatti3g-byte.github.io/ThinkTrace/kanji/mend/">
+<meta property="og:image" content="https://yatti3g-byte.github.io/ThinkTrace/icons/ogp-kanjimend.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KanjiMend（StudyDesk）：文の中の漢字のまちがいを1つ見つけて、正しい字に直すパズル">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-title" content="KanjiMend">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../../icons/kanjimend-192.png">
+<link rel="apple-touch-icon" href="../../icons/kanjimend-apple-180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"KanjiMend","url":"https://yatti3g-byte.github.io/ThinkTrace/kanji/mend/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isPartOf":{"@type":"WebSite","name":"StudyDesk","url":"https://yatti3g-byte.github.io/ThinkTrace/"}}</script><link rel="stylesheet" href="../../shared/base.css?v=2027010208">
+<style>
+a{color:var(--blue)}
+.app{max-width:760px;margin:auto;padding:22px 24px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:#45536b;min-height:34px}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:750;font-size:13px;box-shadow:0 5px 12px #315fce22;min-height:42px}
+.btn:disabled{opacity:.45;cursor:default}
+.subtle{font-size:12px;color:var(--muted)}
+.choice-row{display:flex;gap:6px;flex-wrap:wrap}.opt{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 16px;font-size:13px;font-weight:750;color:#4a566c;min-height:44px}.opt[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.label{font-size:12px;font-weight:800;color:var(--muted);margin:0 0 6px;letter-spacing:.04em}
+/* はじめる画面 */
+.setup{margin-top:16px}
+.start-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.start-btns .btn{min-height:64px;font-size:14px}.start-btns .btn small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.stats{margin:12px 0 0;font-size:12px;color:var(--muted)}
+.weak{margin-top:12px;border-radius:12px;background:var(--amberbg);padding:12px;font-size:13px;color:#5f3b08;display:flex;align-items:center;justify-content:space-between;gap:10px}.weak .btn{flex:none}
+.tags{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 12px}.tags summary{min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:750;color:var(--blue);cursor:pointer}.tags[open]{padding-bottom:10px}
+.tags ul{list-style:none;margin:0;padding:0}.tags li{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-top:1px solid var(--line);color:#45536b}.tags li b{color:var(--ink)}
+/* 問題 */
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.status .tag{font-size:12px;font-weight:800;color:var(--blue);background:var(--blue2);border-radius:99px;padding:5px 11px}
+.progress{font-size:14px;font-weight:800;color:var(--ink)}
+#play .card{padding:14px}
+.ja{margin:0;font-size:14px;font-weight:700;color:#34435e;line-height:1.5}.ja small{display:block;font-size:11px;font-weight:800;color:var(--muted)}
+.words{display:flex;flex-wrap:wrap;gap:6px 3px;margin:10px 0}
+.word{min-height:44px;min-width:32px;border:1.5px solid #cfd8e8;border-radius:10px;background:#fff;font-size:18px;font-weight:700;color:var(--ink);padding:4px 7px;overflow-wrap:anywhere}
+.word:hover{border-color:var(--blue)}.word[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff}
+.after{align-self:center;font-size:18px;font-weight:700;margin-right:3px}
+.fix{border-radius:12px;background:var(--blue2);padding:10px}
+.fix label{display:block;font-size:12px;font-weight:800;color:#234a9f;margin-bottom:6px}.fix label b{font-size:15px}
+.fix-row{display:flex;gap:8px}
+#fixInput{flex:1;min-width:0;min-height:46px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--ink);font-size:18px;font-weight:700;padding:6px 10px}
+.fix-row .btn{flex:none}
+.wider{display:flex;justify-content:space-between;gap:6px;margin-top:4px}
+.quiet{border:0;background:transparent;color:#45536b;font-size:12px;font-weight:750;text-decoration:underline;min-height:44px;padding:4px 6px}.quiet:disabled{opacity:.4;text-decoration:none}
+.msg{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:#f1f4f9;font-size:13px;font-weight:700;color:#34435e;line-height:1.6}
+.msg.warn{background:var(--amberbg);color:#7a4a08}
+.msg.hint{background:#fff;border:1.5px solid var(--blue);color:#234a9f}
+.outs{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+/* 答え合わせ */
+.verdict{margin:12px 0 0;font-size:17px;font-weight:800}.verdict.ok{color:#0f6447}.verdict.later{color:#7a4a08}
+.sentences{margin:8px 0 0;font-size:17px;line-height:1.6;font-weight:700;color:var(--ink);overflow-wrap:anywhere}.sentences p{margin:0}.sentences .x{color:#5b677c;font-size:14px;font-weight:600}
+.sentences del{color:#b3261e;text-decoration-thickness:2px}.sentences ins{color:#0f6447;background:var(--greenbg);text-decoration:none;border-radius:6px;padding:0 5px}
+.point{margin:10px 0 0;font-size:14px;line-height:1.7;color:#34435e}.point b{display:inline-block;font-size:12px;color:var(--blue);background:var(--blue2);border-radius:99px;padding:2px 10px;margin-bottom:2px}
+.done-acts{display:flex;gap:8px;margin-top:12px}.done-acts .btn:last-child{flex:1;min-height:50px;font-size:15px}
+/* 結果 */
+.result h2{margin:0 0 4px;font-size:19px}.result .sd-result-text p{margin:0}
+.rows{margin-top:14px}
+.rrow{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:6px;font-size:14px;color:var(--ink);overflow-wrap:anywhere}.rrow small{display:block;font-size:12px;font-weight:750;color:#45536b}
+.study-note{font-size:12px;margin:12px 0 0;color:var(--muted)}.study-note.ok{color:var(--green);font-weight:750}
+.res-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.res-acts .wide{grid-column:1/-1;min-height:50px;font-size:15px}
+dialog.help{width:min(460px,calc(100% - 32px))}
+.dlg-body ul{margin:0;padding-left:18px;display:grid;gap:4px}
+@media(max-width:600px){.app{padding:14px 12px 50px}.card{padding:16px}header{margin-bottom:12px}}
+[hidden]{display:none!important}
+/* KanjiMend：文の字のボタンとタイル */
+.sent{display:flex;flex-wrap:wrap;gap:4px 2px;margin:10px 0}
+.ch{min-height:44px;min-width:36px;border:1.5px solid #cfd8e8;border-radius:9px;background:#fff;font-size:20px;font-weight:700;color:var(--ink);padding:2px 4px;font-family:inherit}
+.ch:hover{border-color:var(--blue)}.ch[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff}
+.pun{align-self:flex-end;font-size:20px;font-weight:700;padding:0 1px 8px}
+.tiles-box{border-radius:12px;background:var(--blue2);padding:10px}
+.tiles-box p{margin:0 0 8px;font-size:12px;font-weight:800;color:#234a9f}.tiles-box p b{font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{min-height:56px;border:2px solid #cfd8e8;border-radius:12px;background:#fff;font-size:26px;font-weight:800;color:var(--ink);font-family:inherit}
+.tile:hover{border-color:var(--blue)}
+.sentences ins{padding:0 2px}
+.word-info{margin:10px 0 0;border-radius:12px;background:#f7f8fb;padding:10px 12px;font-size:14px;line-height:1.6;color:#34435e}.word-info b{font-size:18px;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div id="seriesBrand"></div>
+  <div class="header-right">
+    <button class="pill" id="streakBtn">🔥 <b data-streak>0</b>日 <span aria-hidden="true">·</span> 🛡️ <b data-shields>1</b></button>
+    <button class="pill" id="cardsBtn" aria-label="漢字カード">📖 <b data-cards>0</b></button>
+    <button class="pill" id="soundBtn" aria-pressed="true" aria-label="効果音">🔊</button>
+    <button class="pill" id="helpBtn">使い方</button>
+  </div>
+</header>
+
+<!-- 1. はじめる -->
+<section id="setup">
+  <div class="hero sd-hero">
+    <div class="eyebrow">FIND IT. MEND IT.</div>
+    <h1>漢字のまちがいを、<br>見つけて直そう。</h1>
+    <p>文の中に、まちがった漢字が1つだけあります。まちがっている字を押して、タイルから正しい字を選ぶパズルです。</p>
+  </div>
+  <div class="card setup">
+    <div class="label">漢検の級</div>
+    <div class="choice-row" id="gradeOpts" role="group" aria-label="漢検の級"></div>
+    <p class="subtle" style="margin:8px 0 0" id="gradeNote"></p>
+    <div class="start-btns">
+      <button class="btn" id="newBtn">▶ 5問を始める<small>3〜5分くらい</small></button>
+      <button class="btn secondary" id="reviewBtn">🔁 まちがえた問題<small id="reviewNote"></small></button>
+    </div>
+    <p class="stats" id="stats"></p>
+  </div>
+</section>
+
+<!-- 2. 問題 -->
+<section id="play" hidden>
+  <div class="status"><span class="tag" id="playLabel"></span><span class="progress" id="progress"></span></div>
+  <div class="card">
+    <div id="ask">
+      <div class="sent" id="sent" role="group" aria-label="まちがいのある文"></div>
+      <div class="tiles-box" id="tilesBox" hidden>
+        <p>「<b id="tileTarget"></b>」を、正しい字に直す</p>
+        <div class="tiles" id="tiles" role="group" aria-label="正しい字の候補"></div>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+      <p class="msg hint" id="hint" hidden></p>
+      <div class="outs"><button class="quiet" id="quitBtn">← やめる</button><button class="quiet" id="giveupBtn">答えを見る</button></div>
+    </div>
+    <div id="done" hidden>
+      <h2 class="verdict" id="verdict" tabindex="-1"></h2>
+      <div class="sentences" id="sentences"></div>
+      <p class="word-info" id="wordInfo"></p>
+      <p class="point" id="point"></p>
+      <div class="done-acts"><button class="btn" id="nextBtn"></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 結果 -->
+<section id="result" hidden>
+  <div class="card result">
+    <div class="sd-result-head start"><div class="sd-mascot-box" id="resMascot" hidden></div><div class="sd-result-text"><h2 id="resTitle" tabindex="-1"></h2><p class="subtle" id="resSub"></p></div></div>
+    <div class="rows" id="rows"></div>
+    <p class="study-note" id="studyNote"></p>
+    <div class="res-acts"><button class="btn wide" id="againBtn">次の5問 ▶</button><button class="btn secondary" id="resReviewBtn">🔁 まちがえた問題</button><button class="btn secondary" id="copyResultBtn">📋 結果をコピー</button><button class="btn secondary" id="backBtn">級を選ぶ</button></div>
+  </div>
+</section>
+
+<section class="about">
+  <h2>KanjiMendについて</h2>
+  <p>KanjiMend（カンジメンド）は、文の中にかくれた漢字のまちがいを見つけて、正しい字に直す無料の学習アプリです。漢検の「誤字訂正」と同じように、1つの文にまちがった字が1つだけあります。まちがいの場所を自分で見つけてから、タイルにならんだ字の中から正しい字を選びます。字を書く代わりに選ぶので、スマホでも練習できます。</p>
+  <p>問題は、漢検4級・3級・準2級のそれぞれに40問、全120問です。まちがった字は、正しい字と同じ読みの字か、形の似た字にしてあります。1回は5問で、答え合わせのあとに、正しい字を使った熟語の読みと意味が出ます。正解した熟語は、📖の漢字カードに集まります。</p>
+  <h3>こんな人におすすめ</h3>
+  <p>漢検を受ける中学生で、読みは分かるのに、同じ読みの字や形の似た字をまちがえてしまう人におすすめです。文の意味から、どの字が合うかを考える練習になります。</p>
+  <h3>よくある質問</h3>
+  <div class="faq">
+    <details><summary>無料ですか？ 登録は必要ですか？</summary><p>無料で、会員登録もいりません。ページを開けばすぐに始められます。</p></details>
+    <details><summary>スマートフォンでも使えますか？</summary><p>はい。スマートフォン・タブレット・パソコンのブラウザで使えます。ホーム画面に追加すると、アプリのように開けます。</p></details>
+    <details><summary>学習の記録はどこに保存されますか？</summary><p>使っているブラウザの中だけに保存され、外には送られません。そのため、別の端末とは記録を共有できません。端末を変えるときは、🔥のボタンの画面にある「記録のバックアップ」を使ってください。</p></details>
+    <details><summary>字を書く練習はできますか？</summary><p>このアプリでは字を書かずに、タイルから選んで答えます。選べても、書けるようになったとは限りません。正しい字が分かったら、紙に書いても練習してみてください。</p></details>
+    <details><summary>ヒントのあとに直せた問題は、正解になりますか？</summary><p>「直せた」と出ますが、正解に数えるのは1回目で直せたときだけです。直せた問題も「まちがえた問題」に残り、次に1回目で正解すると外れます。</p></details>
+    <details><summary>漢検の公式アプリですか？</summary><p>いいえ。個人が作った学習アプリで、公益財団法人 日本漢字能力検定協会とは関係ありません。問題は、このアプリのために作ったものです。</p></details>
+  </div>
+  <p class="ai-consult-note">AIに相談すると、いまの問題と、StudyDeskのアプリの保存済み学習記録のまとめを含む相談文を作ります。共有したあと、送る前に共有先で内容を確かめられます。AIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使いましょう。</p>
+</section>
+<footer class="sd-foot" id="seriesFoot" data-updated="2027-01-02"><p class="sd-legal">漢検®は公益財団法人 日本漢字能力検定協会の登録商標です。このアプリは協会とは関係ありません。</p></footer>
+</div>
+
+<dialog class="help sd-help sd-dialog" id="helpDlg" aria-labelledby="helpTitle">
+  <div class="dlg-head"><h2 id="helpTitle">📖 KanjiMendの使い方</h2><button class="x" data-close aria-label="閉じる">✕</button></div>
+  <div class="dlg-body">
+    <h3>やること</h3>
+    <ul>
+      <li>文を読んで、<b>まちがっている漢字</b>を押します。まちがいは1つの文に1字だけです。</li>
+      <li>下にならんだタイルから、正しい字を選びます。選ぶとすぐに答え合わせをします。</li>
+      <li>まちがった字は、正しい字と同じ読みの字か、形の似た字です。</li>
+    </ul>
+    <h3>まちがえたとき</h3>
+    <ul>
+      <li>場所がちがうのか、直す字がちがうのかが分かり、ヒントが出ます。何回でもやり直せます。</li>
+      <li>1回目で直せたら正解です。あとから直せた問題は「まちがえた問題」に残ります。</li>
+      <li>「答えを見る」は、2回押すと答えが出ます。</li>
+    </ul>
+    <h3>漢字カード</h3>
+    <ul><li>正解した熟語は、📖の漢字カードに入ります。まちがえた熟語は「要復習」になります。英語の単語カードとは別のカードです。</li></ul>
+    <h3>今日の学習</h3>
+    <ul><li>答え合わせをすると、合っていてもまちがえていても、その問題が今日の学習1回分になります。同じ問題は1日1回分までです。答えを見ただけの問題は数えません。</li></ul>
+  </div>
+</dialog>
+
+<script src="../../shared/store.js?v=2027010208"></script>
+<script src="../../shared/ui.js?v=2027010208"></script>
+<script src="../../shared/rand.js?v=2027010208"></script>
+<script src="../../shared/study.js?v=2027010208"></script>
+<script src="../../shared/study-ui.js?v=2027010208"></script>
+<script src="../../shared/sfx.js?v=2027010208"></script>
+<script src="../../shared/series-nav.js?v=2027010208" data-app="kanjimend"></script>
+<script src="../../shared/ai-consult.js?v=2027010208" data-app="kanjimend"></script>
+<script src="../../shared/result-share.js?v=2027010208"></script>
+<script src="../../shared/mascot.js?v=2027010208"></script>
+<script src="../../shared/kanji.js?v=2027010208"></script>
+<script src="../../shared/jukugo.js?v=2027010208"></script>
+<script src="../../shared/kanji-rules.js?v=2027010208"></script>
+<script src="../../shared/kanji-cards.js?v=2027010208"></script>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
-const PAGES = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html", "knot/index.html", "bridge/index.html", "trail/index.html", "scout/index.html"];
+const PAGES = ["index.html", "reading/index.html", "sphere/index.html", "nexus/index.html", "bundle/index.html", "knot/index.html", "bridge/index.html", "trail/index.html", "scout/index.html", "kanji/mend/index.html", "home/index.html"];
 // sw.js（サービスワーカー）の VERSION も、ページの版の番号と同じにする
 const SW = "sw.js";
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -33,8 +33,12 @@ const fail = msg => { console.error(`✗ ${msg}`); errors++; };
 // 今のページの番号：形が正しく、4ページでそろっているか
 const now = new Set();
 for (const p of PAGES) {
-  const vs = versionsIn(fs.readFileSync(p, "utf8"));
+  const text = fs.readFileSync(p, "utf8");
+  const vs = versionsIn(text);
   if (!vs.length) fail(`${p}：shared/ を ?v= つきで読み込んでいません`);
+  // ?v= のない読み込みや、?v= のあとが数字でないもの（VV のような仮置き）も止める（../../shared/ も）
+  for (const m of text.matchAll(/(?:src|href)="((?:\.\.\/)*shared\/[a-z-]+\.(?:js|css))(\?v=[^"]*)?"/g))
+    if (!m[2] || !/^\?v=[0-9]+$/.test(m[2])) fail(`${p}：${m[1]} の版の番号が「${m[2] || "なし"}」です（?v= のあとは数字だけにします）`);
   vs.forEach(v => now.add(v));
 }
 if (fs.existsSync(SW)) {

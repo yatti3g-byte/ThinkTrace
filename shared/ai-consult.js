@@ -6,14 +6,14 @@
   "use strict";
   const script = document.currentScript;
   const appId = script && script.dataset.app;
-  const APP_NAMES = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot", cluebridge:"ClueBridge", lettertrail:"LetterTrail", grammarscout:"GrammarScout" };
+  const APP_NAMES = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot", cluebridge:"ClueBridge", lettertrail:"LetterTrail", grammarscout:"GrammarScout", kanjimend:"KanjiMend" };
   const appName = APP_NAMES[appId] || "StudyDesk";
-  const CONSENT_TEXT = "いまの問題と、StudyDeskの9つのアプリに保存された学習記録のまとめを相談文に含めます。共有したあと、送る前に共有先で内容を確かめられます。送るかどうかは自分で決めます。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
+  const CONSENT_TEXT = "いまの問題と、StudyDeskのアプリに保存された学習記録のまとめを相談文に含めます。共有したあと、送る前に共有先で内容を確かめられます。送るかどうかは自分で決めます。\nAIを使うときは、そのサービスの年齢のルールを守り、おうちの人と相談してから使おう。";
   const RECORD_KEYS = {
     common: "thinkTraceStudyV1", thinktrace: "thinkTraceV4", threestep: "threeStepV1",
-    wordsphere: "wordSphereV1", wordnexus: "wordNexusV1", groupbundle: "groupBundleV1", squareknot: "squareKnotV1", cluebridge: "clueBridgeV1", lettertrail: "letterTrailV1", grammarscout: "grammarScoutV1", cards: "wordCardsV1",
+    wordsphere: "wordSphereV1", wordnexus: "wordNexusV1", groupbundle: "groupBundleV1", squareknot: "squareKnotV1", cluebridge: "clueBridgeV1", lettertrail: "letterTrailV1", grammarscout: "grammarScoutV1", kanjimend: "kanjiMendV1", cards: "wordCardsV1", kanjiCards: "kanjiCardsV1",
   };
-  const APP_NAMES_BY_ID = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot", cluebridge:"ClueBridge", lettertrail:"LetterTrail", grammarscout:"GrammarScout" };
+  const APP_NAMES_BY_ID = { thinktrace:"ThinkTrace", threestep:"ThreeStep", wordsphere:"WordSphere", wordnexus:"WordNexus", groupbundle:"GroupBundle", squareknot:"SquareKnot", cluebridge:"ClueBridge", lettertrail:"LetterTrail", grammarscout:"GrammarScout", kanjimend:"KanjiMend" };
   let contextProvider = null, dialog = null, personaDialog = null;
   const PERSONA_KEY = "thinkTraceAIPersonaV1";
   const PERSONA_DEFAULT = { relation: "先生", personality: "やさしい", tone: "標準語", name: "" };
@@ -229,6 +229,20 @@
       sections.push(fitSection("【GrammarScout】英文のまちがい探し", rows.map(([g, list]) => `${g}級 1回目で正解${list.filter(r => r.last === "ok").length}問・まちがえた問題${list.filter(r => r.last !== "ok").length}問`), 130));
     }
 
+    const mend = readRecord(RECORD_KEYS.kanjimend), mendQs = isObj(mend.value) && isObj(mend.value.qs) ? Object.entries(mend.value.qs).filter(([, r]) => isObj(r)) : [];
+    if (mend.status === "broken") sections.push(fitSection("【KanjiMend】", ["読めませんでした"], 130));
+    else if (!mendQs.length) sections.push(fitSection("【KanjiMend】", ["まだ記録がありません"], 130));
+    else {
+      const names = { "4": "4級", "3": "3級", p2: "準2級" };
+      const rows = ["4", "3", "p2"].map(g => [g, mendQs.filter(([id]) => id.startsWith(`km${g}-`)).map(([, r]) => r)]).filter(([, list]) => list.length);
+      sections.push(fitSection("【KanjiMend】漢字のまちがい直し（漢検）", rows.map(([g, list]) => `${names[g]} 1回目で正解${list.filter(r => r.last === "ok").length}問・まちがえた問題${list.filter(r => r.last !== "ok").length}問`), 130));
+    }
+    const kcards = readRecord(RECORD_KEYS.kanjiCards), kItems = isObj(kcards.value) && isObj(kcards.value.items) ? Object.entries(kcards.value.items).filter(([, e]) => isObj(e)) : [];
+    if (kcards.status !== "broken" && kItems.length) {
+      const review = kItems.filter(([, e]) => e.review === true).map(([k]) => k).slice(0, 20);
+      sections.push(fitSection("【漢字カード】", [`カード：${kItems.filter(([, e]) => Array.isArray(e.okDays) && e.okDays.length).length}語`, `要復習：${review.length ? review.join("・") : "ありません"}`], 160));
+    }
+
     const cards = readRecord(RECORD_KEYS.cards);
     if (cards.status === "broken") sections.push(fitSection("【単語カード】", ["読めませんでした"], 420));
     else if (cards.status === "missing" || !isObj(cards.value) || !isObj(cards.value.words) || !Object.keys(cards.value.words).length) sections.push(fitSection("【単語カード】", ["まだ記録がありません"], 420));
@@ -258,7 +272,7 @@
       "間違いを責めず、できている点を認めてください。記録にない情報を知っているふりはせず、不明な点は質問してください。",
       "", personaInstruction(), "", "【相談を始めたアプリ】" + appName,
       "【今の学習内容】", learningContext(),
-      "", "【StudyDesk全9アプリの学習記録のまとめ】",
+      "", "【StudyDeskのアプリの学習記録のまとめ】",
       "以下は端末に保存されている学習記録のまとめです。アプリをまたいだ得意・苦手、学習の変化、継続状況を踏まえて相談に乗ってください。記録にないことは推測で断定しないでください。",
       summary,
       "", "この学習内容と記録のまとめを踏まえて、学習者の相談に乗ってください。まず記録から分かることを短く整理し、会話を始めてください。",

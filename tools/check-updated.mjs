@@ -19,6 +19,8 @@ const PAGES = {
   "bridge/index.html": f => f.startsWith("bridge/") || IN_SHARED(f),
   "trail/index.html": f => f.startsWith("trail/") || IN_SHARED(f),
   "scout/index.html": f => f.startsWith("scout/") || IN_SHARED(f),
+  "kanji/mend/index.html": f => f.startsWith("kanji/mend/") || IN_SHARED(f),
+  "home/index.html": f => f.startsWith("home/") || IN_SHARED(f),
 };
 const IGNORE = [/\.md$/, /^\.github\//, /^\.claude\//, /^tools\//, /^scripts\//, /^docs\//, /^sitemap\.xml$/, /^LICENSE$/, /^\.gitignore$/];
 const UPDATED = /id="seriesFoot" data-updated="(\d{4}-\d{2}-\d{2})"/;

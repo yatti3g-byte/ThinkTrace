@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2c">
+<title>StudyDesk｜英検・漢検の無料学習アプリ集（中学生向け）</title>
+<meta name="description" content="中学生向けの無料の学習アプリ集 StudyDesk の入り口です。英検5級・4級・3級の英語のアプリと、漢検4級・3級・準2級の漢字のアプリを、教科ごとにならべています。登録不要・スマホ対応。">
+<link rel="canonical" href="https://yatti3g-byte.github.io/ThinkTrace/home/">
+<meta property="og:title" content="StudyDesk｜英検・漢検の無料学習アプリ集（中学生向け）">
+<meta property="og:description" content="英検5級・4級・3級の英語のアプリと、漢検4級・3級・準2級の漢字のアプリを、教科ごとにならべた StudyDesk の入り口です。">
+<meta property="og:site_name" content="StudyDesk">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://yatti3g-byte.github.io/ThinkTrace/home/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../icons/thinktrace-192.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"StudyDesk","url":"https://yatti3g-byte.github.io/ThinkTrace/"}</script>
+<link rel="stylesheet" href="../shared/base.css?v=2027010208">
+<style>
+.app{max-width:760px;margin:auto;padding:22px 24px 60px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px}.brand b{display:block;font-size:20px;font-weight:850;color:var(--navy)}.brand small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.subject{margin-top:16px}
+.subject h2{margin:0 0 4px;font-size:18px}.subject>p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.group{margin:12px 0 6px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.list a{display:flex;align-items:center;gap:10px;min-height:64px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px 12px;color:var(--ink);text-decoration:none}
+.list a:hover{border-color:var(--blue)}.list svg{flex:none}
+.list b{display:block;font-size:15px}.list small{display:block;font-size:12px;color:#45536b;line-height:1.5}
+@media(max-width:600px){.app{padding:14px 12px 50px}.list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand" id="brand"></div></header>
+
+<section class="hero sd-hero">
+  <div class="eyebrow">STUDY DESK</div>
+  <h1>今日は、どれを<br>学習しよう？</h1>
+  <p>StudyDesk は、中学生のための無料の学習アプリ集です。英検の英語のアプリと、漢検の漢字のアプリを、教科ごとにならべました。登録はいりません。どのアプリの記録も、この端末の中にまとめて保存されます。</p>
+</section>
+
+<section class="card subject" id="english">
+  <h2>英語（英検®5級・4級・3級）</h2>
+  <p>文法・読解・単語・つづりを、アプリで練習できます。</p>
+  <div data-subject="英語"></div>
+</section>
+
+<section class="card subject" id="kanji">
+  <h2>漢字（漢検®4級・3級・準2級）</h2>
+  <p>漢字の使い分けや熟語を、アプリで練習できます。漢字のアプリは、これから少しずつ増えていきます。</p>
+  <div data-subject="漢字"></div>
+</section>
+
+<section class="about">
+  <h2>StudyDeskについて</h2>
+  <p>StudyDesk（スタディデスク）は、英検5級・4級・3級と、漢検4級・3級・準2級を目指す中学生のための、無料の学習アプリ集です。どのアプリも、スマートフォン・タブレット・パソコンのブラウザで使えます。連続記録（🔥）は、どのアプリで学習しても同じように増えます。</p>
+  <p>英語のアプリの級（英検）と、漢字のアプリの級（漢検）は、別々に選びます。英語の単語カードと漢字カードも、別々に記録されます。</p>
+</section>
+<footer class="sd-foot" id="seriesFoot" data-updated="2027-01-02"><p class="sd-legal">英検®は公益財団法人 日本英語検定協会の登録商標です。漢検®は公益財団法人 日本漢字能力検定協会の登録商標です。このサイトは、どちらの協会とも関係ありません。</p></footer>
+</div>
+
+<script src="../shared/store.js?v=2027010208"></script>
+<script src="../shared/ui.js?v=2027010208"></script>
+<script src="../shared/series-nav.js?v=2027010208"></script>
+<script>
+// アプリの一覧は、フッターと同じ shared/series-nav.js の APPS から作る（名前・一言説明・場所をそろえるため）
+(() => {
+  const N = window.SeriesNav, base = new URL("../", location.href).href;
+  document.getElementById("brand").innerHTML = N.logo(null, 40) + "<div><b>StudyDesk</b><small>中学生の学習アプリ集</small></div>";
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  for (const box of document.querySelectorAll("[data-subject]")) {
+    const sub = box.dataset.subject, groups = [];
+    for (const a of N.apps.filter(a => a.group.startsWith(sub + "："))) {
+      const last = groups[groups.length - 1];
+      if (last && last.name === a.group) last.apps.push(a); else groups.push({ name: a.group, apps: [a] });
+    }
+    box.innerHTML = groups.map(g => '<p class="group">' + esc(g.name.split("：")[1]) + '</p><ul class="list">'
+      + g.apps.map(a => '<li><a href="' + base + a.path + '">' + N.logo(a.mark, 40) + '<div><b>' + esc(a.name) + '</b><small>' + esc(a.desc) + '</small></div></a></li>').join("") + "</ul>").join("");
+  }
+})();
+</script>
+</body>
+</html>

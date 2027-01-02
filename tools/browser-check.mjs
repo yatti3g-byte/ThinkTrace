@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 9つのアプリをブラウザで実際に開いて確かめる（Playwright）。
+// StudyDesk のアプリと入り口ページを、ブラウザで実際に開いて確かめる（Playwright）。
 //
 // 使い方（リポジトリのルートで）:
 //   npm install --no-save playwright@1.63.0   # はじめての1回だけ（開発のときだけ使う道具。アプリには入らない）
@@ -54,10 +54,11 @@ const APPS = [
   { id: "cluebridge", name: "ClueBridge", path: "bridge/" },
   { id: "lettertrail", name: "LetterTrail", path: "trail/" },
   { id: "grammarscout", name: "GrammarScout", path: "scout/" },
+  { id: "kanjimend", name: "KanjiMend", path: "kanji/mend/", kanji: true },
 ];
 // フッターの一覧の順番とグループの見出し（docs/BRAND.md の3。Brief #129）
-const FOOT_ORDER = "ThinkTrace ThreeStep GrammarScout ClueBridge GroupBundle WordSphere LetterTrail SquareKnot WordNexus";
-const FOOT_GROUPS = "英語：読む・文法 / 英語：単語の意味とつながり / 英語：つづりのパズル";
+const FOOT_ORDER = "ThinkTrace ThreeStep GrammarScout ClueBridge GroupBundle WordSphere LetterTrail SquareKnot WordNexus KanjiMend";
+const FOOT_GROUPS = "英語：読む・文法 / 英語：単語の意味とつながり / 英語：つづりのパズル / 漢字：字の使い分け";
 const VIEWS = [{ name: "スマホ", width: 390, height: 844, isMobile: true, hasTouch: true }, { name: "パソコン", width: 1280, height: 800 }];
 
 // 読み上げは、テストでは音を出さずに記録だけする
@@ -155,6 +156,8 @@ async function checkLayout(app, page, view) {
       current: curItem ? curItem.textContent : "",
       footVisible: visible(foot),
       legal: !!foot && foot.textContent.includes("日本英語検定協会の登録商標です"),
+      legalKanji: !!foot && foot.textContent.includes("日本漢字能力検定協会の登録商標です"),
+      homeLink: (() => { const a = foot && foot.querySelector(".sd-title a.sd-home"); return !!a && new URL(a.href).pathname.endsWith("/home/"); })(),
       support: !!(foot && foot.querySelector(".sd-support")),
       study: foot ? [...foot.querySelectorAll(".sd-study a.sd-study-link")].filter(a => !a.closest(".sd-apps") && !a.target).map(a => a.getAttribute("href")).join(" ") : "",
       portal: (() => { const a = foot && foot.querySelector("a.sd-portal"); return !!a && a.getAttribute("href") === "https://yatti3g-byte.github.io/DugoutTools/" && !a.closest(".sd-apps") && !a.target; })(),
@@ -316,7 +319,8 @@ async function checkLayout(app, page, view) {
   ok(r.apps === APPS.length && r.links === APPS.length - 1, `フッターのアプリ一覧が${APPS.length}つ（リンクは今のアプリ以外の${APPS.length - 1}つ）（いま: ${r.apps}・${r.links}）`);
   ok(r.current.includes(app.name) && r.current.includes("いまここ"), "フッターで今のアプリに「いまここ」");
   ok(r.order === FOOT_ORDER && r.groups === FOOT_GROUPS, `フッターの一覧が、グループの見出しつきで決まった順にならぶ（docs/BRAND.md の3）（いま: ${r.groups}｜${r.order}）`);
-  ok(r.legal, "フッターに商標の文がある");
+  ok(app.kanji ? r.legalKanji && !r.legal : r.legal, `フッターに商標の文がある（${app.kanji ? "漢検の文だけ" : "英検の文"}）`);
+  ok(r.homeLink, "フッターの見出し「StudyDeskのアプリ」が入り口ページ（home/）へのリンク");
   ok(r.support, "フッターに応援リンクがある");
   ok(r.study === "https://yatti3g-byte.github.io/LinkChain/ https://yatti3g-byte.github.io/GeoDrill/", "フッターに LinkChain・GeoDrill へのリンクがある（アプリの一覧の外・同じタブで開く）");
   ok(r.portal, "フッターに DugoutTools へのリンクがある（アプリの一覧の外・同じタブで開く）");
@@ -1037,6 +1041,62 @@ const PLAY = {
     await page.keyboard.press("Backspace");
     ok((await cur()).word === k.word, "LetterTrail：Backspace で1手もどる");
   },
+  async kanjimend(page) {
+    const stats = () => page.evaluate(() => Store.read("kanjiMendV1", { qs: {}, seen: {} }));
+    const text = id => page.textContent(`#${id}`);
+    // いま画面に出ている問題（文でさがす）
+    const cur = () => page.evaluate(() => { const s = [...document.querySelectorAll("#sent > *")].map(e => e.textContent).join(""), q = MEND_QUESTIONS.map(x => ({ id: x[0], word: x[3], hint: x[4], ...mendRules.parse(x[2]) })).find(q => q.shown === s); return q; });
+    const answer = async q => { await page.click(`#sent [data-pos="${q.index}"]`); await page.click(`#tiles [data-tile="${q.right}"]`); };
+    ok(await page.evaluate(() => !Store.grade()) && await page.getAttribute('#gradeOpts [data-grade="4"]', "aria-pressed") === "true", "KanjiMend：はじめは漢検4級で、英検の級は読まない");
+    await page.click('#gradeOpts [data-grade="3"]');
+    ok(await page.evaluate(() => Store.kanjiGrade().grade === "3" && !Store.grade()), "KanjiMend：級のボタンで漢検の級（kanjiGradeV1）だけを書く。英検の級は書かない");
+    ok(await page.locator("#reviewBtn").isDisabled() && await page.locator("#cardsBtn").count() === 1, "KanjiMend：記録がないときは復習を出さない。漢字カードのボタンがある");
+    await page.click("#newBtn");
+    let q = await cur();
+    ok(!!q && (await text("progress")) === "1 / 5問" && await page.locator("#tilesBox").isHidden() && await page.locator("#hint").isHidden(), "KanjiMend：1回5問で、最初はタイルもヒントも出さない");
+    ok(await page.evaluate(() => [...document.querySelectorAll("#sent .ch")].every(b => /[\u4e00-\u9fff々]/.test(b.textContent))), "KanjiMend：押せるのは漢字だけ");
+    // 1問目：場所ちがい → 字ちがい → 直せた
+    const other = await page.evaluate(i => [...document.querySelectorAll("#sent .ch")].map(b => +b.dataset.pos).find(p => p !== i), q.index);
+    await page.click(`#sent [data-pos="${other}"]`);
+    ok(await page.locator("#tilesBox").isVisible() && await page.locator("#tiles .tile").count() >= 6, "KanjiMend：字を押すと、6〜8枚のタイルが出る");
+    await page.click("#tiles .tile");
+    ok((await text("msg")).includes("ほかの字をさがしてみよう") && (await text("hint")).includes(q.hint) && await page.locator("#tilesBox").isHidden(), "KanjiMend：場所がちがうときは、もう一度さがすように伝え、ヒントを出す");
+    ok(await page.evaluate(() => Study.state().today.apps.kanjimend) === 1, "KanjiMend：答え合わせをすると、今日の学習1回分になる");
+    await page.click(`#sent [data-pos="${q.index}"]`);
+    const tiles = await page.$$eval("#tiles .tile", ts => ts.map(t => t.textContent));
+    ok(tiles.includes(q.right) && !tiles.includes(q.wrong) && new Set(tiles).size === tiles.length, `KanjiMend：まちがいの場所では、タイルに正しい字が入り、まちがった字と重なりは入らない（${tiles.join("")}）`);
+    const bad = tiles.find(k => k !== q.right);
+    await page.click(`#tiles [data-tile="${bad}"]`);
+    ok((await text("msg")).includes("場所は合っています") && await page.locator(`#tiles [data-tile="${bad}"]`).count() === 0, "KanjiMend：場所が合っているときは、選んだ字をタイルから外して、やり直せる");
+    const asking = await page.evaluate(() => StudyDeskAIConsult.makePrompt());
+    ok(asking.includes("まちがいのある文") && !asking.includes("正しい字："), "KanjiMend：とちゅうの相談文に、答えを入れない");
+    await page.click(`#tiles [data-tile="${q.right}"]`);
+    ok((await text("verdict")).includes("直せた") && (await text("sentences")).includes(q.right) && (await text("wordInfo")).includes(q.word), "KanjiMend：直せたら、正しい文と熟語の読み・意味が出る");
+    { const r = (await stats()).qs[q.id]; ok(r.n === 1 && r.ok === 0 && r.last === "fixed", "KanjiMend：あとから直せた問題は、正解に数えず復習に残す"); }
+    ok(await page.evaluate(w => { const e = Store.read("kanjiCardsV1", {}).items[w]; return !!e && e.review === true; }, q.word) && await page.evaluate(() => !Store.read("wordCardsV1", null)), "KanjiMend：あとから直せた熟語は漢字カードの要復習になり、単語カードには入らない");
+    const first = q.id, ids = [q.id];
+    for (let i = 0; i < 3; i++) { await page.click("#nextBtn"); q = await cur(); ids.push(q.id); await answer(q); ok((await text("verdict")).includes("正解"), `KanjiMend：1回目で直せたら正解（${q.id}）`); }
+    ok(await page.evaluate(w => { const e = Store.read("kanjiCardsV1", {}).items[w]; return !!e && e.okDays.length === 1 && !e.review; }, q.word), "KanjiMend：1回目で直せた熟語は、漢字カード（★1）になる");
+    await page.click("#nextBtn"); q = await cur(); ids.push(q.id);
+    await page.click("#giveupBtn");
+    ok(await page.locator("#done").isHidden(), "KanjiMend：「答えを見る」は1回押しただけでは出ない");
+    await page.click("#giveupBtn");
+    ok((await text("verdict")).includes("答えを確かめよう") && await page.evaluate(() => Study.state().today.apps.kanjimend) === 4, "KanjiMend：答えを見ただけの問題は、今日の学習に数えない");
+    await page.click("#nextBtn");
+    ok((await text("resTitle")).includes("3 / 5問") && await page.locator("#rows .rrow").count() === 5, "KanjiMend：結果に、1回目で正解した数と5問の正しい文が出る");
+    await checkMascot(page, "#resMascot", "KanjiMend（5問中3問）", "sit");
+    await page.click("#resReviewBtn");
+    ok((await text("progress")).endsWith("/ 2問"), "KanjiMend：まちがえた問題の復習に、2問が出る");
+    const review = []; for (let i = 0; i < 2; i++) { q = await cur(); review.push(q.id); await answer(q); await page.click("#nextBtn"); }
+    ok(review.sort().join() === [first, ids[4]].sort().join() && await page.locator("#resReviewBtn").isDisabled(), "KanjiMend：復習に出るのはまちがえた問題だけで、1回目で正解すると外れる");
+    ok(ids.every(id => id.startsWith("km3-")), "KanjiMend：選んだ級（3級）の問題が出る");
+    // 漢字カードの画面
+    await page.click("#cardsBtn");
+    ok(await page.locator("#kcDlg").evaluate(d => d.open) && await page.locator("#kcList .kc-item").count() >= 4 && (await page.textContent("#kcDlg")).includes("漢字カード"), "KanjiMend：📖 で漢字カードの一覧が開き、正解した熟語が出る");
+    await page.click('#kcDlg [data-kc-tab="review"]');
+    ok(await page.locator("#kcList .kc-item .kc-rev").count() === 0, "KanjiMend：復習で正解した熟語は、要復習から外れる");
+    await page.keyboard.press("Escape");
+  },
   async grammarscout(page) {
     const stats = () => page.evaluate(() => Store.read("grammarScoutV1", { qs: {}, seen: {} }));
     const text = id => page.textContent(`#${id}`);
@@ -1264,6 +1324,31 @@ for (const app of APPS) {
   await ctx.close();
 }
 
+// 入り口ページ（home/）：英語と漢字のアプリを、フッターと同じ一覧（SeriesNav.apps）から教科ごとにならべる（Brief #139）
+{
+  console.log("入り口ページ（/home/）");
+  const f0 = failures;
+  for (const view of VIEWS) {
+    const { ctx, page, problems } = await open({ path: "home/" }, view);
+    const r = await page.evaluate(() => ({
+      en: [...document.querySelectorAll('[data-subject="英語"] a')].map(a => a.querySelector("b").textContent),
+      kanji: [...document.querySelectorAll('[data-subject="漢字"] a')].map(a => a.querySelector("b").textContent),
+      hrefs: [...document.querySelectorAll("[data-subject] a")].map(a => new URL(a.href).pathname),
+      legal: document.getElementById("seriesFoot").textContent,
+      foot: document.querySelectorAll("#seriesFoot .sd-apps li").length,
+      overflow: document.documentElement.scrollWidth - innerWidth,
+    }));
+    const order = FOOT_ORDER.split(" ");
+    ok(r.en.join(" ") === order.filter(n => !n.startsWith("Kanji")).join(" ") && r.kanji.join(" ") === order.filter(n => n.startsWith("Kanji")).join(" "), `入り口ページ：英語と漢字のアプリが、フッターと同じ順でならぶ（${view.name}）`);
+    ok(r.hrefs.length === APPS.length && APPS.every(a => r.hrefs.includes(`${BASE}${a.path}`)), `入り口ページ：すべてのアプリへのリンクがある（${view.name}）`);
+    ok(r.legal.includes("日本英語検定協会の登録商標です") && r.legal.includes("日本漢字能力検定協会の登録商標です") && r.foot === APPS.length, `入り口ページ：フッターに両方の協会の商標の文とアプリの一覧がある（${view.name}）`);
+    ok(r.overflow <= 0, `入り口ページ：横にはみ出さない（${view.name}・${r.overflow}px）`);
+    ok(problems.length === 0, `入り口ページ：エラーや外への通信がない${problems.length ? "\n      " + problems.join("\n      ") : ""}`);
+    await ctx.close();
+  }
+  console.log(`  スマホ・パソコン${failures > f0 ? "" : " ✓"}`);
+}
+
 // ThinkTrace：問題カード。いちばん良い考え方を選べた問題がカードになり、★・要復習・解き直しができる。
 {
   console.log("ThinkTraceの問題カード");
@@ -1455,7 +1540,7 @@ for (const app of APPS) {
   const go = async p => { await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(300); await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach(d => d.close())); };
   const isOpen = id => page.evaluate(id => document.getElementById(id).open, id);
   const focused = () => page.evaluate(() => document.activeElement && document.activeElement.id);
-  for (const [name, p, btn, dlg] of [["ThinkTrace", "", "helpBtn", "helpDlg"], ["ThreeStep（使い方）", "reading/", "helpBtn", "helpDlg"], ["WordSphere", "sphere/", "helpBtn", "helpDlg"], ["WordNexus", "nexus/", "helpBtn", "helpDlg"], ["GroupBundle", "bundle/", "helpBtn", "helpDlg"], ["SquareKnot", "knot/", "helpBtn", "helpDlg"], ["ClueBridge", "bridge/", "helpBtn", "helpDlg"], ["LetterTrail", "trail/", "helpBtn", "helpDlg"], ["GrammarScout", "scout/", "helpBtn", "helpDlg"], ["ThreeStep", "reading/", "colBtn", "colDlg"]]) {
+  for (const [name, p, btn, dlg] of [["ThinkTrace", "", "helpBtn", "helpDlg"], ["ThreeStep（使い方）", "reading/", "helpBtn", "helpDlg"], ["WordSphere", "sphere/", "helpBtn", "helpDlg"], ["WordNexus", "nexus/", "helpBtn", "helpDlg"], ["GroupBundle", "bundle/", "helpBtn", "helpDlg"], ["SquareKnot", "knot/", "helpBtn", "helpDlg"], ["ClueBridge", "bridge/", "helpBtn", "helpDlg"], ["LetterTrail", "trail/", "helpBtn", "helpDlg"], ["GrammarScout", "scout/", "helpBtn", "helpDlg"], ["KanjiMend", "kanji/mend/", "helpBtn", "helpDlg"], ["ThreeStep", "reading/", "colBtn", "colDlg"]]) {
     await go(p); if (await page.isVisible("#introOk")) await page.click("#introOk");
     await page.focus(`#${btn}`); await page.keyboard.press("Enter"); await page.waitForTimeout(100);
     ok(await isOpen(dlg), `${name}：ボタンでダイアログが開く`);
@@ -1772,11 +1857,12 @@ for (const app of APPS) {
     ["cluebridge", "bridge/", "https://yatti3g-byte.github.io/ThinkTrace/bridge/"],
     ["lettertrail", "trail/", "https://yatti3g-byte.github.io/ThinkTrace/trail/"],
     ["grammarscout", "scout/", "https://yatti3g-byte.github.io/ThinkTrace/scout/"],
+    ["kanjimend", "kanji/mend/", "https://yatti3g-byte.github.io/ThinkTrace/kanji/mend/"],
   ];
   for (const [app, pathName, url] of apps) {
     await page.goto(`${ORIGIN}${BASE}${pathName}`); await page.waitForTimeout(180);
     const text = await page.evaluate(app => StudyDeskResultShare.makeText({ app, result: "テスト結果" }), app);
-    ok(text.includes("テスト結果") && text.includes(url) && text.includes("#StudyDesk #英語学習"), `${app}：共通コピーに結果・直接リンク・ハッシュタグが入る`);
+    ok(text.includes("テスト結果") && text.includes(url) && text.includes(app === "kanjimend" ? "#StudyDesk #漢字学習" : "#StudyDesk #英語学習"), `${app}：共通コピーに結果・直接リンク・ハッシュタグが入る`);
   }
   const countChecks = await page.evaluate(() => ({
     latinAndJapanese: StudyDeskResultShare.countXLength("abcあ"),
@@ -1977,7 +2063,7 @@ for (const app of APPS) {
   const depth = () => page.evaluate(() => (history.state && history.state.sdDialog) || 0);
   const FROM = `${ORIGIN}${BASE}icons/ogp-thinktrace.png`;
   const start = async p => { await page.goto(FROM); await page.goto(`${ORIGIN}${BASE}${p}`); await page.waitForTimeout(700); if (p === "reading/" && await page.isVisible("#introOk")) await page.click("#introOk"); };
-  const APPS_ = ["", "reading/", "sphere/", "nexus/", "bundle/", "knot/", "bridge/", "trail/", "scout/"];
+  const APPS_ = ["", "reading/", "sphere/", "nexus/", "bundle/", "knot/", "bridge/", "trail/", "scout/", "kanji/mend/"];
   for (const p of APPS_) {
     await start(p);
     const url = page.url();
@@ -2022,7 +2108,7 @@ for (const app of APPS) {
   ok((await opened()).length === 1, "単語カードの復習クイズ：入力欄が出ている間は、外側では閉じない");
   await page.click("#wcDlg [data-wc-stop]"); await outside(); ok((await opened()).length === 0, "単語カード：一覧にもどれば、外側で閉じる");
   ok(errors.length === 0, `エラーが出ない${errors.length ? "\n      " + errors.join("\n      ") : ""}`);
-  console.log(`  9つのアプリの使い方・連続記録・AI相談・カード${failures > f0 ? "" : " ✓"}`);
+  console.log(`  全アプリの使い方・連続記録・AI相談・カード${failures > f0 ? "" : " ✓"}`);
   await ctx.close();
 }
 await browser.close();

@@ -45,6 +45,7 @@
     thinkTraceAIPersonaV1: "AIパートナーのキャラクター設定",
     kanjiGradeV1: "選んだ漢検の級（漢字のアプリで共通。英検の級とは別）",
     kanjiCardsV1: "漢字カード（漢字のアプリで共通。単語カードとは別）",
+    kanjiMendV1: "KanjiMend の問題ごとの正解・まちがえた問題など",
     thinkTraceBeforeRestore: "バックアップを読み込む前の記録（もとにもどす用。バックアップには入れない）",
   };
   // 昔の ThinkTrace のキー。新しい形に引き継ぐために読むだけで、書かない
@@ -164,6 +165,7 @@
       thinkTraceSharedGrade: json(v => isObj(v) && ["5", "4", "3"].includes(v.grade)),
       kanjiGradeV1: json(v => isObj(v) && ["4", "3", "p2"].includes(v.grade)),
       kanjiCardsV1: json(v => isObj(v) && (v.items === undefined || isObj(v.items))),
+      kanjiMendV1: json(v => isObj(v) && (v.qs === undefined || isObj(v.qs))),
       thinkTraceAIPersonaV1: json(v => isObj(v) && ["先生", "同級生", "先輩", "ライバル"].includes(v.relation) && ["やさしい", "厳しめ", "毒舌だけど褒め上手", "熱血", "冷静・論理的", "褒め上手"].includes(v.personality) && ["標準語", "関西弁", "友達のようなタメ口", "丁寧な敬語", "ギャル口調"].includes(v.tone) && typeof v.name === "string" && v.name.length <= 16),
       thinkTraceGrade: raw => ["5", "4", "3"].includes(raw),
       thinkTraceSfxMuted: raw => raw === "0" || raw === "1",

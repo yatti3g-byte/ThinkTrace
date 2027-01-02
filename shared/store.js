@@ -15,6 +15,8 @@
 //   Store.undoImport()                     読み込む前の記録にもどす（Store.canUndoImport() で、もどせるか分かる）
 //   Store.grade()                           全アプリ共通の「選んだ級」{ grade: "5"|"4"|"3", at: 選んだ時刻 }（まだないときは null）
 //   Store.setGrade("4")                     級を選んだ（子どもが級のボタンを押した）ときだけ呼ぶ。ほかのアプリも次からこの級ではじまる
+//   Store.kanjiGrade()                      漢字のアプリ共通の「選んだ漢検の級」{ grade: "4"|"3"|"p2", at }（まだないときは null）。英検の級とは別
+//   Store.setKanjiGrade("3")                漢検の級を選んだ（級のボタンを押した）ときだけ呼ぶ
 //
 // 記録を消さないための決まり：
 // - 読んだ JSON がこわれていたら、元の文字を「キー名_broken」に残してから fallback を返す。
@@ -41,6 +43,8 @@
     thinkTraceSfxMuted: "効果音を消しているか（全アプリ共通）",
     thinkTraceSharedGrade: "選んだ級（全アプリ共通）",
     thinkTraceAIPersonaV1: "AIパートナーのキャラクター設定",
+    kanjiGradeV1: "選んだ漢検の級（漢字のアプリで共通。英検の級とは別）",
+    kanjiCardsV1: "漢字カード（漢字のアプリで共通。単語カードとは別）",
     thinkTraceBeforeRestore: "バックアップを読み込む前の記録（もとにもどす用。バックアップには入れない）",
   };
   // 昔の ThinkTrace のキー。新しい形に引き継ぐために読むだけで、書かない
@@ -103,6 +107,18 @@
       return write(GRADE_KEY, { grade: String(g), at: now });
     }
 
+    // 漢字のアプリ共通の「選んだ漢検の級」。英検の級（thinkTraceSharedGrade）とは別に持つ
+    const KANJI_GRADE_KEY = "kanjiGradeV1", KANJI_GRADES = ["4", "3", "p2"];
+    function kanjiGrade() {
+      const g = read(KANJI_GRADE_KEY, null);
+      if (!g || typeof g !== "object" || !KANJI_GRADES.includes(g.grade)) return null;
+      return { grade: g.grade, at: Number.isFinite(+g.at) ? +g.at : 0 };
+    }
+    function setKanjiGrade(g, now = Date.now()) {
+      if (!KANJI_GRADES.includes(String(g))) return false;
+      return write(KANJI_GRADE_KEY, { grade: String(g), at: now });
+    }
+
     // ほかのタブがキーを書きかえたら知らせる。check() は、タブにもどってきたときなどに呼ぶ
     const watchers = new Map();
     function watch(key, fn) {
@@ -146,6 +162,8 @@
       letterTrailV1: json(v => isObj(v) && ["cleared", "stars"].every(k => v[k] === undefined || Array.isArray(v[k])) && ["seen", "daily"].every(k => v[k] === undefined || isObj(v[k]))),
       grammarScoutV1: json(v => isObj(v) && ["qs", "seen"].every(k => v[k] === undefined || isObj(v[k]))),
       thinkTraceSharedGrade: json(v => isObj(v) && ["5", "4", "3"].includes(v.grade)),
+      kanjiGradeV1: json(v => isObj(v) && ["4", "3", "p2"].includes(v.grade)),
+      kanjiCardsV1: json(v => isObj(v) && (v.items === undefined || isObj(v.items))),
       thinkTraceAIPersonaV1: json(v => isObj(v) && ["先生", "同級生", "先輩", "ライバル"].includes(v.relation) && ["やさしい", "厳しめ", "毒舌だけど褒め上手", "熱血", "冷静・論理的", "褒め上手"].includes(v.personality) && ["標準語", "関西弁", "友達のようなタメ口", "丁寧な敬語", "ギャル口調"].includes(v.tone) && typeof v.name === "string" && v.name.length <= 16),
       thinkTraceGrade: raw => ["5", "4", "3"].includes(raw),
       thinkTraceSfxMuted: raw => raw === "0" || raw === "1",
@@ -207,7 +225,7 @@
     }
 
     return {
-      KEYS, LEGACY_KEYS, grade, setGrade, watch, check, exportAll, checkBackup, importAll, canUndoImport, undoImport,
+      KEYS, LEGACY_KEYS, grade, setGrade, kanjiGrade, setKanjiGrade, watch, check, exportAll, checkBackup, importAll, canUndoImport, undoImport,
       get available() { return available; },
       get failed() { return failed; },
       read, write, readText, writeText,

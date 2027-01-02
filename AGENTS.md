@@ -37,11 +37,12 @@
 - **LinkChain（別リポジトリ）も `shared/words.js` を読んでいる。** 単語を足すのはよい。消す・つづりを変えるときは、先に LinkChain の `chains.js` から外す（CLAUDE.md の「データを変えるとき」）。
 - **ほかのアプリへのリンク**：原則フッター（アプリの一覧と、同じ作者のアプリ・サイトの行）だけ。ただし、①ThreeStep の不正解結果画面と要復習の英文カードから ThinkTrace の考え方の練習へ進むリンク、②ThinkTrace の学習ホームの「今日のおすすめ」から、すすめたアプリへ進むリンクの2つだけは例外として認める。リンクは JavaScript で生成し、HTML に他アプリへの href を直接書かない。GitHub Actions のリンクチェックは残す。
 - **派生語は、もとの単語と家族ごとに足す。** 単語カードの法則の意味は `shared/word-cards.js` の表で決める（`shared/words.js` には説明を書き足さない）。
+- **漢字のアプリは、英検の級・単語カードを使わない。** 漢検の級は `Store.kanjiGrade()`（`kanjiGradeV1`）、カードは `KanjiCards`（`kanjiCardsV1`）。答えの判定は `KanjiRules.judge`、誤字・誤答の字は `KanjiRules.sameSound`・`similarShape` から選ぶ（アプリごとに作らない）。熟語データにない語は「このアプリの熟語リストにない語です」と出す（CLAUDE.md の「漢字のアプリ共通の部品」）。
 - **事実と違う説明を書かない。** 単語数などの数は、実際のデータと合わせる。
 - **画面の文言は、中学生が読みやすい日本語にする。**（中学生が読める漢字は使ってよい。むずかしい言葉は使わない）
 
 ## PR を出す前に、手元で通すチェック（CLAUDE.md の「作業の流れ」と同じ）
-**毎回**、次の13個を通す。
+**毎回**、次の14個を通す。
 
 ```sh
 node tools/check-words.mjs      # 共通の単語リスト・GroupBundle のなかま・SquareKnot の盤面
@@ -55,6 +56,7 @@ node tools/check-trail.mjs      # LetterTrail の問題データ
 node tools/check-scout.mjs      # GrammarScout の問題データ
 node tools/check-kanji.mjs      # 漢字データ（漢字のアプリの土台）
 node tools/check-jukugo.mjs     # 熟語データ（漢字のアプリの土台）
+node tools/test-kanji.mjs       # 漢字のアプリ共通の部品
 node tools/check-version.mjs    # shared/ を変えたら版の番号が上がっているか
 node tools/check-updated.mjs   # 画面を変えたら更新日を直しているか
 ```

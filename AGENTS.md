@@ -41,7 +41,7 @@
 - **画面の文言は、中学生が読みやすい日本語にする。**（中学生が読める漢字は使ってよい。むずかしい言葉は使わない）
 
 ## PR を出す前に、手元で通すチェック（CLAUDE.md の「作業の流れ」と同じ）
-**毎回**、次の12個を通す。
+**毎回**、次の13個を通す。
 
 ```sh
 node tools/check-words.mjs      # 共通の単語リスト・GroupBundle のなかま・SquareKnot の盤面
@@ -54,6 +54,7 @@ node tools/check-bridge.mjs     # ClueBridge の問題データ
 node tools/check-trail.mjs      # LetterTrail の問題データ
 node tools/check-scout.mjs      # GrammarScout の問題データ
 node tools/check-kanji.mjs      # 漢字データ（漢字のアプリの土台）
+node tools/check-jukugo.mjs     # 熟語データ（漢字のアプリの土台）
 node tools/check-version.mjs    # shared/ を変えたら版の番号が上がっているか
 node tools/check-updated.mjs   # 画面を変えたら更新日を直しているか
 ```

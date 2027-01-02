@@ -58,6 +58,8 @@ jobs:
         run: node tools/check-scout.mjs
       - name: 漢字データをチェック
         run: node tools/check-kanji.mjs
+      - name: 熟語データをチェック
+        run: node tools/check-jukugo.mjs
       - name: shared/ を変えたら版の番号が上がっているか
         env:
           EVENT: ${{ github.event_name }}

@@ -6,7 +6,7 @@
 // - ヒントに正しい字を書かない。解説には、正しい字と熟語、誤字との意味のちがいを書く。
 // - 文も解説も、このアプリのために書いたもの（漢検の過去問・問題集・辞書の文を写さない）。
 // - 判定は mendRules（ゲームと tools/check-kanjimend.mjs が同じものを使う）。
-// shared/kanji.js・jukugo.js・kanji-rules.js のあとに読み込む。
+// shared/rand.js・kanji.js・jukugo.js・kanji-rules.js のあとに読み込む。
 const mendRules = (() => {
   const RE = /\[([^\[\]|])\|([^\[\]|])\]/g;
   // 文を分ける：誤字の位置（画面に出す文の何文字目か）・誤字・正しい字・画面に出す文・直した文
@@ -38,7 +38,19 @@ const mendRules = (() => {
     if (!p) return { foundPos: false, ok: false };
     return { foundPos: pos === p.index, ok: pos === p.index && char === p.right };
   }
-  return { parse, covers, kind, judge };
+  // タイル盤のタイル（count 枚）。pos は押した字の位置。
+  // まちがいの場所なら、正しい字を必ず入れ、ほかの count-1 枚を同じ読み・形の似た字などから選ぶ。
+  // ちがう場所なら、押した字の仲間から count 枚を作る（場所のまちがいに、あとで気づけるように）。
+  // どちらでも、押した字（まちがいの場所なら誤字）はタイルに入れない。rnd は Rand.seeded などの乱数（なければ Math.random）
+  function tiles(text, pos, grade, count = 8, rnd) {
+    const p = parse(text);
+    if (!p) return [];
+    const picked = [...p.shown][pos], atError = pos === p.index, answer = atError ? p.right : picked;
+    const others = KanjiRules.tiles({ answer, count: count + 4, grade, rnd }).filter(k => k !== picked && k !== answer);
+    const list = atError ? [p.right, ...others.slice(0, count - 1)] : others.slice(0, count);
+    return Rand.shuffle(list, rnd);
+  }
+  return { parse, covers, kind, judge, tiles };
 })();
 
 const MEND_QUESTIONS = [

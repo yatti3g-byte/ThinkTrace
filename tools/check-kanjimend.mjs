@@ -11,6 +11,8 @@
 //   - 誤字を入れた語が、熟語データにない（あると、まちがいが2つに読めてしまう）
 //   - ヒントに正しい字を書かない。解説に正しい字と熟語を書く
 //   - 文の長さ（25〜70字くらい）
+//   - タイル（mendRules.tiles。ゲームと同じもの）：どの問題でも何回作っても、8枚あり、重ならない。
+//     まちがいの場所では正しい字が入り、誤字は入らない。ちがう場所では、押した字は入らない
 // 文として自然か・ほかに直し方がないかは、人の目で確かめる（--report で1問ずつ出す）。
 import fs from "node:fs";
 import vm from "node:vm";
@@ -18,7 +20,7 @@ import vm from "node:vm";
 const ctx = {};
 vm.runInNewContext(["shared/rand.js", "shared/kanji.js", "shared/jukugo.js", "shared/kanji-rules.js", "kanji/mend/questions.js"]
   .map(f => fs.readFileSync(f, "utf8")).join("\n;\n") + "\n;this.KanjiData = KanjiData; this.Q = MEND_QUESTIONS; this.mendRules = mendRules;", ctx);
-const { KanjiData, KanjiRules, Q, mendRules } = ctx;
+const { KanjiData, KanjiRules, Q, mendRules, Rand } = ctx;
 const REPORT = process.argv.includes("--report");
 
 const PER_GRADE = { "4": 40, "3": 40, p2: 40 };
@@ -65,5 +67,29 @@ const perRight = {};
 for (const q of Q) { const p = Array.isArray(q) && mendRules.parse(q[2]); if (p) { const k = q[1] + p.right; perRight[k] = (perRight[k] || 0) + 1; } }
 for (const [k, n] of Object.entries(perRight)) if (n > 2) fail(k, `同じ級で、正しい字が同じ問題が${n}問あります（2問までにします）`);
 
+// タイル：全問で、乱数を変えて何回も作って確かめる
+const TRIALS = 200, TILES = 8;
+let tileRuns = 0;
+for (const q of Q) {
+  const p = Array.isArray(q) && mendRules.parse(q[2]);
+  if (!p) continue;
+  const kanjiAt = [...p.shown].map((c, i) => (/[\u4e00-\u9fff々]/.test(c) ? i : -1)).filter(i => i >= 0);
+  const otherPos = kanjiAt.find(i => i !== p.index);
+  let bad = "";
+  for (let t = 0; t < TRIALS && !bad; t++) {
+    const rnd = Rand.seeded(`${q[0]}-${t}`);
+    const at = mendRules.tiles(q[2], p.index, q[1], TILES, rnd);
+    if (at.length !== TILES) bad = `まちがいの場所のタイルが${at.length}枚です`;
+    else if (!at.includes(p.right)) bad = `まちがいの場所のタイルに正しい字「${p.right}」がありません（${at.join("")}）`;
+    else if (at.includes(p.wrong)) bad = `まちがいの場所のタイルに誤字「${p.wrong}」があります（${at.join("")}）`;
+    else if (new Set(at).size !== at.length) bad = `タイルが重なっています（${at.join("")}）`;
+    if (bad || otherPos === undefined) continue;
+    const picked = [...p.shown][otherPos], away = mendRules.tiles(q[2], otherPos, q[1], TILES, rnd);
+    if (away.length !== TILES || away.includes(picked) || new Set(away).size !== away.length) bad = `ちがう場所（「${picked}」）のタイルがおかしいです（${away.join("")}）`;
+    tileRuns += 2;
+  }
+  if (bad) fail(q[0], bad);
+}
+
 if (errors) { console.error(`\nKanjiMend の問題に ${errors} 件のエラーがあります。`); process.exit(1); }
-console.log(`KanjiMend ${Q.length}問（${Object.entries(count).map(([g, n]) => `${KanjiRules.gradeName(g)}${n}問`).join("・")}）：エラーはありません ✓（文として自然か・ほかに直し方がないかは、人の目で確かめてください）`);
+console.log(`KanjiMend ${Q.length}問（${Object.entries(count).map(([g, n]) => `${KanjiRules.gradeName(g)}${n}問`).join("・")}）・タイル${tileRuns}回：エラーはありません ✓（文として自然か・ほかに直し方がないかは、人の目で確かめてください）`);

@@ -96,7 +96,9 @@ jobs:
           EN_PAGES="index.html reading/index.html sphere/index.html nexus/index.html bundle/index.html knot/index.html bridge/index.html trail/index.html scout/index.html"
           KANJI_PAGES="kanji/mend/index.html"
           # shared/ のファイルは必ず ?v=<版の番号> を付けて読み込む（古いキャッシュを使わせないため）。番号はすべてのページで同じにする
-          if grep -nE '(src|href)="(\.\./)?shared/[a-z-]+\.(js|css)"' $PAGES; then echo "shared/ のファイルに版の番号（?v=）が付いていません"; exit 1; fi
+          if grep -nE '(src|href)="(\.\./)*shared/[a-z-]+\.(js|css)"' $PAGES; then echo "shared/ のファイルに版の番号（?v=）が付いていません"; exit 1; fi
+          # ?v= のあとが数字でないもの（VV のような仮置き）も止める
+          if grep -nE '(src|href)="(\.\./)*shared/[a-z-]+\.(js|css)\?v=[^"]*[^0-9"][^"]*"' $PAGES; then echo "shared/ の版の番号（?v= のあと）は数字だけにしてください"; exit 1; fi
           V=$(grep -ohE 'shared/[a-z-]+\.(js|css)\?v=[0-9]+' $PAGES | sed 's/.*?v=//' | sort -u)
           if [ -z "$V" ] || [ "$(echo "$V" | wc -l)" -ne 1 ]; then echo "shared/ の版の番号がそろっていません: $(echo $V)"; exit 1; fi
           echo "shared/ の版の番号: $V"

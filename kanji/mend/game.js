@@ -104,15 +104,8 @@ function renderSentence() {
   $("tileTarget").textContent = c;
   $("tiles").replaceChildren(...cur.tiles.map(k => el("button", { type: "button", className: "tile", textContent: k, data: { tile: k } })));
 }
-// タイル：正しい字に、同じ読み・形の似た字をまぜる（KanjiRules.tiles）。押した字そのものは入れない
-function makeTiles(pos) {
-  const chars = [...cur.q.shown], picked = chars[pos];
-  // まちがいの場所なら正しい字が入る。ちがう場所なら、その字の仲間から作る（場所のまちがいに、あとで気づけるように）
-  const answer = pos === cur.q.index ? cur.q.right : picked;
-  let list = KanjiRules.tiles({ answer, count: TILES + 1, grade: run.grade }).filter(k => k !== picked);
-  if (pos === cur.q.index && !list.includes(cur.q.right)) list.unshift(cur.q.right);
-  return Rand.shuffle(list.slice(0, TILES));
-}
+// タイル：正しい字に、同じ読み・形の似た字をまぜる（mendRules.tiles。検査と同じものを使う）
+const makeTiles = pos => mendRules.tiles(cur.q.text, pos, run.grade, TILES);
 function say(text, kind = "") { $("msg").className = `msg${kind ? ` ${kind}` : ""}`; $("msg").textContent = text; }
 function disarm() { giveupArmed = false; $("giveupBtn").textContent = "答えを見る"; }
 function select(pos) {
